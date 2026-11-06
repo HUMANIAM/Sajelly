@@ -79,3 +79,32 @@ remain visible for the human reviewer; they are not approvals or waived findings
 Runtime, provider quality, image capture, role enforcement, persistence, class
 links, and E2E behavior were not executed: this PR delivers planning documents
 and Sajelly has no runnable implementation. No test code was added or modified.
+
+## Contribution workflow follow-up — 2026-11-06
+
+Reviewed the uncommitted contribution/evidence delta against
+`49310dc5756e3d0a25702b6338da2ae6c81d5e62`; no follow-up commit hash is claimed.
+No blocking findings remain in the document changes. The audit resolutions are:
+
+- [Contribution entry point](../../../docs/contribution/README.md) links the
+  supplied V-model image and written guides, makes current feature evidence
+  discoverable, and preserves the written commit convention over image examples.
+- [Commit record](../../feature/pr_commits.md) now includes both known hashes
+  and complete messages matching Git history; the follow-up message and exact
+  document scope are recorded without a fabricated self-referential hash.
+- [Active review pointer](../../feature/review.md) leads to the detailed report
+  without duplicating findings or extending review to unexamined future changes.
+- [Execution plan](execution-plan.md#v-model-verification-mapping) explicitly
+  allocates planned unit, component, integration, and system acceptance evidence.
+  Functional/NFR obligations and human planning/design/merge gates are preserved;
+  lower-level checks do not establish end-to-end acceptance.
+
+Checks passed: local targets across all 15 current/follow-up Markdown files,
+both prior full messages/hashes against Git, PNG signature, and scoped whitespace.
+The V-model image was visually inspected. No code, tests, LLD, runtime behavior,
+or product/requirement/architecture baseline changes were introduced.
+
+Before human handoff, the author still must publish the planned PR-body sections
+`Testing strategy` and `Review process`, retain root-required content, and record
+the actual final revision, CI status, and review/evidence links. Those external
+metadata updates were described but were not verified by this worktree review.

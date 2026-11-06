@@ -55,6 +55,25 @@ P8 concentrates on cross-feature acceptance and evidence; it is not a substitute
 for testing each earlier PR. Split a slice further only when its final design
 shows an independently reviewable outcome; update this graph before implementation.
 
+## V-model verification mapping
+
+Apply the [contribution workflow](../../../docs/contribution/README.md) to each
+slice. These are planned evidence levels, not existing tests or passing results.
+Phase 2 assigns exact test and class/source locations after planning approval.
+
+| Definition level | Matching verification level | Notebook Import coverage | Delivery |
+| --- | --- | --- | --- |
+| Product intent and system requirements | System acceptance | Android photo → individual review → confirmed ledger entry with source evidence; NI-V-001, NI-V-007, NI-V-009, NI-V-015 | TASK-009 / P8, using the completed real path |
+| API, Image Adapter, import handling, and Ledger Service boundaries | Integration checks | Authorized delivery, provider/DB failures, current confirmation, concurrent saves, replay, restart; NI-V-002–004, NI-V-006–008, NI-V-010–013 | TASK-004–008 / P3–P7, with each affected slice |
+| Submission, extraction, review, and reconciliation responsibilities | Component checks | Cancel/invalid upload, uncertainty, independent correction/rejection, stale UI, mixed outcomes; NI-V-001, NI-V-004–006, NI-V-011 | TASK-004–008 / P3–P7 |
+| Future classes and interfaces | Unit checks | Deterministic validation, transformation, and decision behavior defined by the approved LLD; no class names or locations are claimed yet | TASK-003 plans; TASK-004–008 deliver with source changes |
+
+Access/privacy, durability/provenance, usability, and sample-derived quality and
+latency criteria apply at the relevant levels. Their owners and open decisions
+remain in the [traceability matrix](../../../product-backlog/epics/EPIC-001-notebook-import/traceability.md),
+not in newly invented thresholds. Tests must identify their requirement IDs and
+planned scenario; passing lower-level checks cannot establish system acceptance.
+
 ## Human phase gates and publication
 
 1. Submit P1 with independent agent review. Wait for human planning approval
