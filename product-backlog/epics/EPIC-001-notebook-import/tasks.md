@@ -1,6 +1,7 @@
 # EPIC-001 — Notebook Import tasks
 
-Status: Phase 1 proposal; only `TASK-001` is in progress. All other tasks are
+Status: Phase 1 proposal; `TASK-001` is submitted for review in
+[PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11). All other tasks are
 planned and blocked by the gates below. `EPIC-001` preserves the legacy epic
 alias `EP-05`; feature IDs identify the decomposition, not new requirements.
 

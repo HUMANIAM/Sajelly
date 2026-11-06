@@ -3,6 +3,7 @@
 ID: `TASK-001-plan-notebook-import`. Date: 2026-11-06.
 Status: Phase 1 proposal for human review; not implementation-ready.
 Branch: `TASK-001-plan-notebook-import`.
+Planning PR: [#11](https://github.com/HUMANIAM/WebAcademy/pull/11).
 Parent: [Sajelly import PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10).
 
 ## Clarified problem

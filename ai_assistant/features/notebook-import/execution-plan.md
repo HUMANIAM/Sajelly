@@ -7,13 +7,14 @@ for the intended user outcome.
 
 ## PR dependency graph
 
-`P1`–`P8` are local planning slot IDs, not GitHub PR numbers. `B0` is the existing
-Sajelly import PR. Solid arrows show intended stack parents; dotted arrows show
+`P1`–`P8` are local planning slot IDs; P1 is now GitHub PR #11, while P2–P8
+remain unassigned. `B0` is the existing Sajelly import PR. Solid arrows show
+intended stack parents; dotted arrows show
 additional acceptance or external prerequisites. A graph edge grants no approval.
 
 ```mermaid
 flowchart TD
-  B0["B0: Sajelly baseline PR #10"] --> P1["P1: TASK-001 feature plan"]
+  B0["B0: Sajelly baseline PR #10"] --> P1["P1: TASK-001 feature plan PR #11"]
   P1 --> P2["P2: TASK-002 readiness decisions + TASK-003 LLD"]
   P2 --> P3["P3: TASK-004 photo submission"]
   P3 --> P4["P4: TASK-005 candidate extraction"]
@@ -40,7 +41,7 @@ PR numbers are explicit blockers, not an assumption that the capabilities exist.
 | Slot / tasks | Slice and vertical outcome | Stack parent / additional dependencies | Reviewer focus | Gate and current status |
 | --- | --- | --- | --- | --- |
 | B0 | Sajelly baseline: preserve supplied planning and scaffold | none | Imported sources and known scaffold gaps | [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10), draft; unmerged at plan creation |
-| P1 / TASK-001 | Feature planning: reviewable feature/task definitions and traceability | B0 | Requirement coverage, scope, missing prerequisites, thin PR boundaries | Current branch `TASK-001-plan-notebook-import`; agent review then human planning approval |
+| P1 / TASK-001 | Feature planning: reviewable feature/task definitions and traceability | B0 | Requirement coverage, scope, missing prerequisites, thin PR boundaries | [PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11), branch `TASK-001-plan-notebook-import`; initial agent review passed, human planning approval pending |
 | P2 / TASK-002, TASK-003 | Import LLD: sample-informed contracts, class/sequence design, intended locations | P1 / DEP-002 owner decisions | Confirmation semantics, state ownership, component boundaries, failure sequences | Planned; do not begin before human planning approval; no implementation |
 | P3 / TASK-004 | Contributor can submit a photo and a permitted reviewer retrieves its original | P2 / DEP-001, applicable DEP-002 limits/access decisions | Android take/choose/cancel, authorization, upload/storage compensation | Planned; implementation requires approved design and real runtime prerequisites |
 | P4 / TASK-005 | Stored photos produce untrusted review candidates with uncertainty | P3 / sample/provider contract from DEP-002 | No fabrication or ledger writes, malformed/empty output, real sample evaluation | Planned; preserve source and honest extraction status |
