@@ -2,16 +2,19 @@
 
 Reviewer: `planning_review`, independent of the design authors. Date: 2026-11-06.
 Reviewed base: `47d5569213c56d791c9ce156a9fe421f32b72e13` (planning PR #11).
-Initial scope: uncommitted Phase 2 worktree on
-`TASK-003-design-notebook-import`, including new design/decision/verification
+Reviewed design commit: `c742c8f949c2cd64eb13ead07e7899df9497fd09` on
+`TASK-003-design-notebook-import`. The initial and corrective passes inspected
+the uncommitted Phase 2 worktree, including new design/decision/verification
 documents, class and sequence sources, layer briefs, and updated requirements,
-feature state, tasks, and PR graph. No design commit hash is claimed yet.
+feature state, tasks, and PR graph. A final committed-scope check confirmed that
+all 26 files match that reviewed worktree; scoped whitespace checks pass. This
+hash records the design-content revision, not human approval or a later handoff commit.
 
 ## Summary
 
 Ready for human design review after the initial findings below were resolved
 and independently rechecked. No blocking design-review findings remain in the
-reviewed worktree. The design preserves one backend and a separate PostgreSQL
+reviewed design revision. The design preserves one backend and a separate PostgreSQL
 database, the minimal approved foundation scope, and individually authorized
 reviewer confirmation. Functional and nonfunctional requirements remain explicit.
 This is not human design approval, implementation sign-off, or merge authorization.

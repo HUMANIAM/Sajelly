@@ -4,6 +4,7 @@ Current work: `TASK-002-resolve-import-readiness` and
 `TASK-003-design-notebook-import`. Date: 2026-11-06.
 Status: Phase 2 design proposal; awaiting separate human design review.
 Branch: `TASK-003-design-notebook-import`.
+Design PR: [#12](https://github.com/HUMANIAM/WebAcademy/pull/12).
 Planning PR: [#11](https://github.com/HUMANIAM/WebAcademy/pull/11).
 Parent: [Sajelly import PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10).
 
@@ -53,7 +54,7 @@ targets remain open acceptance gates; no real-photo quality result is claimed.
 | --- | --- | --- |
 | Planning proposal | Submitted in PR #11, initial agent review complete | Tasks, feature criteria, dependency graph, traceability, review report |
 | Authorization to continue | Engineer instructed implementation and answered scope/confirmation questions in chat | Exact answers in decisions.md; no GitHub approval or merge is inferred |
-| Analysis/LLD | In progress for separate design PR | Decisions, class/sequence diagrams, requirement links, proposed source locations, layer briefs |
+| Analysis/LLD | Submitted in PR #12; initial independent review complete | Decisions, class/sequence diagrams, requirement links, proposed source locations, layer briefs; human design review pending |
 | Implementation | Not started | After design approval and real prerequisites: small PRs with tests and updated class/source links |
 | Runtime verification/QA | Not started | Requirement-labelled test evidence, Android E2E, durable state checks, reviewer closure |
 | Delivery complete | Not achieved | All required PRs human approved and merged; graph resolved |

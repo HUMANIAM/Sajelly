@@ -101,9 +101,10 @@
      the coherent `TASK-003` design commit below. This task remains partial until
      sample-dependent contract/evaluation decisions have evidence.
 3. **Commit and confirm**
-   - The design commit identifies this related task; its actual hash and dependent
-     PR are recorded with the design handoff after commit. No sample acceptance
-     or final readiness is inferred from the two approved answers.
+   - **Executed** — Decisions included in reviewed design commit
+     `c742c8f949c2cd64eb13ead07e7899df9497fd09` and
+     [PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12), depending on #11.
+     No sample acceptance or final readiness is inferred from the two approved answers.
 
 ### TASK-003-design-notebook-import
 
@@ -139,7 +140,23 @@
    - **Excluded** — Implementation, executable tests, migrations, deployments,
      real-provider or Android acceptance, and merges. Separate human design
      review remains required before the implementation slices begin.
+   - **Final handoff message**:
+
+     ```text
+     doc(notebook-import): link design review handoff
+
+     Record design PR #12, its reviewed content revision and remaining
+     acceptance gates without claiming implementation or human approval.
+
+     Task: TASK-003-design-notebook-import
+     ```
 3. **Commit and confirm**
-   - Record the actual design-content hash and assigned PR in the handoff commit;
-     its own exact hash remains in the same task's PR commit history. No code or
-     runtime completion is claimed by committing design documents.
+   - **Executed** — Design content:
+     `c742c8f949c2cd64eb13ead07e7899df9497fd09`, independently reviewed and
+     submitted as [design PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12),
+     stacked on planning PR #11. The final handoff changes only this record,
+     the reviewed-commit anchor and actual PR/status links in definition,
+     execution plan, task list, active review and contribution entry point.
+   - The handoff commit's own exact hash remains in the same task's PR history;
+     the PR evidence identifies the published revision. No code, human approval,
+     runtime verification or completed epic is claimed by these commits.

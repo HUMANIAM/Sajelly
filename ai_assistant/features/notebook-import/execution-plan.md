@@ -1,6 +1,7 @@
 # Notebook Import execution and PR dependency plan
 
-Status: Phase 2 design proposal. P1 is submitted; P2 is being prepared following
+Status: Phase 2 design proposal. P1 is submitted; P2 is submitted in
+[PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12) following
 the engineer's instruction to implement and the [approved scope decisions](decisions.md).
 See [task definitions](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md)
 for acceptance criteria and DoD, and the [epic](../../../product-backlog/epics/EPIC-001-notebook-import/README.md)
@@ -8,7 +9,7 @@ for the intended user outcome.
 
 ## PR dependency graph
 
-`P1`–`P8` and `F1`–`F2` are local planning slots. P1 is GitHub PR #11; later
+`P1`–`P8` and `F1`–`F2` are local planning slots. P1 is PR #11 and P2 is PR #12; later
 PR numbers are recorded when submitted. `B0` is the existing Sajelly import PR. Solid arrows show
 intended stack parents; dotted arrows show
 additional acceptance or external prerequisites. A graph edge grants no approval.
@@ -16,7 +17,7 @@ additional acceptance or external prerequisites. A graph edge grants no approval
 ```mermaid
 flowchart TD
   B0["B0: Sajelly baseline PR #10"] --> P1["P1: TASK-001 feature plan PR #11"]
-  P1 --> P2["P2: TASK-002 readiness decisions + TASK-003 LLD"]
+  P1 --> P2["P2: TASK-002 decisions + TASK-003 LLD PR #12"]
   P2 --> F1["F1: TASK-010 minimal runtime and access"]
   F1 --> F2["F2: TASK-011 customer and ledger foundation"]
   F2 --> P3["P3: TASK-004 photo submission"]
@@ -44,7 +45,7 @@ The first read-only release is not redefined or automatically enabled by import 
 | --- | --- | --- | --- | --- |
 | B0 | Sajelly baseline: preserve supplied planning and scaffold | none | Imported sources and known scaffold gaps | [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10), draft; unmerged at plan creation |
 | P1 / TASK-001 | Feature planning: reviewable feature/task definitions and traceability | B0 | Requirement coverage, scope, missing prerequisites, thin PR boundaries | [PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11); engineer directed continuation in chat; PR remains unmerged |
-| P2 / TASK-002, TASK-003 | Import LLD: approved confirmation/scope, proposed classes/interfaces and sequences | P1 / recorded human decisions | Exact-state authorization, transaction/concurrency and sample-dependent boundaries | In progress on `TASK-003-design-notebook-import`; human design review precedes code |
+| P2 / TASK-002, TASK-003 | Import LLD: approved confirmation/scope, proposed classes/interfaces and sequences | P1 / recorded human decisions | Exact-state authorization, transaction/concurrency and sample-dependent boundaries | [PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12), `TASK-003-design-notebook-import`; human design review precedes code |
 | F1 / TASK-010 | Independent app starts against a separate database; provisioned roles can sign in | P2 / DEP-001 acceptance | No default credentials/bypass, sessions/CSRF, role revocation, private data, runnable setup | Approved scope; code not started |
 | F2 / TASK-011 | Customer identities, exact ledger/history and locking primitives are available for import integration | F1 / approved ledger design | Exact money, explicit identity, history/validation and PostgreSQL locks | Approved scope; full candidate-bound DEP-003 acceptance remains P6 |
 | P3 / TASK-004 | Contributor can submit a photo and a permitted reviewer retrieves its original | F2 / DEP-001, applicable DEP-002 limits/access decisions | Android take/choose/cancel, authorization, upload/storage compensation | Planned; implementation requires approved design and real runtime prerequisites |

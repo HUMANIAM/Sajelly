@@ -41,8 +41,8 @@ steps or command, result, and any limitation.
 
 Notebook Import's plan is in [PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11),
 depending on Sajelly import [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10).
-The engineer has directed continuation; its separate design proposal is indexed
-through the active review entry point below. No PR is merged by that direction.
+The engineer has directed continuation; its separate [design PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12)
+is indexed through the active review entry point below. No PR is merged by that direction.
 
 - Start with its [epic](../../product-backlog/epics/EPIC-001-notebook-import/README.md)
   and [planning anchor](../../ai_assistant/features/notebook-import/definition.md).

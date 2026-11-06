@@ -1,8 +1,8 @@
 # Active feature review
 
 Feature: Notebook Import. Current task: `TASK-003-design-notebook-import`,
-related to readiness `TASK-002`. Design is being prepared as a separate PR
-depending on [planning PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11).
+related to readiness `TASK-002`. [Design PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12)
+depends on [planning PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11).
 
 Read the [independent design review](../features/notebook-import/design-review.md)
 alongside the [design validation evidence](../features/notebook-import/design-validation.md)
