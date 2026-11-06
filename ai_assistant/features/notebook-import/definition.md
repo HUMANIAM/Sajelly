@@ -1,18 +1,19 @@
 # Notebook Import — planning anchor
 
-ID: `TASK-001-plan-notebook-import`. Date: 2026-11-06.
-Status: Phase 1 proposal for human review; not implementation-ready.
-Branch: `TASK-001-plan-notebook-import`.
+Current work: `TASK-002-resolve-import-readiness` and
+`TASK-003-design-notebook-import`. Date: 2026-11-06.
+Status: Phase 2 design proposal; awaiting separate human design review.
+Branch: `TASK-003-design-notebook-import`.
 Planning PR: [#11](https://github.com/HUMANIAM/WebAcademy/pull/11).
 Parent: [Sajelly import PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10).
 
 ## Clarified problem
 
-Decompose the existing Notebook Import epic into reviewable features, tasks, and
-dependent PRs, preserving its product and architecture boundaries. Deliver only
-the planning PR now. The engineer requested end-to-end delivery with human
-review between planning, design, implementation and verification; no merge is
-authorized without human approval.
+Deliver Notebook Import through the planned dependent PRs, preserving its product
+and architecture boundaries. Planning is submitted. The engineer then instructed
+implementation and explicitly approved the minimal foundation and reviewer-only
+import confirmation in the [decision record](decisions.md). Separate human review
+between design and implementation, and approval before merge, still apply.
 
 ## Sources and current state
 
@@ -26,40 +27,40 @@ The user's description treats product/requirements/architecture as existing
 approved knowledge. Preserve their content as authoritative for this task while
 retaining their current document status labels. No new approval is inferred.
 
-Sajelly is planning-only. Real runtime/access, candidate sample evidence, and
-customer/ledger capabilities are external prerequisites, described in
+Sajelly still has no implementation. The now-authorized runtime/access and
+customer/ledger foundation will be delivered as explicit prerequisite PRs;
+sample/provider evidence remains a separate acceptance gate described in
 [tasks](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md).
 
 ## Scope and constraints
 
-In scope: three feature records; independently reviewable task acceptance
-criteria/DoD; requirements and nonfunctional risk coverage; PR dependency graph;
-future traceability rules; initial independent agent review and handoff.
+In scope now: low-level design, planned classes/interfaces and sequences,
+proposed source locations, layer briefs, verification design, the two approved
+scope/confirmation decisions, and updated foundation tasks/PR dependency graph.
 
-Out of scope now: low-level design, classes, interfaces, source locations,
-endpoints, code, test code, deployment, and unrelated cleanup of baseline docs.
+Out of scope in this PR: code, test code, deployment, merges, and unrelated cleanup.
 No product capability or architecture decision is silently redesigned.
 
-Open decisions: sample-derived candidate fields and entry types; reviewer vs
-spoken confirmation under `IMG-004`/`SAFE-001`; access and original-image policy;
-provider evaluation, performance/accuracy targets; safe retry/concurrency and
-customer/ledger contract. `TASK-002` assigns resolution before design freeze.
+Resolved human decisions: minimal import foundation is included; authorized
+per-entry reviewer confirmation suffices without spoken confirmation for imports.
+Proposed classes, access/state/transaction contracts and failure paths are in
+[design.md](design.md). Sample-derived formats, provider evaluation and measured
+targets remain open acceptance gates; no real-photo quality result is claimed.
 
 ## Phase tracker and sign-off
 
 | Phase | State | Exit evidence |
 | --- | --- | --- |
-| Planning proposal | Prepared for initial agent and human review | Tasks, feature criteria, dependency graph, traceability, review report |
-| Planning approval | Pending human review | Explicit engineer planning sign-off; no fabricated sign-off text |
-| Analysis/LLD | Not started | After planning approval: decisions, class/sequence diagrams, requirement links, proposed source locations, layer owner briefs |
+| Planning proposal | Submitted in PR #11, initial agent review complete | Tasks, feature criteria, dependency graph, traceability, review report |
+| Authorization to continue | Engineer instructed implementation and answered scope/confirmation questions in chat | Exact answers in decisions.md; no GitHub approval or merge is inferred |
+| Analysis/LLD | In progress for separate design PR | Decisions, class/sequence diagrams, requirement links, proposed source locations, layer briefs |
 | Implementation | Not started | After design approval and real prerequisites: small PRs with tests and updated class/source links |
 | Runtime verification/QA | Not started | Requirement-labelled test evidence, Android E2E, durable state checks, reviewer closure |
 | Delivery complete | Not achieved | All required PRs human approved and merged; graph resolved |
 
-Engineer planning sign-off: pending. Lead implementation-readiness sign-off:
-withheld until analysis/design and prerequisites are resolved. Phase 2 owner
-briefs and implementation-ready contract are intentionally deferred to preserve
-the user's planning-review gate.
+Engineer direction to continue: recorded from chat. Human design review and lead
+implementation-readiness sign-off remain pending. No exact feature-ready sign-off
+or PR approval is fabricated; the design PR must be reviewed before code begins.
 
 ## Artifact map
 
@@ -67,6 +68,12 @@ the user's planning-review gate.
 - [Tasks and prerequisites](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md)
 - [Requirement/verification traceability](../../../product-backlog/epics/EPIC-001-notebook-import/traceability.md)
 - [Planning contract](feature-contract.md)
+- [Approved decisions and remaining gates](decisions.md)
+- [Low-level design](design.md)
+- [Design verification allocation](design-verification.md)
+- [Independent design review](design-review.md)
+- [Design validation evidence](design-validation.md)
+- [Layer owner briefs](owner-briefs/)
 - [System impact and reuse](system-impact-analysis.md)
 - [PR dependency graph and execution](execution-plan.md)
 - [Planning verification](verification-report.md)

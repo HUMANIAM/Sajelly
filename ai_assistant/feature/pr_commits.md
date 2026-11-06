@@ -87,3 +87,59 @@
      task footer in [PR #11's commit list](https://github.com/HUMANIAM/WebAcademy/pull/11/commits).
      The PR testing/review evidence records the resulting checked revision after
      publication, avoiding a self-referential hash in this commit's own file.
+
+### TASK-002-resolve-import-readiness
+
+1. **Inspect and verify**
+   - **Executed** — Read the supplied product/requirements/architecture and audited
+     assets for real notebook photos. The engineer approved including the minimal
+     import foundation and using per-entry reviewer confirmation without spoken
+     confirmation. Exact answers and remaining sample/provider gates are in
+     `ai_assistant/features/notebook-import/decisions.md`.
+2. **Plan the commits**
+   - **Executed** — Include these decisions and the requirement clarification in
+     the coherent `TASK-003` design commit below. This task remains partial until
+     sample-dependent contract/evaluation decisions have evidence.
+3. **Commit and confirm**
+   - The design commit identifies this related task; its actual hash and dependent
+     PR are recorded with the design handoff after commit. No sample acceptance
+     or final readiness is inferred from the two approved answers.
+
+### TASK-003-design-notebook-import
+
+1. **Inspect and verify**
+   - **Executed** — Created a clean dedicated branch from `47d5569` (planning
+     PR #11). Read contribution guides and layer skills; inspected comparable
+     Academy code as patterns only. Independent design review found and closed
+     four consistency issues. Local links, requirement/task/class/test references,
+     graph acyclicity, whitespace and actual Mermaid parse/render checks passed.
+     Runtime and sample/provider limits are in `design-validation.md`.
+2. **Plan the commits**
+   - **Executed** — One design outcome: requirement confirmation clarification;
+     epic/task/traceability and FEAT-003 updates; notebook-import `definition.md`,
+     `feature-contract.md`, `execution-plan.md`, `decisions.md`, `design.md`,
+     `design-verification.md`, `design-review.md`, `design-validation.md`;
+     `diagrams/classes.mmd`, its generated `classes.svg`, `diagrams/sequences.md`;
+     owner briefs `model.md`, `schema.md`, `repo.md`, `service.md`, `route.md`,
+     `test-verifier.md`, `frontend.md`; active review and contribution pointers;
+     this commit record. Publication links and the recorded hash follow in a
+     final handoff commit once GitHub assigns the design PR.
+   - **Message**:
+
+     ```text
+     doc(notebook-import): define reviewed-import design
+
+     Specify proposed classes, interfaces, state transitions and verification
+     for the approved minimal foundation and per-entry reviewer confirmation.
+
+     Task: TASK-003-design-notebook-import
+     Related task: TASK-002-resolve-import-readiness
+     ```
+
+   - **Excluded** — Implementation, executable tests, migrations, deployments,
+     real-provider or Android acceptance, and merges. Separate human design
+     review remains required before the implementation slices begin.
+3. **Commit and confirm**
+   - Record the actual design-content hash and assigned PR in the handoff commit;
+     its own exact hash remains in the same task's PR commit history. No code or
+     runtime completion is claimed by committing design documents.

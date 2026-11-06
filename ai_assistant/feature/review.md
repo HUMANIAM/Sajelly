@@ -1,14 +1,16 @@
 # Active feature review
 
-Feature: Notebook Import. Task: `TASK-001-plan-notebook-import`.
-PR: [#11](https://github.com/HUMANIAM/WebAcademy/pull/11), depending on #10.
+Feature: Notebook Import. Current task: `TASK-003-design-notebook-import`,
+related to readiness `TASK-002`. Design is being prepared as a separate PR
+depending on [planning PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11).
 
-Read the [independent review report](../features/notebook-import/review.md)
-alongside the [verification report](../features/notebook-import/verification-report.md)
-and [commit record](pr_commits.md). The detailed review records the exact reviewed
-planning revision and its scope; this entry point makes it discoverable from
-the contribution guide's active `feature/review.md` location.
+Read the [independent design review](../features/notebook-import/design-review.md)
+alongside the [design validation evidence](../features/notebook-import/design-validation.md)
+and [commit record](pr_commits.md). The detailed report records its reviewed base,
+scope, findings and resolutions. The earlier [planning review](../features/notebook-import/review.md)
+remains as historical evidence.
 
-Initial planning review found no corrective findings. Human planning approval,
-design, implementation, runtime verification, and merge authorization remain
-pending. This pointer does not extend the review to unexamined future revisions.
+The engineer approved minimal foundation scope and reviewer-only confirmation.
+Four design findings were corrected and rechecked. Human design review,
+implementation, runtime verification and merge authorization remain pending.
+This pointer does not extend review to unexamined future revisions.

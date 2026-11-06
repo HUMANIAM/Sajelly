@@ -1,14 +1,15 @@
 # Notebook Import execution and PR dependency plan
 
-Status: proposed Phase 1 delivery sequence. Only P1 is being prepared now.
+Status: Phase 2 design proposal. P1 is submitted; P2 is being prepared following
+the engineer's instruction to implement and the [approved scope decisions](decisions.md).
 See [task definitions](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md)
 for acceptance criteria and DoD, and the [epic](../../../product-backlog/epics/EPIC-001-notebook-import/README.md)
 for the intended user outcome.
 
 ## PR dependency graph
 
-`P1`–`P8` are local planning slot IDs; P1 is now GitHub PR #11, while P2–P8
-remain unassigned. `B0` is the existing Sajelly import PR. Solid arrows show
+`P1`–`P8` and `F1`–`F2` are local planning slots. P1 is GitHub PR #11; later
+PR numbers are recorded when submitted. `B0` is the existing Sajelly import PR. Solid arrows show
 intended stack parents; dotted arrows show
 additional acceptance or external prerequisites. A graph edge grants no approval.
 
@@ -16,34 +17,37 @@ additional acceptance or external prerequisites. A graph edge grants no approval
 flowchart TD
   B0["B0: Sajelly baseline PR #10"] --> P1["P1: TASK-001 feature plan PR #11"]
   P1 --> P2["P2: TASK-002 readiness decisions + TASK-003 LLD"]
-  P2 --> P3["P3: TASK-004 photo submission"]
+  P2 --> F1["F1: TASK-010 minimal runtime and access"]
+  F1 --> F2["F2: TASK-011 customer and ledger foundation"]
+  F2 --> P3["P3: TASK-004 photo submission"]
   P3 --> P4["P4: TASK-005 candidate extraction"]
   P4 --> P5["P5: TASK-006 individual review"]
   P5 --> P6["P6: TASK-007 confirmed ledger import"]
   P6 --> P7["P7: TASK-008 recovery and reconciliation"]
   P7 --> P8["P8: TASK-009 E2E evidence and closure"]
-  D1["DEP-001: runtime/access + first-release evidence"] -.-> P3
-  D2["DEP-002: sample and confirmation agreement"] -.-> P2
-  D3["DEP-003: customer and Ledger Service"] -.-> P6
-  D1 -.-> D3
-  P2 -.-> D3
-  D1 -.-> P8
-  D3 -.-> P8
+  D2["DEP-002: real samples and provider acceptance"] -.-> P4
+  F2 -.-> P6
+  D2 -.-> P8
 ```
 
-`DEP-002` is resolved through `TASK-002` before P2 design is frozen; the graph
-does not require a separate sample PR or create a cycle. `DEP-001`/`DEP-003`
-represent separately approved delivery outside this import plan. Their missing
-PR numbers are explicit blockers, not an assumption that the capabilities exist.
+The engineer has approved delivering the minimal `DEP-001`/`DEP-003` capabilities
+inside this stack as F1/F2. They remain real acceptance obligations until those
+PRs deliver working code and tests. The graph does not imply those capabilities
+already exist. DEP-001/DEP-003 are delivered and evidenced through F1/F2 rather
+than represented as unknown external PRs. `DEP-002` remains the sample/provider acceptance gate: provisional
+internal design is distinguishable from a sample-validated extraction contract.
+The first read-only release is not redefined or automatically enabled by import work.
 
 ## Slices and review order
 
 | Slot / tasks | Slice and vertical outcome | Stack parent / additional dependencies | Reviewer focus | Gate and current status |
 | --- | --- | --- | --- | --- |
 | B0 | Sajelly baseline: preserve supplied planning and scaffold | none | Imported sources and known scaffold gaps | [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10), draft; unmerged at plan creation |
-| P1 / TASK-001 | Feature planning: reviewable feature/task definitions and traceability | B0 | Requirement coverage, scope, missing prerequisites, thin PR boundaries | [PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11), branch `TASK-001-plan-notebook-import`; initial agent review passed, human planning approval pending |
-| P2 / TASK-002, TASK-003 | Import LLD: sample-informed contracts, class/sequence design, intended locations | P1 / DEP-002 owner decisions | Confirmation semantics, state ownership, component boundaries, failure sequences | Planned; do not begin before human planning approval; no implementation |
-| P3 / TASK-004 | Contributor can submit a photo and a permitted reviewer retrieves its original | P2 / DEP-001, applicable DEP-002 limits/access decisions | Android take/choose/cancel, authorization, upload/storage compensation | Planned; implementation requires approved design and real runtime prerequisites |
+| P1 / TASK-001 | Feature planning: reviewable feature/task definitions and traceability | B0 | Requirement coverage, scope, missing prerequisites, thin PR boundaries | [PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11); engineer directed continuation in chat; PR remains unmerged |
+| P2 / TASK-002, TASK-003 | Import LLD: approved confirmation/scope, proposed classes/interfaces and sequences | P1 / recorded human decisions | Exact-state authorization, transaction/concurrency and sample-dependent boundaries | In progress on `TASK-003-design-notebook-import`; human design review precedes code |
+| F1 / TASK-010 | Independent app starts against a separate database; provisioned roles can sign in | P2 / DEP-001 acceptance | No default credentials/bypass, sessions/CSRF, role revocation, private data, runnable setup | Approved scope; code not started |
+| F2 / TASK-011 | Customer identities, exact ledger/history and locking primitives are available for import integration | F1 / approved ledger design | Exact money, explicit identity, history/validation and PostgreSQL locks | Approved scope; full candidate-bound DEP-003 acceptance remains P6 |
+| P3 / TASK-004 | Contributor can submit a photo and a permitted reviewer retrieves its original | F2 / DEP-001, applicable DEP-002 limits/access decisions | Android take/choose/cancel, authorization, upload/storage compensation | Planned; implementation requires approved design and real runtime prerequisites |
 | P4 / TASK-005 | Stored photos produce untrusted review candidates with uncertainty | P3 / sample/provider contract from DEP-002 | No fabrication or ledger writes, malformed/empty output, real sample evaluation | Planned; preserve source and honest extraction status |
 | P5 / TASK-006 | Reviewer can compare, correct, accept/reject each candidate separately | P4 / approved confirmation contract | Source comparison, omissions, roles, stale/revised candidates, per-entry decisions | Planned; review state must not imply a ledger mutation |
 | P6 / TASK-007 | Exactly confirmed valid entries enter the ledger once with photo evidence | P5 / DEP-003 | Current authorization, financial/customer rules, transaction/replay/concurrency invariants | Planned; real Ledger Service prerequisite must be met |
@@ -76,12 +80,13 @@ planned scenario; passing lower-level checks cannot establish system acceptance.
 
 ## Human phase gates and publication
 
-1. Submit P1 with independent agent review. Wait for human planning approval
-   before Phase 2; do not merge it or its parent without human authorization.
-2. After approval, resolve `TASK-002` decisions and submit P2 separately. Keep
+1. P1 received independent agent review. The engineer has directed continuation
+   and approved minimal foundation scope and reviewer confirmation in chat;
+   neither P1 nor its parent may be merged without human authorization.
+2. Record the `TASK-002` decisions and submit P2 separately. Keep
    future class/source locations marked planned until the implementing PR creates
    them. Design must retain the existing single-backend and Ledger Service boundaries.
-3. Begin P3–P7 only after human design approval and each stated runtime gate.
+3. Begin F1/F2 and P3–P7 only after human design review and each stated runtime gate.
    Preserve notebook import as a later product slice; changing first-release order
    needs explicit product approval rather than an implementation assumption.
 4. Every PR gets an independent agent review before human review. Include task

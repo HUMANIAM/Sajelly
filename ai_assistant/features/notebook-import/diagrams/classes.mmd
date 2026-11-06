@@ -1,0 +1,201 @@
+classDiagram
+  direction LR
+
+  class User {
+    <<planned model>>
+    UUID id
+    str username
+    str password_hash
+    bool enabled
+  }
+  class UserRoleGrant {
+    <<planned model>>
+    UUID user_id
+    str responsibility
+  }
+  class AuthSession {
+    <<planned model>>
+    UUID user_id
+    str secret_hash
+    datetime expires_at
+  }
+  class Actor {
+    <<planned DTO>>
+    UUID user_id
+    set responsibilities
+  }
+  class AuthRepository {
+    <<planned repository>>
+    find_user()
+    find_session()
+    insert_session()
+    revoke_session()
+  }
+  class AuthService {
+    <<planned service>>
+    login()
+    current_actor()
+    logout()
+  }
+  class ImportPhoto {
+    <<planned model>>
+    UUID id
+    UUID submitter_id
+    str storage_key
+    int extraction_version
+    str extraction_status
+  }
+  class CandidateEntry {
+    <<planned model>>
+    UUID id
+    UUID photo_id
+    int version
+    UUID resolved_customer_id
+    Decimal amount
+    str state
+  }
+  class ExtractionAttempt {
+    <<planned model>>
+    UUID photo_id
+    int version
+    str lease_token
+    datetime lease_expires_at
+    str safe_outcome
+    list result_uncertainty
+    list warnings
+  }
+  class ReviewDecision {
+    <<planned immutable model>>
+    UUID id
+    UUID candidate_id
+    int candidate_version
+    UUID reviewer_id
+    JSON reviewed_snapshot
+  }
+  class CandidateProposal {
+    <<planned nullable DTO>>
+    str observed_customer_text
+    str entry_type
+    Decimal amount
+    list uncertainty
+  }
+  class ExtractionResult {
+    <<planned DTO>>
+    list proposals
+    list uncertainty
+    list warnings
+  }
+  class CandidateEditRequest {
+    <<planned DTO>>
+    int expected_version
+    complete_editable_snapshot
+  }
+  class ConfirmEntryRequest {
+    <<planned DTO>>
+    int expected_version
+  }
+  class ImportRepository {
+    <<planned repository>>
+    find_scoped_photo()
+    reserve_extraction()
+    publish_candidates()
+    lock_candidate()
+    replace_candidate_if_current()
+  }
+  class ImportService {
+    <<planned service>>
+    submit_photo()
+    extract_candidates()
+    get_source()
+    get_status()
+  }
+  class ReviewService {
+    <<planned service>>
+    replace_candidate()
+    reject_candidate()
+  }
+  class ImageAdapter {
+    <<planned Protocol>>
+    extract(image) ExtractionResult
+  }
+  class ImageStorage {
+    <<planned storage>>
+    put_original()
+    open_original()
+    delete_unreferenced()
+  }
+  class Customer {
+    <<planned model>>
+    UUID id
+    str display_name
+    str identifying_details
+  }
+  class LedgerEntry {
+    <<planned immutable model>>
+    UUID id
+    UUID customer_id
+    UUID candidate_id
+    UUID photo_id
+    UUID decision_id
+    str entry_origin
+    str entry_type
+    Decimal amount
+  }
+  class LedgerRepository {
+    <<planned repository>>
+    lock_customer()
+    calculate_balance()
+    find_import_outcome()
+    insert_entry()
+    list_history()
+  }
+  class LedgerService {
+    <<planned transaction owner>>
+    confirm_import()
+    get_customer_history()
+  }
+  class Settings {
+    <<planned configuration>>
+    database_url
+    private_image_root
+    trusted_origin
+    provider_configuration
+  }
+
+  User "1" --> "0..*" UserRoleGrant : responsibilities
+  User "1" --> "0..*" AuthSession : sessions
+  AuthService --> AuthRepository : identity and sessions
+  AuthService --> Actor : authenticates
+  AuthRepository --> User
+  AuthRepository --> AuthSession
+  ImportPhoto "1" --> "0..*" CandidateEntry : original evidence
+  ImportPhoto "1" --> "0..*" ExtractionAttempt : retained attempt evidence
+  CandidateEntry "1" --> "0..1" ReviewDecision : exact confirmed version
+  CandidateEntry "1" --> "0..1" LedgerEntry : unique import
+  ReviewDecision "1" --> "1" LedgerEntry : atomic commit
+  Customer "1" --> "0..*" LedgerEntry : append-only history
+  LedgerEntry --> ImportPhoto : retained source
+  ExtractionResult "1" *-- "0..*" CandidateProposal
+  ImportService --> ImportRepository
+  ImportService --> ImageStorage
+  ImportService --> ImageAdapter
+  ImageAdapter --> ExtractionResult : untrusted result
+  ReviewService --> ImportRepository
+  ReviewService --> CandidateEditRequest
+  LedgerService --> ConfirmEntryRequest
+  LedgerService --> ImportRepository : lock candidate first
+  LedgerService --> LedgerRepository : lock customer second
+  LedgerService --> ReviewDecision : exact authorization
+  LedgerService --> ImageStorage : source availability
+  ImportRepository --> ImportPhoto
+  ImportRepository --> ExtractionAttempt
+  ImportRepository --> CandidateEntry
+  LedgerRepository --> Customer
+  LedgerRepository --> LedgerEntry
+  AuthService --> Settings
+  ImageStorage --> Settings
+
+  note for LedgerService "Planned: validates current actor/version and commits decision, entry and candidate state once."
+  note for LedgerEntry "Final planned P6 schema: real import provenance required. F2 only core history and locking primitives; versioned migrations add final constraints."
+  note for ImageAdapter "No selected provider or implemented adapter is claimed."
+  note for CandidateProposal "Nullable uncertain fields; not a frozen notebook-photo format."

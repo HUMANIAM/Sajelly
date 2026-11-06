@@ -1,8 +1,10 @@
 # Notebook Import — Traceability and verification plan
 
-Status: Phase 1 proposal. Every `NI-V-*` item below is a **planned verification
+Status: Phase 2 design proposal. Every `NI-V-*` item below is a **planned verification
 scenario**, not an existing test or a passing result. No Sajelly application,
-test suite, or source-code class is delivered by this planning PR.
+test suite, or source-code class is delivered by this design PR. See the
+[design allocation](../../../ai_assistant/features/notebook-import/design-verification.md)
+for planned test names and class/requirement responsibilities.
 
 ## Source and scope
 
@@ -48,13 +50,16 @@ every row; earlier implementation PRs must include their own focused tests.
 
 ### Conditional requirements and design gates
 
-`TASK-002` must resolve these with the relevant product/requirements owner before
-LLD is frozen. This plan neither weakens a safeguard nor invents an exception.
+The engineer has resolved prerequisite scope and confirmation as recorded in
+[decisions.md](../../../ai_assistant/features/notebook-import/decisions.md).
+Sample/provider matters remain acceptance gates; no safeguard is waived.
 
-- **SAFE-001 versus IMG-004:** SAFE-001 requires spoken confirmation for a ledger
-  user's requested financial change; IMG-004 requires import-reviewer confirmation.
-  Decide the authorized actor, modality, and relationship between review acceptance
-  and final confirmation. Until resolved, no import write contract is ready.
+- **SAFE-001 versus IMG-004 — resolved:** The engineer approved explicit per-entry
+  confirmation by an authorized import reviewer without spoken confirmation.
+  Exact-current-entry authorization, replay prevention and financial checks still
+  apply; spoken ledger-user operations keep SAFE-001. TASK-010/F1 and TASK-011/F2
+  now supply the approved minimal access/customer/ledger foundation and must carry
+  the corresponding SYS, CUS, FIN, DATA and SAFE tests before import integration.
 - **CUS-001–CUS-003 and CUS-005:** customer registration and spoken-name resolution
   are external ledger/customer capabilities. If approved import scope creates new
   customers or uses spoken resolution, explicitly map these requirements to its

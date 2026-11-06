@@ -12,9 +12,11 @@ retries and partially completed reviews without duplicating financial records.
 
 Direct requirements: `IMG-004`, `DATA-006`.
 Applicable safeguards: `DATA-001`–`DATA-005`, `FIN-003`, `FIN-004`, `CUS-004`,
-`CUS-006`, `SAFE-002`–`SAFE-008`; `SAFE-001` applicability is a decision gate.
+`CUS-006`, `SAFE-002`–`SAFE-008`. The engineer approved explicit reviewer
+confirmation without spoken confirmation for imports; see the
+[decision record](../../../../../ai_assistant/features/notebook-import/decisions.md).
 Dependencies: `FEAT-002`, `DEP-003` real customer/ledger capability, approved
-confirmation semantics and entry types (`TASK-002`), design approval.
+confirmation semantics, sample-validated entry formats (`TASK-002`), and design review.
 Architecture: Photo Import Handler → Ledger Service → Ledger Store; `AD-07`–`AD-09`.
 
 ## Acceptance criteria

@@ -1,6 +1,7 @@
 # EPIC-001 — Notebook Import
 
-Status: Phase 1 proposal; awaiting human planning review. Legacy source ID:
+Status: Phase 2 design proposal after the engineer directed continuation and
+approved the minimal import foundation and reviewer confirmation. Legacy source ID:
 `EP-05` (an alias for this epic).
 
 ## Purpose and sources
@@ -61,7 +62,8 @@ Notebook import remains a later slice after the first read-only release.
 
 ## Delivery status
 
-Only Phase 1 is being delivered now. Low-level design, source-code locations,
-interfaces, class/sequence diagrams, implementation, and executable verification
-remain future work. The [planning anchor](../../../ai_assistant/features/notebook-import/definition.md)
+Planning is submitted in PR #11. Low-level design, proposed locations/interfaces,
+class/sequence diagrams and layer briefs are being prepared in a separate PR;
+implementation and executable verification remain future gated work. The
+[planning anchor](../../../ai_assistant/features/notebook-import/definition.md)
 records phase gates, open decisions, and source versions.

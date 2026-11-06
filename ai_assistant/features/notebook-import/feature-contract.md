@@ -1,6 +1,6 @@
 # Notebook Import — planning contract
 
-Status: proposal for Phase 1 review; not a frozen implementation contract.
+Status: Phase 2 design proposal; not yet a frozen implementation contract.
 Scope owner: [EPIC-001](../../../product-backlog/epics/EPIC-001-notebook-import/README.md).
 
 ## Goal and boundary
@@ -24,14 +24,21 @@ No OCR result, displayed acceptance state, or model assertion authorizes a write
 - Preserve opening-balance semantics for old amount-owed-only records. Supported
   additional entry types must be agreed from samples and ledger capability.
 
-## Boundaries requiring agreement before design freeze
+## Approved implementation scope and confirmation
 
-`TASK-002` must resolve representative notebook fields, entry types, ambiguity,
-candidate/ledger handoff, and reviewer confirmation. `SAFE-001` requires spoken
-confirmation for ledger-user changes, while `IMG-004` requires per-entry import
-reviewer confirmation. Do not infer a click-only exemption or force a voice flow
-into import review. Record the responsible human's decision and applicable
-requirements before designing the authorization path.
+The engineer explicitly approved the minimal import runtime/access/customer/ledger
+foundation and individual reviewer confirmation without additional spoken
+confirmation. The [decision record](decisions.md) preserves both answers.
+The separate foundation PRs are now part of this delivery; a full voice app and
+release-order changes remain excluded. Review must bind the exact current entry
+to a real authorized reviewer, never rely on an OCR assertion or UI flag alone.
+
+## Boundaries requiring agreement before acceptance
+
+`TASK-002` still requires representative notebook fields/entry types to be checked
+against actual samples before a notebook-specific format or extraction targets
+are fixed. The proposed internal candidate/ledger handoff is documented in the
+LLD; unknown values stay unknown and cannot authorize a write.
 
 Measurable performance, image limits, retention/access policy, provider choice,
 extraction evaluation criteria, concurrency/retry policy, and recovery boundaries
@@ -43,14 +50,15 @@ approved architecture. They are not invented as numeric promises in this plan.
 No product/requirements redesign, dashboard, autonomous financial writes,
 microservices, streaming audio, inventory, offline operation, automatic customer
 merging, or unrequested mass approval. Missing runtime/auth/customer/ledger
-capabilities remain explicit external dependencies, not implicit implementation
-work. Notebook import does not replace or enlarge the first read-only release.
+capabilities are now explicitly approved minimal foundation work, delivered in
+focused prerequisite PRs. Notebook import does not replace or enlarge the first
+read-only release.
 
-The current PR contains planning documents only. Classes, interfaces, sequences,
-source locations, endpoints, DTOs, and owner briefs are Phase 2 deliverables after
-human planning approval. Tests and code are Phase 3 deliverables after design
-approval. The user's task explicitly requests requirement-labelled tests in those
-future PRs; none are added or claimed now.
+The current PR contains design documents only: planned classes/interfaces,
+sequences, source locations, endpoint contracts, and owner briefs. Tests and code
+remain Phase 3 deliverables after design review. The user's task explicitly
+requests requirement-labelled tests in those future PRs; none are added or
+claimed by this design change.
 
 Acceptance criteria and DoD live once in the epic, feature records, and
 [tasks](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md).

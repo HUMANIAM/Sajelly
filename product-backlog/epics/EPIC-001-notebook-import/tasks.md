@@ -1,8 +1,10 @@
 # EPIC-001 — Notebook Import tasks
 
-Status: Phase 1 proposal; `TASK-001` is submitted for review in
-[PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11). All other tasks are
-planned and blocked by the gates below. `EPIC-001` preserves the legacy epic
+Status: Phase 2 design proposal. `TASK-001` is submitted in
+[PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11); the engineer directed
+continuation and approved the minimal foundation and reviewer confirmation.
+`TASK-002`/`TASK-003` are in progress; no runtime task is implemented.
+`EPIC-001` preserves the legacy epic
 alias `EP-05`; feature IDs identify the decomposition, not new requirements.
 
 Sources: [epic](README.md), [requirements](../../../docs/system_requirements.md),
@@ -23,12 +25,13 @@ all testing until the end. No tests, classes, or runtime behavior are claimed to
 exist in Phase 1. A task is delivered only after its required PRs are approved and
 merged, not when a draft is opened.
 
-## External dependencies
+## Prerequisite acceptance obligations
 
-These are missing capabilities or decisions, not permission to build unrelated
-subsystems inside Notebook Import. Their owners must provide separately approved
-delivery and verification links; record actual prerequisite PRs in the graph
-when assigned. Do not replace them with mocks for final acceptance.
+The [human decisions](../../../ai_assistant/features/notebook-import/decisions.md)
+now authorize the minimal runtime/access/customer/ledger foundation as
+`TASK-010`/`TASK-011`, with their own PRs. No unrelated voice or accounting
+subsystem is included. All prerequisites still require real delivery/evidence;
+no mock satisfies final acceptance. Sample-dependent decisions remain open.
 
 ### DEP-001 — Sajelly runtime, access, and first-release readiness
 
@@ -36,12 +39,12 @@ when assigned. Do not replace them with mocks for final acceptance.
   client/backend, durable storage, and authorized contributor/reviewer/admin
   access. Preserve the product's read-only first-release precedence.
 - **Requirements:** `SYS-001`–`SYS-003`, `UX-006`; product §7 and requirements §12.
-- **Dependencies:** Sajelly baseline PR #10; separately approved platform and
-  first-release delivery. Exact PRs and owners remain unassigned.
+- **Dependencies:** Sajelly baseline PR #10; approved design and `TASK-010`/F1.
+  First-release acceptance remains a release gate, not extra voice implementation.
 - **Acceptance criteria:** Authorized roles can enter the application; other
   roles cannot retrieve business records/images or perform review mutations;
-  persistence survives restart; the first read-only release has recorded
-  acceptance, or product owners explicitly approve a changed delivery order.
+  persistence survives restart. Enabling the later import slice for release
+  still requires recorded first-release acceptance or an explicit changed order.
 - **Definition of Done:** Owners link approved/merged prerequisite PRs and real
   runtime/access evidence; `TASK-002` records compatibility and readiness. This
   plan alone does not satisfy this dependency.
@@ -72,15 +75,16 @@ when assigned. Do not replace them with mocks for final acceptance.
   capabilities that the import handler can call through the approved boundary.
 - **Requirements:** `CUS-004`, `CUS-006`, `FIN-003`, `FIN-004`, `DATA-001`–`DATA-006`,
   `SAFE-002`–`SAFE-008`; `SAFE-001` applicability resolved in `TASK-002`.
-- **Dependencies:** `DEP-001`; separately approved ledger delivery; the P2 import
-  agreement. Exact prerequisite PRs remain unassigned.
+- **Dependencies:** `DEP-001`; the P2 import agreement; approved minimal ledger
+  delivery through `TASK-011`/F2. Actual source/evidence is still absent.
 - **Acceptance criteria:** Ambiguous customers are not silently chosen/merged;
   an amount-owed-only record can become an opening balance; invalid financial
   changes are rejected; duplicate confirmation cannot insert twice; source-image
   and confirmation evidence remain traceable after restart.
 - **Definition of Done:** Ledger owner links approved/merged source and test
   evidence for the actual service contract, including rollback/replay behavior.
-  Writing a new ledger or authentication system is outside these import tasks.
+  The engineer has approved the minimal import-specific foundation; a full
+  conversational ledger or unrelated authentication product remains excluded.
 
 ## Task backlog
 
@@ -234,3 +238,51 @@ when assigned. Do not replace them with mocks for final acceptance.
   in for final E2E; requirements↔tests, diagrams↔actual class links, tasks↔commits↔PRs,
   and architecture↔components are checked in both directions. Every required PR is
   agent reviewed, human approved, merged with authorization, and graph-resolved.
+
+### TASK-010 — Provide the minimal import runtime and access
+
+- **Type / owner / PR:** feature; backend/frontend foundation owners; F1. Branch:
+  `TASK-010-provide-import-runtime`.
+- **Description:** Create the independent Sajelly application, separate database
+  connection, setup/provisioning path, and real role/session authentication needed
+  by import. This scope is now explicitly approved; no voice application is added.
+- **Requirements:** `SYS-001`, `SYS-002`, `SYS-003`; `AD-01`, `AD-07`, `AD-09`.
+- **Dependencies:** Reviewed `TASK-003` design; approved foundation scope;
+  `DEP-001` acceptance obligations. It is a prerequisite of `TASK-011`/F2.
+- **Acceptance criteria:** The app runs with a separate durable database; a
+  provisioned account can sign in/out; missing/expired/revoked sessions and
+  unauthorized roles are denied; unsafe cookie-authenticated requests require
+  anti-CSRF protection. No default password, public notebook route, or auth bypass
+  exists. Role changes are enforced by the next protected operation.
+- **Definition of Done:** Requirement-labelled service/API/session/security tests
+  and actual PostgreSQL startup/persistence evidence pass; source/classes,
+  task/commit/PR links and developer commands are recorded; independent review
+  precedes human review and authorized merge. No physical Android result is
+  claimed from desktop or compiler-only checks.
+
+### TASK-011 — Provide the minimal customer and ledger foundation
+
+- **Type / owner / PR:** feature; model/repo/service owners; F2. Branch:
+  `TASK-011-provide-import-ledger`.
+- **Description:** Supply explicit customer identities and a real ledger/history
+  foundation for import, with exact financial arithmetic, append-only history
+  queries, and customer-locking primitives. Candidate-bound confirmation,
+  source provenance, and idempotent saving are integrated in `TASK-007`/P6.
+- **Requirements:** `CUS-004`, `CUS-006`, `FIN-001`–`FIN-004`, `DATA-001`–`DATA-006`,
+  `SAFE-002`–`SAFE-008`, `SYS-003`; `IMG-004` reviewer-confirmation clarification.
+- **Dependencies:** `TASK-010`/F1 and reviewed `TASK-003`; `DEP-003` obligations.
+  Real import-linked commit acceptance also requires the candidate/review slices
+  `TASK-004`–`TASK-007`; a foundation PR alone does not satisfy all of `DEP-003`.
+- **Acceptance criteria:** Distinct customers are never silently merged or chosen;
+  history stores/queries retain exact opening-balance/purchase/payment values;
+  balance calculation and validation reject invalid financial values; customer
+  locking primitives serialize distinct database connections. No public write
+  path, name-based identity selection, or normal history deletion is exposed.
+  Actual candidate/decision integration and atomic confirmation are P6 criteria,
+  not functionality claimed before the candidate slices exist.
+- **Definition of Done:** Requirement-labelled tests run against real PostgreSQL
+  for foundational constraints, exact balance/history, validation and lock behavior;
+  actual source links and financial boundary contracts are recorded. Synthetic
+  fixtures are labelled. P6 must later prove real concurrent-payment limits,
+  confirmation rollback/replay and photo provenance before DEP-003 is complete;
+  foundation test primitives alone cannot satisfy those integration obligations.

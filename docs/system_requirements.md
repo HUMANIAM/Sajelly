@@ -1,6 +1,6 @@
 # سجلى (Sajelly) — System Requirements
 
-**Version:** 0.1  
+**Version:** 0.2<br>
 **Status:** Ready for architecture discussion  
 **Source of product intent:** [Product definition](product_definition.md)<br>
 **Derived design:** [Backend architecture](../backend/docs/architecture/README.md)
@@ -93,6 +93,14 @@ The first release may implement only a small part of these requirements. See [Se
 - **SAFE-006** — A confirmation for one proposal shall not authorize another proposal, and repeating a confirmed request shall not create a duplicate entry.
 - **SAFE-007** — The system shall retain a traceable record of which proposal was confirmed, the confirming response, and which financial entry was saved.
 - **SAFE-008** — Sajelly shall enforce financial rules, including customer selection and payment limits, before saving; the assistant cannot bypass those checks.
+
+**Import confirmation clarification — approved by the engineer, 2026-11-06:**
+For notebook imports, explicit confirmation of the individual entry by an
+authorized import reviewer under `IMG-004` is sufficient; spoken confirmation
+is not required. Confirmation must identify the exact current reviewed entry,
+and the applicable proposal, replay, provenance, and financial checks above
+still apply. `SAFE-001` continues to govern spoken ledger-user changes.
+See the [decision record](../ai_assistant/features/notebook-import/decisions.md).
 
 ## 9. Importing notebook photographs — IMG
 
