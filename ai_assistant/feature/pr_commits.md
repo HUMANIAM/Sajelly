@@ -219,3 +219,33 @@
    - Publish the scoped commit to existing design PR #12, retaining its dependency
      on planning PR #11. The exact commit and independent review belong in the
      PR review evidence; human design approval remains outstanding.
+
+#### Shared design-artifact memory — 2026-11-15
+
+1. **Inspect and verify**
+   - **Executed** — Read the empty supplied lesson file, the shared workflow and
+     review conventions, and the diagram-fix evidence. Preserve the concrete
+     incident locally and promote reusable guidance into shared repository policy.
+   - **Executed** — All nine local links/anchors across five documents resolve;
+     whitespace and source-of-authority checks pass. Independent agent review
+     approved the scope, evidence and canonical-policy/incident separation with
+     no blockers. No runtime behavior changed or runtime checks were needed.
+2. **Plan the commits**
+   - **Executed** — One documentation outcome: root discovery and scope, shared
+     design/review conventions, the feature lesson and this commit record.
+   - **Message**:
+
+     ```text
+     doc(engineering): retain design artifact review lessons
+
+     Carry readable design structure and image review checks into the
+     shared workflow, retaining the Notebook Import incident evidence.
+
+     Task: TASK-003-design-notebook-import
+     ```
+
+   - **Excluded** — Runtime code, tests and design semantics. No additional
+     repositories or user-level configuration are changed.
+3. **Commit and confirm**
+   - Publish to design PR #12 after link, consistency and independent review;
+     record the exact revision and review result in its GitHub handoff.
