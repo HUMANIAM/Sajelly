@@ -1,0 +1,63 @@
+---
+config:
+  theme: base
+  fontSize: 20
+  fontFamily: "Arial, sans-serif"
+  htmlLabels: false
+  markdownAutoWrap: false
+  themeCSS: ".edgeTerminals { font-size: 20px !important; }"
+  themeVariables:
+    background: "#ffffff"
+    primaryColor: "#f1f5f9"
+    primaryTextColor: "#111827"
+    primaryBorderColor: "#475569"
+    lineColor: "#475569"
+    textColor: "#111827"
+    fontFamily: "Arial, sans-serif"
+    fontSize: "20px"
+  class:
+    useMaxWidth: false
+    nodeSpacing: 24
+    rankSpacing: 36
+---
+classDiagram
+  direction TB
+
+  %% All classes are planned. Boundary members are expanded in the owning view.
+
+  class ImportPhoto {
+    <<planned model>>
+    UUID id
+    UUID submitter_id
+    str storage_key
+    int extraction_version
+    str extraction_status
+  }
+  class ExtractionAttempt {
+    <<planned model>>
+    UUID photo_id
+    int version
+    str lease_token
+    datetime lease_expires_at
+    str safe_outcome
+    list result_uncertainty
+    list warnings
+  }
+  class CandidateEntry {
+    <<planned model>>
+    UUID id
+    UUID photo_id
+    int version
+    UUID resolved_customer_id
+    Decimal amount
+    str state
+  }
+  class ImportRepository {
+    <<planned boundary>>
+  }
+
+  ImportPhoto "1" --> "0..*" CandidateEntry : original evidence
+  ImportPhoto "1" --> "0..*" ExtractionAttempt : retained attempt evidence
+  ImportRepository --> ImportPhoto
+  ImportRepository --> ExtractionAttempt
+  ImportRepository --> CandidateEntry

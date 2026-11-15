@@ -190,3 +190,32 @@
    - The published commit and checked revision are recorded in PR #12's history
      and review evidence after commit. Native membership, direct bases and one
      dependency declaration per PR must be read back after publication.
+
+#### Class-diagram readability follow-up — 2026-11-15
+
+1. **Inspect and verify**
+   - **Executed** — Used the engineer's screenshot to reproduce the readability
+     problem. Compared the revised detail sources with the original diagram;
+     all 24 full class definitions and 32 relationships remain unchanged.
+     Rendered and inspected the standalone SVG images at document width on
+     light and dark pages. See the [validation evidence](../features/notebook-import/design-validation.md).
+2. **Plan the commits**
+   - **Executed** — One presentation outcome: a selective overview, five focused
+     detail views, a reading index, matching SVG snapshots and validation evidence.
+   - **Message**:
+
+     ```text
+     doc(notebook-import): make class diagrams readable
+
+     Replace the oversized transparent class image with an opaque overview
+     and focused detail views while preserving the planned design.
+
+     Task: TASK-003-design-notebook-import
+     ```
+
+   - **Excluded** — Application code, tests, requirement changes and implementation
+     are outside this diagram presentation fix.
+3. **Commit and confirm**
+   - Publish the scoped commit to existing design PR #12, retaining its dependency
+     on planning PR #11. The exact commit and independent review belong in the
+     PR review evidence; human design approval remains outstanding.

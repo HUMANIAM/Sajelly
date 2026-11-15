@@ -55,15 +55,22 @@ Additional planned function modules: `app.py` composes dependencies/routes;
 `platform/db.py` supplies request-scoped sessions; `platform/errors.py` defines
 safe domain errors; `auth/provision.py` provides operator-controlled provisioning;
 feature `route.py` files remain thin; `ledger/schema.py` shapes read-only history.
-The [editable class diagram](diagrams/classes.mmd) shows the main model/service/port
-relationships and selected DTOs, not every public schema. The complete proposed
-public schema inventory and its fields follow below; all remain unimplemented.
+The [class-diagram index](diagrams/README.md) separates the full design into
+readable responsibility views. The overview below shows only service/repository
+dependencies; detailed views retain all 24 original class definitions and 32
+relationships. The complete proposed public schema inventory follows below;
+all remain unimplemented.
 
-![Planned class relationships; no class definitions are implemented yet](diagrams/classes.svg)
+![Selective overview of planned services and repositories](diagrams/classes.svg)
 
-The SVG is generated from the Mermaid source for review and can be opened at full
-size. The source owns the diagram; regenerate the snapshot when relationships or
-future class-definition links change.
+[Open the overview](diagrams/classes.svg) or choose a detailed view:
+[access](diagrams/README.md#identity-and-access),
+[extraction](diagrams/README.md#submission-and-extraction),
+[review](diagrams/README.md#review-and-confirmation),
+[source evidence](diagrams/README.md#source-and-candidate-evidence), and
+[ledger history](diagrams/README.md#confirmed-ledger-history).
+Each SVG has a white background and a matching Mermaid source. Regenerate the
+matching snapshot when its relationships or future class-definition links change.
 
 ## Identity and access
 

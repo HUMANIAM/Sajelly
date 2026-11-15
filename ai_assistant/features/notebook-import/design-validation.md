@@ -51,3 +51,30 @@ full gate without separate authorization.
 
 Human design review precedes implementation. No code implementation, final QA,
 approved PR, authorized merge, or completed epic is claimed by this evidence.
+
+## Class-diagram readability follow-up — 2026-11-15
+
+The original single image parsed and rendered, but the supplied review screenshot
+shows that its scale and transparent background made it difficult to read.
+Rendering success alone was insufficient evidence of document readability.
+
+- Replaced the single dense view with a selective service/repository overview
+  and five focused detail views, linked from the [diagram index](diagrams/README.md).
+  Full-size images and editable Mermaid sources are available for each view.
+- Compared the detail sources with the original diagram at `b0df332`: all
+  24 full class definitions and all 32 exact relationships are retained once
+  across the detail views. Repeated boundary boxes point to their owning view.
+  Planned classes remain explicitly planned; no source-definition links are invented.
+- Parsed and rendered all six sources using Mermaid 11.17.2 and local Chromium.
+  SVGs use native text, consistent font metrics, and an actual opaque white
+  background rectangle. This also avoids clipped HTML labels in image previews.
+- Inspected standalone-image previews on light and dark pages at an 850-pixel
+  document width. The smallest rendered text is approximately 14 pixels in the
+  extraction view; other views render at approximately 16–20 pixels. Full member
+  names, relationship labels and multiplicities remain visible.
+- Independent agent review checked all 12 light/dark previews, repeated the
+  class/relationship comparison, and checked SVG backgrounds and document links.
+  No blocking finding or design-semantic change was identified. Some cardinality
+  labels intersect arrow lines but remain readable in the focused views.
+- These checks concern diagram presentation and preservation of the proposed
+  design. They provide no application-runtime or requirement-verification evidence.
