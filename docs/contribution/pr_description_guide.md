@@ -4,6 +4,25 @@ Start with the question your reviewer needs answered. **What should change, and 
 
 Keep each PR focused on one reviewable goal. Several commits can serve that goal. Split independent work when it needs a different review.
 
+## Make the review order visible
+
+The dependency graph helps the engineer choose the next PR and understand the
+one outcome to assess. Put a short review guide at the top of each PR: its place
+in the chain, a link to the native stack map, the requested review decision, and
+links to its predecessor and successor when they exist.
+
+Declare exactly one `Depends On: #<parent-PR-number>` line, or `Depends On: none`.
+For a linear stack, target the direct parent's branch so Files changed shows
+only this layer. Record any additional prerequisite PRs explicitly. Register the
+chain with GitHub's native [stack workflow](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-stacked-pull-requests);
+the dependency text does not create that relationship by itself.
+
+Show only real PR numbers in the published review chain. Keep uncreated slices
+labelled as planned in the delivery plan. Each new PR should deliver one focused
+outcome with its relevant verification; do not combine independent outcomes to
+shorten the graph. After an authorized merge or retarget, check the native map,
+base branches and dependency declarations again before the next review.
+
 ## Read the change before describing it
 
 [Inspect the active branch against the task's base branch](git_guide.md#inspect-a-branch-against-its-base). Use the commits and the full diff to explain what the branch changes and why it matters.

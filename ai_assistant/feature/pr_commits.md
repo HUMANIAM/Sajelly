@@ -160,3 +160,33 @@
    - The handoff commit's own exact hash remains in the same task's PR history;
      the PR evidence identifies the published revision. No code, human approval,
      runtime verification or completed epic is claimed by these commits.
+
+#### PR dependency visualization follow-up — 2026-11-15
+
+1. **Inspect and verify**
+   - **Executed** — Read the actual PR metadata and GitHub's stacked-PR docs.
+     Confirmed the existing chain #10 → #11 → #12 has matching branch bases.
+     Registered native GitHub stack #13 for those PRs with trunk `main`; this
+     links review metadata without merging or rebasing the source branches.
+2. **Plan the commits**
+   - **Executed** — One review-navigation outcome: contribution PR-description
+     guidance, the execution plan's published-stack review table, and this record.
+     Existing PR descriptions get the same compact review order, one accurate
+     Depends On declaration, focused decision, and previous/next navigation.
+   - **Message**:
+
+     ```text
+     doc(notebook-import): clarify PR stack review order
+
+     Link the native GitHub stack and make direct dependencies and focused
+     review decisions visible before the future implementation plan.
+
+     Task: TASK-003-design-notebook-import
+     ```
+
+   - **Excluded** — Runtime code, test cases, feature implementation, rebase,
+     merges, and uncreated PR numbers remain outside this navigation change.
+3. **Commit and confirm**
+   - The published commit and checked revision are recorded in PR #12's history
+     and review evidence after commit. Native membership, direct bases and one
+     dependency declaration per PR must be read back after publication.

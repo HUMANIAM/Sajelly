@@ -7,7 +7,29 @@ See [task definitions](../../../product-backlog/epics/EPIC-001-notebook-import/t
 for acceptance criteria and DoD, and the [epic](../../../product-backlog/epics/EPIC-001-notebook-import/README.md)
 for the intended user outcome.
 
-## PR dependency graph
+## Review the published PRs
+
+The graph exists to help the engineer choose the next focused change to review,
+understand its prerequisites, and see what decision is requested. Review from the
+foundation upward; each PR's Files changed tab compares only with its direct parent.
+
+The published PRs are registered in [GitHub stack #13](https://github.com/HUMANIAM/WebAcademy/stack/13).
+GitHub's native stack map provides navigation and current PR status. The review
+order is **#10 → #11 → #12**; stack #13 is a stack identifier, not another PR.
+
+| Order | PR | Review decision | Direct dependency |
+| --- | --- | --- | --- |
+| 1 | [#10 — Sajelly baseline](https://github.com/HUMANIAM/WebAcademy/pull/10) | Is the supplied product/requirements/architecture baseline represented accurately? | none; base `main` |
+| 2 | [#11 — Feature plan](https://github.com/HUMANIAM/WebAcademy/pull/11) | Are feature boundaries, acceptance criteria and the proposed delivery slices reviewable? | `Depends On: #10` |
+| 3 | [#12 — Low-level design](https://github.com/HUMANIAM/WebAcademy/pull/12) | Do the proposed interfaces, state/transaction rules and verification plan preserve the approved behavior? | `Depends On: #11` |
+
+Each PR description starts with its position, predecessor/successor links and
+this compact review order. Keep the native stack, actual branch bases, and the
+single `Depends On:` declaration consistent when adding or retargeting a PR.
+Declaring `Depends On:` alone does not register a native GitHub stack. Adding a
+stack or changing review navigation does not approve, merge, or implement a PR.
+
+## Planned implementation dependency graph
 
 `P1`–`P8` and `F1`–`F2` are local planning slots. P1 is PR #11 and P2 is PR #12; later
 PR numbers are recorded when submitted. `B0` is the existing Sajelly import PR. Solid arrows show
