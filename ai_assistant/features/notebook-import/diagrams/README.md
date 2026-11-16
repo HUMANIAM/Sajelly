@@ -19,6 +19,12 @@ types and additional DTOs are in the linked Python definitions.
 | Candidate review and ledger confirmation | Edit/reject responsibilities and the ledger transaction owner? | [Design](../design-confirmation.md) / [SVG](candidate-review-and-confirmation.svg) / [Source](candidate-review-and-confirmation.mmd) |
 | Confirmed ledger history | Exact reviewer decisions and immutable source-linked entries? | [Design](../design-confirmation.md) / [SVG](ledger-history.svg) / [Source](ledger-history.mmd) |
 
+## Component overview
+
+![Import component overview](component-overview.svg)
+
+[Full size](component-overview.svg) / [Source](component-overview.mmd). This is a selective service/repository overview.
+
 ## Identity and access
 
 API authority and explicit user/session responsibilities. Requirements: `SYS-002/003`.

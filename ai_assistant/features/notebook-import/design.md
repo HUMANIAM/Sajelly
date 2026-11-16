@@ -26,6 +26,10 @@ separates the requested human review decisions.
 
 [Diagram index](diagrams/README.md) — domain views with typed members and clickable contract definitions.
 
+[Verification allocation](design-verification.md) defines future requirement-labelled proof; [validation evidence](design-validation.md) records only checks actually executed.
+
+![Import component responsibilities](diagrams/component-overview.svg)
+
 ## Contract definitions
 
 These links point to real design declarations, not implemented runtime classes.

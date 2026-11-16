@@ -1,0 +1,69 @@
+---
+config:
+  theme: base
+  fontSize: 20
+  fontFamily: "Arial, sans-serif"
+  htmlLabels: false
+  markdownAutoWrap: false
+  themeCSS: ".edgeTerminals { font-size: 20px !important; }"
+  themeVariables:
+    background: "#ffffff"
+    primaryColor: "#f1f5f9"
+    primaryTextColor: "#111827"
+    primaryBorderColor: "#475569"
+    lineColor: "#475569"
+    textColor: "#111827"
+    fontFamily: "Arial, sans-serif"
+    fontSize: "20px"
+  class:
+    useMaxWidth: false
+    nodeSpacing: 24
+    rankSpacing: 36
+---
+classDiagram
+  direction TB
+
+  %% Import component overview: IMG-001–006; architecture §4 and Flow D
+  %% Selected members; full signatures and fields are in the linked design-only Python definitions.
+
+  class AuthService {
+    <<interface>>
+  }
+
+  class ImportService {
+    <<interface>>
+  }
+
+  class ReviewService {
+    <<interface>>
+  }
+
+  class LedgerService {
+    <<interface>>
+  }
+
+  class AuthRepository {
+    <<interface>>
+  }
+
+  class ImportRepository {
+    <<interface>>
+  }
+
+  class LedgerRepository {
+    <<interface>>
+  }
+
+  AuthService --> AuthRepository : identity and sessions
+  ImportService --> ImportRepository
+  ReviewService --> ImportRepository
+  LedgerService --> ImportRepository : lock candidate first
+  LedgerService --> LedgerRepository : lock customer second
+
+  link AuthService "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-foundation/Sajelly/backend/src/notebook_import_design/foundation.py#L145" "Typed design contract; behavior unimplemented"
+  link ImportService "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-extraction/Sajelly/backend/src/notebook_import_design/extraction.py#L318" "Typed design contract; behavior unimplemented"
+  link ReviewService "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-confirmation/Sajelly/backend/src/notebook_import_design/confirmation.py#L142" "Typed design contract; behavior unimplemented"
+  link LedgerService "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-confirmation/Sajelly/backend/src/notebook_import_design/confirmation.py#L178" "Typed design contract; behavior unimplemented"
+  link AuthRepository "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-foundation/Sajelly/backend/src/notebook_import_design/foundation.py#L129" "Typed design contract; behavior unimplemented"
+  link ImportRepository "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-extraction/Sajelly/backend/src/notebook_import_design/extraction.py#L270" "Typed design contract; behavior unimplemented"
+  link LedgerRepository "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-confirmation/Sajelly/backend/src/notebook_import_design/confirmation.py#L158" "Typed design contract; behavior unimplemented"
