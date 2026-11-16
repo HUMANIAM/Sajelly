@@ -15,13 +15,18 @@ foundation upward; each PR's Files changed tab compares only with its direct par
 
 The published PRs are registered in [GitHub stack #13](https://github.com/HUMANIAM/WebAcademy/stack/13).
 GitHub's native stack map provides navigation and current PR status. The review
-order is **#10 → #11 → #12**; stack #13 is a stack identifier, not another PR.
+order is **#10 → #11 → #12 → #14 → #15 → #16 → #17 → #18**; stack #13 is a stack identifier, not another PR.
 
 | Order | PR | Review decision | Direct dependency |
 | --- | --- | --- | --- |
 | 1 | [#10 — Sajelly baseline](https://github.com/HUMANIAM/WebAcademy/pull/10) | Is the supplied product/requirements/architecture baseline represented accurately? | none; base `main` |
 | 2 | [#11 — Feature plan](https://github.com/HUMANIAM/WebAcademy/pull/11) | Are feature boundaries, acceptance criteria and the proposed delivery slices reviewable? | `Depends On: #10` |
 | 3 | [#12 — Readiness decisions](https://github.com/HUMANIAM/WebAcademy/pull/12) | Are minimal foundation scope and reviewer confirmation correctly reflected in the tasks and requirements? | `Depends On: #11` |
+| 4 | [#14 — Identity and access](https://github.com/HUMANIAM/WebAcademy/pull/14) | Are identity/session authority contracts complete? | `Depends On: #12` |
+| 5 | [#15 — Photo extraction](https://github.com/HUMANIAM/WebAcademy/pull/15) | Are original evidence and untrusted proposals separated? | `Depends On: #14` |
+| 6 | [#16 — Review and confirmation](https://github.com/HUMANIAM/WebAcademy/pull/16) | Does exact reviewer authorization reach one ledger transaction? | `Depends On: #15` |
+| 7 | [#17 — Verification handoff](https://github.com/HUMANIAM/WebAcademy/pull/17) | Are requirements allocated to truthful future proof? | `Depends On: #16` |
+| 8 | [#18 — Shared lessons](https://github.com/HUMANIAM/WebAcademy/pull/18) | Will the next project discover these review conventions? | `Depends On: #17` |
 
 Each PR description starts with its position, predecessor/successor links and
 this compact review order. Keep the native stack, actual branch bases, and the
@@ -39,15 +44,14 @@ No force push, merge or human approval is implied by this split.
 | Slice | Outcome | Direct parent | Reviewer focus |
 | --- | --- | --- | --- |
 | D0 / PR #12 | Scope and confirmation readiness | PR #11 | Approved answers, task/requirement consequences, no new behavior |
-| D1 / identity and access | Typed identity/session contracts and access design | D0 | Current actor, explicit roles, private-resource authority |
-| D2 / photo extraction | Typed source/candidate/adapter contracts and intake sequences | D1 | Original evidence, unknown values, leased publication and retry |
-| D3 / review and ledger confirmation | Typed edit/confirm/ledger contracts and financial sequences | D2 | Exact version, candidate-before-customer lock order, atomic result and replay |
-| D4 / verification handoff | Requirement-test allocation, integrated overview and review evidence | D3 | Coverage and remaining real-runtime acceptance obligations |
-| D5 / engineering memory | Shared design guidance and concrete review lessons | D4 | Discoverable reuse across repository projects |
+| [#14](https://github.com/HUMANIAM/WebAcademy/pull/14) /  identity and access | Typed identity/session contracts and access design | D0 | Current actor, explicit roles, private-resource authority |
+| [#15](https://github.com/HUMANIAM/WebAcademy/pull/15) /  photo extraction | Typed source/candidate/adapter contracts and intake sequences | D1 | Original evidence, unknown values, leased publication and retry |
+| [#16](https://github.com/HUMANIAM/WebAcademy/pull/16) /  review and ledger confirmation | Typed edit/confirm/ledger contracts and financial sequences | D2 | Exact version, candidate-before-customer lock order, atomic result and replay |
+| [#17](https://github.com/HUMANIAM/WebAcademy/pull/17) /  verification handoff | Requirement-test allocation, integrated overview and review evidence | D3 | Coverage and remaining real-runtime acceptance obligations |
+| [#18](https://github.com/HUMANIAM/WebAcademy/pull/18) /  engineering memory | Shared design guidance and concrete review lessons | D4 | Discoverable reuse across repository projects |
 
-D1–D5 are branch review slots until their PR numbers are assigned. Published PR
-bodies and GitHub's native stack carry the actual direct dependencies and current
-review order. F1 implementation begins only after the component design and
+D1–D5 are published as PRs #14–#18, each based on its direct parent.
+Published PR bodies and GitHub's native stack carry the same review order. F1 implementation begins only after the component design and
 verification slices have received human design review. D5 adds no runtime gate.
 
 ## Planned implementation dependency graph

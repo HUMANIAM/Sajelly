@@ -277,3 +277,8 @@
    - Exact branch commits, PR numbers, dependencies and review resolutions are
      published in the GitHub handoff after the stack is created. The preserved
      original design commits remain in PR #12's history.
+
+Published focused design stack: #12 `a1c5e4e` (9 files), #14 `aaf0245` (9),
+#15 `b8802fe` (13), #16 `22f4bd8` (11), #17 `e6463a9` (11), and #18 shared
+lessons/navigation. PR #12 history is preserved; no force push or merge occurred.
+Each branch passed its own import/link/source-image consistency checks.
