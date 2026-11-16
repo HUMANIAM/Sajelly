@@ -53,7 +53,7 @@ the existing requirements; synthetic fixtures must be labelled synthetic. Real
 photo → provider → review → ledger verification remains pending those inputs.
 No artificial OCR success or mocked-ledger E2E result satisfies the epic DoD.
 
-The next PR contains [low-level design](design.md), proposed class/sequence
-diagrams, [verification allocation](design-verification.md), and layer owner
-briefs. Implementation begins after that separate design is reviewed, with
+The dependent PRs contain typed low-level contracts, class/sequence diagrams,
+verification allocation and the relevant layer owner briefs. See the
+[review-slice plan](execution-plan.md#design-review-slices). Implementation begins after that separate design is reviewed, with
 requirements, diagrams, tasks, tests, commits, and dependent PRs kept traceable.

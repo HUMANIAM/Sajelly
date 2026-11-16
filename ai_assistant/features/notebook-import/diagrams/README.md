@@ -1,82 +1,86 @@
-# Notebook Import — readable class views
+# Notebook Import — component diagrams
 
-All classes are **planned**, not implemented. Start with the small service/repository
-overview, then open the detail view for the responsibility you are reviewing.
-The detailed views together retain all 24 class definitions and 32 relationships
-from the original diagram; the overview intentionally shows only a subset.
+Typed design declarations exist; runtime behavior remains unimplemented.
+Each diagram explains a domain responsibility in the existing single-backend
+architecture. Follow a class link for its real typed contract, and the focused
+design for requirement IDs, architecture sections and runtime target locations.
+Sources and generated images are kept together; white backgrounds work on light
+and dark review pages. Selected members appear in each image; full parameter
+types and additional DTOs are in the linked Python definitions.
 
-## Overview
+## Choose the responsibility to review
 
-![Planned services and repositories; selective overview](classes.svg)
-
-[Open overview at full size](classes.svg) · [Mermaid source](classes.mmd)
-
-## Choose a detail view
-
-| View | Review question | Full-size image / editable source |
+| View | Review question | Design / image / source |
 | --- | --- | --- |
-| [Identity and access](#identity-and-access) | How are users, role grants, sessions and the current actor related? | [SVG](classes-access.svg) / [Mermaid](classes-access.mmd) |
-| [Submission and extraction](#submission-and-extraction) | Which services and ports handle the original image and untrusted proposals? | [SVG](classes-extraction.svg) / [Mermaid](classes-extraction.mmd) |
-| [Review and confirmation](#review-and-confirmation) | Which service owns edits, exact-version confirmation and the financial transaction? | [SVG](classes-review.svg) / [Mermaid](classes-review.mmd) |
-| [Source and candidate evidence](#source-and-candidate-evidence) | How do photos, leased extraction attempts and versioned candidates retain evidence? | [SVG](classes-source-data.svg) / [Mermaid](classes-source-data.mmd) |
-| [Confirmed ledger history](#confirmed-ledger-history) | How are customer, candidate, reviewer decision and original photo tied to a saved entry? | [SVG](classes-data.svg) / [Mermaid](classes-data.mmd) |
+| Identity and access | API authority and explicit user/session responsibilities? | [Design](../design-foundation.md) / [SVG](identity-and-access.svg) / [Source](identity-and-access.mmd) |
+| Private photo submission | Immutable private source delivery and storage compensation? | [Design](../design-intake.md) / [SVG](photo-submission.svg) / [Source](photo-submission.mmd) |
+| Photo submission and extraction | Private source delivery and untrusted adapter proposals? | [Design](../design-intake.md) / [SVG](photo-extraction.svg) / [Source](photo-extraction.mmd) |
+| Source and candidate evidence | Retained photos, leased attempts and versioned candidates? | [Design](../design-intake.md) / [SVG](source-candidate-evidence.svg) / [Source](source-candidate-evidence.mmd) |
+| Candidate review and ledger confirmation | Edit/reject responsibilities and the ledger transaction owner? | [Design](../design-confirmation.md) / [SVG](candidate-review-and-confirmation.svg) / [Source](candidate-review-and-confirmation.mmd) |
+| Confirmed ledger history | Exact reviewer decisions and immutable source-linked entries? | [Design](../design-confirmation.md) / [SVG](ledger-history.svg) / [Source](ledger-history.mmd) |
 
-Every SVG has an opaque white background, dark text and visible relationship
-lines, so it can be viewed on light or dark pages. The previews are sized for
-normal document reading; use the full-size link for a separate image tab.
+## Component overview
+
+![Import component overview](component-overview.svg)
+
+[Full size](component-overview.svg) / [Source](component-overview.mmd). This is a selective service/repository overview.
 
 ## Identity and access
 
-![Planned users, role grants, sessions, actor and authentication responsibilities](classes-access.svg)
+API authority and explicit user/session responsibilities. Requirements: `SYS-002/003`.
 
-`Settings` is defined here. Its reference in the extraction view is a boundary
-reference to the same class, not a second configuration object.
+![Identity and access](identity-and-access.svg)
 
-## Submission and extraction
+[Read responsibilities and architecture links](../design-foundation.md) / [Open full size](identity-and-access.svg).
 
-![Planned import orchestration, private storage, adapter and extraction result](classes-extraction.svg)
+## Private photo submission
 
-The Image Adapter has no selected or implemented provider. Proposal fields stay
-nullable/uncertain; this is not a sample-validated notebook-photo format.
-`ImportRepository` and `ImageStorage` have their member details here; their
-boundary boxes in other views refer back to these definitions.
+Immutable private source delivery and storage compensation. Requirements: `IMG-001/006, SYS-003`.
 
-## Review and confirmation
+![Private photo submission](photo-submission.svg)
 
-![Planned candidate review and exact-version ledger confirmation dependencies](classes-review.svg)
+[Read responsibilities and architecture links](../design-intake.md) / [Open full size](photo-submission.svg).
 
-The Ledger Service validates the current actor/version and commits the exact
-decision, entry and candidate state atomically. The original candidate-first,
-customer-second lock labels are retained. `ReviewDecision` is a boundary reference
-here; its fields are expanded in the ledger-history view. `LedgerRepository` is
-expanded here and referenced from the ledger-history view.
+Image Adapter output is untrusted; nullable values stay unknown. No provider or notebook format has been sample-validated. `Settings` references the identity/access contract.
+
+## Photo submission and extraction
+
+Private source delivery and untrusted adapter proposals. Requirements: `IMG-001/002/005/006`.
+
+![Photo submission and extraction](photo-extraction.svg)
+
+[Read responsibilities and architecture links](../design-intake.md) / [Open full size](photo-extraction.svg).
+
+Image Adapter output is untrusted; nullable values stay unknown. No provider or notebook format has been sample-validated. `Settings` references the identity/access contract.
 
 ## Source and candidate evidence
 
-![Planned original photo, retained extraction attempt and candidate evidence](classes-source-data.svg)
+Retained photos, leased attempts and versioned candidates. Requirements: `IMG-001/005/006, DATA-006`.
 
-Attempt/version evidence and original-photo relationships are retained.
-The `ImportRepository` boundary is expanded in the submission/extraction view.
+![Source and candidate evidence](source-candidate-evidence.svg)
+
+[Read responsibilities and architecture links](../design-intake.md) / [Open full size](source-candidate-evidence.svg).
+
+Image Adapter output is untrusted; nullable values stay unknown. No provider or notebook format has been sample-validated. `Settings` references the identity/access contract.
+
+## Candidate review and ledger confirmation
+
+Edit/reject responsibilities and the ledger transaction owner. Requirements: `IMG-003/004, SAFE-002–008`.
+
+![Candidate review and ledger confirmation](candidate-review-and-confirmation.svg)
+
+[Read responsibilities and architecture links](../design-confirmation.md) / [Open full size](candidate-review-and-confirmation.svg).
+
+`ImportRepository` and `ImageStorage` refer to extraction contracts. ReviewDecision and ledger classes live in the confirmation contract. Candidate-first/customer-second locking, atomic decision/entry/state commit and original-photo provenance remain required. Optional provenance applies only to genuine non-import foundation history, never imported entries.
 
 ## Confirmed ledger history
 
-![Planned source-linked candidate, reviewer decision, customer and ledger history](classes-data.svg)
+Exact reviewer decisions and immutable source-linked entries. Requirements: `DATA-001–006, CUS-004/006`.
 
-This depicts the final planned P6 schema: imported entries require real source
-and decision provenance. F2 supplies core history and locking primitives;
-versioned migrations add the final constraints. Candidate-to-entry uniqueness,
-the decision-to-entry relationship, and the retained original source are unchanged.
-`CandidateEntry` and `ImportPhoto` are boundary references whose full fields are
-in the source/candidate-evidence view.
+![Confirmed ledger history](ledger-history.svg)
 
-## Reading and maintenance
+[Read responsibilities and architecture links](../design-confirmation.md) / [Open full size](ledger-history.svg).
 
-- A **planned boundary** box repeats an existing class for context; it does not
-  remove fields or create a new implementation class. Follow the owning view above
-  for its full members.
-- Mermaid files own the diagrams. SVGs are generated review snapshots; regenerate
-  the matching SVG after changing a source. Keep the opaque background rectangle.
-- Long design notes belong in these captions and the [design](../design.md),
-  rather than widening the diagram until its text becomes unreadable.
-- These diagrams contain no links pretending that planned code exists. Add
-  actual repository definition links with the implementing PRs.
+`ImportRepository` and `ImageStorage` refer to extraction contracts. ReviewDecision and ledger classes live in the confirmation contract. Candidate-first/customer-second locking, atomic decision/entry/state commit and original-photo provenance remain required. Optional provenance applies only to genuine non-import foundation history, never imported entries.
+
+Reference boxes reuse the linked class; they do not define another implementation. Regenerate each image after changing its editable source and inspect the actual export at normal document width.

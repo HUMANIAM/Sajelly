@@ -24,6 +24,6 @@ Status: future implementation brief; proposed paths do not exist yet.
   Reload after conflict/reconnect and revalidate access; revoke stale success cues.
 - **Non-goals:** ledger arithmetic, provider interpretation, client-authorized writes,
   dashboards or a new voice workflow. Hooks call services, UI never calls transport.
-- **DoD/self-verification:** [matrix](../design-verification.md) browser evidence
+- **DoD/self-verification:** [matrix](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd5822fd8b955c222f41b3ff58cc4c8b89a/Sajelly/ai_assistant/features/notebook-import/design-verification.md) browser evidence
   covers main path, camera denial, keyboard/focus, loading/empty/error, stale tabs,
   permissions and response loss; requirement/test/class links and layer reviews recorded.

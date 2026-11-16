@@ -1,6 +1,6 @@
 # Notebook Import execution and PR dependency plan
 
-Status: Phase 2 design proposal. P1 is submitted; P2 is submitted in
+Status: Phase 2 design proposal. P1 is submitted; P2 begins with readiness in
 [PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12) following
 the engineer's instruction to implement and the [approved scope decisions](decisions.md).
 See [task definitions](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md)
@@ -21,7 +21,7 @@ order is **#10 → #11 → #12**; stack #13 is a stack identifier, not another P
 | --- | --- | --- | --- |
 | 1 | [#10 — Sajelly baseline](https://github.com/HUMANIAM/WebAcademy/pull/10) | Is the supplied product/requirements/architecture baseline represented accurately? | none; base `main` |
 | 2 | [#11 — Feature plan](https://github.com/HUMANIAM/WebAcademy/pull/11) | Are feature boundaries, acceptance criteria and the proposed delivery slices reviewable? | `Depends On: #10` |
-| 3 | [#12 — Low-level design](https://github.com/HUMANIAM/WebAcademy/pull/12) | Do the proposed interfaces, state/transaction rules and verification plan preserve the approved behavior? | `Depends On: #11` |
+| 3 | [#12 — Readiness decisions](https://github.com/HUMANIAM/WebAcademy/pull/12) | Are minimal foundation scope and reviewer confirmation correctly reflected in the tasks and requirements? | `Depends On: #11` |
 
 Each PR description starts with its position, predecessor/successor links and
 this compact review order. Keep the native stack, actual branch bases, and the
@@ -29,9 +29,30 @@ single `Depends On:` declaration consistent when adding or retargeting a PR.
 Declaring `Depends On:` alone does not register a native GitHub stack. Adding a
 stack or changing review navigation does not approve, merge, or implement a PR.
 
+## Design review slices
+
+The engineer found the original 42-file PR too difficult to review. P2 is now
+six focused review decisions. Existing PR #12 retains its history and readiness
+scope; component design and shared guidance move into dependent draft PRs.
+No force push, merge or human approval is implied by this split.
+
+| Slice | Outcome | Direct parent | Reviewer focus |
+| --- | --- | --- | --- |
+| D0 / PR #12 | Scope and confirmation readiness | PR #11 | Approved answers, task/requirement consequences, no new behavior |
+| D1 / identity and access | Typed identity/session contracts and access design | D0 | Current actor, explicit roles, private-resource authority |
+| D2 / photo extraction | Typed source/candidate/adapter contracts and intake sequences | D1 | Original evidence, unknown values, leased publication and retry |
+| D3 / review and ledger confirmation | Typed edit/confirm/ledger contracts and financial sequences | D2 | Exact version, candidate-before-customer lock order, atomic result and replay |
+| D4 / verification handoff | Requirement-test allocation, integrated overview and review evidence | D3 | Coverage and remaining real-runtime acceptance obligations |
+| D5 / engineering memory | Shared design guidance and concrete review lessons | D4 | Discoverable reuse across repository projects |
+
+D1–D5 are branch review slots until their PR numbers are assigned. Published PR
+bodies and GitHub's native stack carry the actual direct dependencies and current
+review order. F1 implementation begins only after the component design and
+verification slices have received human design review. D5 adds no runtime gate.
+
 ## Planned implementation dependency graph
 
-`P1`–`P8` and `F1`–`F2` are local planning slots. P1 is PR #11 and P2 is PR #12; later
+`P1`–`P8` and `F1`–`F2` are local planning slots. P1 is PR #11 and P2 is the design stack starting at PR #12; later
 PR numbers are recorded when submitted. `B0` is the existing Sajelly import PR. Solid arrows show
 intended stack parents; dotted arrows show
 additional acceptance or external prerequisites. A graph edge grants no approval.
@@ -39,7 +60,7 @@ additional acceptance or external prerequisites. A graph edge grants no approval
 ```mermaid
 flowchart TD
   B0["B0: Sajelly baseline PR #10"] --> P1["P1: TASK-001 feature plan PR #11"]
-  P1 --> P2["P2: TASK-002 decisions + TASK-003 LLD PR #12"]
+  P1 --> P2["P2: readiness + focused design stack"]
   P2 --> F1["F1: TASK-010 minimal runtime and access"]
   F1 --> F2["F2: TASK-011 customer and ledger foundation"]
   F2 --> P3["P3: TASK-004 photo submission"]
@@ -67,7 +88,7 @@ The first read-only release is not redefined or automatically enabled by import 
 | --- | --- | --- | --- | --- |
 | B0 | Sajelly baseline: preserve supplied planning and scaffold | none | Imported sources and known scaffold gaps | [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10), draft; unmerged at plan creation |
 | P1 / TASK-001 | Feature planning: reviewable feature/task definitions and traceability | B0 | Requirement coverage, scope, missing prerequisites, thin PR boundaries | [PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11); engineer directed continuation in chat; PR remains unmerged |
-| P2 / TASK-002, TASK-003 | Import LLD: approved confirmation/scope, proposed classes/interfaces and sequences | P1 / recorded human decisions | Exact-state authorization, transaction/concurrency and sample-dependent boundaries | [PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12), `TASK-003-design-notebook-import`; human design review precedes code |
+| P2 / TASK-002, TASK-003 | Import LLD: approved confirmation/scope, proposed classes/interfaces and sequences | P1 / recorded human decisions | Exact-state authorization, transaction/concurrency and sample-dependent boundaries | PR #12 readiness, followed by D1–D4 design/verification slices; human design review precedes runtime code |
 | F1 / TASK-010 | Independent app starts against a separate database; provisioned roles can sign in | P2 / DEP-001 acceptance | No default credentials/bypass, sessions/CSRF, role revocation, private data, runnable setup | Approved scope; code not started |
 | F2 / TASK-011 | Customer identities, exact ledger/history and locking primitives are available for import integration | F1 / approved ledger design | Exact money, explicit identity, history/validation and PostgreSQL locks | Approved scope; full candidate-bound DEP-003 acceptance remains P6 |
 | P3 / TASK-004 | Contributor can submit a photo and a permitted reviewer retrieves its original | F2 / DEP-001, applicable DEP-002 limits/access decisions | Android take/choose/cancel, authorization, upload/storage compensation | Planned; implementation requires approved design and real runtime prerequisites |

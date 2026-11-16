@@ -249,3 +249,31 @@
 3. **Commit and confirm**
    - Publish to design PR #12 after link, consistency and independent review;
      record the exact revision and review result in its GitHub handoff.
+
+#### Human design review and focused stack — 2026-11-16
+
+1. **Inspect and verify**
+   - **Executed** — Read all four comments in review 5912285794. Preserve the
+     readiness decisions, 24 class responsibilities, 32 relationships, complete
+     DTO/route contracts and four sequences while introducing typed declarations.
+     Compile/import, annotation, source-link, visual and local-link checks are
+     recorded in the feature's design-validation evidence.
+2. **Plan the commits**
+   - **Executed** — Preserve a local corrected snapshot, then narrow existing
+     PR #12 without rewriting history. Publish dependent identity/access,
+     extraction, confirmation, verification and shared-memory branches. Each
+     branch compares only its focused outcome against its direct parent.
+   - **Messages** — `doc(notebook-import): retain corrected design snapshot`;
+     `doc(notebook-import): narrow readiness review scope`;
+     `doc(notebook-import): define typed access contracts`;
+     `doc(notebook-import): define typed extraction contracts`;
+     `doc(notebook-import): define typed confirmation contracts`;
+     `doc(notebook-import): connect design verification handoff`;
+     `doc(engineering): carry design review lessons forward`.
+     All use `Task: TASK-003-design-notebook-import`.
+   - **Excluded** — Runtime implementations, tests, application packaging,
+     force pushes, automatic merges and invented provider/sample evidence.
+3. **Commit and confirm**
+   - Exact branch commits, PR numbers, dependencies and review resolutions are
+     published in the GitHub handoff after the stack is created. The preserved
+     original design commits remain in PR #12's history.

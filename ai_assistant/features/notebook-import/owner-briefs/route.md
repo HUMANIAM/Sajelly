@@ -17,6 +17,6 @@ Status: future implementation brief; all paths are proposed.
   not calculate balances, approve candidates, execute SQL or report early success.
 - **Non-goals:** service decisions, public image hosting, fallback credentials/roles.
 - **DoD/self-verification:** future direct-request integration tests in the
-  [matrix](../design-verification.md) prove missing/expired/revoked sessions,
+  [matrix](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd5822fd8b955c222f41b3ff58cc4c8b89a/Sajelly/ai_assistant/features/notebook-import/design-verification.md) prove missing/expired/revoked sessions,
   role and image authorization, invalid payloads and stale conflicts. Include
   requirement/test links and independent route review.

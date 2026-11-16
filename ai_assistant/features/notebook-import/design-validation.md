@@ -78,3 +78,41 @@ Rendering success alone was insufficient evidence of document readability.
   labels intersect arrow lines but remain readable in the focused views.
 - These checks concern diagram presentation and preservation of the proposed
   design. They provide no application-runtime or requirement-verification evidence.
+
+## Human review correction and PR split — 2026-11-16
+
+The engineer's review 5912285794 requested typed declarations, requirement and
+architecture connections, domain explanations and smaller review units. The
+42-file design PR is split into readiness, identity/access, photo extraction,
+review/confirmation, verification handoff and shared engineering memory.
+
+- Added 47 design-only classes across three standard-library Python modules.
+  All 24 original diagram classes have real typed definitions. Protocol methods
+  contain only ellipses; frozen DTOs do not implement JSON validation, database
+  constraints, authorization or financial behavior. No runtime application is added.
+- Compiled/imported the declarations and resolved their field/method annotations
+  with the existing `backend/.venv` Python 3.9 environment. Every parameter and
+  return is annotated. Sajelly's declared Python 3.11 runtime is not available
+  here and is not claimed verified.
+- Preserved all 32 original relationships, 19 public DTO contract rows, 10 route
+  rows and four sequence blocks across the responsibility views/documents.
+  Diagrams show selected typed members and link actual declarations; complete
+  parameter signatures are in Python. Generic `classes-review` is replaced by
+  `candidate-review-and-confirmation`.
+- Rendered seven diagrams with Mermaid 11.17.2 and Chromium. Valid SVG namespace
+  declarations retain native class links and opaque backgrounds. Inspected
+  standalone light/dark previews at 850 pixels; text is approximately 13–20 pixels.
+  The provider result has its own view so typed signatures do not crowd intake.
+- Initial independent source review checked typed contracts, omission/null
+  distinctions, current actor/version inputs and transaction/lease/replay rules.
+  It found a provenance wording error: photo links are reusable, while candidate
+  and decision links are unique. The wording was corrected before publication.
+  The subsequent agent audit stopped at its service usage limit; final source,
+  image, link and per-slice checks are owned by the publishing feature lead.
+- Each intermediate branch is checked for local import/link consistency and
+  compared with its direct parent. PR bodies, native stack and review replies
+  carry the actual review order. Original PR history and review threads remain.
+
+No real authentication, SQL, provider, image capture, concurrency or end-to-end
+behavior is implemented or verified by these contracts. Human design approval
+and later runtime acceptance remain outstanding.

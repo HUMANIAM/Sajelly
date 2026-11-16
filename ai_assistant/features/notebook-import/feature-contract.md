@@ -54,8 +54,9 @@ capabilities are now explicitly approved minimal foundation work, delivered in
 focused prerequisite PRs. Notebook import does not replace or enlarge the first
 read-only release.
 
-The current PR contains design documents only: planned classes/interfaces,
-sequences, source locations, endpoint contracts, and owner briefs. Tests and code
+The readiness PR records scope and confirmation decisions. Separate component
+design PRs introduce typed design-only DTOs/interfaces, diagrams and source links;
+these contracts contain no workflow implementation. Application behavior and tests
 remain Phase 3 deliverables after design review. The user's task explicitly
 requests requirement-labelled tests in those future PRs; none are added or
 claimed by this design change.

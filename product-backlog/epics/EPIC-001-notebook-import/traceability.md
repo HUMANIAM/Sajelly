@@ -2,9 +2,9 @@
 
 Status: Phase 2 design proposal. Every `NI-V-*` item below is a **planned verification
 scenario**, not an existing test or a passing result. No Sajelly application,
-test suite, or source-code class is delivered by this design PR. See the
-[design allocation](../../../ai_assistant/features/notebook-import/design-verification.md)
-for planned test names and class/requirement responsibilities.
+test suite, or source-code class is delivered by this readiness PR. The dependent
+verification-design slice allocates planned test names and class responsibilities.
+See the [design review slices](../../../ai_assistant/features/notebook-import/execution-plan.md#design-review-slices).
 
 ## Source and scope
 

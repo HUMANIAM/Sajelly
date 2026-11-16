@@ -1,0 +1,92 @@
+---
+config:
+  theme: base
+  fontSize: 20
+  fontFamily: "Arial, sans-serif"
+  htmlLabels: false
+  markdownAutoWrap: false
+  themeCSS: ".edgeTerminals { font-size: 20px !important; }"
+  themeVariables:
+    background: "#ffffff"
+    primaryColor: "#f1f5f9"
+    primaryTextColor: "#111827"
+    primaryBorderColor: "#475569"
+    lineColor: "#475569"
+    textColor: "#111827"
+    fontFamily: "Arial, sans-serif"
+    fontSize: "20px"
+  class:
+    useMaxWidth: false
+    nodeSpacing: 24
+    rankSpacing: 36
+---
+classDiagram
+  direction LR
+
+  %% Candidate review and ledger confirmation: IMG-003/004, SAFE-002–008; architecture §4, Flow D, AD-08
+  %% Selected members; full signatures and fields are in the linked design-only Python definitions.
+
+  class ReviewService {
+    <<interface>>
+    +replace_candidate(...) CandidateView
+    +reject_candidate(...) CandidateView
+  }
+
+  class CandidateEditRequest {
+    <<snapshot>>
+    int expected_version
+    str? corrected_customer_text
+    UUID? resolved_customer_id
+    EntryType? entry_type
+    Decimal? amount
+    date? known_date
+    str? details
+  }
+
+  class ConfirmEntryRequest {
+    <<snapshot>>
+    int expected_version
+  }
+
+  class LedgerService {
+    <<interface>>
+    +confirm_import(...) ImportConfirmationView
+    +get_customer_history(...) LedgerEntryPage
+  }
+
+  class LedgerRepository {
+    <<interface>>
+    +lock_customer(...) Customer?
+    +calculate_balance(...) Decimal
+    +insert_entry(...) LedgerEntry
+    +list_history(...) Tuple~LedgerEntry~
+  }
+
+  class ImportRepository {
+    <<reference>>
+  }
+
+  class ImageStorage {
+    <<reference>>
+  }
+
+  class ReviewDecision {
+    <<reference>>
+  }
+
+  ReviewService --> ImportRepository
+  ReviewService --> CandidateEditRequest
+  LedgerService --> ConfirmEntryRequest
+  LedgerService --> ImportRepository : lock candidate first
+  LedgerService --> LedgerRepository : lock customer second
+  LedgerService --> ReviewDecision : exact authorization
+  LedgerService --> ImageStorage : source availability
+
+  link ReviewService "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-confirmation/Sajelly/backend/src/notebook_import_design/confirmation.py#L142" "Typed design contract; behavior unimplemented"
+  link CandidateEditRequest "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-extraction/Sajelly/backend/src/notebook_import_design/extraction.py#L134" "Typed design contract; behavior unimplemented"
+  link ConfirmEntryRequest "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-confirmation/Sajelly/backend/src/notebook_import_design/confirmation.py#L84" "Typed design contract; behavior unimplemented"
+  link LedgerService "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-confirmation/Sajelly/backend/src/notebook_import_design/confirmation.py#L178" "Typed design contract; behavior unimplemented"
+  link LedgerRepository "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-confirmation/Sajelly/backend/src/notebook_import_design/confirmation.py#L158" "Typed design contract; behavior unimplemented"
+  link ImportRepository "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-extraction/Sajelly/backend/src/notebook_import_design/extraction.py#L270" "Typed design contract; behavior unimplemented"
+  link ImageStorage "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-extraction/Sajelly/backend/src/notebook_import_design/extraction.py#L246" "Typed design contract; behavior unimplemented"
+  link ReviewDecision "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-confirmation/Sajelly/backend/src/notebook_import_design/confirmation.py#L47" "Typed design contract; behavior unimplemented"

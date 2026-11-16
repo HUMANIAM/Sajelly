@@ -1,7 +1,7 @@
 # Model owner — Notebook Import
 
 Status: future implementation brief; all paths/classes below are proposed.
-Read the design contract and [verification matrix](../design-verification.md).
+Read the design contract and [verification matrix](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd5822fd8b955c222f41b3ff58cc4c8b89a/Sajelly/ai_assistant/features/notebook-import/design-verification.md).
 
 - **Scope/files:** `Sajelly/backend/src/sajelly/` persistence modules for
   auth (`User`, `UserRoleGrant`, `AuthSession`), import (`ImportPhoto`,

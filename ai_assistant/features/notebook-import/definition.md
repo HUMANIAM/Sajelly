@@ -2,9 +2,9 @@
 
 Current work: `TASK-002-resolve-import-readiness` and
 `TASK-003-design-notebook-import`. Date: 2026-11-06.
-Status: Phase 2 design proposal; awaiting separate human design review.
+Status: Phase 2 readiness decisions; detailed design is split into dependent review slices.
 Branch: `TASK-003-design-notebook-import`.
-Design PR: [#12](https://github.com/HUMANIAM/WebAcademy/pull/12).
+Readiness PR: [#12](https://github.com/HUMANIAM/WebAcademy/pull/12).
 Planning PR: [#11](https://github.com/HUMANIAM/WebAcademy/pull/11).
 Parent: [Sajelly import PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10).
 
@@ -35,17 +35,18 @@ sample/provider evidence remains a separate acceptance gate described in
 
 ## Scope and constraints
 
-In scope now: low-level design, planned classes/interfaces and sequences,
-proposed source locations, layer briefs, verification design, the two approved
-scope/confirmation decisions, and updated foundation tasks/PR dependency graph.
+In this PR: the two approved scope/confirmation decisions and the revised
+foundation tasks, requirements clarification and review-slice dependency plan.
+Typed contracts, diagrams and verification allocation are separate dependent PRs.
 
-Out of scope in this PR: code, test code, deployment, merges, and unrelated cleanup.
+Out of scope in this PR: detailed contracts/diagrams, runtime code, test code,
+deployment, merges, and unrelated cleanup.
 No product capability or architecture decision is silently redesigned.
 
 Resolved human decisions: minimal import foundation is included; authorized
 per-entry reviewer confirmation suffices without spoken confirmation for imports.
-Proposed classes, access/state/transaction contracts and failure paths are in
-[design.md](design.md). Sample-derived formats, provider evaluation and measured
+The dependent design slices introduce typed interfaces, diagrams and
+access/state/transaction contracts; see the [review plan](execution-plan.md). Sample-derived formats, provider evaluation and measured
 targets remain open acceptance gates; no real-photo quality result is claimed.
 
 ## Phase tracker and sign-off
@@ -54,7 +55,7 @@ targets remain open acceptance gates; no real-photo quality result is claimed.
 | --- | --- | --- |
 | Planning proposal | Submitted in PR #11, initial agent review complete | Tasks, feature criteria, dependency graph, traceability, review report |
 | Authorization to continue | Engineer instructed implementation and answered scope/confirmation questions in chat | Exact answers in decisions.md; no GitHub approval or merge is inferred |
-| Analysis/LLD | Submitted in PR #12; initial independent review complete | Decisions, class/sequence diagrams, requirement links, proposed source locations, layer briefs; human design review pending |
+| Analysis/LLD | Readiness in PR #12; component contracts and verification in dependent slices | Each slice receives independent review and human design review before implementation |
 | Implementation | Not started | After design approval and real prerequisites: small PRs with tests and updated class/source links |
 | Runtime verification/QA | Not started | Requirement-labelled test evidence, Android E2E, durable state checks, reviewer closure |
 | Delivery complete | Not achieved | All required PRs human approved and merged; graph resolved |
@@ -70,11 +71,11 @@ or PR approval is fabricated; the design PR must be reviewed before code begins.
 - [Requirement/verification traceability](../../../product-backlog/epics/EPIC-001-notebook-import/traceability.md)
 - [Planning contract](feature-contract.md)
 - [Approved decisions and remaining gates](decisions.md)
-- [Low-level design](design.md)
-- [Design verification allocation](design-verification.md)
-- [Independent design review](design-review.md)
-- [Design validation evidence](design-validation.md)
-- [Layer owner briefs](owner-briefs/)
+- Low-level design — introduced by the dependent design slices
+- Design verification allocation — introduced by the dependent design slices
+- Independent design review — introduced by the dependent design slices
+- Design validation evidence — introduced by the dependent design slices
+- Layer owner briefs — introduced by the dependent design slices
 - [System impact and reuse](system-impact-analysis.md)
 - [PR dependency graph and execution](execution-plan.md)
 - [Planning verification](verification-report.md)

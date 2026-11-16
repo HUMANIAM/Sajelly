@@ -1,6 +1,6 @@
 # Notebook Import — design verification contract
 
-Status: Phase 2 design; **no tests, classes, or runtime evidence exist yet**.
+Status: Phase 2 design; typed declarations exist, but no tests or runtime behavior are implemented.
 All test names and module paths below are proposed implementation targets, not
 links to existing definitions. The [requirement matrix](../../../product-backlog/epics/EPIC-001-notebook-import/traceability.md)
 owns requirement meanings and scenario IDs; this document allocates their proof.
@@ -86,8 +86,8 @@ browser evidence live under `Sajelly/frontend/`. Shared fixtures/data belong to
 their owning feature directories; no new test code is part of this design PR.
 Implementation must replace each planned test label with an actual repository
 definition link, record requirement/scenario IDs in test code, and link relevant
-design element IDs from implemented classes/modules. The class diagram gains
-clickable links only when definitions exist. Tasks and PRs link those same items.
+design element IDs from implemented classes/modules. Diagrams link the existing design-only declarations; implementing slices must add
+links to actual runtime classes without equating contract existence with behavior. Tasks and PRs link those same items.
 
 Each run records commit, environment, command or manual steps, fixture/sample
 identity, pass/fail and gaps. The final verifier audits both directions and the
