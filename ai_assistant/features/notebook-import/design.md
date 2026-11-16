@@ -21,6 +21,8 @@ separates the requested human review decisions.
 | [Private photo submission](design-intake.md) | IMG-001/006, SYS-003 | Immutable private source delivery and storage compensation |
 | [Photo submission and extraction](design-intake.md) | IMG-001/002/005/006 | Private source delivery and untrusted adapter proposals |
 | [Source and candidate evidence](design-intake.md) | IMG-001/005/006, DATA-006 | Retained photos, leased attempts and versioned candidates |
+| [Candidate review and ledger confirmation](design-confirmation.md) | IMG-003/004, SAFE-002–008 | Edit/reject responsibilities and the ledger transaction owner |
+| [Confirmed ledger history](design-confirmation.md) | DATA-001–006, CUS-004/006 | Exact reviewer decisions and immutable source-linked entries |
 
 [Diagram index](diagrams/README.md) — domain views with typed members and clickable contract definitions.
 
@@ -68,3 +70,16 @@ omits parameters whose complete typed signature is in the linked definition.
 | `ImageAdapter` | [extraction:260](../../../backend/src/notebook_import_design/extraction.py#L260) |
 | `ImportRepository` | [extraction:270](../../../backend/src/notebook_import_design/extraction.py#L270) |
 | `ImportService` | [extraction:318](../../../backend/src/notebook_import_design/extraction.py#L318) |
+| `Customer` | [confirmation:25](../../../backend/src/notebook_import_design/confirmation.py#L25) |
+| `ReviewedSnapshot` | [confirmation:34](../../../backend/src/notebook_import_design/confirmation.py#L34) |
+| `ReviewDecision` | [confirmation:47](../../../backend/src/notebook_import_design/confirmation.py#L47) |
+| `LedgerEntry` | [confirmation:60](../../../backend/src/notebook_import_design/confirmation.py#L60) |
+| `ConfirmEntryRequest` | [confirmation:84](../../../backend/src/notebook_import_design/confirmation.py#L84) |
+| `CustomerView` | [confirmation:91](../../../backend/src/notebook_import_design/confirmation.py#L91) |
+| `CustomerPage` | [confirmation:100](../../../backend/src/notebook_import_design/confirmation.py#L100) |
+| `LedgerEntryView` | [confirmation:108](../../../backend/src/notebook_import_design/confirmation.py#L108) |
+| `LedgerEntryPage` | [confirmation:124](../../../backend/src/notebook_import_design/confirmation.py#L124) |
+| `ImportConfirmationView` | [confirmation:132](../../../backend/src/notebook_import_design/confirmation.py#L132) |
+| `ReviewService` | [confirmation:142](../../../backend/src/notebook_import_design/confirmation.py#L142) |
+| `LedgerRepository` | [confirmation:158](../../../backend/src/notebook_import_design/confirmation.py#L158) |
+| `LedgerService` | [confirmation:178](../../../backend/src/notebook_import_design/confirmation.py#L178) |
