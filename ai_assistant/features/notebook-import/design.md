@@ -18,6 +18,9 @@ separates the requested human review decisions.
 | Design | Requirements | Responsibility and system connection |
 | --- | --- | --- |
 | [Identity and access](design-foundation.md) | SYS-002/003 | API authority and explicit user/session responsibilities |
+| [Private photo submission](design-intake.md) | IMG-001/006, SYS-003 | Immutable private source delivery and storage compensation |
+| [Photo submission and extraction](design-intake.md) | IMG-001/002/005/006 | Private source delivery and untrusted adapter proposals |
+| [Source and candidate evidence](design-intake.md) | IMG-001/005/006, DATA-006 | Retained photos, leased attempts and versioned candidates |
 
 [Diagram index](diagrams/README.md) — domain views with typed members and clickable contract definitions.
 
@@ -43,3 +46,25 @@ omits parameters whose complete typed signature is in the linked definition.
 | `ErrorEnvelope` | [foundation:120](../../../backend/src/notebook_import_design/foundation.py#L120) |
 | `AuthRepository` | [foundation:129](../../../backend/src/notebook_import_design/foundation.py#L129) |
 | `AuthService` | [foundation:145](../../../backend/src/notebook_import_design/foundation.py#L145) |
+| `ImageContent` | [extraction:26](../../../backend/src/notebook_import_design/extraction.py#L26) |
+| `UploadSubmission` | [extraction:34](../../../backend/src/notebook_import_design/extraction.py#L34) |
+| `StoredImage` | [extraction:42](../../../backend/src/notebook_import_design/extraction.py#L42) |
+| `ImportPhoto` | [extraction:52](../../../backend/src/notebook_import_design/extraction.py#L52) |
+| `ExtractionAttempt` | [extraction:69](../../../backend/src/notebook_import_design/extraction.py#L69) |
+| `CandidateProposal` | [extraction:89](../../../backend/src/notebook_import_design/extraction.py#L89) |
+| `ExtractionResult` | [extraction:105](../../../backend/src/notebook_import_design/extraction.py#L105) |
+| `CandidateEntry` | [extraction:114](../../../backend/src/notebook_import_design/extraction.py#L114) |
+| `CandidateEditRequest` | [extraction:134](../../../backend/src/notebook_import_design/extraction.py#L134) |
+| `RejectEntryRequest` | [extraction:151](../../../backend/src/notebook_import_design/extraction.py#L151) |
+| `ExtractionRequest` | [extraction:158](../../../backend/src/notebook_import_design/extraction.py#L158) |
+| `ImportView` | [extraction:165](../../../backend/src/notebook_import_design/extraction.py#L165) |
+| `ImportPage` | [extraction:182](../../../backend/src/notebook_import_design/extraction.py#L182) |
+| `CandidateView` | [extraction:190](../../../backend/src/notebook_import_design/extraction.py#L190) |
+| `CandidatePage` | [extraction:210](../../../backend/src/notebook_import_design/extraction.py#L210) |
+| `ImportDetail` | [extraction:218](../../../backend/src/notebook_import_design/extraction.py#L218) |
+| `ExtractionView` | [extraction:226](../../../backend/src/notebook_import_design/extraction.py#L226) |
+| `SubmissionOutcome` | [extraction:239](../../../backend/src/notebook_import_design/extraction.py#L239) |
+| `ImageStorage` | [extraction:246](../../../backend/src/notebook_import_design/extraction.py#L246) |
+| `ImageAdapter` | [extraction:260](../../../backend/src/notebook_import_design/extraction.py#L260) |
+| `ImportRepository` | [extraction:270](../../../backend/src/notebook_import_design/extraction.py#L270) |
+| `ImportService` | [extraction:318](../../../backend/src/notebook_import_design/extraction.py#L318) |
