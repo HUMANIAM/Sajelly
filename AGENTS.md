@@ -35,4 +35,8 @@ The human engineer owns direction, decisions, and approval.
 
 Agents contribute through focused, reviewable changes. Respect the requested scope and review boundaries. Do not publish or merge without authorization.
 
+Before creating or updating a Sajelly PR, read the [PR description guide](ai_assistant/guides/pr_description_guide.md).
+Use its exact headings and verify the published GitHub description against the
+guide before reporting completion.
+
 **The priority is shipping Sajelly, not expanding the engineering workflow itself.**
