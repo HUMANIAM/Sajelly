@@ -16,6 +16,11 @@ Sajelly is a self-contained application inside the Web Academy repository.
 
 ## Engineering Entry Point
 
+When working with Ibrahim, read the [user configuration](ai_assistant/user_config.md)
+at the start of the session. Use it as collaboration context and follow his
+current request to understand whether he is contributing from a technical,
+non-technical, or combined perspective.
+
 For a new user request, begin with the [Intent Engineer](ai_assistant/roles/intent_clarification.md).
 
 The Intent Engineer understands the request, clarifies the desired outcome, and prepares a structured handover to the appropriate specialist.
