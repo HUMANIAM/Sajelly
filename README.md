@@ -34,7 +34,7 @@ python3.11 -m venv .venv
 ```
 
 Request `http://127.0.0.1:8000/api/health` to receive HTTP `200` and
-`{"status":"ok"}`. Tests are in `backend/integration/` and exercise the complete
+`{"status":"ok"}`. Tests are in `backend/test/integration/` and exercise the complete
 HTTP application. This health response does not establish database or product
 readiness.
 

@@ -1,72 +1,97 @@
+# pyproject.toml — how Sajelly is built, installed, and checked.
+# Runtime dependencies start the backend; optional groups support tests and checks.
+
+# Build an installable wheel or source distribution in an isolated environment.
 [build-system]
-requires = ["setuptools>=84.2.1,<85"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
+# Backend identity and the dependencies needed to run the health foundation.
 [project]
 name = "sajelly"
 version = "0.1.0"
 description = "Sajelly backend application."
 requires-python = ">=3.11"
 dependencies = [
-    "fastapi>=0.164,<1",
-    "uvicorn>=0.54,<1",
+    "fastapi>=0.164,<1",  # Typed HTTP application and routing.
+    "uvicorn>=0.54,<1",  # ASGI server used to start the installed backend.
 ]
 
+# Install only the extras needed, for example: pip install ".[test]".
 [project.optional-dependencies]
 test = [
-    "httpx2>=2.16.2,<3",
-    "pytest>=9,<10",
-    "pytest-cov>=7,<8",
+    "httpx2>=2.16.2,<3",  # HTTP client used by FastAPI/Starlette's TestClient.
+    "pytest>=9,<10",  # Discovers and runs the health integration tests.
+    "pytest-cov>=7.1,<8",  # Collects application coverage during pytest runs.
 ]
-quality = [
-    "bandit[toml]>=1.9,<2",
-    "mypy>=1.19,<2",
-    "pip-audit>=2.10,<3",
-    "ruff>=0.15,<0.16",
+quality = [  # Optional tools for local checks and the separate CI slice.
+    "bandit>=1.8,<2",  # Scans Python code; Python 3.11 already reads TOML.
+    "mypy>=2.4,<3",  # Checks type annotations before the application runs.
+    "pip-audit>=2.10,<3",  # Checks dependencies for known vulnerabilities.
+    "ruff>=0.16,<0.17",  # Lints and formats Python source and tests.
 ]
 
+# Package only the runtime application from src/, not the design declarations.
+# sajelly/__init__.py identifies this as an explicit, regular Python package.
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["sajelly*"]
 
+# Discover tests below test/, including test/integration/.
+# Tests import the installed application rather than adding src/ to sys.path.
 [tool.pytest.ini_options]
-testpaths = ["integration"]
+testpaths = ["test"]
 addopts = [
-    "-ra",
-    "--strict-config",
-    "--strict-markers",
-    "--cov",
-    "--cov-report=term-missing",
+    "-ra",  # Summarize skipped and failed tests.
+    "--strict-config",  # Treat invalid pytest configuration as an error.
+    "--strict-markers",  # Catch misspelled or undeclared test markers.
+    "--cov",  # Enable coverage using the source selection below.
+    "--cov-report=term-missing",  # Show uncovered application lines.
 ]
 
+# Measure implemented application code, including both sides of branches.
 [tool.coverage.run]
 branch = true
 source = ["sajelly"]
 
 [tool.coverage.report]
-fail_under = 90
+fail_under = 90  # A test run fails if application coverage falls below 90%.
 show_missing = true
 skip_covered = true
 
+# Apply the same lint and formatting rules to production code and tests.
 [tool.ruff]
 target-version = "py311"
 line-length = 88
-src = ["src", "integration"]
+src = ["src", "test"]
 
 [tool.ruff.lint]
-select = ["B", "E4", "E7", "E9", "F", "I", "RUF", "SIM", "UP"]
+select = [
+    "B",  # Likely bugs and risky patterns.
+    "E4",  # Import placement.
+    "E7",  # Statement correctness.
+    "E9",  # Syntax and runtime errors.
+    "F",  # Undefined names and unused imports.
+    "I",  # Import ordering.
+    "RUF",  # Ruff-specific checks.
+    "SIM",  # Simpler equivalent code.
+    "UP",  # Python 3.11-compatible syntax.
+]
 
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
 line-ending = "auto"
 
+# Scan shipped code, excluding tests; run: bandit -c pyproject.toml -r src.
+# No [toml] extra is needed on the project's Python >=3.11 runtime.
 [tool.bandit]
-exclude_dirs = ["integration"]
+exclude_dirs = ["test"]
 
+# Strict type checking covers the application, design declarations, and tests.
 [tool.mypy]
 python_version = "3.11"
-files = ["src", "integration"]
+files = ["src", "test"]
 mypy_path = "src"
 strict = true
 pretty = true
