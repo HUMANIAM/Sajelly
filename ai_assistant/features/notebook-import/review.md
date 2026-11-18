@@ -86,7 +86,7 @@ Reviewed the uncommitted contribution/evidence delta against
 `49310dc5756e3d0a25702b6338da2ae6c81d5e62`; no follow-up commit hash is claimed.
 No blocking findings remain in the document changes. The audit resolutions are:
 
-- [Contribution entry point](../../../docs/contribution/README.md) links the
+- [Contribution entry point](../../guides/README.md) links the
   supplied V-model image and written guides, makes current feature evidence
   discoverable, and preserves the written commit convention over image examples.
 - [Commit record](pr_commits.md) now includes both known hashes

@@ -109,7 +109,7 @@ shows an independently reviewable outcome; update this graph before implementati
 
 ## V-model verification mapping
 
-Apply the [contribution workflow](../../../docs/contribution/README.md) to each
+Apply the [contribution workflow](../../guides/README.md) to each
 slice. These are planned evidence levels, not existing tests or passing results.
 Phase 2 assigns exact test and class/source locations after planning approval.
 

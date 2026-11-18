@@ -30,7 +30,7 @@ record the incidents that informed them.
 ## Hand off for engineering review
 
 Keep each PR focused on one review decision. Use Sajelly's
-[PR description contract](../../docs/contribution/pr_description_guide.md#description-contract)
+[PR description contract](pr_description_guide.md#description-contract)
 for the summary, review path, verification, and review status. File comments
 briefly explain each file's change; rendering details belong in the relevant
 validation evidence.
