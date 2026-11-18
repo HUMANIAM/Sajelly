@@ -89,7 +89,7 @@ No blocking findings remain in the document changes. The audit resolutions are:
 - [Contribution entry point](../../guides/README.md) links the
   supplied V-model image and written guides, makes current feature evidence
   discoverable, and preserves the written commit convention over image examples.
-- [Commit record](pr_commits.md) now includes both known hashes
+- The former commit record included both known hashes
   and complete messages matching Git history; the follow-up message and exact
   document scope are recorded without a fabricated self-referential hash.
 - [Active review pointer](active-review.md) leads to the detailed report

@@ -27,8 +27,8 @@ project boundaries and points to these guides.
 | Inspect branches, diffs, and staged scope | [Git commands](git_tool_guide.md) |
 | Plan, record, and verify commits | [Commit guide](git_commit_guide.md) |
 | Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
-| Review a revision and record actionable findings | [PR review guide](pr_review_guide.md) |
-| Prepare readable design artifacts and verify their presentation | [Design review guide](design_review_guide.md) |
+| Review a changeset and resolve findings | [General review rules](pr_description_guide.md#general-review-rules) |
+| Structure and review low-level design | [Low-level design and review](design_review_guide.md) |
 
 Use the written commit guide's activity names and `Task:` footer. The image's
 commit and PR examples illustrate traceability; they do not introduce a second

@@ -157,10 +157,10 @@ its body/commits explicitly link `TASK-002` as well. No guide defines an additio
 branch prefix, so this plan does not invent one.
 
 Commit subjects use `<activity>(<component>): <short action>` (at most 72
-characters), with a blank line and `Task: TASK-###-task-name` footer. Record exact
-messages, staged scope, verification, and resulting hashes in
-`Sajelly/ai_assistant/features/notebook-import/pr_commits.md`. Inspection uses `git status`,
-`git diff`, and `git diff --cached` before each commit.
+characters), with a blank line and `Task: TASK-###-task-name` footer. Git history
+preserves the exact messages, committed scope, and resulting hashes. Record
+verification with the changeset. Inspect `git status`, `git diff`, and
+`git diff --cached` before each commit.
 
 Every implementation PR updates requirement↔test links, task↔commit↔PR records,
 and architecture↔component mappings. When a class exists, replace its explicitly

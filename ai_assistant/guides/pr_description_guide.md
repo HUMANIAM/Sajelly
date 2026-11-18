@@ -12,10 +12,14 @@ Use the section names below as Markdown headings, including their emojis.
 | Section | What to include |
 | --- | --- |
 | **🎯 Why** | Explain the need and how this change addresses it. Link an existing activity description or issue when relevant. Setup work can explain the collaboration need directly; do not invent an activity record retrospectively. |
-| **📝 Changes** | Summarize the overall change in plain language. Leave individual file explanations in file comments. |
-| **👀 How to review** | Give a starting point, a short reading order, and what to check. For dependent PRs, include a compact linked dependency graph and the direct parent. |
+| **📝 Changes** | Summarize the overall change in plain language, linking the files, folders, or documents mentioned inline. Leave individual file explanations in file comments. |
+| **👀 How to review** | Link a useful starting point and highlight what deserves attention. The reviewer chooses which details to inspect. For dependent PRs, include a compact linked dependency graph and the direct parent. |
 | **✅ Verification** | Summarize what was checked, the result, CI status, and any meaningful gap. Use ✅ for passed checks, ❌ for failures, ⏳ for pending checks, and ⏭️ for checks not run, with a reason. Link detailed evidence or include commands only when they help the review. |
 | **👥 Review status** | State who has reviewed the change, the outcome, and any open findings. If review has not happened, say it is awaiting engineering review. |
+
+Keep descriptions brief and make their references clickable. Link named artifacts
+to the reviewed revision on GitHub, using section or line anchors when useful.
+The reviewer can follow those links for detail without expanding the summary.
 
 Keep a single `Depends On: #<PR refs>` line, or `Depends On: none`. For a linear
 stack, target the direct parent's branch so Files changed contains only this
@@ -45,7 +49,17 @@ the diff. For a mechanical adjustment, name it directly.
 For example: “Move the active review entry point into Notebook Import's workspace
 and update its relative links.”
 
-## Review and publication
+## General review rules
+
+**Owner:** Self-review the current diff, prepare the description and evidence,
+and answer each substantive finding with a correction or a clear reason for not
+applying it. Link the resolution.
+
+**Reviewer:** Inspect the changes against their base and read the relevant
+context. Check scope, decision inputs, state changes, missing or stale information,
+failure behavior, and whether the evidence supports the claims. Identify the
+reviewed revision and give findings a file or line, the problem, and a suggested
+correction. Choose the depth of inspection needed for the change.
 
 At least one engineer other than the author reviews the change. People and agents
 follow the same rule. Record the outcome honestly; an author explanation is not

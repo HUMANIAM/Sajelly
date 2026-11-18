@@ -12,7 +12,21 @@ Any engineering specialist can describe and carry forward an activity.
 Tasks, commits, and PRs realize its outcome; one activity can require several
 focused changesets. An activity category does not force every commit to use the
 same intention: feature implementation can produce doc, feature, and test commits,
-as defined in the [commit activity intentions table](../guides/git_commit_guide.md#commit-activity-intentions).
+as defined in the [activity categories](#activity-categories).
+
+## Activity categories
+
+Use one of these categories to describe an engineering activity.
+
+| Category | Intention |
+| --- | --- |
+| **`host_fix`** | Correct a problem in hosting, deployment, infrastructure, a runtime environment, or environment-specific configuration without changing the intended product behavior. |
+| **`bug_fix`** | Correct observable software behavior that does not meet its accepted requirement or intended outcome. |
+| **`feature`** | Add or intentionally change a user-facing or system capability. |
+| **`doc`** | Add, correct, or clarify documentation or durable project knowledge without changing executable behavior. |
+| **`refactor`** | Improve internal structure or maintainability without intentionally changing observable behavior. |
+| **`chore`** | Perform repository or engineering maintenance that does not fit another intention, such as dependency, tooling, or housekeeping work. |
+| **`test`** | Add or improve tests, fixtures, test tooling, or verification evidence without intentionally changing production behavior. |
 
 ## Activity contract
 
@@ -24,7 +38,7 @@ field. The example below illustrates the contract and does not add requirements.
 | Field | What it tells the reader | Required | Generation guidance |
 | --- | --- | --- | --- |
 | **Intent** | Who is asking for what, and why it matters. | Yes | Preserve the initiating request and its reason. Describe the need without inventing a solution. |
-| **Category** | The kind of engineering activity. | Yes | Select exactly one value from the commit guide's finite set of [activity intentions](../guides/git_commit_guide.md#commit-activity-intentions). Classify the requested activity; individual commits use the intention matching their own outcome. |
+| **Category** | The kind of engineering activity. | Yes | Select exactly one value from the finite set of [activity categories](#activity-categories). Classify the requested activity; individual commits use the intention matching their own outcome. |
 | **Expected outcome** | What should be different when the activity is finished. | Yes | State the observable result of the requested activity. |
 | **Scope** | What this activity includes and excludes. | When boundaries need clarification | Name the included work and relevant exclusions. Preserve unresolved boundaries as open questions. |
 | **Completion conditions** | What observable result would demonstrate completion. | Yes | Describe the evidence needed to establish the expected outcome. Keep future checks distinct from executed results. |
