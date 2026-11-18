@@ -32,9 +32,9 @@ context is needed; do not copy that context into another document.
 | [System requirements](docs/system_requirements.md) | Testable system behavior, constraints, requirement IDs, and acceptance examples. | Analysts, designers, implementers, and testers. |
 | [Backend architecture](backend/docs/architecture/README.md) | System boundaries, components, responsibilities, interactions, and technical trade-offs. | Architects, designers, implementers, testers, and deployment engineers. |
 | [Architecture diagrams](backend/docs/architecture/README.md#3-the-system-in-four-views-c4) | Visual system context, containers, and backend components. | Technical contributors who need a structural overview. |
-| [Feature workspaces](ai_assistant/features/) | Epic boundaries, working artifacts, and feature-specific exploration. | Epic owners and contributing specialists. |
-| [AI-assisted engineering workspace](ai_assistant/README.md) | How human and agent engineers collaborate and where their artifacts belong. | All human and agent contributors. |
-| [Zorba engineering team](ai_assistant/ai_workflow/Zorba/README.md) | Reusable engineering roles, collaboration contracts, and adapters. | Contributors using or improving the engineering workflow. |
+| [Feature workspaces](ai_assistant/features) | Epic boundaries, working artifacts, and feature-specific exploration. | Epic owners and contributing specialists. |
+| [Engineering guides](ai_assistant/guides/README.md) | How human and agent engineers collaborate and where their artifacts belong. | All human and agent contributors. |
+| [Zorba engineering entry point](ai_assistant/roles/intent_clarification.md) | User-request clarification and handover to engineering specialists. | Contributors using or improving the engineering workflow. |
 
 The links describe a dependency of knowledge, not a mandatory work sequence:
 
@@ -62,8 +62,8 @@ those documents into an implementation note.
 2. Read the [system requirements](docs/system_requirements.md).
 3. Review the [backend architecture](backend/docs/architecture/README.md) and
    its [diagrams](backend/docs/architecture/README.md#3-the-system-in-four-views-c4).
-4. Choose the relevant [delivery epic](ai_assistant/features/).
-5. Read the [engineering workspace guide](ai_assistant/README.md) before
+4. Choose the relevant [delivery epic](product-backlog/epics).
+5. Read the [engineering workspace guide](ai_assistant/guides/README.md) before
    creating feature artifacts or invoking a Zorba specialist.
 
 ### Product or requirements work
@@ -95,12 +95,12 @@ their owning deployment artifacts.
 
 | Epic | Responsibility |
 | --- | --- |
-| [EP-01: Web App & User Experience](ai_assistant/features/web-app-and-user-experience/epic.md) | Accessible client experience and user interaction. |
-| [EP-02: Speech Processing](ai_assistant/features/speech-processing/epic.md) | Speech-to-text and text-to-speech integration. |
-| [EP-03: Conversation & Agent](ai_assistant/features/conversation-and-agent/epic.md) | Intent, conversation context, and ledger-tool coordination. |
-| [EP-04: Customers, Ledger & Safety](ai_assistant/features/customers-ledger-and-safety/epic.md) | Customer records, financial history, validation, and confirmation safeguards. |
-| [EP-05: Notebook Image Import](ai_assistant/features/notebook-image-import/epic.md) | Image extraction and review-before-save workflow. |
-| [EP-06: Deployment, Access & Diagnostics](ai_assistant/features/deployment-access-and-diagnostics/epic.md) | Hosting, access, persistence, observability, and operational safety. |
+| EP-01: Web App & User Experience (not yet documented) | Accessible client experience and user interaction. |
+| EP-02: Speech Processing (not yet documented) | Speech-to-text and text-to-speech integration. |
+| EP-03: Conversation & Agent (not yet documented) | Intent, conversation context, and ledger-tool coordination. |
+| EP-04: Customers, Ledger & Safety (not yet documented) | Customer records, financial history, validation, and confirmation safeguards. |
+| [EP-05: Notebook Image Import](product-backlog/epics/EPIC-001-notebook-import/README.md) | Image extraction and review-before-save workflow. |
+| EP-06: Deployment, Access & Diagnostics (not yet documented) | Hosting, access, persistence, observability, and operational safety. |
 
 The first runnable slice and its acceptance criteria are defined in the
 [system requirements](docs/system_requirements.md#12-first-release-and-later-work).
@@ -113,22 +113,21 @@ product or system requirements.
 Sajelly/
 ├── README.md                 # Technical contributor entry point
 ├── ai_assistant/
-│   ├── README.md             # Human and agent collaboration guide
-│   ├── ai_workflow/Zorba/    # Reusable engineering team
-│   └── features/             # Sajelly delivery epics and working artifacts
-├── backend/                  # Reserved for backend implementation
+│   ├── guides/               # Reusable engineering guidance
+│   ├── roles/                # Engineering responsibilities and contracts
+│   └── features/             # Activity working artifacts
+├── product-backlog/epics/     # Documented delivery epics
+├── backend/                  # Architecture and typed design contracts
 ├── frontend/
 │   └── docs/                 # Early UI reference
 └── docs/
     ├── product_definition.md
-    ├── system_requirements.md
-    └── architecture/
+    └── system_requirements.md
 ~~~
 
-Sajelly is maintained as an independent Git repository inside a larger local
-ExpensesTracker workspace. ExpensesTracker may provide reference patterns, but
-it is not a runtime dependency. Any reused code must be adapted and verified
-against Sajelly's own product definition, requirements, and architecture.
+Sajelly is a self-contained application inside the Web Academy repository.
+Its engineering guidance, source code, and dependencies belong within Sajelly.
+Verify changes against its own product definition, requirements, and architecture.
 
 ## Contribution expectations
 
@@ -144,6 +143,6 @@ against Sajelly's own product definition, requirements, and architecture.
 - Use synthetic data in shared development materials. Never commit customer
   records, recordings, credentials, or other private information.
 
-See the [AI-assisted engineering workspace](ai_assistant/README.md) for the full
-collaboration model and the [Zorba team guide](ai_assistant/ai_workflow/Zorba/README.md)
-for specialist responsibilities.
+See the [engineering guides](ai_assistant/guides/README.md) for collaboration
+and review guidance, and the [Intent Engineer](ai_assistant/roles/intent_clarification.md)
+for clarifying requests and preparing a specialist handover.

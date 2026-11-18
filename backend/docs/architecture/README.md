@@ -11,7 +11,7 @@
 
 - Product intent — [`docs/product_definition.md`](../../../docs/product_definition.md)
 - System behavior and requirements — [`docs/system_requirements.md`](../../../docs/system_requirements.md)
-- Diagrams — [`diagrams/`](diagrams/)
+- Diagrams — [`diagrams/`](diagrams)
 - Overview deck — [`docs/sajelly_proposal.pptx`](../../../docs/sajelly_proposal.pptx) · [`docs/sajelly_proposal.pdf`](../../../docs/sajelly_proposal.pdf)
 
 ---
@@ -41,7 +41,7 @@ So the boundary is drawn by ownership, not by process. The adaptation layer is b
 
 ## 3. The system in four views (C4)
 
-These views move from the widest frame to the narrowest. A reader can stop at the level that answers their question. The polished sources live in [`diagrams/`](diagrams/).
+These views move from the widest frame to the narrowest. A reader can stop at the level that answers their question. The polished sources live in [`diagrams/`](diagrams).
 
 **Reading the diagrams.** A single arrow is a one-way message or request; a double arrow is a request and its response. A line means two parts talk to each other — not that they share data.
 
