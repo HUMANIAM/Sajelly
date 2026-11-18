@@ -35,7 +35,7 @@ human-approval, or merge status was introduced.
 No blocking or corrective findings for Phase 1. The following existing gates
 remain visible for the human reviewer; they are not approvals or waived findings.
 
-- **Design gate — confirmation:** [feature-contract.md:29](feature-contract.md#boundaries-requiring-agreement-before-design-freeze)
+- **Design gate — confirmation:** [feature-contract.md:29](feature-contract.md#boundaries-requiring-agreement-before-acceptance)
   requires an owner decision about `SAFE-001` spoken ledger-user confirmation
   versus `IMG-004` import-reviewer confirmation. The plan grants neither a
   click-only exemption nor an invented voice interaction. Resolve this through

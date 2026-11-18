@@ -47,7 +47,7 @@ When authorized to commit, [stage and check](git_guide.md#stage-and-check-change
 Task: <task-id-task-name>
 ```
 
-- **Activity** uses one of `host_fix`, `bug_fix`, `feature`, `doc`, `refactor`, `chore`, or `test`. See [Intent Clarification](../roles/intent_clarification.md#commit-activity-intentions).
+- **Activity** uses one of `host_fix`, `bug_fix`, `feature`, `doc`, `refactor`, `chore`, or `test`. See [commit message definition](#commit-message-definition).
 - **Component** names the owning component or document area in lowercase words separated by hyphens.
 - **Subject** states the outcome as an action. Keep the whole first line to 72 characters or fewer and omit the trailing period.
 - **Body** explains the reason or tradeoff when the subject needs more context.
