@@ -1,6 +1,6 @@
 """Confirmation/ledger design ports only; no review or financial writes exist.
 
-Requirements: IMG-003/004, DATA-001–006, CUS-004/006, FIN-001–004, SAFE-002–008.
+Requirements: IMG-003/004, DATA-001-006, CUS-004/006, FIN-001-004, SAFE-002-008.
 Requirements: Sajelly/docs/system_requirements.md#8-confirmation-and-financial-safety--safe
 Architecture: Sajelly/backend/docs/architecture/README.md#4-components-and-responsibilities
 Architecture: Sajelly/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice
@@ -12,10 +12,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Literal, Optional, Protocol, Tuple
+from typing import Literal, Protocol
 from uuid import UUID
 
-from .extraction import CandidateEditRequest, CandidateView, EntryType, RejectEntryRequest
+from .extraction import (
+    CandidateEditRequest,
+    CandidateView,
+    EntryType,
+    RejectEntryRequest,
+)
 from .foundation import Actor, PageQuery
 
 EntryOrigin = Literal["notebook_import", "non_import"]
@@ -27,7 +32,7 @@ class Customer:
 
     id: UUID
     display_name: str
-    identifying_details: Optional[str]
+    identifying_details: str | None
 
 
 @dataclass(frozen=True)
@@ -37,8 +42,8 @@ class ReviewedSnapshot:
     customer_id: UUID
     entry_type: EntryType
     amount: Decimal
-    known_date: Optional[date]
-    details: Optional[str]
+    known_date: date | None
+    details: str | None
     photo_id: UUID
     source_content_digest: str
 
@@ -58,7 +63,7 @@ class ReviewDecision:
 
 @dataclass(frozen=True)
 class LedgerEntry:
-    """Append-only history snapshot; imported references are required; DATA-001–006.
+    """Append-only history snapshot; imported references are required; DATA-001-006.
 
     Optional provenance represents only genuine non-import foundation history.
     For notebook_import origin all three references must be present and real.
@@ -72,11 +77,11 @@ class LedgerEntry:
     entry_origin: EntryOrigin
     entry_type: EntryType
     amount: Decimal
-    known_date: Optional[date]
-    details: Optional[str]
-    photo_id: Optional[UUID]
-    candidate_id: Optional[UUID]
-    decision_id: Optional[UUID]
+    known_date: date | None
+    details: str | None
+    photo_id: UUID | None
+    candidate_id: UUID | None
+    decision_id: UUID | None
     committed_at: datetime
 
 
@@ -93,30 +98,30 @@ class CustomerView:
 
     id: UUID
     display_name: str
-    identifying_details: Optional[str]
+    identifying_details: str | None
 
 
 @dataclass(frozen=True)
 class CustomerPage:
     """Scoped existing-customer page; cursor grants no permission; SYS-003."""
 
-    items: Tuple[CustomerView, ...]
-    next_cursor: Optional[str]
+    items: tuple[CustomerView, ...]
+    next_cursor: str | None
 
 
 @dataclass(frozen=True)
 class LedgerEntryView:
-    """Read-only history DTO; amounts serialize exactly as strings; DATA-001–006."""
+    """Read-only history DTO; amounts serialize exactly as strings; DATA-001-006."""
 
     id: UUID
     customer_id: UUID
     entry_type: EntryType
     amount: Decimal
-    known_date: Optional[date]
-    details: Optional[str]
-    photo_id: Optional[UUID]
-    candidate_id: Optional[UUID]
-    decision_id: Optional[UUID]
+    known_date: date | None
+    details: str | None
+    photo_id: UUID | None
+    candidate_id: UUID | None
+    decision_id: UUID | None
     committed_at: datetime
 
 
@@ -124,8 +129,8 @@ class LedgerEntryView:
 class LedgerEntryPage:
     """Read-only scoped financial history page; DATA-002/005, SYS-003."""
 
-    items: Tuple[LedgerEntryView, ...]
-    next_cursor: Optional[str]
+    items: tuple[LedgerEntryView, ...]
+    next_cursor: str | None
 
 
 @dataclass(frozen=True)
@@ -147,38 +152,48 @@ class ReviewService(Protocol):
     """
 
     def replace_candidate(
-        self, actor: Actor, photo_id: UUID, candidate_id: UUID, request: CandidateEditRequest
+        self,
+        actor: Actor,
+        photo_id: UUID,
+        candidate_id: UUID,
+        request: CandidateEditRequest,
     ) -> CandidateView: ...
 
     def reject_candidate(
-        self, actor: Actor, photo_id: UUID, candidate_id: UUID, request: RejectEntryRequest
+        self,
+        actor: Actor,
+        photo_id: UUID,
+        candidate_id: UUID,
+        request: RejectEntryRequest,
     ) -> CandidateView: ...
 
 
 class LedgerRepository(Protocol):
-    """SQL-only port; no commit/authorization/financial rules here; DATA-001–006."""
+    """SQL-only port; no commit/authorization/financial rules here; DATA-001-006."""
 
-    def lock_customer(self, customer_id: UUID) -> Optional[Customer]: ...
+    def lock_customer(self, customer_id: UUID) -> Customer | None: ...
 
     def calculate_balance(self, customer_id: UUID) -> Decimal: ...
 
     def find_import_outcome(
         self, candidate_id: UUID
-    ) -> Optional[Tuple[ReviewDecision, LedgerEntry]]: ...
+    ) -> tuple[ReviewDecision, LedgerEntry] | None: ...
 
     def insert_review_decision(self, decision: ReviewDecision) -> ReviewDecision: ...
 
     def insert_entry(self, entry: LedgerEntry) -> LedgerEntry: ...
 
-    def list_history(self, customer_id: UUID, page: PageQuery) -> Tuple[LedgerEntry, ...]: ...
+    def list_history(
+        self, customer_id: UUID, page: PageQuery
+    ) -> tuple[LedgerEntry, ...]: ...
 
-    def list_customers(self, page: PageQuery) -> Tuple[Customer, ...]: ...
+    def list_customers(self, page: PageQuery) -> tuple[Customer, ...]: ...
 
 
 class LedgerService(Protocol):
     """Financial transaction-owner port; all behavior remains unimplemented.
 
-    IMG-004, SAFE-002–008, FIN-003/004, DATA-006. Future confirm_import reloads
+    IMG-004, SAFE-002-008, FIN-003/004, DATA-006. Future confirm_import reloads
     current reviewer authority, locks candidate then customer, validates exact
     pending snapshot/source/customer and current balance, and commits decision,
     entry and candidate status together. Imported replay requires the original
@@ -186,7 +201,11 @@ class LedgerService(Protocol):
     """
 
     def confirm_import(
-        self, actor: Actor, photo_id: UUID, candidate_id: UUID, request: ConfirmEntryRequest
+        self,
+        actor: Actor,
+        photo_id: UUID,
+        candidate_id: UUID,
+        request: ConfirmEntryRequest,
     ) -> ImportConfirmationView: ...
 
     def get_customer_history(

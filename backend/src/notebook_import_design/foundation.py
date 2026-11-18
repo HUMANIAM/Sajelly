@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
-from typing import FrozenSet, Literal, Optional, Protocol, Tuple
+from typing import Literal, Protocol
 from uuid import UUID
 
 Responsibility = Literal["contributor", "reviewer", "administrator"]
@@ -25,12 +25,12 @@ class Settings:
     database_url: str
     private_image_root: Path
     trusted_origin: str
-    provider_configuration: Optional[str]
+    provider_configuration: str | None
     secure_cookies: bool
     session_lifetime_seconds: int
     login_attempt_limit: int
     login_attempt_window_seconds: int
-    allowed_image_media_types: FrozenSet[str]
+    allowed_image_media_types: frozenset[str]
     max_image_bytes: int
     extraction_timeout_seconds: int
     extraction_lease_seconds: int
@@ -70,7 +70,7 @@ class AuthSession:
     csrf_token_hash: str
     created_at: datetime
     expires_at: datetime
-    revoked_at: Optional[datetime]
+    revoked_at: datetime | None
 
 
 @dataclass(frozen=True)
@@ -78,7 +78,7 @@ class Actor:
     """Current server-resolved authority, never trusted from client roles; SYS-003."""
 
     user_id: UUID
-    responsibilities: FrozenSet[Responsibility]
+    responsibilities: frozenset[Responsibility]
 
 
 @dataclass(frozen=True)
@@ -95,7 +95,7 @@ class SessionView:
 
     user_id: UUID
     username: str
-    responsibilities: FrozenSet[Responsibility]
+    responsibilities: frozenset[Responsibility]
     expires_at: datetime
     csrf_token: str
 
@@ -110,10 +110,10 @@ class AuthenticatedSession:
 
 @dataclass(frozen=True)
 class PageQuery:
-    """Queue contract: limit defaults to 20, allowed 1–100; no empty cursor."""
+    """Queue contract: limit defaults to 20, allowed 1-100; no empty cursor."""
 
     limit: int = 20
-    cursor: Optional[str] = None
+    cursor: str | None = None
 
 
 @dataclass(frozen=True)
@@ -122,20 +122,20 @@ class ErrorEnvelope:
 
     code: str
     message: str
-    field: Optional[str]
+    field: str | None
     retryable: bool
 
 
 class AuthRepository(Protocol):
     """SQL-only port; no commits or business rules; SYS-002, SYS-003."""
 
-    def find_user(self, username: str) -> Optional[User]: ...
+    def find_user(self, username: str) -> User | None: ...
 
-    def find_user_by_id(self, user_id: UUID) -> Optional[User]: ...
+    def find_user_by_id(self, user_id: UUID) -> User | None: ...
 
-    def list_role_grants(self, user_id: UUID) -> Tuple[UserRoleGrant, ...]: ...
+    def list_role_grants(self, user_id: UUID) -> tuple[UserRoleGrant, ...]: ...
 
-    def find_session(self, secret_hash: str) -> Optional[AuthSession]: ...
+    def find_session(self, secret_hash: str) -> AuthSession | None: ...
 
     def insert_session(self, session: AuthSession) -> AuthSession: ...
 
@@ -156,6 +156,4 @@ class AuthService(Protocol):
 
     def get_session(self, cookie_secret: str) -> SessionView: ...
 
-    def logout(
-        self, cookie_secret: str, csrf_token: str, origin: str
-    ) -> None: ...
+    def logout(self, cookie_secret: str, csrf_token: str, origin: str) -> None: ...
