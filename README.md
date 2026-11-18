@@ -13,13 +13,30 @@ by the [product definition](docs/product_definition.md).
 
 ## Project status
 
-**Sajelly is currently in planning and system design. There is no runnable
-application in this repository yet.**
+**Sajelly has a minimal runnable backend with a health endpoint. Product
+features remain in planning and system design.**
 
 The repository contains the product definition, system requirements,
 architecture drafts, delivery epics, engineering workflow, and an early UI
-reference. Installation, development, testing, and deployment commands will be
-added with the first implementation.
+reference. The backend currently reports process liveness only; customer,
+financial, authentication, and AI features are not implemented.
+
+## Run the health foundation
+
+Use Python 3.11. From `Sajelly/backend`:
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip setuptools wheel
+.venv/bin/python -m pip install ".[test]"
+.venv/bin/python -m pytest
+.venv/bin/python -m uvicorn sajelly.app:app --host 127.0.0.1 --port 8000
+```
+
+Request `http://127.0.0.1:8000/api/health` to receive HTTP `200` and
+`{"status":"ok"}`. Tests are in `backend/integration/` and exercise the complete
+HTTP application. This health response does not establish database or product
+readiness.
 
 ## Documentation map
 
@@ -117,7 +134,7 @@ Sajelly/
 │   ├── roles/                # Engineering responsibilities and contracts
 │   └── features/             # Activity working artifacts
 ├── product-backlog/epics/     # Documented delivery epics
-├── backend/                  # Architecture and typed design contracts
+├── backend/                  # Backend application, integration tests, and design contracts
 ├── frontend/
 │   └── docs/                 # Early UI reference
 └── docs/
