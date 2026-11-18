@@ -1,69 +1,56 @@
-# Writing a pull request description
+# Writing a Sajelly PR description
 
-Start with the question your reviewer needs answered. **What should change, and why?** A good PR lets someone understand the proposal, find the important changes, and judge the evidence without reading the original conversation.
+Write a short review guide that helps an engineer understand the change, choose
+where to start, and judge the verification. A sentence or a few bullets per
+section is usually enough. Sajelly owns this format; generate the description
+from the contract below.
 
-Keep each PR focused on one reviewable goal. Several commits can serve that goal. Split independent work when it needs a different review.
+Use the section names below as Markdown headings, including their emojis.
 
-## Make the review order visible
+## Description contract
 
-The dependency graph helps the engineer choose the next PR and understand the
-one outcome to assess. Put a short review guide at the top of each PR: its place
-in the chain, a link to the native stack map, the requested review decision, and
-links to its predecessor and successor when they exist.
+| Section | What to include |
+| --- | --- |
+| **🎯 Why** | Explain the need and how this change addresses it. Link an existing activity description or issue when relevant. Setup work can explain the collaboration need directly; do not invent an activity record retrospectively. |
+| **📝 Changes** | Summarize the overall change in plain language. Leave individual file explanations in file comments. |
+| **👀 How to review** | Give a starting point, a short reading order, and what to check. For dependent PRs, include a compact linked dependency graph and the direct parent. |
+| **✅ Verification** | Summarize what was checked, the result, CI status, and any meaningful gap. Use ✅ for passed checks, ❌ for failures, ⏳ for pending checks, and ⏭️ for checks not run, with a reason. Link detailed evidence or include commands only when they help the review. |
+| **👥 Review status** | State who has reviewed the change, the outcome, and any open findings. If review has not happened, say it is awaiting engineering review. |
 
-Declare exactly one `Depends On: #<parent-PR-number>` line, or `Depends On: none`.
-For a linear stack, target the direct parent's branch so Files changed shows
-only this layer. Record any additional prerequisite PRs explicitly. Register the
-chain with GitHub's native [stack workflow](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-stacked-pull-requests);
-the dependency text does not create that relationship by itself.
+Keep a single `Depends On: #<PR refs>` line, or `Depends On: none`. For a linear
+stack, target the direct parent's branch so Files changed contains only this
+PR's changes. Show published PR numbers in the review graph; label uncreated
+slices as planned. A simple linked chain is enough for a short linear stack.
+Use a larger diagram only when the dependencies need one. Link an existing
+native stack map when available.
 
-Show only real PR numbers in the published review chain. Keep uncreated slices
-labelled as planned in the delivery plan. Each new PR should deliver one focused
-outcome with its relevant verification; do not combine independent outcomes to
-shorten the graph. After an authorized merge or retarget, check the native map,
-base branches and dependency declarations again before the next review.
+Explain a significant tradeoff in Why or How to review when it affects the
+reviewer's decision. Separate design-rationale and testing-strategy sections
+are not required. Do not fill the description with routine command logs,
+check counts, repeated disclaimers, or implementation history.
 
-## Read the change before describing it
+## Prepare the review
 
-[Inspect the active branch against the task's base branch](git_guide.md#inspect-a-branch-against-its-base). Use the commits and the full diff to explain what the branch changes and why it matters.
+[Inspect the branch against its base](git_guide.md#inspect-a-branch-against-its-base)
+before describing it. Follow Sajelly's [reviewability requirements](../../ai_assistant/guides/pr_description_guide.md#reviewable-changesets).
+Report checks against the revision actually examined. Keep failed checks and
+open findings visible. A CI run that was not scheduled is not a passing run.
 
-## Write in the order the reviewer reads
+## File comments
 
-1. **Goal.** Name the problem and the outcome in plain language. Put the outcome in the title, and link the task or issue when there is one.
-2. **Solution.** Explain how the behavior changes and why the approach fits. Cover a tradeoff, breaking change, or migration when it affects the decision.
-3. **What to review.** Point the reviewer to the file or diff where they should start, and give them a specific question to check. Group related changes when that helps them navigate. Use an inline author comment when a line needs context. For example, “This operation ID stays the same across retries. Check what happens if the write succeeds but the response is lost.”
-4. **Testing strategy.** Show the checks you actually ran, their results, and what remains unverified. Give the command or manual steps and link evidence when available. Report CI separately and say which revision it checked. Record a merge-result check only when that revision was actually checked.
-5. **Review process.** Record who reviewed the PR, the outcome, and what remains open. At least one engineer other than the author must review it. The same rule applies to people and agents. If a requirement or design needs to change, involve its owner, update the proposal and evidence, and request another review of the affected changes.
+Add one short GitHub comment to each changed file: one or two plain sentences
+describing what changed. Add context only when it helps the reader understand
+the diff. For a mechanical adjustment, name it directly.
 
-Keep failed checks and substantive open findings visible until they are addressed. Use the authorization already given for each GitHub action, including pushing, opening the PR, publishing comments, approving, or merging.
+For example: “Move the active review entry point into Notebook Import's workspace
+and update its relative links.”
 
-## Copyable PR description
+## Review and publication
 
-Scale each section to the change. A short sentence can be enough for a small fix. Keep **Testing strategy** and **Review process** even when checks or review are pending.
+At least one engineer other than the author reviews the change. People and agents
+follow the same rule. Record the outcome honestly; an author explanation is not
+an independent approval. Involve the responsible owner when requirements or
+design change, then request review of the affected changes.
 
-```markdown
-# <Short title that states the outcome>
-
-## Goal
-
-<Problem and intended outcome. Link the task or issue when available.>
-
-## Solution
-
-<What changes, why the approach fits, and any compatibility impact.>
-
-## What to review
-
-<Where to start, what behavior or decision to check, and any relevant risk.>
-
-## Testing strategy
-
-- **Executed** — <command or manual steps, pass or fail result, and evidence link>
-- **CI** — <status, checked revision, and run link, or not run>
-- **Unverified** — <blocked checks or untested behavior, or none known>
-
-## Review process
-
-- **Independent review** — <pending, or reviewer, outcome, and review link>
-- **Open findings** — <what still needs action, or none reported>
-```
+Respect the engineer's current publication instructions. Local review does not
+authorize pushing, publishing comments, changing PR metadata, or merging.

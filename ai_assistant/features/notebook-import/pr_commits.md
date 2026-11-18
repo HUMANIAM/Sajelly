@@ -1,5 +1,13 @@
 # Sajelly task commit records
 
+This record contains changeset intentions and delivery evidence for Notebook
+Import's [engineering activities](../../roles/engineering_activity.md), scoped in
+the [task backlog](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md).
+Use the shared [changeset intentions contract](../../guides/git_commit_guide.md#changeset-intentions)
+and [commit vocabulary](../../guides/git_commit_guide.md#commit-activity-intentions)
+for new entries. Historical messages, hashes, decisions, and verification results
+below describe their recorded revisions; they do not approve future work.
+
 ## Commits
 
 ### TASK-001-plan-notebook-import

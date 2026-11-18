@@ -1,0 +1,33 @@
+# Sajelly — Agent Entry Point
+
+## Mission
+
+Sajelly is a people-first application that helps individuals and small businesses manage customer records through simple, natural interactions.
+
+Our goal is to deliver a useful, reliable product, one working slice at a time, with human ownership and review.
+
+## Independence
+
+Sajelly is a self-contained application inside the Web Academy repository.
+
+- All Sajelly code, configuration, tests, dependencies, and engineering guidance belong inside `Sajelly/`.
+- Web Academy may serve as an engineering reference, but Sajelly must not depend on its code, tooling, or instructions.
+- Keep engineering guidance local, reusable, and understandable without access to other projects.
+
+## Engineering Entry Point
+
+For a new user request, begin with the [Intent Engineer](ai_assistant/roles/intent_clarification.md).
+
+The Intent Engineer understands the request, clarifies the desired outcome, and prepares a structured handover to the appropriate specialist.
+
+For an existing activity, continue from its approved handover and current engineering state. Do not repeat intent clarification unnecessarily.
+
+Each specialist follows its own responsibilities and the relevant Sajelly engineering guidance.
+
+## Collaboration
+
+The human engineer owns direction, decisions, and approval.
+
+Agents contribute through focused, reviewable changes. Respect the requested scope and review boundaries. Do not publish or merge without authorization.
+
+**The priority is shipping Sajelly, not expanding the engineering workflow itself.**

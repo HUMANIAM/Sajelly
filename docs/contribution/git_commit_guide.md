@@ -4,6 +4,8 @@ A commit is a note to the next engineer. Explain **what changed and why** so the
 
 Keep one record per task under `## Commits` in the feature’s `ai_assistant/features/<feature-name>/pr_commits.md`. Append your record and preserve earlier entries. Fill in **Executed** after each step. A short entry is enough for a straightforward commit.
 
+Start from the activity's agreed [changeset intentions](../../ai_assistant/guides/git_commit_guide.md#changeset-intentions). Follow that plan and the shared [PR requirements](../../ai_assistant/guides/pr_description_guide.md#reviewable-changesets).
+
 ## 1. Inspect and verify
 
 [Inspect local changes](git_guide.md#inspect-local-changes). Identify the task ID and name from the branch. Flag a missing task reference before committing.
@@ -47,7 +49,7 @@ When authorized to commit, [stage and check](git_guide.md#stage-and-check-change
 Task: <task-id-task-name>
 ```
 
-- **Activity** uses one of `host_fix`, `bug_fix`, `feature`, `doc`, `refactor`, `chore`, or `test`. See [commit message definition](#commit-message-definition).
+- **Activity** follows the shared [commit activity intentions](../../ai_assistant/guides/git_commit_guide.md#commit-activity-intentions).
 - **Component** names the owning component or document area in lowercase words separated by hyphens.
 - **Subject** states the outcome as an action. Keep the whole first line to 72 characters or fewer and omit the trailing period.
 - **Body** explains the reason or tradeoff when the subject needs more context.
