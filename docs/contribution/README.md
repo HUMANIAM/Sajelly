@@ -19,8 +19,8 @@ and agent contributors work on individual tasks.
 
 Use the written commit guide's activity names and `Task:` footer. The image's
 commit and PR examples illustrate traceability; they do not introduce a second
-naming convention. The [repository workflow contract](../../../AGENTS.md) and
-its shared commit/review conventions still apply.
+naming convention. Follow [Sajelly's engineering workflow](../../AGENTS.md)
+and its locally owned commit and review guides.
 
 ## Follow the feature through the V-model
 

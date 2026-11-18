@@ -84,6 +84,10 @@ or PR approval is fabricated; the design PR must be reviewed before code begins.
 
 ## Engineer: raw problem definition
 
+The quoted request below records the original input. References to another
+project’s workflow in that input are historical, not current dependencies.
+Current work follows [Sajelly’s own workflow](../../../AGENTS.md).
+
 The original request is preserved verbatim below. The later instruction also
 authorizes sub-agents to speed execution without sacrificing functional or
 nonfunctional requirements.

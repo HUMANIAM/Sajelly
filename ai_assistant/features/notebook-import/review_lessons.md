@@ -26,12 +26,10 @@ records Mermaid 11.17.2 rendering and inspection of 12 light/dark previews at an
 checked the images, preservation and links with no blocking finding. These are
 presentation checks, not verification of implemented application behavior.
 
-**Carry-forward.** The reusable structure and review checks are promoted into
-the [shared design artifact convention](../../../../ai_assistant/conventions/design-artifacts.md),
-required from root `AGENTS.md` for every repository project. Use that convention
-for future designs rather than relying on this conversation or copying this
-incident's exact number of views. Review authors and independent reviewers must
-inspect the actual exported artifact at normal reading width before handoff.
+**Carry-forward.** Use [Sajelly's design review guide](../../guides/design_review_guide.md)
+for future designs. It owns the reusable structure and presentation checks;
+this lesson retains the incident and its evidence. Review authors and independent
+reviewers inspect the exported artifact at normal reading width before handoff.
 
 ## LLD-002 — review one design decision at a time
 
@@ -48,5 +46,5 @@ dependent PRs. Design-only Python DTOs/interfaces provide real typed definitions
 for diagram links; they contain no application workflow implementation. Domain
 file comments explain authorization, untrusted proposals, source provenance and
 ledger-owned writes, with requirement IDs and architecture sections. The design
-index states implementation status once. The shared convention above carries
-these review-structure and handoff lessons into later projects.
+index states implementation status once. The local design review guide above carries
+these review-structure and handoff lessons into later Sajelly work.
