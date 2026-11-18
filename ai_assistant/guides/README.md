@@ -24,6 +24,7 @@ project boundaries and points to these guides.
 | Work | Guide |
 | --- | --- |
 | Explain a change clearly | [Writing guide](writing_guide.md) |
+| Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
 | Inspect branches, diffs, and staged scope | [Git commands](git_tool_guide.md) |
 | Plan, record, and verify commits | [Commit guide](git_commit_guide.md) |
 | Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |

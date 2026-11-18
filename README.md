@@ -13,10 +13,10 @@ by the [product definition](docs/product_definition.md).
 
 ## Project status
 
-**Sajelly has a minimal runnable backend with a health endpoint. Product
-features remain in planning and system design.**
+**Sajelly has a minimal runnable backend with a health endpoint and GitHub
+quality gates. Product features remain in planning and system design.**
 
-The repository contains the product definition, system requirements,
+The repository also contains the product definition, system requirements,
 architecture drafts, delivery epics, engineering workflow, and an early UI
 reference. The backend currently reports process liveness only; customer,
 financial, authentication, and AI features are not implemented.
@@ -37,6 +37,9 @@ Request `http://127.0.0.1:8000/api/health` to receive HTTP `200` and
 `{"status":"ok"}`. Tests are in `backend/test/integration/` and exercise the complete
 HTTP application. This health response does not establish database or product
 readiness.
+
+Follow the [quality-gate guide](ai_assistant/guides/quality_gates.md)
+to install the backend, run it, and check a contribution before merging.
 
 ## Documentation map
 
