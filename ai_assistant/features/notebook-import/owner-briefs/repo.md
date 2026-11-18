@@ -1,14 +1,17 @@
 # Repository owner — Notebook Import
 
-Status: future implementation brief; all paths/classes are proposed.
+Status: future implementation brief. Runtime modules are proposed; the linked
+Sajelly design contracts already exist.
 
 - **Scope/files:** `AuthRepository`, `ImportRepository`, `LedgerRepository` and
   related persistence modules under `Sajelly/backend/src/sajelly/`.
   Proposed files: `auth/repo.py`, `notebook_import/repo.py`, `ledger/repo.py`.
-- **Inspect first:** [SQL transaction helpers](../../../../../backend/src/features/shared/repo/sql_helpers.py)
-  and [resource repository](../../../../../backend/src/features/resource/repo.py).
-- **Reuse:** adapt commit/rollback/error mapping locally; Academy's SQLite-specific
-  helpers are examples, not PostgreSQL-compatible dependencies to import blindly.
+- **Inspect first:** Sajelly's [auth repository protocol](../../../../backend/src/notebook_import_design/foundation.py),
+  [import repository protocol](../../../../backend/src/notebook_import_design/extraction.py),
+  and [ledger repository protocol](../../../../backend/src/notebook_import_design/confirmation.py).
+  These declarations are contracts; SQL repository implementations do not exist yet.
+- **Local guidance:** implement commit/rollback and persistence error handling
+  within Sajelly, preserving the caller-owned PostgreSQL transaction contract.
 - **Dependencies:** approved models/DTOs and service transaction/lock contract.
 - **Acceptance:** support caller-owned transactions, explicit create/update data,
   current-version reads, candidate-before-customer row locking, uniqueness-based

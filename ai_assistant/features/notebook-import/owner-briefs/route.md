@@ -1,15 +1,18 @@
 # Route owner — Notebook Import
 
-Status: future implementation brief; all paths are proposed.
+Status: future implementation brief. Runtime modules are proposed; the linked
+Sajelly design contracts already exist.
 
 - **Scope/files:** FastAPI app wiring, auth dependencies and auth/import/ledger
   route modules under `Sajelly/backend/src/sajelly/` as assigned by the LLD.
   Proposed files: `app.py`, `auth/route.py`, `notebook_import/route.py`, `ledger/route.py`.
-- **Inspect first:** [attachment routes](../../../../../backend/src/features/attachments/route.py),
-  [shared API errors](../../../../../backend/src/features/shared/api/http_errors.py),
-  [auth dependencies](../../../../../backend/src/features/auth/dependencies.py).
-- **Reuse:** adapt thin route/dependency/error conventions locally. Use Sajelly's
-  server-persisted opaque session, never Academy's hardcoded identity or SSO setup.
+- **Inspect first:** the [foundation API contract](../design-foundation.md),
+  [intake API contract](../design-intake.md), and
+  [confirmation API contract](../design-confirmation.md).
+  Working route and dependency examples do not exist yet in Sajelly.
+- **Local guidance:** keep HTTP parsing, dependency wiring, and status mapping
+  in thin routes. Use Sajelly's server-persisted opaque session and approved
+  error envelope; obtain authorization from the current server-owned state.
 - **Dependencies:** approved API/DTO/service contracts and runtime/auth foundation.
 - **Acceptance:** authenticate protected requests, enforce approved origin/CSRF and
   cookie policy, parse uploads within bounds, map auth/validation/conflict/failure

@@ -8,14 +8,13 @@ Status: future implementation brief; proposed paths do not exist yet.
   `features/notebook-import/ui/{ImportSubmission,ImportReview,CandidateEditor,SourceImage}.tsx`;
   minimal login/session `features/auth/{api,contract,repo,service,hooks}.ts` and
   `features/auth/ui/Login.tsx`. No source definitions or links exist yet.
-- **Inspect first:** [Academy feature API](../../../../../frontend/src/features/skill/api.ts),
-  [repository](../../../../../frontend/src/features/skill/repo.ts),
-  [service](../../../../../frontend/src/features/skill/service.ts),
-  [hooks](../../../../../frontend/src/features/skill/hooks.ts); the
-  [Sajelly UI reference](../../../../frontend/docs/app_ui.jpeg) anchors main-screen intent.
-- **Reuse:** follow UI → hooks → service → repo → API and thin app-shell patterns
-  locally. Share presentation primitives only when useful; do not import Academy's
-  application or transplant its learning UI into Sajelly. Preserve distinct DTO states.
+- **Inspect first:** the [Sajelly UI reference](../../../../frontend/docs/app_ui.jpeg),
+  [design entry point](../design.md), [photo intake](../design-intake.md), and
+  [review/confirmation contract](../design-confirmation.md).
+  Frontend runtime modules and component examples are not implemented yet.
+- **Local guidance:** follow UI → hooks → service → repo → API and thin app-shell
+  responsibilities. Share presentation primitives when useful and preserve distinct
+  DTO states. Implement the client within Sajelly.
 - **Dependencies:** reviewed API/state contract and real runtime/auth foundation.
 - **Acceptance:** Android capture/choose, separate source-and-candidate review,
   explicit per-entry confirm/correct/reject, visible uncertainty and truthful

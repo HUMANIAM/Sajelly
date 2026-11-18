@@ -8,12 +8,12 @@ in parent [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10), commit
 `8c232cea9fdb5978073740f03664ba0ec2771624`. This planning PR is stacked on that
 import, without modifying those baselines or claiming they implement anything.
 
-Sajelly currently has no application, database schema, ledger, authentication,
-test suite, or CI gate. Its Python metadata still describes `zorba-tools` and
-names missing source modules. The imported Zorba roles/templates and other epic
-links are absent. Use available WEB Academy conventions rather than inventing
-missing workflow files. These gaps do not prevent a reviewable plan, but block
-real implementation acceptance until prerequisite owners deliver approved work.
+At the planning baseline, Sajelly had no application, database schema, ledger,
+authentication, test suite, or CI gate. The inherited metadata described `zorba-tools` and
+named missing modules; imported role/template references were also absent.
+This section records that baseline rather than claiming current runtime delivery.
+Use [Sajelly’s workflow](../../../AGENTS.md) for current work. Missing local
+capabilities remain explicit blockers until prerequisite owners deliver them.
 
 ## Responsibilities and future impact
 
@@ -27,29 +27,19 @@ real implementation acceptance until prerequisite owners deliver approved work.
 | Ledger Service/Store | Financial validation, confirmation authorization, durable history | External DEP-003, no new ledger implementation |
 | Verification | Requirement-labelled tests, real persistence and Android E2E evidence | Scenario plan only; no test claims |
 
-## Concrete reuse candidates
+## Sajelly implementation guidance
 
-The WEB Academy project is a pattern/reference source, not a runtime dependency.
-Phase 2 must record whether each pattern fits before adapting it into Sajelly.
+The [design entry point](design.md) owns the current contracts and links to
+Sajelly's typed declarations. Those declarations support design review; they
+are not working routes, persistence, provider clients, or tests. Implementation
+must satisfy these local responsibilities:
 
-- [Upload policy and validation](../../../../backend/src/features/attachments/validation.py):
-  bounded file validation; notebook-specific types/limits must be agreed, not
-  inherited blindly from cover images.
-- [AttachmentCommitGuard](../../../../backend/src/features/attachments/commit_guard.py):
-  compensate uploaded files when a database commit fails; inspect lifecycle
-  before applying it to original notebook evidence.
-- [SQL helpers](../../../../backend/src/features/shared/repo/sql_helpers.py):
-  explicit commit ownership and consistent persistence error handling.
-- [Attachment verification](../../../../backend/src/tests/features/attachments/test_validation.py)
-  and [shared fixtures](../../../../backend/src/tests/features/attachments/conftest.py):
-  reusable test organization; new tests must use Given/When/Then comments and
-  identify the requirements they verify.
-- [Frontend feature layering](../../../../frontend/src/features/skill/api.ts):
-  transport → repository → service → hooks → UI separation; evaluate suitability
-  after choosing Sajelly's client setup, without importing WEBAcademy product behavior.
-- [Feature-pack templates](../../../../backend/ai_assistant/templates/feature-pack/definition.md)
-  and [feature-lead charter](../../../../backend/ai_assistant/skills/webacademy-feature-lead/SKILL.md):
-  planning anchor, contract, impact, execution, later owner briefs and evidence.
+- **Upload validation:** bound accepted types and sizes using the agreed notebook-image contract; do not infer unknown limits.
+- **Upload compensation:** coordinate original-image storage with durable state and clean up unreferenced uploads after a failed commit, preserving retained evidence.
+- **Transactions:** keep commit/rollback ownership explicit, preserve lock order, and expose persistence failures accurately through Sajelly's boundaries.
+- **Verification:** use [Sajelly's scenario matrix](design-verification.md) and traceability to identify the requirements each future test proves. Missing test fixtures are work to deliver, not evidence that testing exists.
+- **Client layering:** keep UI, hooks, service, repository, and transport responsibilities separate as specified in the [frontend brief](owner-briefs/frontend.md).
+- **Engineering handoff:** follow Sajelly's [activity contract](../../roles/engineering_activity.md) and [design review guide](../../guides/design_review_guide.md). Record decisions, dependencies, owner briefs, and actual verification in the feature workspace.
 
 ## Risk review
 

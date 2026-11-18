@@ -1,6 +1,7 @@
 # Model owner — Notebook Import
 
-Status: future implementation brief; all paths/classes below are proposed.
+Status: future implementation brief. Runtime modules are proposed; the linked
+Sajelly design contracts already exist.
 Read the design contract and [verification matrix](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd5822fd8b955c222f41b3ff58cc4c8b89a/Sajelly/ai_assistant/features/notebook-import/design-verification.md).
 
 - **Scope/files:** `Sajelly/backend/src/sajelly/` persistence modules for
@@ -8,10 +9,14 @@ Read the design contract and [verification matrix](https://github.com/HUMANIAM/W
   `ExtractionAttempt`, `CandidateEntry`, `ReviewDecision`), and ledger
   (`Customer`, `LedgerEntry`).
   Proposed files: `auth/model.py`, `notebook_import/model.py`, `ledger/model.py`.
-- **Inspect first:** [Academy auth models](../../../../../backend/src/features/auth/models.py),
-  [customer identity example](../../../../../backend/src/features/auth/user/models.py).
-- **Reuse:** adapt SQLModel relationship/constraint patterns locally; do not
-  import Academy runtime, SSO tables, or learning-domain models into Sajelly.
+- **Inspect first:** Sajelly's [foundation](../../../../backend/src/notebook_import_design/foundation.py),
+  [extraction](../../../../backend/src/notebook_import_design/extraction.py), and
+  [confirmation](../../../../backend/src/notebook_import_design/confirmation.py)
+  declarations and the [design entry point](../design.md).
+  These are typed contracts; persistence mappings do not exist yet.
+- **Local guidance:** implement the specified relationships, constraints, and
+  persistence ownership in Sajelly. Keep auth, import, customer, and ledger
+  responsibilities distinct.
 - **Dependencies:** human-approved LLD and foundation slices; stable schema and
   repo agreement on candidate version and confirmation snapshot.
 - **Acceptance:** foreign keys and uniqueness preserve source/actor/customer

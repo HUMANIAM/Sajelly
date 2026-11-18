@@ -1,15 +1,18 @@
 # Schema owner — Notebook Import
 
-Status: future implementation brief; all paths are proposed.
+Status: future implementation brief. Runtime modules are proposed; the linked
+Sajelly design contracts already exist.
 
 - **Scope/files:** auth, import and ledger DTO modules under
   `Sajelly/backend/src/sajelly/`; consume the reviewed design contract and
   [verification matrix](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd5822fd8b955c222f41b3ff58cc4c8b89a/Sajelly/ai_assistant/features/notebook-import/design-verification.md).
   Proposed files: `auth/schema.py`, `notebook_import/schema.py`, `ledger/schema.py`.
-- **Inspect first:** [shared validators](../../../../../backend/src/features/shared/api/validators.py)
-  and [resource DTOs](../../../../../backend/src/features/resource/schema.py).
-- **Reuse:** adapt proven normalization/validation patterns locally. Reuse one
-  representation of money/version/identifiers across DTOs; no Academy runtime import.
+- **Inspect first:** Sajelly's [foundation DTOs](../../../../backend/src/notebook_import_design/foundation.py),
+  [extraction DTOs](../../../../backend/src/notebook_import_design/extraction.py),
+  and [confirmation DTOs](../../../../backend/src/notebook_import_design/confirmation.py).
+  They are design declarations, not implemented validation models.
+- **Local guidance:** implement normalization and validation within Sajelly.
+  Use one representation of money, versions, and identifiers across its DTOs.
 - **Dependencies:** approved design and sample-independent normalized envelope;
   service/model agreement. Real sample/provider format is a later explicit gate.
 - **Acceptance:** distinguish omitted, null and empty fields; extraction may be

@@ -1,17 +1,21 @@
 # Service owner — Notebook Import
 
-Status: future implementation brief; all paths/classes are proposed.
+Status: future implementation brief. Runtime modules are proposed; the linked
+Sajelly design contracts already exist.
 
 - **Scope/files:** `AuthService`, `ImportService`, `ReviewService`, `LedgerService`,
   `ImageStorage` and `ImageAdapter` boundary under `Sajelly/backend/src/sajelly/`.
   Proposed files: `auth/service.py`, `notebook_import/service.py`,
   `notebook_import/review_service.py`, `notebook_import/image_adapter.py`,
   `ledger/service.py`, `platform/image_storage.py`.
-- **Inspect first:** [attachment compensation](../../../../../backend/src/features/attachments/commit_guard.py),
-  [upload validation](../../../../../backend/src/features/attachments/validation.py).
-- **Reuse:** adapt bounded validation, compensation and service-owned transactions
-  locally; share small responsibility-owned helpers. Never import Academy auth,
-  public attachment URLs, learning workflows or app bootstrap into Sajelly.
+- **Inspect first:** Sajelly's [auth service protocol](../../../../backend/src/notebook_import_design/foundation.py),
+  [import/storage/adapter protocols](../../../../backend/src/notebook_import_design/extraction.py),
+  and [review/ledger protocols](../../../../backend/src/notebook_import_design/confirmation.py),
+  alongside the [confirmation design](../design-confirmation.md).
+  Working service implementations do not exist yet.
+- **Local guidance:** implement bounded validation, compensation, and
+  service-owned transactions within Sajelly. Share small helpers through the
+  responsibility that owns them.
 - **Dependencies:** approved model/schema/repo contracts; provisioned-role foundation.
 - **Acceptance:** provider output remains untrusted; current roles authorize each
   action. LedgerService owns candidate-before-customer locks and one atomic commit

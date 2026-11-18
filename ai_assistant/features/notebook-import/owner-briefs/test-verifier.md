@@ -4,11 +4,12 @@ Status: future implementation/verification brief; no test evidence exists yet.
 
 - **Scope/files:** proposed `Sajelly/backend/tests/`, `Sajelly/frontend/` tests
   and evidence; execute the [design matrix](../design-verification.md).
-- **Inspect first:** [attachment fixtures](../../../../../backend/src/tests/features/attachments/conftest.py),
-  [auth cookie tests](../../../../../backend/src/tests/features/auth/test_session_cookie.py).
-- **Reuse:** adapt fixture/data-builder patterns locally. Cross-feature helpers
-  belong in Sajelly's shared test helpers; feature mocks/fixtures in feature
-  `conftest.py`, utilities in `test_helpers.py`, sample builders in `data.py`.
+- **Inspect first:** Sajelly's [verification matrix](../design-verification.md)
+  and [requirement/scenario traceability](../../../../product-backlog/epics/EPIC-001-notebook-import/traceability.md).
+  Runtime test fixtures and test implementations do not exist yet.
+- **Local guidance:** build fixtures and sample data within Sajelly. Cross-feature
+  helpers belong in its shared test helpers; feature fixtures belong in feature
+  `conftest.py`, utilities in `test_helpers.py`, and sample builders in `data.py`.
 - **Dependencies:** approved design, delivered slice and actual runtime/provider
   access for its claimed evidence. Tests were explicitly requested for implementation.
 - **Acceptance:** focused Given/When/Then tests name requirement and scenario IDs;
