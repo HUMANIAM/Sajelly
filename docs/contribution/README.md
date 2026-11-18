@@ -48,10 +48,9 @@ is indexed through the active review entry point below. No PR is merged by that 
   and [planning anchor](../../ai_assistant/features/notebook-import/definition.md).
 - Follow the [dependent PR slices and V-model mapping](../../ai_assistant/features/notebook-import/execution-plan.md)
   and [requirement/verification traceability](../../product-backlog/epics/EPIC-001-notebook-import/traceability.md).
-- Find task commit records in [ai_assistant/feature/pr_commits.md](../../ai_assistant/feature/pr_commits.md).
-- Find the active review through [ai_assistant/feature/review.md](../../ai_assistant/feature/review.md);
-  detailed reports remain in their feature workspace so later features do not
-  overwrite earlier review evidence.
+- Find task commit records in [ai_assistant/features/notebook-import/pr_commits.md](../../ai_assistant/features/notebook-import/pr_commits.md).
+- Find the active review through [ai_assistant/features/notebook-import/active-review.md](../../ai_assistant/features/notebook-import/active-review.md);
+  the entry point and detailed reports live together in the feature workspace.
 
 Planning approval precedes low-level design; design approval and real prerequisite
 delivery precede implementation. Each PR receives independent agent review

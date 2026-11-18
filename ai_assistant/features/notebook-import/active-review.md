@@ -4,10 +4,10 @@ Feature: Notebook Import. Current task: `TASK-003-design-notebook-import`,
 related to readiness `TASK-002`. [Readiness PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12)
 depends on [planning PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11).
 
-Read the [independent design review](../features/notebook-import/design-review.md)
-alongside the [design validation evidence](../features/notebook-import/design-validation.md)
+Read the [independent design review](design-review.md)
+alongside the [design validation evidence](design-validation.md)
 and [commit record](pr_commits.md). The detailed report records its reviewed base,
-scope, findings and resolutions. The earlier [planning review](../features/notebook-import/review.md)
+scope, findings and resolutions. The earlier [planning review](review.md)
 remains as historical evidence.
 
 The engineer approved minimal foundation scope and reviewer-only confirmation.

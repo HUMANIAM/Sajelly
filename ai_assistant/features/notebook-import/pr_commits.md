@@ -11,7 +11,7 @@
      Product, requirements, architecture, contribution guides, workflow image,
      templates, and comparable WEB Academy code reviewed. Document ID/link,
      dependency-DAG, direct-requirement and scenario coverage checks passed;
-     [verification limits](../features/notebook-import/verification-report.md)
+     [verification limits](verification-report.md)
      are explicit. Independent agent review is recorded separately.
 2. **Plan the commits**
    - **Executed** — One coherent planning outcome: epic/three feature definitions,
@@ -65,7 +65,7 @@
 2. **Plan the commits**
    - **Executed** — One documentation outcome: `docs/contribution/README.md`
      and `wow.png`, the V-model table in `execution-plan.md`, active
-     `ai_assistant/feature/review.md`, this record, and the independent review
+     `ai_assistant/features/notebook-import/active-review.md`, this record, and the independent review
      addendum in `ai_assistant/features/notebook-import/review.md`. PR metadata
      gains explicit Testing strategy and Review process sections without
      removing the root template's required sections.
@@ -198,7 +198,7 @@
      problem. Compared the revised detail sources with the original diagram;
      all 24 full class definitions and 32 relationships remain unchanged.
      Rendered and inspected the standalone SVG images at document width on
-     light and dark pages. See the [validation evidence](../features/notebook-import/design-validation.md).
+     light and dark pages. See the [validation evidence](design-validation.md).
 2. **Plan the commits**
    - **Executed** — One presentation outcome: a selective overview, five focused
      detail views, a reading index, matching SVG snapshots and validation evidence.

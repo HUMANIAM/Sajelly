@@ -6,7 +6,7 @@ The human reviewer starts with the **PR description** to understand the proposed
 
 1. Read the PR description or task and [inspect the changes against the base branch](git_guide.md#inspect-a-branch-against-its-base). Record the commit you reviewed.
 2. Read the code around the diff. Use your engineering judgment to decide which behavior, failure cases, and tests need attention. Run the checks that help answer those questions and record the results.
-3. Write the report in `feature/review.md`. Put the summary first, followed by the findings. Give each finding a file and line so the author can see it in context. Explain when the issue occurs, what happens, and how to address it if you have a suggestion.
+3. Write the report in `ai_assistant/features/<feature-name>/review.md` for planning or a phase-specific file such as `design-review.md`. Keep `active-review.md` in the same feature folder as the entry point to the current reports. Put the summary first, followed by the findings. Give each finding a file and line so the author can see it in context. Explain when the issue occurs, what happens, and how to address it if you have a suggestion.
 
 ## Write the report
 

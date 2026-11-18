@@ -89,10 +89,10 @@ No blocking findings remain in the document changes. The audit resolutions are:
 - [Contribution entry point](../../../docs/contribution/README.md) links the
   supplied V-model image and written guides, makes current feature evidence
   discoverable, and preserves the written commit convention over image examples.
-- [Commit record](../../feature/pr_commits.md) now includes both known hashes
+- [Commit record](pr_commits.md) now includes both known hashes
   and complete messages matching Git history; the follow-up message and exact
   document scope are recorded without a fabricated self-referential hash.
-- [Active review pointer](../../feature/review.md) leads to the detailed report
+- [Active review pointer](active-review.md) leads to the detailed report
   without duplicating findings or extending review to unexamined future changes.
 - [Execution plan](execution-plan.md#v-model-verification-mapping) explicitly
   allocates planned unit, component, integration, and system acceptance evidence.

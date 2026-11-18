@@ -2,7 +2,7 @@
 
 A commit is a note to the next engineer. Explain **what changed and why** so they can follow the history from Git and the task reference.
 
-Keep one record per task under `## Commits` in `ai_assistant/feature/pr_commits.md`. Append your record and preserve earlier entries. Fill in **Executed** after each step. A short entry is enough for a straightforward commit.
+Keep one record per task under `## Commits` in the feature’s `ai_assistant/features/<feature-name>/pr_commits.md`. Append your record and preserve earlier entries. Fill in **Executed** after each step. A short entry is enough for a straightforward commit.
 
 ## 1. Inspect and verify
 

@@ -80,7 +80,7 @@ or PR approval is fabricated; the design PR must be reviewed before code begins.
 - [PR dependency graph and execution](execution-plan.md)
 - [Planning verification](verification-report.md)
 - [Initial independent review](review.md)
-- [Task commit record](../../feature/pr_commits.md)
+- [Task commit record](pr_commits.md)
 
 ## Engineer: raw problem definition
 
