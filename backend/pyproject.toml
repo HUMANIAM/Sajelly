@@ -35,7 +35,7 @@ quality = [  # Optional tools for local checks and the separate CI slice.
 [tool.setuptools]
 packages = ["src"]
 
-# Discover tests below test/, including test/integration/.
+# Discover tests throughout test/.
 # Tests import the installed application rather than adding src/ to sys.path.
 [tool.pytest.ini_options]
 testpaths = ["test"]
