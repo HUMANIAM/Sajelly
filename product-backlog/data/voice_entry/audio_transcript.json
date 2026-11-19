@@ -1,0 +1,72 @@
+{
+  "dataset_id": "sajelly_speech_ground_truth_v1",
+  "created_at": "2026-11-19",
+  "description": "Synthetic speech-first customer-entry fixtures. Expected outputs were explicitly confirmed by the user. Audio file paths are relative to this JSON file.",
+  "test_cases": [
+    {
+      "test_id": "speech_001",
+      "input": {
+        "audio_file": "note_1_client_1.webm"
+      },
+      "expected_output": {
+        "name": "طارق حسين",
+        "products": [
+          "عجانة حلة صغيرة"
+        ],
+        "total": 15000,
+        "paid": 3000,
+        "remain": 12000,
+        "currency": "EGP"
+      }
+    },
+    {
+      "test_id": "speech_002",
+      "input": {
+        "audio_file": "note_1_client_2.webm"
+      },
+      "expected_output": {
+        "name": "الحج وائل أبو عبية",
+        "products": [
+          "فرن كبير",
+          "فرن صغير",
+          "عجانة",
+          "شواية مروحة"
+        ],
+        "total": 30000,
+        "paid": 20000,
+        "remain": 10000,
+        "currency": "EGP"
+      }
+    },
+    {
+      "test_id": "speech_003",
+      "input": {
+        "audio_file": "note_1_client_3.webm"
+      },
+      "expected_output": {
+        "name": "السيد أبو الدنيا",
+        "products": ["فرن ١٠٠ × ٨٠"],
+        "total": 7500,
+        "paid": 4000,
+        "remain": 3500,
+        "currency": "EGP"
+      }
+    },
+    {
+      "test_id": "speech_004",
+      "input": {
+        "audio_file": "note_1_client_4.webm"
+      },
+      "expected_output": {
+        "name": "رضا جلا",
+        "products": [
+          "فرن ٧٠ × ٦٠"
+        ],
+        "total": 5000,
+        "paid": 1200,
+        "remain": 3800,
+        "currency": "EGP"
+      }
+    }
+  ]
+}
