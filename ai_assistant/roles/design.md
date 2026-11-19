@@ -69,7 +69,7 @@ The Implementer retains engineering judgment and may propose improvements. Signi
 
 When a separate design is useful, maintain:
 
-`ai_assistant/features/<feature>/design.md`
+`ai_assistant/activities/<enginering_activity>/<feature_name>/design.md`
 
 Keep it focused on:
 
