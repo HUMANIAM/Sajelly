@@ -1,0 +1,46 @@
+classDiagram
+direction TB
+class Draft {
+  +UUID id
+  +UUID workspace_id
+  +int revision
+  +DraftState state
+  +CustomerFields fields
+  +IssueMap issues
+  +Optional~PendingOperation~ pending
+  +Optional~UUID~ customer_id
+  +Optional~int~ confirmed_from_revision
+  +Timestamp updated_at
+}
+class CustomerFields {
+  +Optional~str~ name
+  +List~str~ products
+  +Optional~Decimal~ total
+  +Optional~Decimal~ paid
+  +str currency = EGP
+  +remaining() Optional~Decimal~
+}
+class Recording {
+  +UUID id
+  +str blob_key
+  +str digest
+  +str media_type
+  +int byte_count
+  +RecordingKind kind
+  +ProcessingState status
+}
+class Correction {
+  +UUID id
+  +CorrectionSource source
+  +Optional~str~ target_name
+  +int base_revision
+  +Optional~int~ applied_revision
+  +Patch explicit_fields
+  +Optional~UUID~ recording_id
+  +Evidence evidence
+  +Outcome outcome
+}
+Draft "1" *-- "1" CustomerFields : owns
+Draft "1" *-- "1..*" Recording : retains
+Draft "1" *-- "0..*" Correction : orders
+Correction "0..1" --> "0..1" Recording : voice source

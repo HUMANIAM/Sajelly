@@ -2,7 +2,7 @@
 
 **Status:** Proposed
 
-**Current feature:** Notebook Import
+**Current feature:** Speech Entry (proposal for review). Notebook Import is deferred.
 
 ## 1. Purpose
 
@@ -167,15 +167,110 @@ Sajelly shall allow any user to use the complete Notebook Import workflow withou
 - **Given** a user has no account and has not signed in, **when** they upload, review, correct, approve or reject, submit approved text, or retrieve saved text, **then** those actions are available without credentials or an assigned role, subject to the workflow's approval and submission rules.
 - **Given** a first-slice record was saved by another user, **when** a user who has not signed in requests it or its source image, **then** Sajelly returns the saved text or source image without an ownership check.
 
-### 2.2 Future features
+### 2.2 Speech Entry (SP)
+
+**Product reference:** [Speech Entry](product_definition.md#speech-entry).
+**Status:** Proposed from the captured interview; unresolved product decisions
+are listed in the [speech analysis](../ai_assistant/activities/feature/speech-entry/analysis.md#decisions-for-ibrahims-review).
+These requirements do not inherit Notebook Import's access or financial rules.
+
+#### SP-001 — Submit one new customer recording
+
+**Product reference:** [One customer](product_definition.md#speech-001--describe-one-new-customer).
+
+Sajelly shall accept a complete recording describing one new customer with one
+or more products, producing a draft for review rather than a saved customer.
+
+- **Given** each of the [four supplied recordings](../product-backlog/data/voice_entry/audio_transcript.json), **when** real speech processing succeeds, **then** the proposed fields match its expected output, including all products.
+- **Given** a recording appears to describe several customers, **when** processing completes, **then** it requires clarification without silently selecting one or creating customer records.
+
+#### SP-002 — Return structured details and explicit issues
+
+**Product reference:** [Structured details](product_definition.md#speech-002--review-structured-customer-details) and [incomplete details](product_definition.md#speech-004--resolve-incomplete-or-invalid-details).
+
+Sajelly shall return name, products, total, paid, calculated remaining balance,
+EGP currency, and field-specific missing or unclear issues. Name, at least one
+product, total, and paid are required; paid must be greater than zero.
+
+- **Given** known total and paid, **when** details are returned, **then** remaining equals total minus paid, calculated by Sajelly.
+- **Given** missing or uncertain required details, **when** a proposal is returned, **then** known details remain visible, unresolved fields are flagged, unknown values are not invented, and confirmation is blocked.
+- **Given** paid is zero or negative, **when** confirmation is attempted, **then** saving is blocked with an actionable field issue.
+
+#### SP-003 — Apply only explicit corrections
+
+**Product reference:** [Voice or typing](product_definition.md#speech-003--correct-by-voice-or-typing).
+
+Sajelly shall accept typed and spoken draft corrections, changing only stated
+fields and recalculating dependent balance. Spoken corrections must explicitly
+identify the customer; pronouns alone cannot authorize a change.
+
+- **Given** the طارق حسين fixture, **when** a named correction changes paid from 3,000 to 4,000, **then** remaining becomes 11,000 and name, products, and total remain unchanged.
+- **Given** a correction says only “he paid 4,000,” **when** interpreted, **then** customer fields remain unchanged and clarification is requested.
+- **Given** a typed correction omits a field, **when** it is applied, **then** that field retains its value; explicitly clearing a required field creates a blocking issue.
+- **Given** an empty correction, **when** submitted, **then** it does not claim that customer details changed.
+
+Wrong-name handling and spoken name replacement await the linked analysis decisions.
+
+#### SP-004 — Confirm the reviewed version explicitly
+
+**Product reference:** [Green button](product_definition.md#speech-005--confirm-with-the-green-button).
+
+Sajelly shall save only after an explicit confirmation action for the current
+reviewed draft. Audio processing, voice instructions, draft storage, and
+corrections shall never confirm a customer.
+
+- **Given** a valid reviewed draft, **when** the explicit confirmation succeeds, **then** exactly its reviewed details become a saved customer and success is returned only after durable commit.
+- **Given** another correction has changed that draft since review, **when** the stale confirmation arrives, **then** no customer is saved and the caller must review the newer details.
+- **Given** a recording says “save it,” **when** it is processed, **then** no customer is confirmed.
+- **Given** confirmation is retried after its successful response was lost, **when** retried for that same draft and reviewed version, **then** the original saved result is returned without another customer or financial write.
+
+#### SP-005 — Block matching saved names
+
+**Product reference:** [Existing name](product_definition.md#speech-006--block-an-existing-customer-name).
+
+Sajelly shall block confirmation when the proposed name matches an already
+saved customer under the agreed matching policy, without updating that customer.
+
+- **Given** an existing matching saved name, **when** a draft is confirmed, **then** no new customer or financial entry is created and the existing record is unchanged.
+- **Given** two drafts whose names match, **when** both are confirmed concurrently, **then** at most one is saved; the other returns a duplicate conflict.
+
+Name normalization, matching scope, and duplicate-draft UX require review.
+
+#### SP-006 — Resume durable unfinished work
+
+**Product reference:** [Resumption](product_definition.md#speech-007--resume-unfinished-entries).
+
+Sajelly shall preserve unfinished draft details, source recordings, and correction
+history across closing the client and restarting the backend.
+
+- **Given** a draft with initial audio and corrections, **when** the client reopens after a backend restart, **then** the same draft, latest details, issues, recordings, and ordered corrections are retrievable under the agreed access rules.
+- **Given** an interrupted processing attempt, **when** the user resumes, **then** the backend exposes its actual recoverable state rather than reporting completion or losing previously acknowledged work.
+
+#### SP-007 — Expose failures without false success
+
+**Product reference:** [Review](product_definition.md#speech-002--review-structured-customer-details), [resolve issues](product_definition.md#speech-004--resolve-incomplete-or-invalid-details), and [confirmation](product_definition.md#speech-005--confirm-with-the-green-button).
+
+Sajelly shall distinguish failed speech processing, unresolved details, stale
+updates, and failed saving from successful processing or confirmation.
+
+- **Given** unavailable speech processing or unusable output, **when** an attempt fails, **then** no customer is saved, previously acknowledged details remain available, and the caller receives a failure it can present.
+- **Given** persistence fails during confirmation, **when** the transaction fails, **then** no partial customer or financial record survives and no success is reported.
+
+Retry wording, limits, and retention after confirmation remain review decisions;
+they are not settled by these safety conditions.
+
+### 2.3 Future features
 
 Additional features will receive their own sections and requirement IDs when their product definitions are introduced.
 
 Existing requirement IDs must retain their meaning. Changes to requirements must remain traceable to their product definitions.
 
-## 3. First slice acceptance
+## 3. Notebook Import acceptance (deferred)
 
-**Notebook Import** is the first implementation slice.
+**Notebook Import** retains its earlier acceptance contract for future work.
+Speech Entry is the current priority; its acceptance and pending decisions are
+defined in [Speech Entry requirements](#22-speech-entry-sp) and the
+[execution plan](../ai_assistant/activities/feature/speech-entry/execution-plan.md).
 
 The slice is accepted when [IMG-001–IMG-009](#21-notebook-import-img) and [IMG-011](#img-011--use-the-first-slice-without-sign-in) are verified and a user who has not signed in can complete this journey:
 
@@ -185,7 +280,7 @@ Both direct approval and correction-before-approval must work. Rejected, unappro
 
 Testing evidence must reference the relevant requirement IDs, including failures and outstanding verification gaps.
 
-## 4. Scope boundaries
+## 4. Notebook Import scope boundaries
 
 The first slice covers reviewed text, not interpretation of financial records.
 
@@ -193,7 +288,7 @@ Structured customer entries, balance calculations, voice interaction, conversati
 
 Verification with a simulated extraction service must be identified as such. It does not constitute verification of real image recognition.
 
-## 5. Acceptance details to agree
+## 5. Notebook Import acceptance details to agree
 
 The technical engineer must establish these details before claiming the corresponding acceptance criteria are verified:
 

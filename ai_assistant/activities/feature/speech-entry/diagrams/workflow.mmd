@@ -1,0 +1,25 @@
+classDiagram
+direction TB
+class SpeechEntryService {
+  +submit(ctx, key, audio) Snapshot
+  +resume(ctx, draft_id) Snapshot
+  +correct(ctx, request) Snapshot
+  +complete(token, result) Outcome
+}
+class SpeechGateway {
+  <<interface>>
+  +interpret(audio, context) Result
+}
+class DraftStore {
+  <<interface>>
+  +begin(ctx, request) Operation
+  +finish(token, result) Outcome
+  +get(ctx, draft_id) Snapshot
+  +list(ctx, cursor) DraftPage
+  +get_audio(ctx, id, audio_id) Audio
+  +replay(ctx, key, digest) Result
+  +recover_expired(now) Count
+}
+SpeechEntryService --> SpeechGateway : obtains proposals only
+SpeechEntryService --> DraftStore : reserves and applies revisions
+note for SpeechEntryService "Draft data and value types: design.md"

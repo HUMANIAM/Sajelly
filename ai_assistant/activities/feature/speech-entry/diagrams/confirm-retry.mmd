@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  participant C as Client/API
+  participant L as LedgerService
+  participant D as LedgerStore/DB
+  C->>L: Explicit confirm(ID, reviewed revision, access)
+  L->>D: Begin transaction, claim draft
+  D-->>L: Current state + fields + issues + prior result
+  alt Already confirmed at same reviewed revision
+    L->>D: End transaction without mutation
+    L-->>C: 200 original saved customer
+  else Stale, pending, unresolved or invalid
+    L->>D: Roll back, no customer writes
+    L-->>C: Conflict or validation issues
+  else Current valid OPEN draft
+    L->>L: Recompute balance + approved name key
+    L->>D: Insert customer, unique scoped name and draft
+    alt Duplicate name or database failure
+      D-->>L: Constraint/error
+      L->>D: Roll back whole transaction
+      L-->>C: Conflict/failure, no success claim
+    else Insert succeeds
+      L->>D: Mark draft CONFIRMED, commit together
+      D-->>L: Durable commit acknowledged
+      L-->>C: 201 saved customer
+    end
+  end
+  Note over C,D: Lost reply: retry same draft/revision returns original result
