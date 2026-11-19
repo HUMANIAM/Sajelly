@@ -111,7 +111,7 @@ Use the following structure for each activity.
 | **Expected outcome** | What should happen when the activity succeeds |
 | **Scope** | What is included and explicitly excluded |
 | **Completion conditions** | Observable results that demonstrate success |
-| **Product references** | Relevant product requirement IDs and documents |
+| **Product references** | Links to relevant product requirement IDs and their authoritative documents |
 | **Constraints** | Important boundaries or existing decisions |
 | **Open questions** | Unresolved information, if any |
 | **Next specialist** | The engineering responsibility best suited to continue |
@@ -149,6 +149,15 @@ Record the intended document changes in `intent.md`.
 
 Follow the [commit guide](../guides/git_commit_guide.md#commit-activity-intentions) and [PR requirements](../guides/pr_description_guide.md#reviewable-changesets).
 
+Whenever a requirement ID or range appears in an intent artifact, handover,
+delivery summary, PR description, file comment, or review reply, make the
+reference a clickable link to the authoritative requirement text. For a range,
+link to the section containing all the referenced requirements, for example
+[IMG-001–IMG-010](../../docs/system_requirements.md#2-functional-requirements).
+Use relative links in repository documents and GitHub links pinned to the
+reviewed commit in PR descriptions and comments. Verify the destination and
+section or line anchor before delivery.
+
 The changeset should make it clear what was requested, what was agreed, and what product definition changed.
 
 ## 9. Definition of Done
@@ -160,5 +169,6 @@ Intent clarification is complete when:
 3. `intent.md` contains a complete, structured handover.
 4. `product_definition.md` is updated if necessary, with clear requirement IDs.
 5. The next engineering specialist and requested outcome are identified.
+6. Requirement references in the delivered artifacts and review material are clickable and their destinations have been verified.
 
 **The result is a shared understanding between the user and the engineering team. The user owns the intent. The specialist owns how to realize it.**

@@ -18,7 +18,7 @@ with Ibrahim reviewing and approving each step.
 | Type | `feature` |
 | Goal | Deliver upload, extraction, human review, submission, persistence, and retrieval through the backend. |
 | Reason | Make handwritten records retrievable while preserving human control, and provide a clear contribution example. |
-| Product references | [Product definition](../../../../docs/product_definition.md); [system requirements](../../../../docs/system_requirements.md), `IMG-001`–`IMG-010`. |
+| Product references | [Product definition](../../../../docs/product_definition.md); [IMG-001–IMG-010](../../../../docs/system_requirements.md#2-functional-requirements) in the system requirements. |
 | Constraints | Sajelly is self-contained; Web Academy is an engineering reference, not a dependency. Preserve the existing backend and provider-adapter boundaries. |
 | Next specialist | Ibrahim, the technical engineer, owning backend analysis and design. |
 | Requested work | Assess the existing backend against this intent and current requirements, identify decisions and prerequisites, reconcile outdated architecture scope, and propose a focused delivery sequence for review before implementation. |
@@ -82,7 +82,8 @@ The next specialist must resolve these at the appropriate analysis/design step:
   exact text approved by an authorized user?
 - How are source images handled before submission, after rejection or failure,
   and while referenced by saved records?
-- What authorization mechanism and ownership rules satisfy `IMG-010`?
+- What authorization mechanism and ownership rules satisfy
+  [IMG-010](../../../../docs/system_requirements.md#2-functional-requirements)?
 - Which representative images, expected transcriptions, and uncertainty examples
   establish extraction acceptance, and how will real OpenAI execution be checked?
 - Which architecture statements need alignment with the current reviewed-text
@@ -92,8 +93,9 @@ The next specialist must resolve these at the appropriate analysis/design step:
 
 - [Product definition](../../../../docs/product_definition.md) owns user intent
   and already matches this request; no product-definition change is needed.
-- [System requirements](../../../../docs/system_requirements.md) own
-  `IMG-001`–`IMG-010`; this handover does not replace them.
+- The system requirements
+  [IMG-001–IMG-010](../../../../docs/system_requirements.md#2-functional-requirements)
+  define the expected behavior; this handover does not replace them.
 - [Backend architecture](../../../../backend/docs/architecture/README.md),
   especially `AD-01`, `AD-04`, and `AD-09`, supplies structural context. Its older
   release order and financial-import flow require reconciliation with current
