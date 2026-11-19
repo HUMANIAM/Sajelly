@@ -31,6 +31,18 @@ One person may perform both roles.
 
 ### Notebook Import
 
+**Status:** Deferred — future product slice.
+
+Notebook Import remains part of Sajelly's product vision, but is no longer the first implementation slice.
+
+Experiments with real handwritten notebook images showed that extracting text and interpreting financial records require careful human review.
+
+The feature's agreed behavior, validation rules, review experience, customer identity handling, corrections, and record history are preserved for future development.
+
+**Decision:** Prioritize Speech Interaction to validate a simpler, voice-first way of recording and confirming customer information.
+
+Notebook Import will be revisited later. No OCR implementation is required now.
+
 #### Intended experience
 
 1. The user uploads a notebook image.
