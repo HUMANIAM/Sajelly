@@ -1,8 +1,8 @@
-"""Compose the Sajelly HTTP application."""
+"""Assemble the Sajelly application and register its capabilities."""
 
 from fastapi import FastAPI
 
-app = FastAPI(title="Sajelly")
+app = FastAPI(title="Sajelly")  # FastAPI application instance
 
 
 @app.get("/api/health")

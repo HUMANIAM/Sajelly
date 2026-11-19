@@ -30,7 +30,7 @@ python3.11 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip setuptools wheel
 .venv/bin/python -m pip install ".[test]"
 .venv/bin/python -m pytest
-.venv/bin/python -m uvicorn sajelly.app:app --host 127.0.0.1 --port 8000
+.venv/bin/python -m uvicorn src.app:app --host 127.0.0.1 --port 8000
 ```
 
 Request `http://127.0.0.1:8000/api/health` to receive HTTP `200` and

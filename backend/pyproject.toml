@@ -1,4 +1,4 @@
-# pyproject.toml — how Sajelly is built, installed, and checked.
+# How Sajelly is built, installed, and checked.
 # Runtime dependencies start the backend; optional groups support tests and checks.
 
 # Build an installable wheel or source distribution in an isolated environment.
@@ -31,16 +31,18 @@ quality = [  # Optional tools for local checks and the separate CI slice.
     "ruff>=0.16,<0.17",  # Lints and formats Python source and tests.
 ]
 
-# Package only the runtime application from src/, not the design declarations.
-# sajelly/__init__.py identifies this as an explicit, regular Python package.
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["sajelly*"]
+# Package the application in src/.
+[tool.setuptools]
+packages = ["src"]
 
 # Discover tests below test/, including test/integration/.
 # Tests import the installed application rather than adding src/ to sys.path.
 [tool.pytest.ini_options]
 testpaths = ["test"]
+markers = [
+    "requirement(id): associate a test with a system requirement ID, such as IMG-007",
+    "id(value): assign a unique test case ID, such as TC-HEALTH-001",
+]
 addopts = [
     "-ra",  # Summarize skipped and failed tests.
     "--strict-config",  # Treat invalid pytest configuration as an error.
@@ -49,10 +51,10 @@ addopts = [
     "--cov-report=term-missing",  # Show uncovered application lines.
 ]
 
-# Measure implemented application code, including both sides of branches.
+# Measure all production code in src/, including both sides of branches.
 [tool.coverage.run]
 branch = true
-source = ["sajelly"]
+source = ["src"]
 
 [tool.coverage.report]
 fail_under = 90  # A test run fails if application coverage falls below 90%.
