@@ -4,30 +4,118 @@
 
 ## 1. Purpose
 
-Bring existing handwritten notebook records into a digital system without treating AI-extracted text as trusted information.
+Help small businesses record customer information through speech, review the
+proposed details, and confirm what becomes a saved record. Preserve Notebook
+Import as a future way to bring handwritten records into the same product.
 
 ## 2. Problem
 
-Small businesses keep customer records in handwritten notebooks. Reading, searching, correcting, and preserving these records can be slow and error-prone.
+Small businesses need a simple way to capture customer names, products, and
+financial details. Existing handwritten notebooks can be slow and error-prone
+to read, search, correct, and preserve.
 
-Digitisation should reduce this effort without compromising accuracy or human control.
+Speech-first entry should make it easier to try the complete recording and
+confirmation experience without compromising accuracy or human control.
 
 ## 3. Users
 
+- **Speech contributor:** Describes one new customer and their products and
+  financial details in a recording.
+- **Entry reviewer:** Reviews the proposed customer details, corrects them by
+  voice or typing, and confirms what to save.
 - **Image contributor:** Photographs or uploads notebook pages.
 - **Import reviewer:** Compares extracted text with the original image, corrects mistakes, and decides what to save.
 
-One person may perform both roles.
+One person may contribute and review the same entry. The image-related roles
+belong to the deferred Notebook Import feature.
 
 ## 4. Product principles
 
-- **Human control:** No extracted text becomes an accepted record without approval.
-- **No guessing:** Unreadable or uncertain content must be visible.
-- **Traceability:** Preserve the connection between saved text and its source image.
-- **Correctability:** Allow users to correct extraction errors before submission.
-- **Privacy:** Protect notebook images and extracted information. The first slice uses shared access; authentication and access restrictions are deferred.
+- **Human control:** Proposed details become an accepted record only after
+  explicit confirmation. Retaining an unfinished draft does not confirm it.
+- **No guessing:** Missing or uncertain content must be visible.
+- **Traceability:** Preserve the connection between saved notebook text and its
+  source image. Keep unfinished speech entries linked to their recordings and
+  corrections.
+- **Correctability:** Allow users to correct proposed details before saving.
+- **Privacy:** Protect source recordings, notebook images, and customer
+  information. Notebook Import's previously agreed shared-access scope is
+  retained below; the speech slice's access rules still need clarification.
 
 ## 5. Features
+
+### Speech Entry
+
+**Status:** Next active slice; backend intent captured for review.
+
+The user describes a customer aloud, reviews the proposed details in an
+editable form, corrects them when needed, and confirms with a green button.
+The current engineering activity delivers backend support for this experience;
+building the form and button is outside that activity.
+
+#### SPEECH-001 — Describe one new customer
+
+Each initial recording describes exactly one new customer. A customer may have
+several products, kept together in one customer record. Updating an already
+saved customer is outside this first slice.
+
+#### SPEECH-002 — Review structured customer details
+
+Present the customer's name, products, total, paid amount, remaining balance,
+and currency as editable customer details. Name, at least one product, total,
+and paid amount are required. Use Egyptian pounds and calculate the remaining
+balance as Total minus Paid.
+
+#### SPEECH-003 — Correct by voice or typing
+
+Voice is the default way to correct a proposal; typing is also available.
+A spoken correction must explicitly name the customer; pronouns such as
+"he" or "she" are insufficient. Update only the stated fields, recalculate the
+remaining balance when needed, and keep the other details unchanged.
+
+For example, a correction stating that طارق حسين paid 4,000 instead of 3,000
+changes the paid amount and remaining balance while preserving the products
+and total.
+
+#### SPEECH-004 — Resolve incomplete or invalid details
+
+Return a partial proposal when required details are missing or unclear. Flag
+what needs clarification and let the user complete it by voice or typing.
+Do not invent missing values. Block saving until required details are resolved.
+Paid must be greater than zero; a customer who has paid nothing cannot be
+saved in this slice.
+
+#### SPEECH-005 — Confirm with the green button
+
+Save the reviewed customer record only when the user confirms through the
+green button. Voice does not confirm or save a record. Save the details the
+user reviewed, and report success only after saving succeeds.
+
+#### SPEECH-006 — Block an existing customer name
+
+Block saving when the proposed customer name matches an already saved
+customer. This slice does not update that customer or allow another person
+to be saved under the same matching name. The precise name-matching rules
+remain to be clarified.
+
+#### SPEECH-007 — Resume unfinished entries
+
+Keep unfinished entries, their recordings, and their corrections available
+after the user closes and reopens the application. An unfinished entry remains
+a draft until the user resolves blocking issues and confirms it.
+
+#### Success criteria
+
+A user can provide one of the [four supplied recordings and expected customer
+records](../product-backlog/data/voice_entry/audio_transcript.json), review the
+proposed details, correct them, resume an unfinished entry, and confirm a valid
+new customer. Missing details, invalid payments, or a matching saved customer
+name prevent saving. The examples are acceptance references; speech recognition
+accuracy has not yet been demonstrated.
+
+The [speech backend intent](../ai_assistant/activities/feature/speech-entry/intent.md)
+records the agreed scope and the open questions for the System Analyst. Notebook
+Import's detailed rules do not automatically become speech requirements.
 
 ### Notebook Import
 
@@ -53,6 +141,9 @@ Notebook Import will be revisited later. No OCR implementation is required now.
 6. The user can retrieve the saved text.
 
 #### First slice scope
+
+This is the previously defined Notebook Import scope. Speech Entry is now the
+next active slice.
 
 Import image → Extract text → Propose → Review → Approve or correct → Submit → Persist → Retrieve.
 
