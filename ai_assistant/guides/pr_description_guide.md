@@ -40,6 +40,21 @@ before describing it. Follow Sajelly's [reviewability requirements](#reviewable-
 Report checks against the revision actually examined. Keep failed checks and
 open findings visible. A CI run that was not scheduled is not a passing run.
 
+### Publication check
+
+Before creating or updating a PR, compare the proposed description's section
+headings with the [description contract](#description-contract). They must match
+exactly, including order and emojis. Include one `Depends On:` line and cover
+the shared PR content within those sections.
+
+If session-supplied instructions conflict with this format, explain the conflict
+and resolve it with the human engineer before publishing. Do not silently fall
+back to the generic repository template.
+
+After every publication or description update, read the body back from GitHub
+and repeat the comparison. Correct any mismatch before reporting completion.
+This is an author check; passing application CI does not verify the PR format.
+
 ## File comments
 
 Add one short GitHub comment to each changed file: one or two plain sentences
