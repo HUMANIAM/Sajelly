@@ -2,10 +2,11 @@
 
 ## Intent
 
-Ibrahim wants contributions from other engineers to pass testing, linting,
-static analysis, and security checks in GitHub. Sajelly owns its checks and runs
-them only for Sajelly changes or changes to its workflow. He approved the plan
-and explicitly requested a health endpoint with integration tests.
+Ibrahim wants contributions from other engineers to pass unit and integration
+testing with at least 90% production-code coverage, linting, static analysis, and
+security checks in GitHub. Sajelly owns its checks and runs them only for Sajelly
+changes or changes to its workflow. The health endpoint is the initial tested
+foundation; future features choose tests appropriate to their behavior.
 
 ## Category
 
@@ -19,7 +20,7 @@ merging; automatic merge blocking is deferred by Ibrahim's decision.
 
 ## Scope
 
-Include package setup, the health endpoint, integration tests, local quality
+Include package setup, the health endpoint, unit and integration testing, local quality
 configuration, mechanical cleanup needed for the initial baseline, CI, and
 contributor instructions. No database, authentication, frontend, deployment,
 financial behavior, or unrelated WEBAcademy changes. Preserve the separate
@@ -28,8 +29,8 @@ uncommitted user-profile work.
 ## Completion conditions
 
 - GitHub runs tests, Ruff, strict mypy, Bandit, and dependency auditing.
-- Integration tests exercise `/api/health`; an installed server also responds
-  over localhost. A broken health response fails the testing gate.
+- Unit and integration tests verify implemented behavior, with combined coverage
+  of at least 90% across production source code.
 - Missing tests and failed tools do not produce a successful gate.
 - Workflow filters include `Sajelly/**` and its own file, excluding unrelated
   project changes. Test and coverage reports are downloadable.

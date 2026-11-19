@@ -8,9 +8,9 @@ their existing workflows.
 
 | Gate | What it verifies |
 | --- | --- |
-| Sajelly tests | HTTP integration tests and at least 90% coverage across production source code |
-| Sajelly lint and format | Ruff checks Python source and integration tests |
-| Sajelly static analysis | Strict mypy checks source and integration tests |
+| Sajelly tests | Unit and integration tests with at least 90% coverage across production source code |
+| Sajelly lint and format | Ruff checks Python source and tests |
+| Sajelly static analysis | Strict mypy checks source and tests |
 | Sajelly code security | Bandit scans Python source for security issues |
 | Sajelly dependency security | pip-audit checks installed application and development dependencies for known vulnerabilities |
 
@@ -57,22 +57,25 @@ scanned by Bandit. All installed third-party packages, including development
 tools, are audited at their exact versions. An unauditable dependency fails the
 strict audit.
 
-## Health verification
+## Test scope and coverage
 
-Start the installed application from `Sajelly/backend`:
+Use unit tests for isolated behavior and integration tests for collaborating
+components. Choose scenarios and public interfaces appropriate to the feature,
+following the [testing guide](../roles/testing.md).
 
-```bash
-.venv/bin/python -m uvicorn src.app:app --host 127.0.0.1 --port 8000
+Mirror the production feature structure under `backend/test/`. Within each
+feature's `test/` directory, keep unit test files directly in that directory and
+integration test files in its `integration/` subdirectory. For example:
+
+```text
+backend/
+├── src/notebook_import/
+└── test/notebook_import/test/
+    ├── test_extraction.py
+    └── integration/
+        └── test_notebook_import.py
 ```
 
-In another terminal, request `http://127.0.0.1:8000/api/health`. A successful
-response is HTTP `200` with `{"status":"ok"}`. This public endpoint reports
-process liveness only. It does not contact a database or AI provider, expose
-configuration, or demonstrate that customer and financial features work.
-
-Tests live in `backend/test/integration/` and exercise the complete FastAPI HTTP
-application through its test client. Starting Uvicorn as shown above is a separate
-manual check. Coverage measures all production Python code under `backend/src/`.
-The `notebook_import_design` declarations live in the notebook-import feature
-workspace and are outside the runtime source and these backend gates.
-Add tests alongside each future implemented capability.
+Pytest discovers the full test tree. The combined suite must achieve at least
+90% coverage across all production Python code under `backend/src/`; the configured
+coverage gate fails below this threshold.
