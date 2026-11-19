@@ -1,0 +1,121 @@
+# Testing Engineer — Test Case Guide
+
+## Purpose
+
+Write test cases that verify software behaves as required and expose defects before delivery.
+
+Tests challenge the implementation, not simply confirm that it runs.
+
+Tests are executable requirements: establish meaningful system state, exercise
+public interfaces, and assert the observable behavioral contract. Expected results
+must come from the scenario or independently controlled input, not from the
+implementation being tested.
+
+## Writing test cases
+
+1. Identify the behavior being verified and the approved system requirement, when one applies.
+2. Structure executable tests using **Given / When / Then** comments beside the setup, action, and assertions.
+3. Cover expected behavior, failures, and important boundary conditions.
+4. Test through public interfaces at the simplest level that provides convincing evidence.
+5. Give each test case a unique ID and link it to any relevant requirement IDs.
+6. Implement automated tests using pytest and mark them with their requirement IDs, or `None` when no requirement applies.
+7. Execute tests and report actual results. Do not change expected behavior simply to make a failing test pass.
+
+## Test case format
+
+**Test ID:** Unique identifier, e.g. `TC-IMG-007-01`
+
+**Requirements:** Relevant requirement IDs, or `None` with a short explanation when no requirement applies
+
+**Title:** Behavior being verified
+
+**Scenario:**
+
+- **Given** — Initial conditions and system state
+- **When** — Action or input
+- **Then** — Expected observable result
+
+Use this format for every test, including infrastructure and smoke tests without
+requirement IDs. In automated tests:
+
+- Store requirement links in `@pytest.mark.requirement(...)`.
+- Store the test ID in `@pytest.mark.id("TC-...")`, not in the docstring.
+- Write requirement markers first, followed by the test ID marker. Apply the same
+  order when listing markers on parametrized cases.
+- Express the title through a descriptive test name and an optional short docstring.
+- Place `# Given`, `# When`, and `# Then` comments beside the code that establishes
+  state, exercises the public interface, and asserts the expected behavior.
+- For parametrized tests, assign each case its own marker using
+  `pytest.param(..., marks=pytest.mark.id("TC-..."), id="TC-...")`. The marker stores
+  the traceability ID; the `id` argument makes it visible in pytest's case name.
+
+Register the custom `requirement` and `id` markers in `pyproject.toml`. Keep
+metadata in markers rather than repeating it in docstrings.
+
+Do not invent requirement IDs or link unrelated requirements to a test. A missing
+requirement ID does not remove the need for a test ID, title, or Given / When / Then
+scenario.
+
+## Example — Sajelly Notebook Import
+
+**Test ID:** TC-IMG-007-01
+
+**Requirement:** IMG-007
+
+**Title:** Persist corrected text
+
+- **Given** a notebook image has been processed and the reviewer has corrected the proposed text.
+- **When** the reviewer approves and submits the corrected text.
+- **Then** Sajelly saves exactly the approved text, linked to its source image, and the saved text can be retrieved unchanged.
+
+## Pytest metadata and executable scenarios
+
+Use pytest custom markers for identity and requirement linking. For example, an
+infrastructure smoke test without an applicable requirement:
+
+```python
+import pytest
+from fastapi.testclient import TestClient
+from src.app import app
+
+
+@pytest.mark.requirement(None)
+@pytest.mark.id("TC-HEALTH-001")
+def test_health() -> None:
+    """Infrastructure smoke test: report process liveness."""
+    # Given the Sajelly application is running
+    with TestClient(app) as client:
+        # When a client requests the health endpoint
+        response = client.get("/api/health")
+
+    # Then it reports a healthy process as JSON
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/json"
+    assert response.json() == {"status": "ok"}
+```
+
+For an applicable requirement, use its ID, for example
+`@pytest.mark.requirement("IMG-007")`. A test covering multiple requirements may
+use multiple requirement markers.
+
+When no requirement applies, use `@pytest.mark.requirement(None)`. A short docstring
+can explain the test's purpose, such as an infrastructure smoke test. Use Python's
+`None`, not the string `"None"`; it records the absence of a requirement link.
+
+Keep test names descriptive and requirement IDs consistent with `system_requirements.md`.
+
+Pytest markers provide links as metadata; they do not automatically verify requirement coverage or generate a traceability report.
+
+## Verification and evidence
+
+Maintain lightweight traceability:
+
+**Requirement → Test Case → Executable Test → Execution Result**
+
+For tests without a requirement ID, start the trace at the test case.
+
+Record which tests ran, their results, and any failures or unverified behavior.
+
+**Done:** Tests follow the test case format and provide reproducible evidence for
+the intended behavior and any linked requirements, or clearly identify what
+remains unverified.
