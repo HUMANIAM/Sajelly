@@ -18,7 +18,7 @@ with Ibrahim reviewing and approving each step.
 | Type | `feature` |
 | Goal | Deliver upload, extraction, human review, submission, persistence, and retrieval through the backend. |
 | Reason | Make handwritten records retrievable while preserving human control, and provide a clear contribution example. |
-| Product references | [Product definition](../../../../docs/product_definition.md); [IMG-001–IMG-010](../../../../docs/system_requirements.md#2-functional-requirements) in the system requirements. |
+| Product references | [Product definition](../../../../docs/product_definition.md); [IMG-001–IMG-009](../../../../docs/system_requirements.md#21-notebook-import-img) and [IMG-011](../../../../docs/system_requirements.md#img-011--use-the-first-slice-without-sign-in) apply to the first slice. [IMG-010](../../../../docs/system_requirements.md#img-010--protect-notebook-records) is deferred. |
 | Constraints | Sajelly is self-contained; Web Academy is an engineering reference, not a dependency. Preserve the existing backend and provider-adapter boundaries. |
 | Next specialist | Ibrahim, the technical engineer, owning backend analysis and design. |
 | Requested work | Assess the existing backend against this intent and current requirements, identify decisions and prerequisites, reconcile outdated architecture scope, and propose a focused delivery sequence for review before implementation. |
@@ -29,7 +29,7 @@ with Ibrahim reviewing and approving each step.
 
 ## Expected outcome
 
-A working backend allows an authorized user to review extracted text against its
+A working backend allows any user to review extracted text against its
 source image, correct or reject it, and submit approved text. It persists exactly
 the approved, submitted text with a source-image reference and retrieves that
 text after reopening the application or restarting the backend.
@@ -37,8 +37,13 @@ text after reopening the application or restarting the backend.
 ## Scope
 
 Include backend image upload, text extraction, review operations, approval or
-rejection, submission, persistence, retrieval, and authorized access. Verify the
+rejection, submission, persistence, retrieval, and access without sign-in. Verify the
 flow through integration tests and document the contribution for reviewers.
+
+No accounts, sign-in, assigned roles, or user-based record isolation are required
+in the first slice. Any user can access any saved first-slice record and its source
+image. Contributor and reviewer are workflow responsibilities, not access roles.
+Authorization is deferred; approval and submission still control persistence.
 
 Provide a reusable `adapters/image_to_text/` component with a provider-independent
 interface and one OpenAI implementation. Notebook Import must depend on that
@@ -67,7 +72,8 @@ The following are future acceptance obligations, not executed results:
   restarting the backend.
 - Incomplete or uncertain extraction and failed extraction or saving are visible;
   missing content is not invented and unsuccessful saves do not report success.
-- Unauthorized image, review, submission, and saved-record access is prevented.
+- Users can complete the workflow without signing in or receiving an assigned
+  role, and any user can retrieve any saved first-slice record and its source image.
 - Notebook Import uses the provider-independent interface, with an OpenAI
   implementation behind it. Verification distinguishes provider substitutes from
   actual provider execution.
@@ -79,11 +85,9 @@ The following are future acceptance obligations, not executed results:
 The next specialist must resolve these at the appropriate analysis/design step:
 
 - How does the backend carry temporary review state and bind submission to the
-  exact text approved by an authorized user?
+  exact text approved by the reviewer?
 - How are source images handled before submission, after rejection or failure,
   and while referenced by saved records?
-- What authorization mechanism and ownership rules satisfy
-  [IMG-010](../../../../docs/system_requirements.md#2-functional-requirements)?
 - Which representative images, expected transcriptions, and uncertainty examples
   establish extraction acceptance, and how will real OpenAI execution be checked?
 - Which architecture statements need alignment with the current reviewed-text
@@ -92,14 +96,16 @@ The next specialist must resolve these at the appropriate analysis/design step:
 ## References
 
 - [Product definition](../../../../docs/product_definition.md) owns user intent
-  and already matches this request; no product-definition change is needed.
+  and records the first slice's shared access without sign-in.
 - The system requirements
-  [IMG-001–IMG-010](../../../../docs/system_requirements.md#2-functional-requirements)
-  define the expected behavior; this handover does not replace them.
+  [IMG-001–IMG-009](../../../../docs/system_requirements.md#21-notebook-import-img)
+  and [IMG-011](../../../../docs/system_requirements.md#img-011--use-the-first-slice-without-sign-in)
+  define first-slice behavior; [IMG-010](../../../../docs/system_requirements.md#img-010--protect-notebook-records)
+  retains its authorization meaning for later slices. This handover does not replace them.
 - [Backend architecture](../../../../backend/docs/architecture/README.md),
   especially `AD-01`, `AD-04`, and `AD-09`, supplies structural context. Its older
-  release order and financial-import flow require reconciliation with current
-  product intent and requirements before implementation.
+  release order, access assumptions, and financial-import flow require reconciliation
+  with current product intent and requirements before implementation.
 - [Intent Clarification role](../../../roles/intent_clarification.md),
   [Engineering Activity contract](../../../roles/engineering_activity.md), and
   [Sajelly engineering guides](../../../guides/README.md) govern this handover.
@@ -107,10 +113,11 @@ The next specialist must resolve these at the appropriate analysis/design step:
 
 ## Changeset intentions
 
-The current slice records this agreed intent in `intent.md` and hands it to the
-technical engineer. Dependency: none. Reviewer focus: backend-only scope, temporary
-unapproved text, provider independence, requirement coverage, and open decisions.
-It introduces no implementation, test code, or product-definition change.
+The current documentation slice records this agreed intent and aligns the product
+definition and system requirements with shared first-slice access without sign-in.
+Dependency: none. Reviewer focus: backend-only scope, temporary unapproved text,
+open access, provider independence, requirement coverage, and open decisions.
+It introduces no implementation or test code.
 
 Analysis/design and implementation are subsequent steps requiring the engineer's
 review and approval. The technical engineer will define their PR slices and

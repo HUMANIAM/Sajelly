@@ -153,7 +153,7 @@ Whenever a requirement ID or range appears in an intent artifact, handover,
 delivery summary, PR description, file comment, or review reply, make the
 reference a clickable link to the authoritative requirement text. For a range,
 link to the section containing all the referenced requirements, for example
-[IMG-001–IMG-010](../../docs/system_requirements.md#2-functional-requirements).
+[IMG-001–IMG-009](../../docs/system_requirements.md#21-notebook-import-img).
 Use relative links in repository documents and GitHub links pinned to the
 reviewed commit in PR descriptions and comments. Verify the destination and
 section or line anchor before delivery.

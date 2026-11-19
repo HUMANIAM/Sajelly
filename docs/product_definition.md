@@ -25,7 +25,7 @@ One person may perform both roles.
 - **No guessing:** Unreadable or uncertain content must be visible.
 - **Traceability:** Preserve the connection between saved text and its source image.
 - **Correctability:** Allow users to correct extraction errors before submission.
-- **Privacy:** Protect notebook images and extracted information.
+- **Privacy:** Protect notebook images and extracted information. The first slice uses shared access; authentication and access restrictions are deferred.
 
 ## 5. Features
 
@@ -45,6 +45,8 @@ One person may perform both roles.
 Import image → Extract text → Propose → Review → Approve or correct → Submit → Persist → Retrieve.
 
 This slice focuses on **reviewed text**, not yet on structured customer transactions, balance calculations, voice interaction, or conversational queries.
+
+Any user can complete the workflow without an account, sign-in, or assigned role. Saved notebook records and their source images are shared: any user can access any first-slice record. Approval and submission still determine which text is saved.
 
 ![Notebook Import sequence: upload, extraction, conditional review and saving, and retrieval](diagrams/notebook-import.svg)
 
