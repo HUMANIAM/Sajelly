@@ -1,0 +1,116 @@
+# Notebook Import — intent and engineering handover
+
+## Intent
+
+Ibrahim, contributing as the technical engineer, wants to deliver Sajelly's first
+working feature: Notebook Import. A user uploads an image of handwritten records,
+reviews extracted text, approves, corrects, or rejects it, submits the approved
+text, and retrieves it later.
+
+This activity also demonstrates how engineers contribute to Sajelly through
+focused code, tests, documentation, commits, and PRs. Work proceeds sequentially,
+with Ibrahim reviewing and approving each step.
+
+| Handover field | Agreed intent |
+| --- | --- |
+| Activity ID | `EPIC-001-notebook-import` |
+| Title | Deliver Notebook Import's first working backend flow |
+| Type | `feature` |
+| Goal | Deliver upload, extraction, human review, submission, persistence, and retrieval through the backend. |
+| Reason | Make handwritten records retrievable while preserving human control, and provide a clear contribution example. |
+| Product references | [Product definition](../../../../docs/product_definition.md); [system requirements](../../../../docs/system_requirements.md), `IMG-001`–`IMG-010`. |
+| Constraints | Sajelly is self-contained; Web Academy is an engineering reference, not a dependency. Preserve the existing backend and provider-adapter boundaries. |
+| Next specialist | Ibrahim, the technical engineer, owning backend analysis and design. |
+| Requested work | Assess the existing backend against this intent and current requirements, identify decisions and prerequisites, reconcile outdated architecture scope, and propose a focused delivery sequence for review before implementation. |
+
+## Category
+
+`feature`
+
+## Expected outcome
+
+A working backend allows an authorized user to review extracted text against its
+source image, correct or reject it, and submit approved text. It persists exactly
+the approved, submitted text with a source-image reference and retrieves that
+text after reopening the application or restarting the backend.
+
+## Scope
+
+Include backend image upload, text extraction, review operations, approval or
+rejection, submission, persistence, retrieval, and authorized access. Verify the
+flow through integration tests and document the contribution for reviewers.
+
+Provide a reusable `adapters/image_to_text/` component with a provider-independent
+interface and one OpenAI implementation. Notebook Import must depend on that
+interface rather than directly on OpenAI, allowing a later provider replacement.
+The technical engineer owns the detailed interface and implementation choices.
+
+Proposed text and corrections remain temporary until approval and submission;
+unapproved text must not be durably stored. Retain the source-image reference
+needed by an approved record. Image handling and retention details remain design
+questions rather than assumed decisions.
+
+Exclude frontend and Android implementation, financial entry interpretation,
+customer registration, balance calculation, voice, and conversational queries.
+Preserve the legacy notebook-import artifacts as reference; their broader
+financial scope and former delivery sequence do not define this activity.
+
+## Completion conditions
+
+The following are future acceptance obligations, not executed results:
+
+- Integration tests demonstrate upload, extraction, review, approval, submission,
+  and retrieval through the real backend flow.
+- Corrected text is saved exactly as approved; rejected, unapproved, or
+  unsubmitted text is not persisted.
+- Approved text remains linked to its source image and can be retrieved after
+  restarting the backend.
+- Incomplete or uncertain extraction and failed extraction or saving are visible;
+  missing content is not invented and unsuccessful saves do not report success.
+- Unauthorized image, review, submission, and saved-record access is prevented.
+- Notebook Import uses the provider-independent interface, with an OpenAI
+  implementation behind it. Verification distinguishes provider substitutes from
+  actual provider execution.
+- Code, tests, documentation, commits, and PRs remain focused and reviewable under
+  Sajelly's guides; each step receives the engineer's review and approval.
+
+## Open questions
+
+The next specialist must resolve these at the appropriate analysis/design step:
+
+- How does the backend carry temporary review state and bind submission to the
+  exact text approved by an authorized user?
+- How are source images handled before submission, after rejection or failure,
+  and while referenced by saved records?
+- What authorization mechanism and ownership rules satisfy `IMG-010`?
+- Which representative images, expected transcriptions, and uncertainty examples
+  establish extraction acceptance, and how will real OpenAI execution be checked?
+- Which architecture statements need alignment with the current reviewed-text
+  requirements? The draft still describes imports as later financial-ledger work.
+
+## References
+
+- [Product definition](../../../../docs/product_definition.md) owns user intent
+  and already matches this request; no product-definition change is needed.
+- [System requirements](../../../../docs/system_requirements.md) own
+  `IMG-001`–`IMG-010`; this handover does not replace them.
+- [Backend architecture](../../../../backend/docs/architecture/README.md),
+  especially `AD-01`, `AD-04`, and `AD-09`, supplies structural context. Its older
+  release order and financial-import flow require reconciliation with current
+  product intent and requirements before implementation.
+- [Intent Clarification role](../../../roles/intent_clarification.md),
+  [Engineering Activity contract](../../../roles/engineering_activity.md), and
+  [Sajelly engineering guides](../../../guides/README.md) govern this handover.
+- [Legacy planning entry point](definition.md) preserves earlier work as reference.
+
+## Changeset intentions
+
+The current slice records this agreed intent in `intent.md` and hands it to the
+technical engineer. Dependency: none. Reviewer focus: backend-only scope, temporary
+unapproved text, provider independence, requirement coverage, and open decisions.
+It introduces no implementation, test code, or product-definition change.
+
+Analysis/design and implementation are subsequent steps requiring the engineer's
+review and approval. The technical engineer will define their PR slices and
+dependencies before implementation. Existing unrelated backend work remains
+outside this documentation changeset.
