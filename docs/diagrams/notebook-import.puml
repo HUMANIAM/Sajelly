@@ -1,0 +1,38 @@
+@startuml notebook-import
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontSize 16
+hide footbox
+
+actor "User\n(contributor / reviewer)" as User
+participant "Sajelly\nNotebook Import" as Sajelly
+participant "Extraction service\n(external)" as Extraction
+database "Approved records" as Records
+
+User -> Sajelly : Upload notebook image
+Sajelly -> Extraction : Extract text
+Extraction --> Sajelly : Proposed text and uncertainty
+Sajelly --> User : Original image and proposal
+
+opt Corrections needed
+    User -> Sajelly : Correct proposed text
+    Sajelly --> User : Updated proposal for review
+end
+
+alt Approved and submitted
+    User -> Sajelly : Approve and submit reviewed text
+    Sajelly -> Records : Save approved text\nwith source-image reference
+    Records --> Sajelly : Save succeeded
+    Sajelly --> User : Confirm saved
+else Rejected, unapproved, or not submitted
+    note over User, Sajelly : No text is persisted
+end
+
+opt Retrieve a previously saved record
+    User -> Sajelly : Retrieve saved text
+    Sajelly -> Records : Read saved text
+    Records --> Sajelly : Saved text
+    Sajelly --> User : Return saved text
+end
+@enduml

@@ -46,33 +46,9 @@ Import image → Extract text → Propose → Review → Approve or correct → 
 
 This slice focuses on **reviewed text**, not yet on structured customer transactions, balance calculations, voice interaction, or conversational queries.
 
-```mermaid
-flowchart TB
-    accTitle: Notebook Import — actors and reviewed text
-    accDescr: The contributor uploads an image. Sajelly requests extraction from an external service and proposes text. The reviewer compares it with the original, corrects and reviews again, approves and submits, or rejects without saving text. Sajelly persists submitted approved text with its source-image reference for later retrieval.
+![Notebook Import sequence: upload, extraction, conditional review and saving, and retrieval](diagrams/notebook-import.svg)
 
-    contributor(["👤 Image contributor<br/>Import image"])
-    extraction(["☁️ External extraction service<br/>Extract text"])
-    proposal["Sajelly<br/>Propose text"]
-    review{"👤 Import reviewer<br/>Review against original"}
-    correction["👤 Import reviewer<br/>Correct text"]
-    submission["👤 Import reviewer<br/>Submit approved text"]
-    rejected(["No text saved"])
-    persist["Sajelly<br/>Persist approved text"]
-    records[("Saved records<br/>Approved text + source-image reference")]
-    retrieval(["👤 User<br/>Retrieve saved text"])
-
-    contributor -->|Sajelly requests extraction| extraction
-    extraction --> proposal
-    proposal --> review
-    review -->|Correct| correction
-    correction --> review
-    review -->|Approve| submission
-    review -->|Reject| rejected
-    submission --> persist
-    persist --> records
-    records --> retrieval
-```
+[PlantUML source](diagrams/notebook-import.puml)
 
 #### Success Criteria
 
