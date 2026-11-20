@@ -1,194 +1,145 @@
-# سجلى (Sajelly) — Backend Architecture
+# Sajelly — Speech Entry Architecture
 
 ![Speech Entry interaction and persistence](diagrams/speech-interaction.svg)
 
-[PlantUML source](diagrams/speech-interaction.puml)
+[Interaction source](diagrams/speech-interaction.puml)
 
-## Related documents
+**Status:** Proposed for engineer review. This describes the target architecture; it does not claim that the workflows are implemented or verified.
 
-- Product intent — [`docs/product_definition.md`](../product_definition.md)
-- System behavior and requirements — [`docs/requirements/system_requirements.md`](../requirements/system_requirements.md)
-- Diagrams — [`diagrams/`](diagrams)
-- Overview deck — [`docs/sajelly_proposal.pptx`](../sajelly_proposal.pptx) · [`docs/sajelly_proposal.pdf`](../sajelly_proposal.pdf)
+## 1. Scope and authority
 
----
+The [product definition](../product_definition.md#speech-entry) and [requirements](../requirements/system_requirements.md) own the required behavior. This architecture assigns responsibilities, state ownership, collaboration, and failure boundaries for the complete Speech Entry workflow: capture, clarification, correction, review, explicit confirmation, recovery, and history.
 
-## 1. What this document is
+Speech Entry includes creating customer and sale records now. A balance-query-only first release, spoken confirmation, audio-only responses, and optional source retention from the earlier architecture are superseded. Notebook Import remains deferred; this design introduces no image processing or later payment workflow.
 
-This document describes the proposed technical structure of the Sajelly backend. It takes product intent from the [product definition](../product_definition.md) and expected behavior from the [system requirements](../requirements/system_requirements.md). It does not redefine either; where the two disagree with this design, those documents lead.
-
-The first-release boundary is owned by [System Requirements](../requirements/system_requirements.md). This design shows how that release can work, and where later work — confirmed writes and notebook imports — will fit without reshaping what comes first.
-
-One principle guides the whole design: *one small backend, clear responsibilities, and no infrastructure we cannot yet justify.*
+The receiving designer defines detailed schemas, routes, classes, and algorithms within these boundaries. Proposed decisions are recorded in the [ADR index](#7-architectural-decisions); the engineer reviews them before implementation.
 
 ## 2. System boundary
 
-Two kinds of boundary are easy to confuse: what we *own and build*, and what runs in a *separate process*. They are not the same line, and the one that matters here is ownership.
+Sajelly owns the client, one backend application, a relational database, and durable recording storage. External speech and language providers sit outside that boundary. Backend adapters are our code, even when they call an external provider.
 
-**What we build — the Sajelly system.** Two containers, both our responsibility:
+- **Client:** Records speech, accepts typing, presents structured details and spoken feedback, and sends explicit confirmation or cancellation. It retains the revision associated with the information being reviewed. It cannot authorize a write through a transcript or calculate authoritative financial values.
+- **Backend:** Authenticates every protected operation, coordinates speech processing, manages drafts, enforces business rules, and performs confirmed writes. The same business information is available to all authorized users.
+- **PostgreSQL:** Holds access-key verifiers and actor identities, draft state and revisions, customer and sale records, processing results, confirmation receipts, and correction history.
+- **Persistent recording volume:** Holds original and correction audio behind backend access checks. Recordings have stable references in the database and survive application and backend restarts.
+- **External providers:** Transcribe recordings, propose interpretations, or synthesize speech. They receive only the context needed for that task and cannot read our database or invoke confirmation.
 
-- **The backend application.** One process holding the API, the Conversation Orchestrator, the Ledger Service, the stores, and the *adaptation layer*. The adapters that speak to external AI services are our code — written, tested, and shipped inside this process. They face outward, but they are ours.
-- **The database.** A separate container from the backend application, yet still ours. We own its schema, its access, and the data it holds: customer details, financial history, pending operations, and the conversation trace. It runs as its own process so that persistence survives restarts and can scale on its own terms — not because it falls outside our responsibility.
+One backend deployment is sufficient. These responsibilities are modules within it, not separate network services. Provider calls run outside business database transactions; durable processing state supports retry after interruption without requiring a message broker.
 
-**What we depend on but do not build — external AI providers.** Speech-to-text, a language model, text-to-speech, and — later — image understanding. These are third-party systems beyond our boundary. The backend reaches them only through the adapters, so no other part of the code depends on a particular provider.
+## 3. System structure
 
-**At the edge — the client.** The app sends authenticated audio and image requests and plays the spoken reply. It calculates no balances and decides nothing about what to save. Its internal behavior is out of scope here; see the [product definition](../product_definition.md).
+<a id="3-the-system-in-four-views-c4"></a>
 
-So the boundary is drawn by ownership, not by process. The adaptation layer is backend code even though it talks outward; the database is a backend responsibility even though it runs as its own container. Only the AI providers are truly external. In the diagrams, a line means two parts communicate — not that they share ownership of data.
+![Speech Entry system boundary and storage](diagrams/speech-entry-structure.svg)
 
-## 3. The system in four views (C4)
+[Structure source](diagrams/speech-entry-structure.puml). This overview shows deployable boundaries; the table below owns the logical component responsibilities.
 
-These views move from the widest frame to the narrowest. A reader can stop at the level that answers their question. The polished sources live in [`diagrams/`](diagrams).
-
-**Reading the diagrams.** A single arrow is a one-way message or request; a double arrow is a request and its response. A line means two parts talk to each other — not that they share data.
-
-### 3.1 Context (C1) — who the backend talks to
-
-![Sajelly system context](diagrams/C1_system_context.svg)
-
-*The backend sits between the app and the services it depends on. Source: [`diagrams/C1_system_context.svg`](diagrams/C1_system_context.svg).*
-
-### 3.2 Containers (C2) — the moving parts
-
-![Sajelly containers](diagrams/C2_containers.svg)
-
-*The containers we run — the backend application and the database — alongside the app that calls in and the external AI providers we depend on. Source: [`diagrams/C2_containers.svg`](diagrams/C2_containers.svg).*
-
-### 3.3 Components (C3) — inside the backend
-
-![Sajelly backend components](diagrams/C3_components.svg)
-
-*The backend's internal components and the adapters that cross its boundary. Responsibilities are listed in [§4](#4-components-and-responsibilities). Source: [`diagrams/C3_components.svg`](diagrams/C3_components.svg).*
-
-### 3.4 Overview
-
-![Initial architecture overview](diagrams/C4_intial_architecture_overview.png)
-
-*A single-page picture for quick reference. Source: [`diagrams/C4_intial_architecture_overview.png`](diagrams/C4_intial_architecture_overview.png).*
+The database and recording volume are complementary stores: transactions govern business state and its references, while the recording store preserves source bytes. Neither a provider response nor the client's displayed state is authoritative.
 
 ## 4. Components and responsibilities
 
-A component is a responsibility, not a server. Several of these can begin life as a few Python modules in one backend process. The point of naming them is to keep each concern in one place.
-
-| Component | Owns | Does not own |
+| Component | Owns | Boundary |
 | --- | --- | --- |
-| **API** | Receives audio, image, and login requests; identifies the signed-in user; returns audio | Conversation decisions or financial rules |
-| **Conversation Orchestrator** | Coordinates each turn — transcribe, ask the agent, run approved tools, speak — and tracks the current operation | Balance calculations or database queries |
-| **Speech-to-Text Adapter** | Turns an audio recording into text through a provider | Interpreting financial intent |
-| **Agent Gateway** | Sends instructions, context, and available tools to the LLM; turns model output into a clear reply or a requested tool call | Direct database writes or authorization |
-| **Text-to-Speech Adapter** | Turns the final reply into spoken Egyptian Arabic | Choosing the answer |
-| **Session Store** | Keeps conversation turns, their links to operations, and context across restarts | Financial truth |
-| **Ledger Service** | Finds customers, calculates balances, checks rules, prepares changes, verifies confirmation, and commits | Speaking to the LLM or choosing a voice |
-| **Ledger Store** | Reads and writes the financial data the Ledger Service needs | Business decisions |
-| **Photo Import Handler** *(later)* | Receives candidate entries for review and passes approved ones to the Ledger Service | Treating OCR output as approved |
-| **Image Adapter** *(later)* | Sends notebook photos to an image model and returns possible entries | Deciding whether entries are correct |
+| API and access boundary | Validate keys and request/media limits, establish actor identity, authorize protected reads and commands, return structured results and spoken-feedback status | User identity comes from the validated key, never a posted owner field. Protected media is accessed through this boundary. |
+| Speech Workflow | Recording submission, durable processing identity, draft context, provider coordination, clarification, and spoken review | Produces candidate changes; cannot confirm records or bypass draft mutation checks. |
+| Provider Adapters | Speech-to-text, interpretation, and text-to-speech contracts; translate provider failures into application outcomes | No business rules, access keys, or direct database writes. One vendor may supply several capabilities. |
+| Draft Service | Latest unfinished state, revisions, unresolved issues, intended operation, correction history, and safe application of processing results | Writes unconfirmed progress only. Checks the expected revision before applying typed or interpreted changes. |
+| Customer and Sale Rules | Customer identification and uniqueness semantics, required fields, financial validation, derived balance, and conflict detection | Shared by draft validation and confirmation. Model output and client calculations cannot override these rules. |
+| Confirmation Service | Explicit-action boundary, current-state validation, atomic customer and sale commit, draft finalization, and confirmation replay | The sole application path to confirmed business writes. Speech interpretation has no confirmation capability. |
+| Persistence boundary | Transactional access to records, draft revisions, operation results, audit events, and recording references; durable media access | Stores enforce uniqueness and conditional writes. They do not decide user intent or treat a proposed change as confirmed. |
 
-**Two kinds of memory.** The Session Store remembers the *conversation*. The Ledger Store remembers the *money*. The language model's memory is never the source of financial truth.
+The API routes explicit confirmation directly to the Confirmation Service. Speech Workflow invokes Draft Service and Provider Adapters. Draft and Confirmation services share Customer and Sale Rules and the persistence boundary; neither depends on a model's memory or on another service's rendered response.
 
-## 5. Four runtime flows
+## 5. State and interaction contracts
 
-The flows describe what the backend does once a request arrives. The app's part is only the trigger.
+| State | Authority and required relationship |
+| --- | --- |
+| Actor | A stable user identifier resolved from a currently valid key. Key revocation removes access without erasing attribution. |
+| Customer and sale | Stable identities and persisted associations. Customer matching does not itself authorize an overwrite or identify a particular sale to replace. |
+| Draft | One customer's proposed information and sale, its intended operation, known source values, calculated values, issues, revision, and any selected saved target. Invalid or incomplete values can remain here for correction. |
+| Processing submission | Stable submission and recording identity, intended draft, and the revision/context used for interpretation. Retries reuse this identity; selecting another draft cannot retarget the result. |
+| Review bundle | A server-produced snapshot of the draft revision, proposed operation, issues, and saved target versions used for comparison. Visual and spoken presentations identify the same bundle. Receiving it does not prove that the person reviewed it. |
+| Confirmation receipt | A durable result tied to the explicit command, reviewed version, intended operation, and authenticated actor. It records what was committed, independently of whether a response or spoken message arrived. |
+| Evidence | Original and correction recordings plus attributable correction and confirmation history linked to the draft and resulting business record. Conversation context aids interpretation; it is not financial truth. |
 
-### Flow A — Ask about money (first release)
+Every mutating command identifies its target and expected state. Omitted fields preserve existing values; clearing a value must be an explicit correction and can make the draft invalid. Ambiguous targeting applies no customer or sale change. An empty or unchanged correction is reported as unchanged, rather than claiming a business update.
 
-1. The app uploads a complete short recording.
-2. The Orchestrator asks the Speech-to-Text Adapter for a transcript and loads the session context.
-3. The Agent Gateway asks the LLM what the user needs. For a balance question, the model requests a ledger query.
-4. The Orchestrator passes that query to the Ledger Service, which answers through the Ledger Store.
-5. The Agent Gateway receives the result and produces a short Arabic answer.
-6. The Text-to-Speech Adapter returns audio. The backend sends audio only; the app plays it.
-7. The backend keeps the transcript, the tool request and result, and the reply for inspection. No financial record changes.
+A review bundle must cover every customer and sale value whose replacement the user is being asked to approve. A client supplies the bundle reference or expected versions, not an alternative authoritative copy of those values. Authentication is still required when presenting or confirming a bundle.
 
-### Flow B — Missing information
+## 6. Runtime interactions
 
-1. A customer or request is ambiguous.
-2. The agent asks the Ledger Service for the available customer matches, if needed.
-3. The agent asks one short question in Egyptian Arabic; the backend speaks it.
-4. The next recording continues the same session; the Session Store supplies the earlier context.
-5. No write happens merely because the agent believes it understood.
+### Capture and interpret
 
-### Flow C — Record a payment with confirmation (later slice)
+The API validates access and recording constraints before accepting a submission for processing. An upload is acknowledged as recoverable only after the audio and its database reference are durable. A stable submission identity prevents retry from creating another draft.
 
-1. The agent gathers the necessary details and identifies the customer.
-2. It requests a *proposal*, not a write. The Ledger Service checks the numbers and creates a pending operation with fixed details in the database.
-3. Sajelly speaks the exact proposed change and asks for confirmation.
-4. The user records an answer such as *أيوه*, *سجّل*, or *تمام*. That transcript is saved as a new turn linked to the pending operation.
-5. The LLM interprets the reply into one limited decision: confirm, reject, unclear, or change requested. Different phrases may carry the same meaning.
-6. Only the Ledger Service may commit. Before it does, it checks that the operation still exists, that the user was asked about those exact details, that this is a fresh confirming turn for that operation, that the operation has not changed or already been used, and that the financial rules still hold. An unclear reply earns another question, not a guess.
-7. After the database confirms the commit, Sajelly says the change was recorded. If saving fails, it must not claim success.
-8. The Ledger Store keeps the entry and a trace back to its proposal and confirming turn. Corrections add history; they do not erase the original.
+Speech Workflow loads the intended draft context and calls the transcription and interpretation adapters outside the database transaction. It offers understood changes to Draft Service, which applies the same customer and sale rules used at confirmation. Known information and unresolved issues are retained; no confirmed record changes.
 
-*A limit worth stating plainly:* a model returning `confirm` does not prove that the user confirmed. The backend must hold the actual user turn linked to that specific proposal. The interpretation can still be wrong — which is why the audio, the transcripts, and the tests matter. No second agent is needed in this first design.
+Before applying results, Draft Service rechecks access and the expected draft revision. A late result is retained as recoverable processing evidence but cannot silently replace later corrections. An interrupted submission can be retried by an authorized user using its retained recording.
 
-Across restarts, pending operations remain in the database. On return, the system repeats the proposed change before accepting a new confirmation; a bare "yes" from a different conversation is not authorization.
+### Clarify, correct, and resume
 
-### Flow D — Import a notebook photo (later slice)
+Typed and spoken corrections use the same draft mutation boundary. The selected draft establishes context across sessions. Names, pronouns, and intended changes are interpreted against that context; ambiguity prompts clarification before mutation.
 
-1. The app sends a photo.
-2. The backend stores it and asks the image service for candidate entries.
-3. Candidates are marked unreviewed — never saved as financial transactions.
-4. A reviewer compares each entry with the photo, corrects mistakes, and accepts or rejects them one by one.
-5. Only accepted entries pass to the Ledger Service and become records, each referencing the photo.
+Draft Service preserves unrelated fields, recomputes dependent financial values, records the actor and source, and publishes a new revision. It distinguishes user-provided amounts from calculated remaining balance, so calculation cannot silently resolve a conflicting spoken amount.
 
-## 6. Proposed technology
+Resume loads the latest persisted draft, unresolved issues, recording references, and correction context. Any authorized helper may continue it. Browser state, a stale conversation turn, and provider caches cannot replace that persisted state.
 
-The stack is chosen to serve the principle in §1: small, testable, and free of infrastructure we cannot yet justify. Nothing here asks for more than one backend process.
+### Review and speak
 
-| Concern | Choice | Why it fits |
+The backend produces one review bundle for structured presentation and spoken readback. Text-to-speech renders that bundle; it does not produce a different business interpretation. Repetition reads the relevant bundle without mutating the draft. Changed state requires a fresh review before confirmation.
+
+The client checks the bundle identity and revision before presenting returned audio as current. Delayed feedback for another draft or an older revision cannot replace the active review.
+
+Spoken feedback is available for clarification, processing failures, review, and confirmation outcomes. Text-to-speech failure is reported separately from the underlying business result. In particular, a committed record stays saved if speech delivery fails; retrying feedback does not repeat the save. Visual presentation and typing remain available, without claiming that failed spoken feedback was delivered.
+
+### Confirm or replace
+
+The client sends the explicit green-button action for a new entry or Overwrite for a replacement. A spoken instruction never enters this path. The Confirmation Service:
+
+1. Establishes current authorization and checks whether this exact command already has a committed receipt. A valid retry returns that receipt before stale-version checks; it is not a new overwrite.
+2. Resolves the stored review bundle and loads current draft and saved target state.
+3. Checks that the draft remains unfinished, the reviewed versions still match, the customer and sale target are unambiguous, and all domain rules pass.
+4. In one database transaction, protects those state checks through commit; writes the intended customer and sale changes together; preserves their identities and prior associations; appends attribution and evidence links; finalizes the draft; and stores the confirmation receipt.
+5. Reports success only from the committed result. A conflict or definite transaction failure leaves confirmed business records unchanged and the draft available for renewed review or retry.
+
+A race in customer uniqueness is a conflict to resolve, not permission to silently choose an existing person. Two different confirmation commands against the same reviewed draft cannot create two sales. Reusing a command identity with different intent or reviewed details is rejected.
+
+After an uncertain save outcome, the client retries or queries the same command identity to reconcile its receipt. It does not create a new save instruction. Cancel and leaving without confirmation preserve unfinished progress without changing confirmed business records.
+
+### Retrieve records and history
+
+Protected reads return the latest saved details or latest unfinished draft and their associated evidence. Confirmation removes a draft from the unfinished list, not from history. Changing a confirmed record starts a new explicit replacement draft; it does not reopen and mutate the completed draft's reviewed snapshot.
+
+## 7. Architectural decisions
+
+All ADRs below are **proposed for this review**, not previously accepted decisions. Responsibility folders group decisions that serve the same contract; cross-domain decisions link their relevant requirements.
+
+| Responsibility | Decision and tradeoff |
+| --- | --- |
+| System structure | [One backend with transactional and recording storage](adrs/single-backend.md): straightforward deployment and one business transaction boundary, with an explicit obligation to coordinate media durability. |
+| Access | [Shared business access with individual attribution](adrs/access/shared-business-access.md): shared work without owner-based isolation; revocation and history use separate identities. |
+| Customers | [Stable identities and database-enforced uniqueness](adrs/customers/stable-identity.md): safe association and correction, with conflicts resolved rather than guessed. |
+| Drafts and confirmation | [Versioned review and atomic confirmation](adrs/drafts/versioned-confirmation.md): explicit state-bound confirmation and durable replay results, at the cost of revision and receipt management. |
+| Drafts and evidence | [Durable progress and immutable source evidence](adrs/drafts/durable-drafts-and-evidence.md): restart recovery and traceability, with storage growth and cross-store recovery responsibilities. |
+| Voice invocation | [Provider invocation outside business authority](adrs/voice-invocation/provider-boundaries.md): inspectable speech stages and safe retries, with separate provider and business failure outcomes. |
+
+## 8. Review and implementation handoff
+
+These are verification obligations for the receiving designer, implementer, and tester; they are not claims of executed application tests.
+
+| Requirements | Architectural owner | Scenario that must establish the boundary |
 | --- | --- | --- |
-| Language | **Python** | One readable language across the backend; a natural fit for the adapters-and-services shape. |
-| API routing | **FastAPI** | Declares the request surface — audio, image, auth — with typed models, and calls external services comfortably with async. Home of the **API** component. |
-| Database modeling | **SQLModel** | Defines the ledger and session tables as typed models over SQL without hiding it — which suits the plain read/write role of the **Ledger Store** and **Session Store**. |
-| Testing | **pytest** | Small, fast tests. Because the adapters are seams, tests need not call real providers (see **AD-04**). |
-| Quality checks | **ruff** (lint and format) and **mypy** (static types) | Keep the code tidy and the types honest before it runs. |
+| [ACCESS-001–ACCESS-003](../requirements/access.md) | API/access and persistence | One helper resumes another's draft; revoked keys cannot read details or audio; earlier attribution survives revocation. |
+| [CUST-001–CUST-003](../requirements/customers.md) and [SALE-001–SALE-003](../requirements/sales.md) | Customer and Sale Rules, database constraints | Identical-name customers remain distinct; a concurrent duplicate creation is blocked; changing paid recalculates remaining without silently resolving a supplied inconsistency. |
+| [DRAFT-001–DRAFT-005](../requirements/drafts.md) | Draft and Confirmation services | Either the draft or saved replacement target changes after review; the stale confirmation writes nothing. A customer/sale failure is atomic, and retry after a lost response returns the original receipt. |
+| [DRAFT-006–DRAFT-007](../requirements/drafts.md) | Draft Service and both stores | Restart during processing or after corrections; recover one draft with its acknowledged audio and history. Replacement preserves earlier evidence. |
+| [VOICE-001–VOICE-006](../requirements/voice_interaction.md) | API, Speech Workflow, and Draft Service | An old recording completes after a correction or after the user selects another draft; neither newer state nor another target is overwritten. Recording limits are enforced before provider invocation; missing, invalid, ambiguous, and multiple-customer input requests clarification. |
+| [VOICE-007](../requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) | Review bundle and speech rendering | Complete review and correction without reading; repeat without mutation; fail speech delivery after commit without repeating or misreporting the write. |
 
-The external AI providers remain outside our build; the backend meets them only through the adapters. The database runs as its own container, yet its schema and access are part of this stack — defined with SQLModel and reached through the stores.
+Before implementing, design the schemas and transport contracts that preserve these identities, versions, absence/clearing semantics, and error outcomes. Choose provider/model configuration through evaluation of the supplied recordings. The approved structured-name expectations and allowed text normalization required by [VOICE-001](../requirements/voice_interaction.md#voice-001--describe-one-customer) remain prerequisites for claiming complete interpretation verification; the architect does not invent those business expectations.
 
-## 7. Agreed architecture decisions
+This documentation delivery checks requirement links, consistency between decisions and interactions, and diagram presentation. Application acceptance remains separate.
 
-| ID | Decision | Why |
-| --- | --- | --- |
-| **AD-01** | One app; one backend application | Small enough to understand, test, and ship |
-| **AD-02** | Record a short complete clip; upload after stop | Simple turn handling and good inputs for debugging |
-| **AD-03** | Start with speech-to-text → LLM → text-to-speech | Inspect each step; compare with a realtime approach later |
-| **AD-04** | Reach external AI and speech services through small adapters | Tests need not call real providers |
-| **AD-05** | Return only audio to the user's screen | Voice is the interface; keep the screen minimal |
-| **AD-06** | Save turns, model and tool results, and diagnostic audio during evaluation | Understand failures; control access and retention |
-| **AD-07** | Keep the ledger and pending proposals in persistent storage | Financial history and unfinished requests survive restarts |
-| **AD-08** | The agent proposes and interprets; the Ledger Service validates and commits | Keep the model from changing money records directly |
-| **AD-09** | Use the same backend for notebook import | Avoid a separate service for one feature |
+## 9. Earlier structural views
 
-## 8. What we will not build yet
-
-No streaming audio, realtime integration, orchestration frameworks, multi-agent checking, push notifications, offline mode, dashboards, a product catalog, or microservices. These are options to weigh later, not conditions for starting.
-
-## 9. Safety and inspection
-
-- Every committed write needs a matching confirmed proposal (**SAFE-001–SAFE-008** in the [system requirements](../requirements/system_requirements.md)).
-- Balances come from the saved history, never from the model (**DATA-002–DATA-004**).
-- Similar customer names may exist; the system may not silently choose between them (**CUS-001–CUS-006**).
-- Voice recordings and customer financial data are sensitive. During testing, keep access restricted and decide a retention period before collecting real recordings. Diagnostic audio is for review, not a standing requirement.
-- A failed external service or an unclear reply must never be reported as a completed financial operation.
-
-## 10. First runnable slice and Definition of Done
-
-**Slice 1 — ask the accountant about a known balance.** No writes, imports, or customer registration yet.
-
-Given a small set of verified customer records, when the user asks in Egyptian Arabic, Sajelly retrieves the balance and speaks the correct amount. If the name matches several people, it asks which person the user means rather than guessing.
-
-Done when:
-
-- It runs end to end on an Android phone with internet.
-- The backend accepts a recording, returns audio, and the app can play and stop it.
-- Known balances match the database, and customer ambiguity is handled.
-- For a failed test, we can follow transcript → tool call → database result → spoken reply.
-- No financial write tool is enabled in this slice.
-
-## 11. Questions deferred until the relevant slice
-
-- Which sign-in method is easiest for the authorized roles?
-- How long do we keep raw recordings and session logs, and who may inspect them?
-- Which model or provider handles Egyptian Arabic reliably and at acceptable cost?
-- What fields are actually present in the real notebook photos?
-
-None of these block the first architectural picture or the first runnable slice.
+The earlier [context](diagrams/C1_system_context.svg), [container](diagrams/C2_containers.svg), [component](diagrams/C3_components.svg), and [initial overview](diagrams/C4_intial_architecture_overview.png) images are retained as historical proposals. Their image-import, Android-specific, and audio-only assumptions are not the current architecture. Use the structure and interaction diagrams above for this proposal.
