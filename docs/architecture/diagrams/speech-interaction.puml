@@ -18,6 +18,24 @@ Sajelly -> Records : Preserve recording and unfinished entry
 Records --> Sajelly : Draft saved
 Sajelly -> Speech : Interpret recording
 Speech --> Sajelly : Proposed details and uncertainties
+
+' Name search can be ambiguous; exact identifying information must be unique.
+' Customer resolution is enforced by business rules and persistence, not the speech provider.
+Sajelly -> Records : Resolve customer using identifying details
+alt Name matches different people; identity is unclear
+    Records --> Sajelly : Clarification required; no customer selected
+    Sajelly -> Records : Keep customer identity unresolved in draft
+else No exact identity match
+    Records --> Sajelly : No existing customer
+    Sajelly -> Records : Stage proposed new customer in draft
+else Exactly one exact identity match
+    Records --> Sajelly : Existing customer_id
+    Sajelly -> Records : Stage association with customer_id in draft
+else More than one exact identity match (data-integrity bug)
+    Records --> Sajelly : Data-integrity error
+    Sajelly -> Records : Block confirmation until data is repaired
+    Sajelly --> User : Cannot confirm; customer data needs repair
+end
 Sajelly -> Records : Save draft details and unresolved issues
 Sajelly --> User : Review details and balance\nthrough speech or visually
 
