@@ -49,9 +49,9 @@ context is needed; do not copy that context into another document.
 | Document | Owns | Primary readers |
 | --- | --- | --- |
 | [Product definition](docs/product_definition.md) | Product purpose, users, value, intended experience, capabilities, principles, and scope. | Everyone; especially product, intent, and analysis contributors. |
-| [System requirements](docs/system_requirements.md) | Testable system behavior, constraints, requirement IDs, and acceptance examples. | Analysts, designers, implementers, and testers. |
-| [Backend architecture](backend/docs/architecture/README.md) | System boundaries, components, responsibilities, interactions, and technical trade-offs. | Architects, designers, implementers, testers, and deployment engineers. |
-| [Architecture diagrams](backend/docs/architecture/README.md#3-the-system-in-four-views-c4) | Visual system context, containers, and backend components. | Technical contributors who need a structural overview. |
+| [System requirements](docs/requirements/system_requirements.md) | Testable system behavior, constraints, requirement IDs, and acceptance examples. | Analysts, designers, implementers, and testers. |
+| [Backend architecture](docs/architecture/README.md) | System boundaries, components, responsibilities, interactions, and technical trade-offs. | Architects, designers, implementers, testers, and deployment engineers. |
+| [Architecture diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4) | Visual system context, containers, and backend components. | Technical contributors who need a structural overview. |
 | [Feature workspaces](ai_assistant/features) | Epic boundaries, working artifacts, and feature-specific exploration. | Epic owners and contributing specialists. |
 | [Engineering guides](ai_assistant/guides/README.md) | How human and agent engineers collaborate and where their artifacts belong. | All human and agent contributors. |
 | [Zorba engineering entry point](ai_assistant/roles/intent_clarification.md) | User-request clarification and handover to engineering specialists. | Contributors using or improving the engineering workflow. |
@@ -79,9 +79,9 @@ those documents into an implementation note.
 ### New contributor
 
 1. Read the [product definition](docs/product_definition.md).
-2. Read the [system requirements](docs/system_requirements.md).
-3. Review the [backend architecture](backend/docs/architecture/README.md) and
-   its [diagrams](backend/docs/architecture/README.md#3-the-system-in-four-views-c4).
+2. Read the [system requirements](docs/requirements/system_requirements.md).
+3. Review the [backend architecture](docs/architecture/README.md) and
+   its [diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4).
 4. Choose the relevant [delivery epic](product-backlog/epics).
 5. Read the [engineering workspace guide](ai_assistant/guides/README.md) before
    creating feature artifacts or invoking a Zorba specialist.
@@ -123,7 +123,7 @@ their owning deployment artifacts.
 | EP-06: Deployment, Access & Diagnostics (not yet documented) | Hosting, access, persistence, observability, and operational safety. |
 
 The first runnable slice and its acceptance criteria are defined in the
-[system requirements](docs/system_requirements.md#12-first-release-and-later-work).
+[system requirements](docs/requirements/system_requirements.md).
 Epics describe ownership and delivery boundaries; they do not redefine the
 product or system requirements.
 

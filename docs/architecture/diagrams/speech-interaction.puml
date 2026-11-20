@@ -1,0 +1,63 @@
+@startuml speech-interaction
+' Overview of Speech Entry and its persistence points.
+' Product: ../../product_definition.md#speech-entry
+' Behavior: ../../requirements/voice_interaction.md and ../../requirements/drafts.md
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontSize 16
+hide footbox
+
+actor "User\n(owner / trusted helper)" as User
+participant "Sajelly\nSpeech Entry" as Sajelly
+participant "Speech service\n(external)" as Speech
+database "Drafts and\nbusiness records" as Records
+
+User -> Sajelly : Record one customer,\nproducts and amounts
+Sajelly -> Records : Preserve recording and unfinished entry
+Records --> Sajelly : Draft saved
+Sajelly -> Speech : Interpret recording
+Speech --> Sajelly : Proposed details and uncertainties
+Sajelly -> Records : Save draft details and unresolved issues
+Sajelly --> User : Review details and balance\nthrough speech or visually
+
+loop Clarification or corrections needed
+    Sajelly --> User : Ask only for missing or unclear details
+    User -> Sajelly : Correct or complete by voice or typing
+    opt Spoken correction
+        Sajelly -> Speech : Interpret correction in draft context
+        Speech --> Sajelly : Intended changes or clarification needed
+    end
+    Sajelly -> Records : Save understood changes and correction history
+    Sajelly --> User : Updated draft and recalculated balance\nUnrelated details remain unchanged
+end
+
+opt Replacing an existing saved record
+    Sajelly -> Records : Read current saved details
+    Records --> Sajelly : Existing customer and sale information
+    Sajelly --> User : Compare existing and proposed details\nOffer Overwrite or Cancel
+end
+
+alt Complete, valid draft explicitly confirmed
+    User -> Sajelly : Tap green Confirm or choose Overwrite
+    Sajelly -> Records : Save reviewed customer and sale together\nonly if draft and replacement record are still current
+    alt Save succeeds
+        Records --> Sajelly : Saved successfully
+        Sajelly --> User : Confirm saved
+    else Conflict, failure or uncertain outcome
+        Records --> Sajelly : Conflict, failure or unknown result
+        Sajelly --> User : Explain issue without claiming success\nReview latest details or recover and retry
+    end
+else Cancelled, incomplete or not confirmed
+    note over User, Records : Draft progress is retained; confirmed business records remain unchanged.
+end
+
+' Voice instructions never confirm; retrying a successful confirmation never writes twice.
+
+opt Resume unfinished work or revisit a saved record
+    User -> Sajelly : Open a draft or saved record
+    Sajelly -> Records : Read latest details, recordings and history
+    Records --> Sajelly : Unfinished draft or confirmed information
+    Sajelly --> User : Present details and history; play recordings
+end
+@enduml

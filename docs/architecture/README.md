@@ -1,26 +1,23 @@
 # سجلى (Sajelly) — Backend Architecture
 
-**Version:** 0.3
-**Status:** Proposed for review
-**Scope:** Backend only. The Android app appears at the boundary; its interface is described in the [product definition](../../../docs/product_definition.md).
+![Speech Entry interaction and persistence](diagrams/speech-interaction.svg)
 
-> *Raise your words, not your voice. It is rain that grows flowers, not thunder.*
-> This document is written in that spirit — plainly, and with care. It prefers a clear sentence to a loud one.
+[PlantUML source](diagrams/speech-interaction.puml)
 
 ## Related documents
 
-- Product intent — [`docs/product_definition.md`](../../../docs/product_definition.md)
-- System behavior and requirements — [`docs/system_requirements.md`](../../../docs/system_requirements.md)
+- Product intent — [`docs/product_definition.md`](../product_definition.md)
+- System behavior and requirements — [`docs/requirements/system_requirements.md`](../requirements/system_requirements.md)
 - Diagrams — [`diagrams/`](diagrams)
-- Overview deck — [`docs/sajelly_proposal.pptx`](../../../docs/sajelly_proposal.pptx) · [`docs/sajelly_proposal.pdf`](../../../docs/sajelly_proposal.pdf)
+- Overview deck — [`docs/sajelly_proposal.pptx`](../sajelly_proposal.pptx) · [`docs/sajelly_proposal.pdf`](../sajelly_proposal.pdf)
 
 ---
 
 ## 1. What this document is
 
-This document describes the proposed technical structure of the Sajelly backend. It takes product intent from the [product definition](../../../docs/product_definition.md) and expected behavior from the [system requirements](../../../docs/system_requirements.md). It does not redefine either; where the two disagree with this design, those documents lead.
+This document describes the proposed technical structure of the Sajelly backend. It takes product intent from the [product definition](../product_definition.md) and expected behavior from the [system requirements](../requirements/system_requirements.md). It does not redefine either; where the two disagree with this design, those documents lead.
 
-The first-release boundary is owned by [System Requirements §12](../../../docs/system_requirements.md#12-first-release-and-later-work). This design shows how that release can work, and where later work — confirmed writes and notebook imports — will fit without reshaping what comes first.
+The first-release boundary is owned by [System Requirements](../requirements/system_requirements.md). This design shows how that release can work, and where later work — confirmed writes and notebook imports — will fit without reshaping what comes first.
 
 One principle guides the whole design: *one small backend, clear responsibilities, and no infrastructure we cannot yet justify.*
 
@@ -35,7 +32,7 @@ Two kinds of boundary are easy to confuse: what we *own and build*, and what run
 
 **What we depend on but do not build — external AI providers.** Speech-to-text, a language model, text-to-speech, and — later — image understanding. These are third-party systems beyond our boundary. The backend reaches them only through the adapters, so no other part of the code depends on a particular provider.
 
-**At the edge — the client.** The app sends authenticated audio and image requests and plays the spoken reply. It calculates no balances and decides nothing about what to save. Its internal behavior is out of scope here; see the [product definition](../../../docs/product_definition.md).
+**At the edge — the client.** The app sends authenticated audio and image requests and plays the spoken reply. It calculates no balances and decides nothing about what to save. Its internal behavior is out of scope here; see the [product definition](../product_definition.md).
 
 So the boundary is drawn by ownership, not by process. The adaptation layer is backend code even though it talks outward; the database is a backend responsibility even though it runs as its own container. Only the AI providers are truly external. In the diagrams, a line means two parts communicate — not that they share ownership of data.
 
@@ -167,7 +164,7 @@ No streaming audio, realtime integration, orchestration frameworks, multi-agent 
 
 ## 9. Safety and inspection
 
-- Every committed write needs a matching confirmed proposal (**SAFE-001–SAFE-008** in the [system requirements](../../../docs/system_requirements.md)).
+- Every committed write needs a matching confirmed proposal (**SAFE-001–SAFE-008** in the [system requirements](../requirements/system_requirements.md)).
 - Balances come from the saved history, never from the model (**DATA-002–DATA-004**).
 - Similar customer names may exist; the system may not silently choose between them (**CUS-001–CUS-006**).
 - Voice recordings and customer financial data are sensitive. During testing, keep access restricted and decide a retention period before collecting real recordings. Diagnostic audio is for review, not a standing requirement.
