@@ -1,0 +1,188 @@
+# Voice Interaction Requirements
+
+These requirements define how Sajelly accepts speech, communicates with users, interprets corrections, resolves unclear information, and recovers from recording or processing failures.
+
+Customer, sales, and draft rules are defined in their respective requirements. The term **draft** follows the definition in [Draft Requirements](drafts.md).
+
+### VOICE-001 — Describe One Customer
+
+**Requirement**
+
+Sajelly shall accept an initial recording describing exactly one customer and their associated products.
+
+Sajelly shall interpret the recording and produce a draft containing the understood information, following [Customer Requirements](customers.md), [Sales Requirements](sales.md), and [Draft Requirements](drafts.md).
+
+When a recording describes multiple customers, Sajelly shall ask the user to provide one customer's information at a time without combining their details.
+
+Incomplete or uncertain information shall be handled according to [VOICE-004](#voice-004--resolve-incomplete-or-unclear-information).
+
+Processing shall not create or modify confirmed business records.
+
+**Acceptance Criteria**
+
+- **Given** a recording describing one customer with one product, **when** processing succeeds, **then** the draft contains the understood customer, product, and financial information.
+- **Given** a recording describing one customer with multiple products, **when** processing succeeds, **then** all products remain associated with that customer's draft.
+- **Given** each of the [four supplied recordings and expected customer records](../../product-backlog/data/voice_entry/audio_transcript.json), **when** processing succeeds, **then** the draft matches the approved structured expected output.
+- **Given** a recording describing multiple customers, **when** Sajelly identifies more than one customer, **then** it preserves the recording and asks the user to provide or clarify one customer at a time without merging their information.
+- **Given** a successfully processed recording, **when** the draft is created, **then** confirmed business records remain unchanged.
+
+**Fixture verification note**
+
+The supplied recordings remain the initial acceptance references.
+
+Before claiming complete fixture verification, the expected outputs must explicitly define first, middle (when present), and last names and the identifying note (when present), consistent with CUST-001.
+
+The acceptance data must also define how product descriptions are compared, including any permitted text normalization.
+
+Do not infer these expected values independently during implementation or testing.
+
+### VOICE-002 — Clarify Financial Information
+
+**Requirement**
+
+When financial information is missing, invalid, or inconsistent according to [Sales Requirements](sales.md), Sajelly shall explain the issue and help the user resolve it through natural conversation.
+
+Clarification shall follow the conversational behavior in [VOICE-004](#voice-004--resolve-incomplete-or-unclear-information).
+
+Financial values shall not be guessed or silently adjusted.
+
+**Acceptance Criteria**
+
+- **Given** a recording without an initial payment, **when** Sajelly interprets it, **then** it asks how much was paid as عربون without requiring the other details again.
+- **Given** a financial value that violates SALE-002, **when** validation reports the issue, **then** Sajelly explains the problem and requests correction.
+- **Given** total 15,000 EGP, paid 3,000 EGP, and spoken remaining 13,000 EGP, **when** Sajelly checks the amounts, **then** it explains that the calculated remaining is 12,000 EGP and asks which amount should be corrected.
+- **Given** an unresolved financial inconsistency, **when** the user has not clarified it, **then** Sajelly preserves the provided information without treating the issue as resolved.
+- **Given** corrected financial information, **when** the correction is understood, **then** the draft is updated according to DRAFT-003 and remains available for review.
+
+### VOICE-003 — Correct Through Voice or Typing
+
+**Requirement**
+
+Sajelly shall allow users to correct draft information through natural conversation or typing.
+
+Voice shall be the primary interaction method; users shall not be required to type corrections.
+
+Sajelly shall use the active conversation, selected draft, and information provided by the user to understand the intended correction.
+
+- Accept natural references, including pronouns, when the intended target is unambiguous.
+- Ask for clarification when the intended customer, draft, or requested change is ambiguous.
+- Do not modify customer or sale information until the intended target and correction are unambiguous.
+- Apply understood corrections according to [DRAFT-003](drafts.md#draft-003--apply-corrections-to-a-draft).
+
+Conversational clarification shall follow VOICE-004.
+
+**Acceptance Criteria**
+
+- **Given** طارق حسين is the unambiguous active customer with total 15,000 EGP and paid 3,000 EGP, **when** the user says "هو دفع ٤ آلاف مش ٣", **then** paid becomes 4,000 EGP and remaining becomes 11,000 EGP while unrelated information remains unchanged.
+- **Given** a user resumes a selected draft in a new session, **when** they make an unambiguous correction, **then** Sajelly uses that draft as context without requiring the customer's name again.
+- **Given** no unambiguous customer context, **when** the user makes a pronoun-only correction, **then** Sajelly requests clarification without modifying customer or sale information.
+- **Given** طارق حسين is active, **when** the user says "لا، محمد أحمد دفع ٤ آلاف" and the intended action is unclear, **then** Sajelly asks whether the user means a different customer or intends to correct the active customer's name and payment. No changes are applied before clarification.
+- **Given** a typed correction changes one field, **when** it is applied, **then** the draft changes according to DRAFT-003.
+- **Given** a spoken instruction to save a record, **when** Sajelly interprets it, **then** it does not trigger confirmation, according to DRAFT-005.
+
+### VOICE-004 — Resolve Incomplete or Unclear Information
+
+**Requirement**
+
+When information is missing, unclear, or ambiguous, Sajelly shall help users complete it through natural conversation or typing.
+
+Sajelly shall:
+
+- Preserve information already understood.
+- Identify information requiring clarification.
+- Ask short, clear questions, normally addressing one unresolved issue at a time.
+- Avoid repeating questions already answered.
+- Never invent missing information or silently resolve uncertainties.
+
+Financial clarification shall follow [VOICE-002](#voice-002--clarify-financial-information).
+
+**Acceptance Criteria**
+
+- **Given** a recording provides a first name but not a last name, **when** Sajelly processes it, **then** it preserves the first name and asks for the missing last name.
+- **Given** partially understood speech, **when** Sajelly presents the result, **then** known information is preserved and the unresolved information is identified.
+- **Given** a user supplies missing information, **when** Sajelly processes it, **then** the draft incorporates the new information without losing unrelated details.
+- **Given** an ambiguous value, **when** the intended value cannot be determined safely, **then** Sajelly requests clarification instead of guessing.
+- **Given** all required information is present, unambiguous, valid, and free of unresolved issues, **when** Sajelly evaluates the draft, **then** it does not request unnecessary clarification.
+- **Given** all issues are resolved, **when** the draft is updated, **then** it remains available for review without automatic confirmation.
+
+### VOICE-005 — Record Customer Information
+
+**Requirement**
+
+Sajelly shall allow users to record customer information and corrections directly through the application.
+
+The following MVP constraints shall apply to both initial and correction recordings:
+
+- Supported format: WebM only.
+- Maximum duration: 180 seconds.
+- Maximum size: 25,000,000 bytes (25 MB).
+
+Sajelly shall explain rejected recordings in simple language and allow the user to provide a valid recording.
+
+**Acceptance Criteria**
+
+- **Given** a valid WebM recording within the duration and size limits, **when** submitted, **then** Sajelly accepts it for processing.
+- **Given** an unsupported recording format, **when** submitted, **then** Sajelly rejects it and explains the issue.
+- **Given** a recording longer than 180 seconds, **when** submitted, **then** Sajelly rejects it and explains the duration limit.
+- **Given** a recording larger than 25,000,000 bytes, **when** submitted, **then** Sajelly rejects it and explains the size limit.
+- **Given** a recording exactly at either limit, with the other limit satisfied, **when** submitted, **then** it is accepted if otherwise valid.
+- **Given** a correction recording, **when** submitted, **then** the same format, duration, and size rules apply.
+- **Given** a rejected recording, **when** Sajelly reports the result, **then** it does not claim successful submission.
+
+### VOICE-006 — Recover from Recording and Processing Failures
+
+**Requirement**
+
+Sajelly shall help users recover from recording upload and speech-processing failures without unnecessarily losing their work.
+
+- Preserve successfully uploaded recordings when processing fails.
+- Allow retry using the original recording when available.
+- Preserve successfully extracted information.
+- Retrying the same submission shall not create duplicate drafts.
+- Processing results shall remain associated with the recording and intended draft.
+- Late or retried processing results shall not silently overwrite newer draft corrections or modify a different draft.
+- Communicate failures clearly without reporting false success.
+
+Draft preservation and record history follow [DRAFT-006](drafts.md#draft-006--resume-unfinished-work) and [DRAFT-007](drafts.md#draft-007--preserve-record-history).
+
+**Acceptance Criteria**
+
+- **Given** speech cannot be understood, **when** processing completes, **then** Sajelly asks the user to repeat it without inventing customer information.
+- **Given** a recording was uploaded successfully but processing failed, **when** the user retries, **then** Sajelly can process the preserved recording without requiring a new one.
+- **Given** an upload fails while the original recording remains available, **when** the user retries, **then** they can submit the same recording.
+- **Given** a submission has already created a draft, **when** the same submission is retried, **then** no duplicate draft is created.
+- **Given** the initial recording states paid 3,000 EGP and the user later corrects it to 4,000 EGP, **when** the original recording finishes processing again, **then** its stale result does not overwrite the newer correction.
+- **Given** recording processing begins for draft A, **when** the user switches to draft B before processing completes, **then** the result remains associated with draft A and does not modify draft B.
+- **Given** partial information was successfully preserved before a failure, **when** the user resumes the work, **then** the preserved information remains available.
+- **Given** processing fails or its outcome is uncertain, **when** Sajelly reports the result, **then** it does not claim successful processing.
+- **Given** processing fails after a successful recording upload, **when** the backend restarts, **then** the uploaded recording remains available for recovery.
+
+### VOICE-007 — Spoken Review and Feedback
+
+**Requirement**
+
+Sajelly shall allow users to review and correct customer information without requiring them to read or type.
+
+Sajelly shall provide spoken interaction for:
+
+- Reading back the current customer and sale details.
+- Explaining missing, invalid, or conflicting information.
+- Asking clarification questions.
+- Communicating recording and processing failures.
+- Communicating confirmation outcomes.
+
+Visual presentation and typing shall remain available as alternatives.
+
+Users shall be able to request repetition of spoken information.
+
+Spoken interaction shall not bypass the explicit confirmation rules in [DRAFT-005](drafts.md#draft-005--confirm-reviewed-draft).
+
+**Acceptance Criteria**
+
+- **Given** a draft with customer and financial information, **when** the user requests spoken review, **then** Sajelly reads back the current details without requiring the user to read the screen.
+- **Given** a draft with a missing last name, **when** Sajelly identifies the issue, **then** it asks for the missing information through speech.
+- **Given** a user supplies the missing name through speech, **when** the response is understood, **then** Sajelly updates the draft and makes the revised information available for spoken review.
+- **Given** the user requests repetition, **when** Sajelly responds, **then** it repeats the relevant information without changing the draft.
+- **Given** a recording or processing failure, **when** Sajelly communicates the failure, **then** spoken feedback is available without requiring the user to read an error message.
+- **Given** a user completes review and corrections through speech, **when** the draft is valid, **then** it remains subject to explicit confirmation under DRAFT-005.
+- **Given** spoken feedback cannot be delivered, **when** the failure occurs, **then** Sajelly does not falsely indicate that the spoken interaction succeeded.
