@@ -39,8 +39,9 @@ belong to the deferred Notebook Import feature.
   corrections.
 - **Correctability:** Allow users to correct proposed details before saving.
 - **Privacy:** Protect source recordings, notebook images, and customer
-  information. Speech access uses individually revocable keys for trusted users,
-  who share the same business data. Notebook Import's earlier scope is retained below.
+  information. Speech access uses individually revocable keys for trusted users.
+  Each speech entry and its associated data are private to its owner.
+  Notebook Import's earlier scope is retained below.
 
 ## 5. Features
 
@@ -60,6 +61,25 @@ several products, kept together in one customer record. First and second names
 are mandatory; middle name and an identifying note are optional. Distinct
 customers may share the same name. Replacing a selected saved customer's details
 requires showing the existing details and explicitly confirming the replacement.
+
+##### Customer Identification and Uniqueness
+
+Each initial recording describes exactly one customer. A customer may have several products, kept together in one customer record.
+
+First and second names are mandatory. Middle name and identifying note are optional.
+
+**Customer uniqueness** is determined by the combination of:
+
+- First name
+- Middle name (if provided)
+- Second/last name
+- Identifying note (if provided)
+
+Two customers may share the same name, provided their complete identifying information differs.
+
+Sajelly shall not create two customers with identical identifying information. When a match is found, Sajelly shall present the existing customer and ask whether the user intends to update that customer or provide additional identifying information for a different customer.
+
+Replacing a saved customer's details requires showing the existing details and explicitly confirming the replacement.
 
 #### SPEECH-002 — Review structured customer details
 
@@ -98,6 +118,12 @@ Save the reviewed customer record only when the user confirms through the
 green button. Voice does not confirm or save a record. Save the details the
 user reviewed, and report success only after saving succeeds.
 
+The owner can use the same entry on multiple devices or tabs. If another view
+has saved changes since the owner reviewed the entry, show the latest saved
+details and explain that it changed. Ask the owner to review and choose overwrite
+or cancel again before replacing anything. A retry of the same successful save
+does not create another write.
+
 <a id="speech-006--block-an-existing-customer-name"></a>
 
 #### SPEECH-006 — Identify customers and confirm replacements
@@ -115,7 +141,9 @@ Keep unfinished entries, their recordings, and their corrections available
 after the user closes and reopens the application. An unfinished entry remains
 a draft until the user resolves blocking issues and confirms it. Resume its
 latest state rather than presenting every edit as a separate unfinished entry.
-Trusted users share drafts and may continue another authorized user's work.
+Only the entry's owner may view, review, correct, resume, or confirm it. Customer
+searches and entry lists contain only that user's records; associated recordings
+and correction history are also restricted to the owner.
 Recordings, correction history, and confirmed details remain available after
 confirmation and across restarts, indefinitely for the MVP. Confirmed drafts
 leave the unfinished list; saving does not erase source recordings or history.
@@ -137,7 +165,7 @@ replacement prevent saving. The examples are acceptance references; speech recog
 accuracy has not yet been demonstrated.
 
 The [speech backend intent](../ai_assistant/activities/feature/speech-entry/intent.md)
-records the agreed scope and the open questions for the System Analyst. Notebook
+records the agreed scope and review clarifications. Notebook
 Import's detailed rules do not automatically become speech requirements.
 
 ### Notebook Import

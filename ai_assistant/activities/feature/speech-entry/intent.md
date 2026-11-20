@@ -1,6 +1,6 @@
 # Speech Entry — backend intent and handover
 
-**Status:** In review. Updated from the [PR #44 review](https://github.com/HUMANIAM/WebAcademy/pull/44#pullrequestreview-5987653744).
+**Status:** In review
 
 ## Intent
 
@@ -63,16 +63,22 @@ Include backend support for these agreed product needs:
   confirmation and saving through the green button, never through voice.
 - [SPEECH-006](../../../../docs/product_definition.md#speech-006--identify-customers-and-confirm-replacements):
   distinct customers may share names. Associate records with customer identity;
-  show existing details before explicit overwrite or cancellation.
+  distinguish them by the combined name fields and optional identifying note.
+  Identical identifying information prompts update or further identification,
+  not duplicate creation. Show existing details before explicit overwrite or cancellation.
 - [SPEECH-007](../../../../docs/product_definition.md#speech-007--resume-unfinished-entries):
   resume the latest draft across sessions and restarts; retain audio, correction
   history, and confirmed details indefinitely for the MVP.
 
 Scope is backend only. Exclude notebook processing, multiple customers per
 recording, voice confirmation, accounts, passwords, and roles. Trusted users use
-individual revocable access keys and share the same business data. Changes and
-confirmations are attributable to the key used. Saved-entry replacement is
-included only after review of existing details and explicit overwrite confirmation.
+individual revocable access keys. Each entry belongs to its creator; only that
+owner may view, change, resume, or confirm it and access its recordings, history,
+and saved details. Changes and confirmations are attributable to the key used.
+Saved-entry replacement is included only after review of existing details and
+explicit overwrite confirmation. Multiple devices and tabs are supported; an
+intervening saved change requires showing the latest details and renewing the
+owner's overwrite/cancel choice before replacement.
 Recordings are captured through Sajelly as WebM up to three minutes and 25 MB.
 
 The [notebook discovery](../../../../product-backlog/epics/EPIC-001-notebook-import/discovery.md)
@@ -108,12 +114,12 @@ performed or authorization to add test code:
 
 ## Open questions
 
-The [remaining analysis questions](../../../../docs/system_requirements.md#speech-entry-open-questions)
-cover concurrent confirmations. Selecting or resuming a specific draft is
-sufficient identification in a new session; corrections continue from that context.
-The [review decisions](https://github.com/HUMANIAM/WebAcademy/pull/44#pullrequestreview-5987653744)
-supply the customer-identity, financial, access, recovery, and retention rules
-now reflected in the product definition and requirements.
+None outstanding from the current review and follow-up discussion. The
+[requirements](../../../../docs/system_requirements.md#22-speech-entry-sp)
+record separate single/multiple-product scenarios, selection-based customer
+context, owner-only access, and renewed confirmation after an intervening save.
+These clarify the [review decisions](https://github.com/HUMANIAM/WebAcademy/pull/44#pullrequestreview-5987653744)
+alongside the financial, recovery, and retention rules.
 
 ## References
 

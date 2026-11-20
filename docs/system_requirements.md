@@ -256,15 +256,24 @@ explicitly choose overwrite or cancel. Every replacement rechecks required
 fields, customer identity, and financial invariants; it preserves the history
 required by [resumption and retention](#sp-006--resume-durable-unfinished-work).
 
+The owner may have the same entry open on multiple devices or in multiple tabs.
+If saved details have changed since the owner reviewed them, Sajelly shall
+explain that the entry changed and return the latest saved details before
+accepting replacement. The owner must review those details and explicitly
+choose overwrite or cancel again. A stale confirmation shall not silently
+replace an intervening saved change; this rule applies again if the entry
+changes before the renewed confirmation.
+
 **Acceptance conditions**
 
 - **Given** a valid reviewed entry, **when** explicit confirmation succeeds, **then** exactly the confirmed details become the authoritative saved record and success is returned only after saving is confirmed.
 - **Given** a recording says “save it,” **when** it is transcribed or interpreted, **then** it does not invoke the explicit confirmation action and no record is saved.
 - **Given** a selected saved entry, **when** replacement is requested, **then** its existing details are returned for review; cancellation leaves them unchanged and explicit overwrite saves only complete, valid replacement details.
-- **Given** the first confirmation has persisted, **when** a subsequent replacement is explicitly confirmed, **then** replacement follows the same identification and financial validation rules.
+- **Given** the first confirmation has persisted, **when** a subsequent replacement is explicitly confirmed after reviewing the latest saved details, **then** replacement follows the same identification and financial validation rules.
+- **Given** an owner has the same entry open on two devices or tabs, **when** they access either view, **then** both are supported under the same ownership rules.
+- **Given** one view saves a change, **when** the owner submits a confirmation from another view based on older details, **then** Sajelly does not overwrite immediately; it explains the change, returns the latest saved details, and asks for overwrite or cancel again.
+- **Given** the latest saved details have been returned for renewed review, **when** the owner cancels, **then** no replacement occurs; when they explicitly confirm overwrite of those still-current details, only the complete, valid replacement is saved.
 - **Given** saving succeeded but its response was lost, **when** the same confirmation is retried, **then** the saved ledger result is returned without a second customer or financial write. A retry is not a new overwrite instruction.
-
-Conflicting concurrent confirmations remain subject to the [review question below](#speech-entry-open-questions).
 
 <a id="sp-005--block-matching-saved-names"></a>
 
@@ -273,16 +282,26 @@ Conflicting concurrent confirmations remain subject to the [review question belo
 **Product reference:** [Customer identity and replacement](product_definition.md#speech-006--identify-customers-and-confirm-replacements).
 
 Sajelly shall associate customer and financial records with a unique internal
-`customer_id`, not a unique name or identifying note. Distinct customers may
-have identical names. Customer search, selection, and confirmation responses
+`customer_id`, not a unique name or identifying note. Within the owner's records,
+the combination of first name, optional middle name, second/last name, and
+optional identifying note shall distinguish customers. Distinct customers may
+have identical names when their complete identifying information differs.
+Sajelly shall not create another customer with identical identifying information.
+For an existing match, return the saved customer and ask whether the owner
+intends to update that customer or supply additional identifying information for
+a different customer. Do not merge identities or overwrite without confirmation.
+Customer search, selection, and confirmation responses
 shall include the identifying note when present, including occupation, location,
-nickname, or relationship. Search all shared authorized business records,
-regardless of who created them. Multiple matches require clarification before
-record association; a name match alone does not authorize an overwrite.
+nickname, or relationship. Search only customer records owned by the requesting
+user; other users' records must not appear in matches. Multiple matches require
+clarification before record association; a name match alone does not authorize
+an overwrite.
 
 **Acceptance conditions**
 
-- **Given** two independent customers with identical names, **when** they are saved, **then** they retain distinct identities and financial records.
+- **Given** two customers with identical names but different complete identifying information, **when** they are saved, **then** they retain distinct identities and financial records.
+- **Given** an existing customer with the same first name, middle name if supplied, second/last name, and identifying note if supplied, **when** another customer with identical information is submitted, **then** no duplicate is created; the existing customer is returned and Sajelly asks whether to update it or supply additional identifying information for a different customer.
+- **Given** that clarification, **when** the owner identifies a different customer with distinguishing information, **then** a separate customer may be created; updating the existing customer still requires explicit replacement confirmation.
 - **Given** multiple matching customers, **when** the backend returns matches, **then** available identifying notes are included and the user must identify the intended customer before any financial association.
 - **Given** an identified existing customer, **when** the user chooses overwrite after reviewing existing details, **then** the replacement retains that customer's identity; cancellation changes nothing.
 - **Given** another person with the same name, **when** the user identifies them as a distinct customer, **then** the name match does not merge or overwrite an existing customer's data.
@@ -293,22 +312,21 @@ record association; a name match alone does not authorize an overwrite.
 
 Sajelly shall preserve the latest state of each unfinished draft, recordings,
 corrections, and unresolved issues across client closures, backend restarts,
-and authorized user sessions. Individual edits shall not appear as separate
-unfinished drafts. Any authorized user may continue another authorized user's
-unfinished work.
+and the owner's authorized sessions. Individual edits shall not appear as
+separate unfinished drafts. Only the owner may view or resume an entry.
 
 After confirmation, retain the authoritative confirmed details, original and
-correction recordings, and correction history. Authorized users shall be able
-to retrieve them after restarts. For the MVP, recordings and correction history
+correction recordings, and correction history. Only the owner may retrieve
+them, including after restarts. For the MVP, recordings and correction history
 are retained indefinitely without automatic expiration. Confirmation does not
 erase or overwrite source recordings or correction history; configurable
 retention and deletion are future scope.
 
 **Acceptance conditions**
 
-- **Given** a draft with several edits, **when** any authorized user resumes after a restart, **then** one unfinished entry exposes the latest details, unresolved issues, recordings, and correction history.
-- **Given** a confirmed draft, **when** unfinished entries are retrieved, **then** it is absent from that list.
-- **Given** a confirmed customer, **when** an authorized user retrieves the saved entry after client or backend restart, **then** confirmed details, source audio, and correction history remain available.
+- **Given** a draft with several edits, **when** its authorized owner resumes after a restart, **then** one unfinished entry exposes the latest details, unresolved issues, recordings, and correction history.
+- **Given** a confirmed draft, **when** its owner retrieves unfinished entries, **then** it is absent from that list.
+- **Given** a confirmed customer entry, **when** its authorized owner retrieves it after client or backend restart, **then** confirmed details, source audio, and correction history remain available to that owner.
 - **Given** a replacement is saved, **when** its history is reviewed, **then** earlier source recordings and corrections have not been erased by that replacement.
 
 #### SP-007 — Expose failures without false success
@@ -331,14 +349,18 @@ customer records.
 - **Given** upload failed and the recording is still available, **when** the user retries the upload, **then** they need not record it again.
 - **Given** saving fails, **when** the outcome is reported, **then** no partially saved customer or success claim remains. An uncertain outcome is reported as unconfirmed.
 
-#### SP-008 — Restrict and trace shared access
+<a id="sp-008--restrict-and-trace-shared-access"></a>
 
-**Product reference:** [Privacy](product_definition.md#4-product-principles) and [shared drafts](product_definition.md#speech-007--resume-unfinished-entries).
+#### SP-008 — Restrict access to the entry owner
+
+**Product reference:** [Privacy](product_definition.md#4-product-principles) and [owner-only drafts](product_definition.md#speech-007--resume-unfinished-entries).
 
 Sajelly shall validate a unique individual access key for each trusted user
 before allowing access to speech drafts, recordings, correction history, or
-saved customers. Authorized users share the same business data and may create,
-review, correct, confirm, and resume each other's drafts. Changes and
+saved customer entries. Each entry belongs to one user: its creator. Only that
+owner may view, review, correct, confirm, overwrite, or resume the entry and
+access its recordings, correction history, unresolved issues, and saved details.
+A valid key does not grant access to another user's entries. Changes and
 confirmations shall be traceable to the individual key used. Keys are
 individually revocable. Accounts, passwords, and role-based permissions are
 outside the MVP.
@@ -346,17 +368,19 @@ outside the MVP.
 **Acceptance conditions**
 
 - **Given** a missing, invalid, or revoked key, **when** protected data or an action is requested, **then** access is denied without exposing records or making changes.
-- **Given** two valid individual keys, **when** either user retrieves shared drafts or saved customers, **then** both can access and act on the shared business data.
+- **Given** an owner with a valid key, **when** they request their own draft, recording, history, or saved entry, **then** access is allowed subject to the relevant action's validation rules.
+- **Given** another user with a valid key, **when** they request any of those resources or attempt to change or confirm the entry, **then** access is denied without exposing its data or changing it.
+- **Given** two authorized users, **when** either searches customers or lists drafts or saved entries, **then** only that user's own records are returned.
 - **Given** an authorized correction or confirmation, **when** it is recorded, **then** it is traceable to the individual key used.
 - **Given** one key is revoked, **when** it is used again, **then** access fails while other valid keys remain usable.
 
 #### Speech Entry open questions
 
-- **Concurrent confirmations:** If a later request was confirmed before the
-  user saw an intervening saved change, may it overwrite that change, or must
-  the user first review the latest saved details and confirm again? Recommending
-  fresh review avoids replacing unseen financial data. Retries of the same
-  already-saved confirmation remain unchanged under [confirmation](#sp-004--confirm-the-reviewed-version-explicitly).
+None outstanding from this review. The agreed behavior is recorded in
+[recording acceptance](#sp-001--submit-one-new-customer-recording),
+[correction context](#sp-003--apply-only-explicit-corrections),
+[confirmation](#sp-004--confirm-the-reviewed-version-explicitly), and
+[owner-only access](#sp-008--restrict-access-to-the-entry-owner).
 
 ### 2.3 Future features
 
@@ -367,7 +391,7 @@ Existing requirement IDs must retain their meaning. Changes to requirements must
 ## 3. First slice acceptance
 
 **Speech Entry** is the active backend slice. Its acceptance conditions
-and unresolved decisions are in [Speech Entry requirements](#22-speech-entry-sp).
+are in [Speech Entry requirements](#22-speech-entry-sp).
 
 **Notebook Import** is deferred. Its earlier acceptance contract is retained below.
 
@@ -392,7 +416,7 @@ Verification with a simulated extraction service must be identified as such. It 
 
 ## 5. Acceptance details to agree
 
-Speech Entry's unresolved decisions are in [its open questions](#speech-entry-open-questions).
+Speech Entry's review question status is recorded in [its question section](#speech-entry-open-questions).
 The following details belong to deferred Notebook Import.
 
 The technical engineer must establish these details before claiming the corresponding acceptance criteria are verified:
