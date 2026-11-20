@@ -35,6 +35,10 @@ The human engineer owns direction, decisions, and approval.
 
 Agents contribute through focused, reviewable changes. Respect the requested scope and review boundaries. Do not publish or merge without authorization.
 
+Human and agent contributors follow the same [review process](ai_assistant/guides/reviewing.md).
+Read it before authoring or reviewing a changeset. It owns the shared feedback,
+correction, reply, resolution, and rereview loop.
+
 Before creating or updating a Sajelly PR, read the [PR description guide](ai_assistant/guides/pr_description_guide.md).
 Use its exact headings and verify the published GitHub description against the
 guide before reporting completion.

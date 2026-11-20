@@ -1,6 +1,6 @@
 # Sajelly engineering guides
 
-These guides describe how human engineers and agents work together on Sajelly.
+These guides describe how human and agent contributors work together on Sajelly.
 They cover clarifying work, delivering focused changes, verifying results, and
 preparing changes for engineering review. The same approach supports features,
 bug fixes, refactoring, quality setup, infrastructure, and documentation.
@@ -8,16 +8,16 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
 ## How we work
 
 - **Clarify the activity.** Establish the need, scope, expected outcome, and completion conditions using the [Engineering Activity contract](../roles/engineering_activity.md).
-- **Agree on the next step.** Identify the responsible engineer and the decisions or prerequisites needed to begin. Choose the depth of analysis and design that fits the activity.
+- **Agree on the next step.** Identify the responsible contributor and the decisions or prerequisites needed to begin. Choose the depth of analysis and design that fits the activity.
 - **Deliver small changes.** Keep each PR focused on a clear outcome, with understandable commits and visible dependencies when several PRs are needed.
-- **Verify and review.** Check the result against the agreed outcome, make evidence and gaps clear, and resolve review findings. Publish and merge within the human engineer's authorization.
+- **Verify and review.** Follow the shared [review loop](reviewing.md): publish focused changes, work through feedback together, reply to findings, and resolve addressed threads. Make evidence and gaps clear. Publish and merge within the agreed authorization.
 
 ### One phase per review
 
 Intent, analysis, architecture, low-level design, and implementation are separate
 work packages. Keep their review requests separate and obtain agreement from the
 responsible reviewer before moving to the next package. These rules apply to
-every contributor, whether a human engineer or an agent engineer.
+all human and agent contributors.
 
 Each review has one focused outcome, one or two responsibilities, and at most
 four changed files. Split work into smaller review slices when needed rather
@@ -53,7 +53,7 @@ project boundaries and points to these guides.
 | Inspect branches, diffs, and staged scope | [Git commands](git_tool_guide.md) |
 | Plan, record, and verify commits | [Commit guide](git_commit_guide.md) |
 | Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
-| Review a changeset and resolve findings | [General review rules](pr_description_guide.md#general-review-rules) |
+| Review a changeset, work through feedback, and resolve findings | [Reviewing Sajelly changes](reviewing.md) |
 | Structure and review low-level design | [Low-level design and review](design_review_guide.md) |
 
 Use the written commit guide's activity names and `Task:` footer. The image's
