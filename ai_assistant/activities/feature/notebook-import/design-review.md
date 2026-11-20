@@ -14,7 +14,7 @@ hash records the design-content revision, not human approval or a later handoff 
 
 Ready for human design review after the initial findings below were resolved
 and independently rechecked. No blocking design-review findings remain in the
-reviewed design revision. The design preserves one backend and a separate PostgreSQL
+reviewed design revision. The design preserves one backend and a separate SQLite
 database, the minimal approved foundation scope, and individually authorized
 reviewer confirmation. Functional and nonfunctional requirements remain explicit.
 This is not human design approval, implementation sign-off, or merge authorization.
@@ -22,7 +22,7 @@ This is not human design approval, implementation sign-off, or merge authorizati
 This review cannot establish implementation readiness from code or runtime
 evidence: no implementation or executable tests are part of the design PR.
 Representative notebook photographs, concrete provider/evaluation evidence,
-measured targets, and actual Android/PostgreSQL behavior remain acceptance gates.
+measured targets, and actual Android/SQLite behavior remain acceptance gates.
 
 ## Findings and closure
 

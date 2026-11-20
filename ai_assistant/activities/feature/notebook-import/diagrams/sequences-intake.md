@@ -17,7 +17,7 @@ sequenceDiagram
   participant A as AuthService
   participant I as ImportService
   participant S as ImageStorage
-  participant DB as PostgreSQL
+  participant DB as SQLite
   C->>API: Take/choose photo and submission key
   API->>A: Verify session, contributor grant and CSRF
   A-->>API: Current Actor
@@ -51,7 +51,7 @@ sequenceDiagram
   participant S as ImageStorage
   participant X as ImageAdapter Protocol
   participant P as Configured external provider
-  participant DB as PostgreSQL
+  participant DB as SQLite
   R->>I: extract(photo_id, expected extraction version)
   I->>DB: Reserve pending or failed attempt and commit lease
   I->>S: Read private original

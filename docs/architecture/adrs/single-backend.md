@@ -6,7 +6,7 @@
 
 ## Decision
 
-Keep one Python/FastAPI backend with logical modules for access, speech, drafts, domain rules, confirmation, and persistence. Continue with SQLModel for relational mapping and choose PostgreSQL as the transactional store. A separate persistent volume stores original and correction recordings behind the backend's recording boundary.
+Keep one Python/FastAPI backend with logical modules for access, speech, drafts, domain rules, confirmation, and persistence. Continue with SQLModel for relational mapping and choose SQLite as the transactional store. A separate persistent volume stores original and correction recordings behind the backend's recording boundary.
 
 Provider calls occur outside business transactions. Persist enough submission state to recover and explicitly retry interrupted work. This MVP does not require a message broker, a separate worker service, or provider-owned conversation memory.
 
@@ -14,7 +14,7 @@ The client receives structured draft and business outcomes alongside spoken-feed
 
 ## Alternatives and consequences
 
-A collection of network services adds deployment and transaction coordination without an identified scaling need. SQLite is a viable smaller deployment, but PostgreSQL fits the existing separate-database boundary and makes concurrent transactional ownership explicit. The tradeoff is operating a database service rather than one local database file.
+A collection of network services adds deployment and transaction coordination without an identified scaling need. SQLite is a viable smaller deployment, but SQLite fits the existing separate-database boundary and makes concurrent transactional ownership explicit. The tradeoff is operating a database service rather than one local database file.
 
 Storing all audio in database rows would simplify atomic ingestion but couples large recordings and indefinite retention to relational storage. A persistent recording volume keeps that growth separate. The application must therefore coordinate durable recording writes with their database manifests and recover interrupted ingestion; a temporary filesystem is insufficient.
 

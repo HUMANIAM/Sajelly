@@ -257,7 +257,7 @@ no mock satisfies final acceptance. Sample-dependent decisions remain open.
   anti-CSRF protection. No default password, public notebook route, or auth bypass
   exists. Role changes are enforced by the next protected operation.
 - **Definition of Done:** Requirement-labelled service/API/session/security tests
-  and actual PostgreSQL startup/persistence evidence pass; source/classes,
+  and actual SQLite startup/persistence evidence pass; source/classes,
   task/commit/PR links and developer commands are recorded; independent review
   precedes human review and authorized merge. No physical Android result is
   claimed from desktop or compiler-only checks.
@@ -282,7 +282,7 @@ no mock satisfies final acceptance. Sample-dependent decisions remain open.
   path, name-based identity selection, or normal history deletion is exposed.
   Actual candidate/decision integration and atomic confirmation are P6 criteria,
   not functionality claimed before the candidate slices exist.
-- **Definition of Done:** Requirement-labelled tests run against real PostgreSQL
+- **Definition of Done:** Requirement-labelled tests run against real SQLite
   for foundational constraints, exact balance/history, validation and lock behavior;
   actual source links and financial boundary contracts are recorded. Synthetic
   fixtures are labelled. P6 must later prove real concurrent-payment limits,

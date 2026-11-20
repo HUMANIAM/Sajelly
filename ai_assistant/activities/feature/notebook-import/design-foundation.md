@@ -14,7 +14,7 @@ These declarations define types and interfaces, not implemented persistence or a
 
 ## Deployment and scope
 
-An independent `sajelly` Python package runs one FastAPI backend. PostgreSQL runs
+An independent `sajelly` Python package runs one FastAPI backend. SQLite runs
 in a separate database container with persistent storage, preserving the existing
 architecture. A private mounted image volume retains original photos across
 backend restart; it is never mounted as public static content. The Android web

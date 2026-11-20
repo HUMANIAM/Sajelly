@@ -20,7 +20,7 @@ Sajelly owns the client, one backend application, a relational database, and dur
 
 - **Client:** Records speech, accepts typing, presents structured details and spoken feedback, and sends explicit confirmation or cancellation. It retains the revision associated with the information being reviewed. It cannot authorize a write through a transcript or calculate authoritative financial values.
 - **Backend:** Authenticates every protected operation, coordinates speech processing, manages drafts, enforces business rules, and performs confirmed writes. The same business information is available to all authorized users.
-- **PostgreSQL:** Holds access-key verifiers and actor identities, draft state and revisions, customer and sale records, processing results, confirmation receipts, and correction history.
+- **SQLite:** Holds access-key verifiers and actor identities, draft state and revisions, customer and sale records, processing results, confirmation receipts, and correction history.
 - **Persistent recording volume:** Holds original and correction audio behind backend access checks. Recordings have stable references in the database and survive application and backend restarts.
 - **External providers:** Transcribe recordings, propose interpretations, or synthesize speech. They receive only the context needed for that task and cannot read our database or invoke confirmation.
 
@@ -30,9 +30,7 @@ One backend deployment is sufficient. These responsibilities are modules within 
 
 <a id="3-the-system-in-four-views-c4"></a>
 
-![Speech Entry system boundary and storage](diagrams/speech-entry-structure.svg)
-
-[Structure source](diagrams/speech-entry-structure.puml). This overview shows deployable boundaries; the table below owns the logical component responsibilities.
+The system consists of one client, one backend application, SQLite, and a persistent recording volume, with external speech and language providers outside the Sajelly boundary. The table below assigns logical component responsibilities within these boundaries.
 
 The database and recording volume are complementary stores: transactions govern business state and its references, while the recording store preserves source bytes. Neither a provider response nor the client's displayed state is authoritative.
 

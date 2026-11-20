@@ -35,11 +35,11 @@ This is documentation and diagram validation, not feature runtime verification.
 
 The host's existing Academy environment uses Python 3.9, while Sajelly declares
 Python 3.11 or newer. Docker is accessible and local Python-development and
-PostgreSQL images exist. Those observations do not prove Sajelly startup:
+SQLite images exist. Those observations do not prove Sajelly startup:
 its own environment, dependencies, database migrations and runnable app are
 future foundation work. No container was started for application verification.
 
-No runtime, authorization, image capture, PostgreSQL transaction/concurrency,
+No runtime, authorization, image capture, SQLite transaction/concurrency,
 real provider, handwriting accuracy, Android device, migration, test-suite or
 E2E check ran. Representative real photos and expected results are absent;
 sample/provider acceptance and measured targets remain explicit gates.

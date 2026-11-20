@@ -16,7 +16,7 @@ sequenceDiagram
   actor R as Authorized reviewer
   participant UI as Review workspace
   participant V as ReviewService
-  participant DB as PostgreSQL
+  participant DB as SQLite
   R->>UI: Compare original page and all proposals
   UI->>V: Replace complete editable snapshot or reject, expected version
   V->>DB: Load current candidate and verify photo association
@@ -40,7 +40,7 @@ sequenceDiagram
   participant L as LedgerService
   participant IR as ImportRepository
   participant LR as LedgerRepository
-  participant DB as PostgreSQL
+  participant DB as SQLite
   R->>UI: Explicitly confirm displayed single entry
   UI->>L: confirm_import(actor, candidate_id, expected_version)
   L->>DB: Begin financial transaction

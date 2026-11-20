@@ -13,7 +13,7 @@ Status: future implementation/verification brief; no test evidence exists yet.
 - **Dependencies:** approved design, delivered slice and actual runtime/provider
   access for its claimed evidence. Tests were explicitly requested for implementation.
 - **Acceptance:** focused Given/When/Then tests name requirement and scenario IDs;
-  PostgreSQL concurrency uses real row locks/connections; final E2E uses real
+  SQLite concurrency uses real row locks/connections; final E2E uses real
   storage/auth/ledger/provider and Android, never only mocks or build results.
 - **Non-goals:** silent contract changes, fabricated quality thresholds or passing evidence.
 - **DoD/self-verification:** record revision, environment, commands/steps, results

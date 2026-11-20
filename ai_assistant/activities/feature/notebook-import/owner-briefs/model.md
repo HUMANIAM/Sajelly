@@ -27,7 +27,7 @@ Read the design contract and [verification matrix](https://github.com/HUMANIAM/W
   Persist these with publication/failure status even for zero results; the photo's
   current extraction version selects that attempt, without duplicate mutable summaries.
 - **Non-goals:** business-rule orchestration, request DTOs, provider formats, auth defaults.
-- **DoD/self-verification:** future PostgreSQL constraint/rollback/restart tests
+- **DoD/self-verification:** future SQLite constraint/rollback/restart tests
   in the matrix pass; inspect defaults, deletion behavior and migrations; update
   class-to-definition and requirement/test links and obtain specialist review.
   F2 proves customer/history/locking foundations; real candidate-bound confirmation,

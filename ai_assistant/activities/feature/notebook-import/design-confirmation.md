@@ -114,9 +114,9 @@ customer lock; enforce payment limits under that lock. All import financial
 writers use this rule. Then insert the exact `ReviewDecision` and `LedgerEntry`,
 transition the candidate to imported, increment its version, and commit once.
 No model/provider assertion or caller-supplied financial snapshot replaces these
-checks. PostgreSQL row locking serializes the relevant mutations; any future
+checks. SQLite row locking serializes the relevant mutations; any future
 financial writer must follow the same customer lock policy. See
-[PostgreSQL locking](https://www.postgresql.org/docs/current/explicit-locking.html)
+[SQLite locking](https://www.SQLite.org/docs/current/explicit-locking.html)
 and [SQLAlchemy transaction ownership](https://docs.sqlalchemy.org/en/20/orm/session_transaction.html).
 
 If the candidate is already imported, only the original reviewer and exact

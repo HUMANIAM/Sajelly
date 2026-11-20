@@ -20,9 +20,9 @@ proposal; they do not waive the agreed design-review or merge gates.
 
 ## Technical choices proposed for design review
 
-- Keep one independent Sajelly FastAPI/SQLModel backend and a separate PostgreSQL
+- Keep one independent Sajelly FastAPI/SQLModel backend and a separate SQLite
   database container, preserving the existing architecture. Local test doubles
-  cannot prove PostgreSQL concurrency behavior.
+  cannot prove SQLite concurrency behavior.
 - Use provisioned username/password accounts with Argon2 password hashing,
   server-persisted opaque sessions, and explicit contributor/reviewer/admin
   responsibilities. No public registration, shared academy roles, default
