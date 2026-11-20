@@ -14,21 +14,26 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
 
 ### One phase per review
 
-For feature work requiring these phases, proceed **analysis → architecture →
-low-level design**. Publish the current phase for Ibrahim's review and wait for
-his agreement before starting the next. Do not prepare later phases in parallel;
-publication or a passing check does not approve the next phase.
+Intent, analysis, architecture, low-level design, and implementation are separate
+work packages. Keep their review requests separate and obtain agreement from the
+responsible reviewer before moving to the next package. These rules apply to
+every contributor, whether a human engineer or an agent engineer.
 
 Each review has one focused outcome, one or two responsibilities, and at most
 four changed files. Split work into smaller review slices when needed rather
-than expanding the review. The [System Analyst](../roles/analysis.md) delivers
-behavior and acceptance conditions in the evolving system requirements;
-components and internal interactions belong to later phases.
+than expanding the review. Split implementation into small PRs with clear
+responsibilities that deliver the agreed requirements and architecture.
+For work spanning several PRs, create branches in dependency order and publish
+each finished slice as a draft PR before continuing with the next slice in the
+agreed package. Target an unmerged parent's branch and state the dependency so
+each review remains focused. Publishing a slice does not approve the next package.
 
 Keep execution planning in the delivered epic under
 [`product-backlog/epics/`](../../product-backlog/epics/), when that planning is
-requested. Use PlantUML for class and sequence diagrams; choose the number of
-views for understanding and readability rather than a fixed diagram count.
+requested. All contributors must use PlantUML sources for class and sequence
+diagrams. Only the architect may author custom SVG for more advanced
+architectural diagrams; generated SVG exports from PlantUML remain allowed.
+Choose views for understanding and readability rather than a fixed diagram count.
 Documentation reviews need content and link checks, not a separate verification
 report unless requested. Record review decisions in the relevant artifacts.
 

@@ -39,14 +39,14 @@ belong to the deferred Notebook Import feature.
   corrections.
 - **Correctability:** Allow users to correct proposed details before saving.
 - **Privacy:** Protect source recordings, notebook images, and customer
-  information. Notebook Import's previously agreed shared-access scope is
-  retained below; the speech slice's access rules still need clarification.
+  information. Speech access uses individually revocable keys for trusted users,
+  who share the same business data. Notebook Import's earlier scope is retained below.
 
 ## 5. Features
 
 ### Speech Entry
 
-**Status:** Next active slice; backend intent captured for review.
+**Status:** In review.
 
 The user describes a customer aloud, reviews the proposed details in an
 editable form, corrects them when needed, and confirms with a green button.
@@ -55,23 +55,30 @@ building the form and button is outside that activity.
 
 #### SPEECH-001 — Describe one new customer
 
-Each initial recording describes exactly one new customer. A customer may have
-several products, kept together in one customer record. Updating an already
-saved customer is outside this first slice.
+Each initial recording describes exactly one customer. A customer may have
+several products, kept together in one customer record. First and second names
+are mandatory; middle name and an identifying note are optional. Distinct
+customers may share the same name. Replacing a selected saved customer's details
+requires showing the existing details and explicitly confirming the replacement.
 
 #### SPEECH-002 — Review structured customer details
 
 Present the customer's name, products, total, paid amount, remaining balance,
 and currency as editable customer details. Name, at least one product, total,
-and paid amount are required. Use Egyptian pounds and calculate the remaining
-balance as Total minus Paid.
+and paid amount are required. Use whole Egyptian pounds only, with amounts no
+greater than 100,000 EGP. Total and the initial payment must be positive; paid
+must not exceed total. Calculate remaining as total minus paid. Ask a short
+clarification question for invalid or conflicting amounts; never guess or
+silently adjust them.
 
 #### SPEECH-003 — Correct by voice or typing
 
 Voice is the default way to correct a proposal; typing is also available.
-A spoken correction must explicitly name the customer; pronouns such as
-"he" or "she" are insufficient. Update only the stated fields, recalculate the
-remaining balance when needed, and keep the other details unchanged.
+Use the active conversation, current draft, or information supplied by the user
+to identify the customer. Accept pronouns when the intended customer is clear;
+ask a short question when a reference or changed name is ambiguous. A rename
+preserves customer identity. Update only stated fields and dependent balance
+calculations. Ask only for information necessary to proceed safely.
 
 For example, a correction stating that طارق حسين paid 4,000 instead of 3,000
 changes the paid amount and remaining balance while preserving the products
@@ -91,26 +98,42 @@ Save the reviewed customer record only when the user confirms through the
 green button. Voice does not confirm or save a record. Save the details the
 user reviewed, and report success only after saving succeeds.
 
-#### SPEECH-006 — Block an existing customer name
+<a id="speech-006--block-an-existing-customer-name"></a>
 
-Block saving when the proposed customer name matches an already saved
-customer. This slice does not update that customer or allow another person
-to be saved under the same matching name. The precise name-matching rules
-remain to be clarified.
+#### SPEECH-006 — Identify customers and confirm replacements
+
+Keep distinct customers independent even when their names are identical. Offer
+an optional identifying note, such as occupation, location, or nickname, when
+searching, selecting, and confirming a customer. Ask the user to clarify multiple
+matches; never associate a financial record by name alone. Use a unique internal
+customer identity for associations. When replacing an existing customer's entry,
+show the saved details and let the user explicitly choose overwrite or cancel.
 
 #### SPEECH-007 — Resume unfinished entries
 
 Keep unfinished entries, their recordings, and their corrections available
 after the user closes and reopens the application. An unfinished entry remains
-a draft until the user resolves blocking issues and confirms it.
+a draft until the user resolves blocking issues and confirms it. Resume its
+latest state rather than presenting every edit as a separate unfinished entry.
+Trusted users share drafts and may continue another authorized user's work.
+Recordings, correction history, and confirmed details remain available after
+confirmation and across restarts, indefinitely for the MVP. Confirmed drafts
+leave the unfinished list; saving does not erase source recordings or history.
+
+Speech recordings are captured through Sajelly as WebM, up to three minutes and
+25 MB. Preserve known details after unclear speech; ask only for missing details
+or a repeat when nothing is understood. Preserve uploaded recordings after
+processing failure and allow retry without duplicate drafts. Trace changes and
+confirmations to the individual access key used. Accounts, passwords, and roles
+are deferred.
 
 #### Success criteria
 
 A user can provide one of the [four supplied recordings and expected customer
 records](../product-backlog/data/voice_entry/audio_transcript.json), review the
 proposed details, correct them, resume an unfinished entry, and confirm a valid
-new customer. Missing details, invalid payments, or a matching saved customer
-name prevent saving. The examples are acceptance references; speech recognition
+customer. Missing details, invalid payments, ambiguous identity, or unconfirmed
+replacement prevent saving. The examples are acceptance references; speech recognition
 accuracy has not yet been demonstrated.
 
 The [speech backend intent](../ai_assistant/activities/feature/speech-entry/intent.md)
