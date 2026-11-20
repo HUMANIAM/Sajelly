@@ -12,6 +12,26 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
 - **Deliver small changes.** Keep each PR focused on a clear outcome, with understandable commits and visible dependencies when several PRs are needed.
 - **Verify and review.** Check the result against the agreed outcome, make evidence and gaps clear, and resolve review findings. Publish and merge within the human engineer's authorization.
 
+### One phase per review
+
+For feature work requiring these phases, proceed **analysis → architecture →
+low-level design**. Publish the current phase for Ibrahim's review and wait for
+his agreement before starting the next. Do not prepare later phases in parallel;
+publication or a passing check does not approve the next phase.
+
+Each review has one focused outcome, one or two responsibilities, and at most
+four changed files. Split work into smaller review slices when needed rather
+than expanding the review. The [System Analyst](../roles/analysis.md) delivers
+behavior and acceptance conditions in the evolving system requirements;
+components and internal interactions belong to later phases.
+
+Keep execution planning in the delivered epic under
+[`product-backlog/epics/`](../../product-backlog/epics/), when that planning is
+requested. Use PlantUML for class and sequence diagrams; choose the number of
+views for understanding and readability rather than a fixed diagram count.
+Documentation reviews need content and link checks, not a separate verification
+report unless requested. Record review decisions in the relevant artifacts.
+
 Keep reusable guidance here, with one authoritative guide per subject. Activity
 artifacts, decisions, progress, and delivery evidence belong in the relevant
 activity workspace. [Sajelly's engineering workflow](../../AGENTS.md) defines the
