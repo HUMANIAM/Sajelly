@@ -1,0 +1,30 @@
+# Local AI assistant scratch files
+/ai_assistant/tmp/
+
+# Python environments, bytecode, packaging, and tool caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# React / TypeScript / Vite dependencies and generated output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+/frontend/coverage/
+/frontend/playwright-report/
+/frontend/test-results/
+
+# Local configuration, databases, and logs
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+*.db-journal
+*.log
