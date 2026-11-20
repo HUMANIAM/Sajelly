@@ -109,7 +109,8 @@ performed or authorization to add test code:
 ## Open questions
 
 The [remaining analysis questions](../../../../docs/system_requirements.md#speech-entry-open-questions)
-cover new-session identification and concurrent confirmations.
+cover concurrent confirmations. Selecting or resuming a specific draft is
+sufficient identification in a new session; corrections continue from that context.
 The [review decisions](https://github.com/HUMANIAM/WebAcademy/pull/44#pullrequestreview-5987653744)
 supply the customer-identity, financial, access, recovery, and retention rules
 now reflected in the product definition and requirements.

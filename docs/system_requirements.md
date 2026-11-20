@@ -227,6 +227,8 @@ shall not guess, silently adjust values, or save unresolved details.
 
 Sajelly shall accept typed and spoken corrections using the active conversation,
 current draft, or user-supplied information to identify the intended customer.
+Selecting or resuming a specific draft in a new session establishes that
+customer as the active context; the user can continue without repeating the name.
 An unambiguous reference, including a pronoun, does not require repeating the
 name. Unclear targeting requires a short, natural clarification question rather
 than guessing. Change only stated fields and dependent balance calculations.
@@ -236,12 +238,11 @@ invariants before saving. Do not repeat questions already answered.
 **Acceptance conditions**
 
 - **Given** طارق حسين is the unambiguous active customer, **when** the user says he paid 4,000 instead of 3,000, **then** paid becomes 4,000 and remaining becomes 11,000 while products and total remain unchanged.
+- **Given** a new session, **when** an authorized user selects or resumes a specific draft and makes an unambiguous correction, **then** Sajelly continues with that draft's customer identity without asking the user to repeat the customer's name.
 - **Given** no unambiguous customer context, **when** a correction uses a pronoun, **then** customer fields remain unchanged and Sajelly asks which customer is intended.
 - **Given** طارق حسين is active, **when** the user says “لا، محمد أحمد دفع ٤ آلاف” and the intended action is unclear, **then** Sajelly asks whether this renames the active customer or refers to another customer before applying changes.
 - **Given** a confirmed rename of the intended customer, **when** the correction is applied, **then** customer identity and record associations are preserved.
 - **Given** a typed correction changes one field, **when** it is applied, **then** unstated fields are preserved except dependent remaining calculation. Clearing a mandatory field blocks saving; an empty correction does not claim an update.
-
-New-session identification is subject to the [remaining review questions](#speech-entry-open-questions).
 
 #### SP-004 — Confirm the reviewed version explicitly
 
@@ -351,9 +352,6 @@ outside the MVP.
 
 #### Speech Entry open questions
 
-- **New session:** Is explicitly selecting a saved draft sufficient to identify
-  the customer, or must the user always speak the name in a new session even
-  when the selected draft is unambiguous?
 - **Concurrent confirmations:** If a later request was confirmed before the
   user saw an intervening saved change, may it overwrite that change, or must
   the user first review the latest saved details and confirm again? Recommending
