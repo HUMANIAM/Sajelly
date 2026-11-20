@@ -109,8 +109,8 @@ performed or authorization to add test code:
 ## Open questions
 
 The [remaining analysis questions](../../../../docs/system_requirements.md#speech-entry-open-questions)
-cover new-session identification, concurrent confirmations, and product-field
-wording. The [review decisions](https://github.com/HUMANIAM/WebAcademy/pull/44#pullrequestreview-5987653744)
+cover new-session identification and concurrent confirmations.
+The [review decisions](https://github.com/HUMANIAM/WebAcademy/pull/44#pullrequestreview-5987653744)
 supply the customer-identity, financial, access, recovery, and retention rules
 now reflected in the product definition and requirements.
 

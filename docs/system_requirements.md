@@ -191,8 +191,8 @@ interpretation produces proposed details; it never confirms a saved record.
 
 **Acceptance conditions**
 
-- **Given** each of the four supplied recordings, **when** Sajelly extracts customer details, **then** its name, products, total, paid, remaining, and currency match the linked expected output.
-- **Given** one customer with several products, **when** the proposal is returned, **then** all products remain together in that customer's draft.
+- **Given** a supplied recording describing one customer with one product, **when** Sajelly extracts customer details, **then** the name, single product, total, paid, remaining, and currency match the expected output.
+- **Given** a supplied recording describing one customer with multiple products, **when** Sajelly extracts customer details, **then** all products remain together in that customer's draft and the name, products, total, paid, remaining, and currency match the expected output.
 - **Given** unsupported media, a recording longer than three minutes, or a file larger than 25 MB, **when** submission is attempted, **then** it is rejected with a clear reason and no success claim.
 - **Given** a complete proposal, **when** no explicit confirmation has occurred, **then** it remains an unfinished draft.
 
@@ -359,10 +359,6 @@ outside the MVP.
   the user first review the latest saved details and confirm again? Recommending
   fresh review avoids replacing unseen financial data. Retries of the same
   already-saved confirmation remain unchanged under [confirmation](#sp-004--confirm-the-reviewed-version-explicitly).
-- **Field wording:** Should `products` remain the list used by the four fixture
-  expectations, or should it become `product` while still supporting multiple
-  items? The supplied second recording expects four products; this review keeps
-  the existing list pending clarification.
 
 ### 2.3 Future features
 
