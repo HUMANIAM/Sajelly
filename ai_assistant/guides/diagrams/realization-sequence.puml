@@ -1,0 +1,60 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam monochrome true
+hide footbox
+title Requirement realization — Contributor review through Zorba
+actor Contributor
+participant "Zorba\nCoordinator" as Zorba
+participant Designer
+participant Tester
+participant Implementer
+note over Contributor,Implementer
+Approved inputs: product goal, requirements,
+acceptance criteria and relevant architecture.
+end note
+Contributor -> Zorba: Authorize realization
+par Designer: physical structure and contracts
+  Zorba -> Designer: Approved inputs
+  Designer -> Designer: Physical structure FIRST
+  Designer -> Designer: Define contracts; no behavior implementation
+  Designer --> Zorba: Publish design PR
+else Tester: requirement-based cases
+  Zorba -> Tester: Same approved inputs
+  Tester -> Tester: Named Given / When / Then cases
+  note right of Tester: Linked requirement IDs, no imports or fixtures
+  Tester --> Zorba: Publish test-case PR
+end
+loop Review each PR as soon as ready (either one first)
+  Zorba -> Contributor: Present ready design or test-case PR
+  Contributor --> Zorba: Approve or request changes
+  opt Findings
+    Zorba -> Zorba: Route feedback to owning specialist
+  end
+end
+note over Contributor,Zorba: Both PRs approved before automation
+Contributor -> Zorba: Authorize automated RED tests
+Zorba -> Tester: Reviewed cases + approved contracts
+Tester -> Tester: Automate and run tests; demonstrate meaningful RED
+Tester --> Zorba: Publish RED test PR + failing evidence
+Zorba -> Contributor: Present RED PR for review
+Contributor --> Zorba: Review; authorize implementation
+loop Small implementation slices, max four changed files per PR
+  Zorba -> Implementer: Approved contracts + RED tests
+  note right of Implementer: Do not change test expectations
+  alt Missing contract or conflict
+    Implementer --> Zorba: Raise question
+    Zorba -> Zorba: Route to owning role\nProduct decisions via Product Engineer
+  else Implement behavior
+    Implementer -> Implementer: Make relevant tests GREEN
+    Implementer --> Zorba: Publish small PR + passing evidence
+    Zorba -> Contributor: Present slice PR for review
+    Contributor --> Zorba: Approve or return findings
+  end
+end
+Zorba -> Tester: Execute full relevant suite
+Tester --> Zorba: Passed / failed / unverified
+Zorba -> Contributor: Present final evidence
+Contributor --> Zorba: Accept or request changes
+@enduml
