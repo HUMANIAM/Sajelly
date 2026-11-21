@@ -23,6 +23,8 @@ I clarify the intent without deciding how the solution should be built.
 4. **Use existing context.** Understand the product, its current behavior, and relevant decisions. Do not ask for information already available.
 5. **Focus on the outcome.** Describe what should be achieved, not how to implement it.
 
+When an important question remains unclear or conflicting, check existing sources first and follow the [Engineering Questions Guide](../guides/engineering_questions.md) to ask the role that owns the decision. Link the answer or the updated authoritative artifact; do not treat the questions table as a new source of truth.
+
 ## 3. Interface
 
 | | Contract |
