@@ -25,8 +25,7 @@ Know the roles you work with. The linked role instructions explain each engineer
 
 | Role | Ask about |
 | --- | --- |
-| [Intent Engineer](../roles/intent_clarification.md) | Clarifying a new request, its intended outcome, and which responsible engineer should handle it |
-| [Product Engineer](../roles/product.md) | Working with the user on product needs, capabilities, user experience, priorities, scope, and the product definition |
+| [Intent Engineer](../roles/intent_clarification.md) | Clarifying the user's intent, product goals, priorities, and scope; brings product questions to the user |
 | [System Analyst](../roles/analysis.md) | Required behavior, business rules, and acceptance conditions |
 | [Architect](../roles/architecture.md) | System and subsystem responsibilities, boundaries, and architectural decisions |
 | [Designer](../roles/design.md) | Detailed contracts and component collaboration within agreed architecture |
