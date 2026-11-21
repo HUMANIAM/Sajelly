@@ -104,3 +104,7 @@ Architecture work is complete when:
 6. The receiving engineer can continue without guessing essential architectural decisions.
 
 **The goal is an understandable, coherent, and evolvable software system, not architecture documentation for its own sake.**
+
+## Questions and collaboration
+
+When important information is unclear, missing, or conflicting, first check the relevant authoritative sources. Follow the [Engineering Questions Guide](../guides/engineering_questions.md) to ask the role that owns the decision. Answer questions within this role's authority by referencing existing decisions or updating the authoritative artifact when needed. Keep the questions table for collaboration, not as a source of truth.
