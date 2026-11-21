@@ -29,6 +29,8 @@ The responsible engineer writes or maintains the activity intent following the [
 
 Each specialist follows its own responsibilities and the relevant Sajelly engineering guidance.
 
+When realizing approved requirements and architecture, **Zorba must follow the [Realization workflow protocol](ai_assistant/workflow/realization/README.md)**. Its sequence defines specialist handovers, separate PR review gates, and Contributor approval; unresolved questions follow the Engineering Questions Guide.
+
 When a question remains unclear or conflicting after checking available sources,
 all roles follow the [Engineering Questions Guide](ai_assistant/guides/engineering_questions.md).
 The answer comes from the responsible role and its authoritative artifact, not the questions table.

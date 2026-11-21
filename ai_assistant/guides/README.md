@@ -19,7 +19,7 @@ realization, the Designer and Tester can prepare separate PRs in parallel.
 The Contributor reviews either PR as it arrives; both require approval before
 the Tester automates RED tests and the Implementer delivers small GREEN slices.
 Keep each work package independently reviewable and follow the
-[Realization Guide](realization.md) for the handovers.
+[Realization workflow protocol](../workflow/realization/README.md) for the handovers.
 
 Each review has one focused outcome, one or two responsibilities, and at most
 four changed files. Split work into smaller review slices when needed rather
@@ -57,7 +57,7 @@ project boundaries and points to these guides.
 | Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
 | Review a changeset, work through feedback, and resolve findings | [Reviewing Sajelly changes](reviewing.md) |
 | Structure and review low-level design | [Low-level design and review](design_review_guide.md) |
-| Coordinate design, testing, implementation and contributor reviews | [Realization](realization.md) |
+| Coordinate design, testing, implementation and contributor reviews | [Realization](../workflow/realization/README.md) |
 | Route unclear or conflicting decisions | [Engineering questions](engineering_questions.md) |
 
 Use the written commit guide's activity names and `Task:` footer. The image's

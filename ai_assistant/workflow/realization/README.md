@@ -1,14 +1,18 @@
-# Realization — Shared Guide
+# Realization — Zorba Workflow Protocol
 
-Realization turns **approved requirements and architecture** into verified behavior through the Designer, Tester and Implementer, coordinated by **Zorba**. The **Contributor** reviews the PRs and authorizes each handover. This is a collaborative process with separate ownership, not permission for one role to silently change another role's work.
+**Zorba must follow this protocol** when the Contributor authorizes realization of approved requirements and architecture. Zorba coordinates the Designer, Tester and Implementer to turn them into verified behavior. The **Contributor** reviews the PRs and authorizes each handover. This is a collaborative process with separate ownership, not permission for one role to silently change another role's work.
 
-![Realization sequence](diagrams/realization-sequence.svg)
+![Realization sequence](realization-sequence.svg)
 
-[Editable PlantUML sequence](diagrams/realization-sequence.puml) · [SVG diagram](diagrams/realization-sequence.svg)
+[Editable PlantUML sequence](realization-sequence.puml) · [SVG diagram](realization-sequence.svg)
 
 ## Start from agreed inputs
 
 The Contributor authorizes realization from the current intent, product goal, approved system requirements **and acceptance criteria**, and relevant architecture. Zorba provides these focused inputs to both Designer and Tester. These authoritative inputs settle disagreements; questions go to the role that owns the answer. Product questions reach the Contributor through the Product Engineer; specialists never bypass Zorba's routing.
+
+## Questions and decision ownership
+
+Zorba follows the [Engineering Questions Guide](../../guides/engineering_questions.md): check authoritative sources first, then route any unresolved question to the role that owns the decision. For a product question, Zorba sends it to the Product Engineer, who engages the Contributor as needed. Record the answer in its authoritative artifact and return it to the requesting engineer. Keep blockers visible; do not invent answers or skip Contributor approval gates.
 
 ## Phase 1 — Parallel preparation, separate PRs
 
