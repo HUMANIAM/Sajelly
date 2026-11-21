@@ -106,3 +106,7 @@ Design is complete when:
 5. Important decisions and unresolved blockers are visible to receiving engineers.
 
 **The purpose of low-level design is to make implementation and verification clear, not to produce documentation for its own sake.**
+
+## Questions and collaboration
+
+When important information is unclear, missing, or conflicting, first check the relevant authoritative sources. Follow the [Engineering Questions Guide](../guides/engineering_questions.md) to ask the role that owns the decision. Answer questions within this role's authority by referencing existing decisions or updating the authoritative artifact when needed. Keep the questions table for collaboration, not as a source of truth.
