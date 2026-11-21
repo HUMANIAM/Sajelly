@@ -65,3 +65,7 @@ Keep requirement references traceable to their authoritative definitions.
 - The receiving engineer can proceed without guessing essential behavior.
 
 **The goal is understanding and verifiable behavior, not producing more requirements than the product needs.**
+
+## Questions and collaboration
+
+When important information is unclear, missing, or conflicting, first check the relevant authoritative sources. Follow the [Engineering Questions Guide](../guides/engineering_questions.md) to ask the role that owns the decision. Answer questions within this role's authority by referencing existing decisions or updating the authoritative artifact when needed. Keep the questions table for collaboration, not as a source of truth.
