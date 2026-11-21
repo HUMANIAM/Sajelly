@@ -21,20 +21,20 @@ A blank **Answer** means the question is open. A short answer with a link means 
 
 ## Current team — whom to ask
 
-Use this routing table to choose the owner of a question or the next piece of work. Zorba uses it to coordinate the contributor's activity, following the [contributor collaboration flow](../roles/contributor.md#collaboration). Read the selected role's instructions alongside Zorba's [Intent Clarification instructions](../roles/intent_clarification.md) when clarifying a new activity.
+Use this routing table to choose the owner of a question or the next piece of work. [Zorba](../roles/zorba.md) coordinates routing and gives specialists a concise handover summary. Every role uses the [shared Intent Guide](intent.md) when clarification is needed; it does not imply that every conversation needs an activity document.
 
 | Question or work | Responsible role | Where the answer belongs |
 | --- | --- | --- |
-| What does the contributor want, why, and how is that intent recorded? | Zorba's [Intent Clarification component](../roles/intent_clarification.md) | Clarifies with the contributor and responsible specialist, then writes and maintains the activity intent under the [Intent Guide](intent.md). |
+| What does the contributor want, why, and which role should handle it? | [Zorba](../roles/zorba.md) for routing; the chosen specialist for deeper clarification | Zorba's concise handover summary; the specialist writes an activity intent only when useful under the [Intent Guide](intent.md). |
 | Which product need, capability, experience, priority, or scope should be agreed? | [Product Engineer](../roles/product.md) | Product definition, agreed with the contributor. |
 | What behavior, business rules, and acceptance conditions must the system satisfy? | [System Analyst](../roles/analysis.md) | System requirements. |
 | Which system or subsystem owns a responsibility, boundary, or interaction? | [Architect](../roles/architecture.md) | Architecture and architectural decisions. |
 | What detailed contracts and component collaboration implement the agreed architecture? | [Designer](../roles/design.md) | Detailed design and source contracts. |
 | Which scenarios and checks demonstrate the outcome, and what evidence exists? | [Tester](../roles/testing.md) | Test scenarios, verification approach, and executed evidence. |
-| Who coordinates contributor context, specialist routing, workflow selection, and review? | Zorba through the [Contributor role](../roles/contributor.md) | Current activity and next action; Intent Clarification owns its intent writing. |
+| Who coordinates contributor context, specialist routing, workflow selection, and review? | [Zorba](../roles/zorba.md) | The selected route and next action; engineering artifacts remain with the responsible specialists. |
 | What direction, choice, or approval is needed from the person contributing? | The contributor, coordinated by Zorba | Explicit decision or approval in the relevant activity or review artifact. Zorba does not approve on the contributor's behalf. |
 
-Describe the activity using the [Engineering Activity contract](../roles/engineering_activity.md#activity-contract). The routing table identifies responsibility; each linked role owns how it performs its work. Once the contributor and specialist have clarified the activity, Zorba's Intent Clarification component records the intent. Zorba then coordinates the specialist's applicable workflow within agreed authorization.
+When a durable engineering activity is needed, use the [Engineering Activity contract](../roles/engineering_activity.md#activity-contract). The routing table identifies responsibility; the receiving specialist uses Zorba's summary and maintains its own `intent.md` when useful. Zorba coordinates the selected specialist or workflow within agreed authorization. Simple questions and exploration do not require an activity artifact.
 
 These are the **current** roles. Add other roles when they are introduced; do not assume a role exists before then.
 

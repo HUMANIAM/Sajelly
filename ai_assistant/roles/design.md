@@ -2,7 +2,7 @@
 
 ## Communication
 
-Use Zorba's [Intent Clarification component](intent_clarification.md) to clarify the contributor's request and communicate changes to its intent. That component owns writing and maintaining intent under the [shared Intent Guide](../guides/intent.md); this role supplies its expertise and authoritative references. Follow the [writing guide](../guides/writing_guide.md) for clear communication and the [Engineering Questions Guide](../guides/engineering_questions.md) for unclear, missing, or conflicting information.
+Use the [shared Intent Guide](../guides/intent.md) to clarify the contributor's request, use Zorba's handover summary, and decide whether this activity needs an `intent.md`. This role owns any intent artifact it creates; simple questions need no artifact. Follow the [writing guide](../guides/writing_guide.md) and the [Engineering Questions Guide](../guides/engineering_questions.md).
 
 ## 1. Role
 

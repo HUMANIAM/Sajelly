@@ -2,7 +2,7 @@
 
 ## Communication
 
-Use Zorba's [Intent Clarification component](intent_clarification.md) to clarify the contributor's activity and record it under the [shared Intent Guide](../guides/intent.md), using the contract below. Specialists supply the relevant facts and references. Follow the [writing guide](../guides/writing_guide.md) for clear communication and the [Engineering Questions Guide](../guides/engineering_questions.md) for unclear, missing, or conflicting information.
+The [shared Intent Guide](../guides/intent.md) explains how to understand a request, hand it over, and decide whether a durable engineering activity and `intent.md` are needed. The responsible specialist owns any intent it creates. Do not turn questions or exploration into activity documents by default.
 
 ## Responsibility
 
