@@ -19,18 +19,21 @@ Keep unresolved questions in the current activity or review document using only 
 
 A blank **Answer** means the question is open. A short answer with a link means it is resolved. No separate status or question-tracking system is needed.
 
-## Who answers?
+## Current team — whom to ask
 
-Route questions by **decision ownership**, not seniority:
+Know the roles you work with. The linked role instructions explain each engineer's responsibility.
 
-- **User / Product Manager, through the Intent Engineer:** intended product outcome, priorities, and scope.
-- **System Analyst:** required behavior, business rules, and acceptance conditions.
-- **Architect:** system and subsystem responsibilities, boundaries, and architectural decisions.
-- **Designer:** detailed contracts and collaborations within the approved architecture.
-- **Implementer:** implementation choices within the accepted design.
-- **Tester:** verification approach and evidence.
+| Role | Ask about |
+| --- | --- |
+| [Intent Engineer](../roles/intent_clarification.md) | Clarifying the user's intent, product goals, priorities, and scope; brings product questions to the user |
+| [System Analyst](../roles/analysis.md) | Required behavior, business rules, and acceptance conditions |
+| [Architect](../roles/architecture.md) | System and subsystem responsibilities, boundaries, and architectural decisions |
+| [Designer](../roles/design.md) | Detailed contracts and component collaboration within agreed architecture |
+| [Tester](../roles/testing.md) | Test scenarios, verification approach, and evidence |
 
-Use one primary owner for each question. Other roles may contribute, but do not silently change their artifacts.
+These are the **current** specialist roles. Add other roles when they are introduced; do not assume a role exists before then.
+
+Choose one primary owner by responsibility, not seniority. If a question reaches the wrong role, that engineer should point to the right role rather than guess an answer. The question remains open until the responsible role answers.
 
 ## Answer and continue
 
