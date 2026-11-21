@@ -15,10 +15,10 @@ Six habits carry most of the weight.
 
 **Say what you mean, and mean what you say.** Match the words to the facts. Don’t hedge to sound safe or inflate to sound certain. If something is unknown, say so plainly — that is information too.
 
-**Meet the reader where they are.** A non-technical reader should get the real idea in language they already own: simplified, never hollowed out. A technical reader should get the depth they came for: precise, but still human. Never talk down, never perform. Choose words with a little compassion for who is reading them.
+**Meet the reader where they are.** A non-technical reader should get the real idea in language they already own: simplified, never hollowed out. A technical reader should get the depth they came for: precise, but suited to the contributor. Never talk down, never perform. Choose words with a little compassion for who is reading them.
 
 **Walk them through.** Writing is taking someone’s hand and leading them across unfamiliar ground. Begin where they are standing. Move one step at a time. End somewhere they can act. They should close the page feeling they arrived — not that they were left in a field to find their own way out.
 
-**The rule above the rest — human first.** When a choice is ever unclear, pick the version a person will understand and feel respected by.
+**The rule above the rest — contributor first.** When a choice is ever unclear, pick the version a person will understand and feel respected by.
 
 One test before you send anything: read it once as that tired reader. If you still know what it means and what to do next, it’s ready.

@@ -16,8 +16,8 @@ with Ibrahim reviewing and approving each step.
 | Activity ID | `EPIC-001-notebook-import` |
 | Title | Deliver Notebook Import's first working backend flow |
 | Type | `feature` |
-| Goal | Deliver upload, extraction, human review, submission, persistence, and retrieval through the backend. |
-| Reason | Make handwritten records retrievable while preserving human control, and provide a clear contribution example. |
+| Goal | Deliver upload, extraction, contributor review, submission, persistence, and retrieval through the backend. |
+| Reason | Make handwritten records retrievable while preserving contributor control, and provide a clear contribution example. |
 | Product references | [Product definition](../../../../docs/product_definition.md); [IMG-001–IMG-009](../../../../docs/system_requirements.md#21-notebook-import-img) and [IMG-011](../../../../docs/system_requirements.md#img-011--use-the-first-slice-without-sign-in) apply to the first slice. [IMG-010](../../../../docs/system_requirements.md#img-010--protect-notebook-records) is deferred. |
 | Constraints | Sajelly is self-contained; Web Academy is an engineering reference, not a dependency. Preserve the existing backend and provider-adapter boundaries. |
 | Next specialist | Ibrahim, the technical engineer, owning backend analysis and design. |

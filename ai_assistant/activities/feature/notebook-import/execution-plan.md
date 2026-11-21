@@ -39,7 +39,7 @@ stack or changing review navigation does not approve, merge, or implement a PR.
 The engineer found the original 42-file PR too difficult to review. P2 is now
 six focused review decisions. Existing PR #12 retains its history and readiness
 scope; component design and shared guidance move into dependent draft PRs.
-No force push, merge or human approval is implied by this split.
+No force push, merge or contributor approval is implied by this split.
 
 | Slice | Outcome | Direct parent | Reviewer focus |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ No force push, merge or human approval is implied by this split.
 
 D1–D5 are published as PRs #14–#18, each based on its direct parent.
 Published PR bodies and GitHub's native stack carry the same review order. F1 implementation begins only after the component design and
-verification slices have received human design review. D5 adds no runtime gate.
+verification slices have received contributor design review. D5 adds no runtime gate.
 
 ## Planned implementation dependency graph
 
@@ -92,7 +92,7 @@ The first read-only release is not redefined or automatically enabled by import 
 | --- | --- | --- | --- | --- |
 | B0 | Sajelly baseline: preserve supplied planning and scaffold | none | Imported sources and known scaffold gaps | [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10), draft; unmerged at plan creation |
 | P1 / TASK-001 | Feature planning: reviewable feature/task definitions and traceability | B0 | Requirement coverage, scope, missing prerequisites, thin PR boundaries | [PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11); engineer directed continuation in chat; PR remains unmerged |
-| P2 / TASK-002, TASK-003 | Import LLD: approved confirmation/scope, proposed classes/interfaces and sequences | P1 / recorded human decisions | Exact-state authorization, transaction/concurrency and sample-dependent boundaries | PR #12 readiness, followed by D1–D4 design/verification slices; human design review precedes runtime code |
+| P2 / TASK-002, TASK-003 | Import LLD: approved confirmation/scope, proposed classes/interfaces and sequences | P1 / recorded contributor decisions | Exact-state authorization, transaction/concurrency and sample-dependent boundaries | PR #12 readiness, followed by D1–D4 design/verification slices; contributor design review precedes runtime code |
 | F1 / TASK-010 | Independent app starts against a separate database; provisioned roles can sign in | P2 / DEP-001 acceptance | No default credentials/bypass, sessions/CSRF, role revocation, private data, runnable setup | Approved scope; code not started |
 | F2 / TASK-011 | Customer identities, exact ledger/history and locking primitives are available for import integration | F1 / approved ledger design | Exact money, explicit identity, history/validation and SQLite locks | Approved scope; full candidate-bound DEP-003 acceptance remains P6 |
 | P3 / TASK-004 | Contributor can submit a photo and a permitted reviewer retrieves its original | F2 / DEP-001, applicable DEP-002 limits/access decisions | Android take/choose/cancel, authorization, upload/storage compensation | Planned; implementation requires approved design and real runtime prerequisites |
@@ -100,7 +100,7 @@ The first read-only release is not redefined or automatically enabled by import 
 | P5 / TASK-006 | Reviewer can compare, correct, accept/reject each candidate separately | P4 / approved confirmation contract | Source comparison, omissions, roles, stale/revised candidates, per-entry decisions | Planned; review state must not imply a ledger mutation |
 | P6 / TASK-007 | Exactly confirmed valid entries enter the ledger once with photo evidence | P5 / DEP-003 | Current authorization, financial/customer rules, transaction/replay/concurrency invariants | Planned; real Ledger Service prerequisite must be met |
 | P7 / TASK-008 | Interrupted and partial imports reconcile to durable per-entry outcomes | P6 / DEP-003 replay/query evidence | Lost response after commit, restart, concurrent review, honest UI success | Planned; core duplicate prevention already ships in P6 |
-| P8 / TASK-009 | Full photo-to-ledger path verified and delivery graph closed | P7 / all prerequisite and slice acceptance evidence | Requirement-labelled E2E, actual class links, independent QA, unresolved findings | Planned; whole feature remains incomplete until human-approved merges |
+| P8 / TASK-009 | Full photo-to-ledger path verified and delivery graph closed | P7 / all prerequisite and slice acceptance evidence | Requirement-labelled E2E, actual class links, independent QA, unresolved findings | Planned; whole feature remains incomplete until contributor-approved merges |
 
 P3–P7 include their focused regression/integration tests and traceability changes.
 P8 concentrates on cross-feature acceptance and evidence; it is not a substitute
@@ -126,18 +126,18 @@ remain in the [traceability matrix](../../../product-backlog/epics/EPIC-001-note
 not in newly invented thresholds. Tests must identify their requirement IDs and
 planned scenario; passing lower-level checks cannot establish system acceptance.
 
-## Human phase gates and publication
+## Contributor phase gates and publication
 
 1. P1 received independent agent review. The engineer has directed continuation
    and approved minimal foundation scope and reviewer confirmation in chat;
-   neither P1 nor its parent may be merged without human authorization.
+   neither P1 nor its parent may be merged without contributor authorization.
 2. Record the `TASK-002` decisions and submit P2 separately. Keep
    future class/source locations marked planned until the implementing PR creates
    them. Design must retain the existing single-backend and Ledger Service boundaries.
-3. Begin F1/F2 and P3–P7 only after human design review and each stated runtime gate.
+3. Begin F1/F2 and P3–P7 only after contributor design review and each stated runtime gate.
    Preserve notebook import as a later product slice; changing first-release order
    needs explicit product approval rather than an implementation assumption.
-4. Every PR gets an independent agent review before human review. Include task
+4. Every PR gets an independent agent review before contributor review. Include task
    ID, affected requirement IDs, actual parent and additional dependency PR links,
    rationale, impact, focused verification evidence, and changed-file comments.
    Reply explicitly to all substantive findings; no automated merge is authorized.
@@ -172,6 +172,6 @@ the reviewed revision; verify links and reverse mappings before P8 closes.
 Planning agents may independently audit requirements, dependencies, and task
 quality, followed by one reconciliation/review. After design approval, independent
 layer work can be parallelized only where the frozen contracts permit it and
-file ownership is explicit. The graph and human gates still govern delivery;
+file ownership is explicit. The graph and contributor gates still govern delivery;
 concurrency does not waive functional, access, durability, recovery, or measured
 nonfunctional acceptance requirements.

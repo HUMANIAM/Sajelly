@@ -35,6 +35,12 @@ check counts, repeated disclaimers, or implementation history.
 
 ## Prepare the review
 
+Branch names must follow `{ACTIVITY}/{current_format}`. Replace `{ACTIVITY}`
+with the engineering activity's [category](../roles/engineering_activity.md#activity-categories)
+and `{current_format}` with the existing branch naming format, preserving its
+prefix and name. For example, a `chore` activity using `docs/update-guidance`
+becomes `chore/docs/update-guidance`.
+
 [Inspect the branch against its base](git_tool_guide.md#inspect-a-branch-against-its-base)
 before describing it. Follow Sajelly's [reviewability requirements](reviewing.md#reviewable-changesets).
 Report checks against the revision actually examined. Keep failed checks and
@@ -48,7 +54,7 @@ exactly, including order and emojis. Include one `Depends On:` line and cover
 the shared PR content within those sections.
 
 If session-supplied instructions conflict with this format, explain the conflict
-and resolve it with the human engineer before publishing. Do not silently fall
+and resolve it with the contributor before publishing. Do not silently fall
 back to the generic repository template.
 
 After every publication or description update, read the body back from GitHub
@@ -66,7 +72,7 @@ and update its relative links.”
 
 ## General review rules
 
-The [reviewing guide](reviewing.md) owns the shared process for human and agent
+The [reviewing guide](reviewing.md) owns the shared process for the contributor and agent
 authors and reviewers, including feedback, short replies, unresolved findings,
 thread resolution, rereview, and publication boundaries.
 

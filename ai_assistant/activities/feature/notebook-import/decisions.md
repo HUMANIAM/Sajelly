@@ -1,10 +1,10 @@
 # Notebook Import — implementation decisions
 
 Date: 2026-11-06. Work: `TASK-002-resolve-import-readiness` and
-`TASK-003-design-notebook-import`. Design is proposed for human review; this
+`TASK-003-design-notebook-import`. Design is proposed for contributor review; this
 record does not claim a GitHub approval, authorized merge, or implemented code.
 
-## Human decisions
+## Contributor decisions
 
 The engineer instructed: “implement the epic”, then answered the two readiness
 questions explicitly:

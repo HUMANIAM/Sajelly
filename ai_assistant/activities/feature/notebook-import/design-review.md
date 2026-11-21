@@ -8,16 +8,16 @@ the uncommitted Phase 2 worktree, including new design/decision/verification
 documents, class and sequence sources, layer briefs, and updated requirements,
 feature state, tasks, and PR graph. A final committed-scope check confirmed that
 all 26 files match that reviewed worktree; scoped whitespace checks pass. This
-hash records the design-content revision, not human approval or a later handoff commit.
+hash records the design-content revision, not contributor approval or a later handoff commit.
 
 ## Summary
 
-Ready for human design review after the initial findings below were resolved
+Ready for contributor design review after the initial findings below were resolved
 and independently rechecked. No blocking design-review findings remain in the
 reviewed design revision. The design preserves one backend and a separate SQLite
 database, the minimal approved foundation scope, and individually authorized
 reviewer confirmation. Functional and nonfunctional requirements remain explicit.
-This is not human design approval, implementation sign-off, or merge authorization.
+This is not contributor design approval, implementation sign-off, or merge authorization.
 
 This review cannot establish implementation readiness from code or runtime
 evidence: no implementation or executable tests are part of the design PR.
@@ -152,13 +152,13 @@ that execution is recorded in the validation evidence. This reviewing agent
 checked the source, generated XML, documentation consistency, and reported limits,
 and does not claim to have independently run that browser rendering.
 
-No new blocker was found for human design review. Commit/publication links must
+No new blocker was found for contributor design review. Commit/publication links must
 still identify the actual resulting revision. Numeric extraction/latency acceptance,
-real-photo/provider evidence, implementation, runtime verification, human design
+real-photo/provider evidence, implementation, runtime verification, contributor design
 approval, and merge authorization remain pending; diagram rendering does not
 satisfy any of those gates.
 
 No class, HTTP endpoint, database schema, source path, test, provider accuracy,
 Android flow, or successful concurrency execution is claimed as implemented.
-Human design approval, subsequent agent/layer reviews, actual test evidence,
-acceptance gates, and human-authorized merges remain separate obligations.
+Contributor design approval, subsequent agent/layer reviews, actual test evidence,
+acceptance gates, and contributor-authorized merges remain separate obligations.

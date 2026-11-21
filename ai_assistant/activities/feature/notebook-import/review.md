@@ -12,11 +12,11 @@ commit and are not misrepresented as part of the reviewed planning-content commi
 
 ## Summary
 
-Ready for human **planning** review. No substantive planning defect was found.
+Ready for contributor **planning** review. No substantive planning defect was found.
 The three features, nine tasks, three explicit prerequisites, and eight proposed
 PR slices preserve the supplied Notebook Import scope. They distinguish planning
 from implementation readiness and do not claim existing code or runtime evidence.
-Design approval, real platform/ledger prerequisites, and human-authorized merges
+Design approval, real platform/ledger prerequisites, and contributor-authorized merges
 remain outstanding. This review does not approve those future phases.
 
 Read the epic, all feature/task records, planning anchor and contract, system
@@ -24,16 +24,16 @@ impact/reuse notes, execution graph, and traceability matrix against the supplie
 product definition, requirements, architecture, and contribution guides.
 Read the author's verification report and the prepared commit record as separate
 handoff evidence. Their local links resolve. The author still owns the final
-evidence commit and GitHub publication/CI-status checks before human handoff.
+evidence commit and GitHub publication/CI-status checks before contributor handoff.
 
 Rechecked the final publication/evidence-only changes linking planning PR #11
 and recording the review outcome: no new blocker or inflated phase, runtime,
-human-approval, or merge status was introduced.
+contributor-approval, or merge status was introduced.
 
 ## Findings
 
 No blocking or corrective findings for Phase 1. The following existing gates
-remain visible for the human reviewer; they are not approvals or waived findings.
+remain visible for the contributor reviewer; they are not approvals or waived findings.
 
 - **Design gate — confirmation:** [feature-contract.md:29](feature-contract.md#boundaries-requiring-agreement-before-acceptance)
   requires an owner decision about `SAFE-001` spoken ledger-user confirmation
@@ -74,7 +74,7 @@ remain visible for the human reviewer; they are not approvals or waived findings
   report and commit record were created; all local targets resolve.
 - Confirmed implementation PRs must carry requirement-labelled tests and update
   actual class-definition links. No planned source location is presented as code.
-  The first read-only release and every human phase/merge gate remain preserved.
+  The first read-only release and every contributor phase/merge gate remain preserved.
 
 Runtime, provider quality, image capture, role enforcement, persistence, class
 links, and E2E behavior were not executed: this PR delivers planning documents
@@ -96,7 +96,7 @@ No blocking findings remain in the document changes. The audit resolutions are:
   without duplicating findings or extending review to unexamined future changes.
 - [Execution plan](execution-plan.md#v-model-verification-mapping) explicitly
   allocates planned unit, component, integration, and system acceptance evidence.
-  Functional/NFR obligations and human planning/design/merge gates are preserved;
+  Functional/NFR obligations and contributor planning/design/merge gates are preserved;
   lower-level checks do not establish end-to-end acceptance.
 
 Checks passed: local targets across all 15 current/follow-up Markdown files,
@@ -104,7 +104,7 @@ both prior full messages/hashes against Git, PNG signature, and scoped whitespac
 The V-model image was visually inspected. No code, tests, LLD, runtime behavior,
 or product/requirement/architecture baseline changes were introduced.
 
-Before human handoff, the author still must publish the planned PR-body sections
+Before contributor handoff, the author still must publish the planned PR-body sections
 `Testing strategy` and `Review process`, retain root-required content, and record
 the actual final revision, CI status, and review/evidence links. Those external
 metadata updates were described but were not verified by this worktree review.

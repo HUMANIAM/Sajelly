@@ -141,7 +141,7 @@ alongside the financial, recovery, and retention rules.
 
 | PR slice | Vertical outcome | Dependency | Reviewer focus |
 | --- | --- | --- | --- |
-| Speech intent and product definition | Capture the interview as a backend handover and add traceable speech product needs. | none; the audio fixtures are already merged | Confirm scope, human confirmation, draft persistence, field-preserving corrections, customer identification, explicit replacement, and unresolved review questions. |
+| Speech intent and product definition | Capture the interview as a backend handover and add traceable speech product needs. | none; the audio fixtures are already merged | Confirm scope, contributor confirmation, draft persistence, field-preserving corrections, customer identification, explicit replacement, and unresolved review questions. |
 
 The original intent/product slice is already published. The current analysis
 review also aligns this handover and the product definition with the reviewer

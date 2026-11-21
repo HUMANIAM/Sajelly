@@ -1,6 +1,6 @@
 # Sajelly engineering guides
 
-These guides describe how human and agent contributors work together on Sajelly.
+These guides describe how the contributor and agents work together on Sajelly.
 They cover clarifying work, delivering focused changes, verifying results, and
 preparing changes for engineering review. The same approach supports features,
 bug fixes, refactoring, quality setup, infrastructure, and documentation.
@@ -17,7 +17,7 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
 Intent, analysis, architecture, low-level design, and implementation are separate
 work packages. Keep their review requests separate and obtain agreement from the
 responsible reviewer before moving to the next package. These rules apply to
-all human and agent contributors.
+the contributor and all agents.
 
 Each review has one focused outcome, one or two responsibilities, and at most
 four changed files. Split work into smaller review slices when needed rather

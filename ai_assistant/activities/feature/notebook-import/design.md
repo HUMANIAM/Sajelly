@@ -4,14 +4,14 @@ Status: typed design contracts exist; authentication, storage, API routes,
 provider calls, database constraints and financial workflows are unimplemented.
 The Python modules declare frozen snapshots and behavior-free interfaces. They
 perform no validation or authorization and provide no runtime acceptance evidence.
-Human design review precedes runtime implementation.
+Contributor design review precedes runtime implementation.
 
 The [readiness decisions](decisions.md) preserve minimal import foundation scope
 and per-entry reviewer confirmation. Read the [requirements](../../../docs/system_requirements.md),
 [architecture responsibilities](../../../backend/docs/architecture/README.md#4-components-and-responsibilities)
 and [notebook import Flow D](../../../backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice)
 before judging the contracts. The [execution plan](execution-plan.md#design-review-slices)
-separates the requested human review decisions.
+separates the requested contributor review decisions.
 
 ## Component contracts
 

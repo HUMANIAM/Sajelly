@@ -1,6 +1,6 @@
 # Reviewing Sajelly changes
 
-This guide defines the shared review process for human and agent contributors
+This guide defines the shared review process for the contributor and agents
 to Sajelly. Contributors may author changes or review another contributor's
 work. At least one contributor other than the author reviews the change;
 an author's explanation is not independent approval.
@@ -94,7 +94,7 @@ PR metadata, or merging. Existing authorization remains valid within its scope;
 respect any later instruction to hold publication while feedback is discussed.
 
 Completing a review, resolving threads, or passing CI does not automatically
-authorize merging or starting the next work package. Keep the agreed human
+authorize merging or starting the next work package. Keep the agreed contributor
 approval and phase boundaries. Report who reviewed, what was addressed, and
 what remains open without presenting self-review as independent sign-off.
 

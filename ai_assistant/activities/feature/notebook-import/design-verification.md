@@ -5,7 +5,7 @@ All test names and module paths below are proposed implementation targets, not
 links to existing definitions. The [requirement matrix](../../../product-backlog/epics/EPIC-001-notebook-import/traceability.md)
 owns requirement meanings and scenario IDs; this document allocates their proof.
 
-The human-approved import confirmation is an explicit authorized reviewer's
+The contributor-approved import confirmation is an explicit authorized reviewer's
 per-entry action. Spoken ledger-user confirmation is not additionally required
 for this import path. The stored decision must still bind reviewer identity,
 candidate version, customer ID, and the exact immutable entry snapshot.

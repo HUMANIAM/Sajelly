@@ -1,6 +1,6 @@
 # Engineering Intent — Shared Guide
 
-The **intent** is the human-readable entry point to an engineering activity and its review. Any responsible engineer may write or update `intent.md`. The Intent Engineer helps clarify and route a new request; it does not have to own every activity's intent.
+The **intent** is the entry point for the contributor to an engineering activity and its review. Any responsible engineer may write or update `intent.md`. The Intent Engineer helps clarify and route a new request; it does not have to own every activity's intent.
 
 ## Write the intent
 

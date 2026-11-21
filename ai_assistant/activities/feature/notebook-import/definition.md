@@ -13,7 +13,7 @@ Parent: [Sajelly import PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10).
 Deliver Notebook Import through the planned dependent PRs, preserving its product
 and architecture boundaries. Planning is submitted. The engineer then instructed
 implementation and explicitly approved the minimal foundation and reviewer-only
-import confirmation in the [decision record](decisions.md). Separate human review
+import confirmation in the [decision record](decisions.md). Separate contributor review
 between design and implementation, and approval before merge, still apply.
 
 ## Sources and current state
@@ -43,7 +43,7 @@ Out of scope in this PR: detailed contracts/diagrams, runtime code, test code,
 deployment, merges, and unrelated cleanup.
 No product capability or architecture decision is silently redesigned.
 
-Resolved human decisions: minimal import foundation is included; authorized
+Resolved contributor decisions: minimal import foundation is included; authorized
 per-entry reviewer confirmation suffices without spoken confirmation for imports.
 The dependent design slices introduce typed interfaces, diagrams and
 access/state/transaction contracts; see the [review plan](execution-plan.md). Sample-derived formats, provider evaluation and measured
@@ -55,12 +55,12 @@ targets remain open acceptance gates; no real-photo quality result is claimed.
 | --- | --- | --- |
 | Planning proposal | Submitted in PR #11, initial agent review complete | Tasks, feature criteria, dependency graph, traceability, review report |
 | Authorization to continue | Engineer instructed implementation and answered scope/confirmation questions in chat | Exact answers in decisions.md; no GitHub approval or merge is inferred |
-| Analysis/LLD | Readiness in PR #12; component contracts and verification in dependent slices | Each slice receives independent review and human design review before implementation |
+| Analysis/LLD | Readiness in PR #12; component contracts and verification in dependent slices | Each slice receives independent review and contributor design review before implementation |
 | Implementation | Not started | After design approval and real prerequisites: small PRs with tests and updated class/source links |
 | Runtime verification/QA | Not started | Requirement-labelled test evidence, Android E2E, durable state checks, reviewer closure |
-| Delivery complete | Not achieved | All required PRs human approved and merged; graph resolved |
+| Delivery complete | Not achieved | All required PRs contributor approved and merged; graph resolved |
 
-Engineer direction to continue: recorded from chat. Human design review and lead
+Engineer direction to continue: recorded from chat. Contributor design review and lead
 implementation-readiness sign-off remain pending. No exact feature-ready sign-off
 or PR approval is fabricated; the design PR must be reviewed before code begins.
 
@@ -100,7 +100,7 @@ Take the existing **Notebook Import Epic** through the WEB Academy engineering w
 
 **Feature Planning → Low-Level Design → Implementation → Verification**
 
-Deliver the work through small, focused, dependent pull requests, allowing human review at each stage.
+Deliver the work through small, focused, dependent pull requests, allowing contributor review at each stage.
 
 ## Existing Knowledge
 
@@ -158,11 +158,11 @@ Every PR must:
 4. Declare its parent/dependent PRs.
 5. Explain why the change exists, what changed, and its impact.
 6. Include relevant verification evidence.
-7. Receive an initial agent review before human review.
+7. Receive an initial agent review before contributor review.
 
 Maintain a clear dependency graph of all PRs. Use stacked PRs when appropriate; document additional dependencies explicitly.
 
-Do not merge without human approval.
+Do not merge without contributor approval.
 
 ## Definition of Done
 

@@ -25,7 +25,7 @@ Document checks ran through the existing project environment using
 - The declared Mermaid dependency edges form an acyclic graph with 12 nodes and
   15 edges. Slots P1–P8, baseline B0, and external prerequisites D1–D3 are distinct.
 - Feature/task scope preserves image review before saving, per-entry decisions,
-  ledger-owned writes, source evidence, uncertainty, and human phase/merge gates.
+  ledger-owned writes, source evidence, uncertainty, and contributor phase/merge gates.
 
 Final scoped-diff and whitespace checks passed; all 13 planning/evidence Markdown
 files have resolving local links. Independent agent review of planning commit
@@ -48,6 +48,6 @@ slice does not match them. Check GitHub after publication and report no checks
 if none are scheduled. The approval-gated full repository gate is not needed
 for this documentation-only scope and was not run.
 
-Initial independent agent review is complete before human handoff. Human
+Initial independent agent review is complete before contributor handoff. Contributor
 planning approval, design approval, runtime prerequisite delivery, feature QA,
 and merge authorization remain separate pending gates.

@@ -49,7 +49,7 @@ confirm actual workflow status after publication and state no checks if none
 are scheduled. Do not claim a merge-result check or run the approval-controlled
 full gate without separate authorization.
 
-Human design review precedes implementation. No code implementation, final QA,
+Contributor design review precedes implementation. No code implementation, final QA,
 approved PR, authorized merge, or completed epic is claimed by this evidence.
 
 ## Class-diagram readability follow-up — 2026-11-15
@@ -79,7 +79,7 @@ Rendering success alone was insufficient evidence of document readability.
 - These checks concern diagram presentation and preservation of the proposed
   design. They provide no application-runtime or requirement-verification evidence.
 
-## Human review correction and PR split — 2026-11-16
+## Contributor review correction and PR split — 2026-11-16
 
 The engineer's review 5912285794 requested typed declarations, requirement and
 architecture connections, domain explanations and smaller review units. The
@@ -114,5 +114,5 @@ review/confirmation, verification handoff and shared engineering memory.
   carry the actual review order. Original PR history and review threads remain.
 
 No real authentication, SQL, provider, image capture, concurrency or end-to-end
-behavior is implemented or verified by these contracts. Human design approval
+behavior is implemented or verified by these contracts. Contributor design approval
 and later runtime acceptance remain outstanding.

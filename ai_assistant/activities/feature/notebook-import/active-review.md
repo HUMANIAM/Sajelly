@@ -10,7 +10,7 @@ scope, findings and resolutions. The earlier [planning review](review.md)
 remains as historical evidence.
 
 The engineer approved minimal foundation scope and reviewer-only confirmation.
-Four design findings were corrected and rechecked. Human design review,
+Four design findings were corrected and rechecked. Contributor design review,
 implementation, runtime verification and merge authorization remain pending.
 This pointer does not extend review to unexamined future revisions.
 

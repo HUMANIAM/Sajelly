@@ -1,6 +1,6 @@
 # Engineering Questions — Shared Guide
 
-Use this guide when something needed for the current work is **unclear, missing, or conflicting**. It applies to every human and agent engineer.
+Use this guide when something needed for the current work is **unclear, missing, or conflicting**. It applies to the contributor and every agent engineer.
 
 ## Before asking
 

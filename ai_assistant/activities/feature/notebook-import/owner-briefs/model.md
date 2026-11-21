@@ -17,7 +17,7 @@ Read the design contract and [verification matrix](https://github.com/HUMANIAM/W
 - **Local guidance:** implement the specified relationships, constraints, and
   persistence ownership in Sajelly. Keep auth, import, customer, and ledger
   responsibilities distinct.
-- **Dependencies:** human-approved LLD and foundation slices; stable schema and
+- **Dependencies:** contributor-approved LLD and foundation slices; stable schema and
   repo agreement on candidate version and confirmation snapshot.
 - **Acceptance:** foreign keys and uniqueness preserve source/actor/customer
   links; one ledger entry per candidate; unknown extracted fields remain nullable;
