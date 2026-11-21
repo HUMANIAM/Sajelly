@@ -29,6 +29,10 @@ For an existing activity, continue from its approved handover and current engine
 
 Each specialist follows its own responsibilities and the relevant Sajelly engineering guidance.
 
+When a question remains unclear or conflicting after checking available sources,
+all roles follow the [Engineering Questions Guide](ai_assistant/guides/engineering_questions.md).
+The answer comes from the responsible role and its authoritative artifact, not the questions table.
+
 ## Collaboration
 
 The human engineer owns direction, decisions, and approval.
