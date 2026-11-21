@@ -4,50 +4,41 @@ skinparam shadowing false
 skinparam sequenceMessageAlign center
 skinparam monochrome true
 hide footbox
-title Requirement realization — Contributor review through Zorba
+title Realization — automate approved cases, then implement
 actor Contributor
 participant "Zorba\nCoordinator" as Zorba
 participant Designer
 participant Tester
 participant Implementer
+
 note over Contributor,Implementer
-Approved inputs: product goal, requirements,
-acceptance criteria and relevant architecture.
+Planning approved: product, requirements,
+architecture, design, and named Given/When/Then cases.
+No automated tests or behavior implementation yet.
 end note
-Contributor -> Zorba: Authorize realization
-par Designer: physical structure and contracts
-  Zorba -> Designer: Approved inputs
-  Designer -> Designer: Physical structure FIRST
-  Designer -> Designer: Define contracts; no behavior implementation
-  Designer --> Zorba: Publish design PR
-else Tester: requirement-based cases
-  Zorba -> Tester: Same approved inputs
-  Tester -> Tester: Named Given / When / Then cases
-  note right of Tester: Linked requirement IDs, no imports or fixtures
-  Tester --> Zorba: Publish test-case PR
+Contributor -> Zorba: Authorize Realization
+
+Zorba -> Tester: Approved test cases + design contracts
+opt Missing contract or unclear expected behavior
+  Tester --> Zorba: Raise blocker
+  Zorba -> Designer: Resolve missing contract\n(or route behavior to requirement owner)
+  Designer --> Zorba: Reviewed contract / decision
+  Zorba -> Tester: Provide approved correction
 end
-loop Review each PR as soon as ready (either one first)
-  Zorba -> Contributor: Present ready design or test-case PR
-  Contributor --> Zorba: Approve or request changes
-  opt Findings
-    Zorba -> Zorba: Route feedback to owning specialist
-  end
-end
-note over Contributor,Zorba: Both PRs approved before automation
-Contributor -> Zorba: Authorize automated RED tests
-Zorba -> Tester: Reviewed cases + approved contracts
-Tester -> Tester: Automate and run tests; demonstrate meaningful RED
+Tester -> Tester: Automate approved scenarios
+Tester -> Tester: Execute; demonstrate meaningful RED
 Tester --> Zorba: Publish RED test PR + failing evidence
-Zorba -> Contributor: Present RED PR for review
+Zorba -> Contributor: Present RED PR
 Contributor --> Zorba: Review; authorize implementation
-loop Small implementation slices, max four changed files per PR
-  Zorba -> Implementer: Approved contracts + RED tests
-  note right of Implementer: Do not change test expectations
+
+loop One small implementation PR at a time (max 4 changed files)
+  Zorba -> Implementer: Approved design + RED tests
   alt Missing contract or conflict
     Implementer --> Zorba: Raise question
-    Zorba -> Zorba: Route to owning role\nProduct decisions via Product Engineer
-  else Implement behavior
-    Implementer -> Implementer: Make relevant tests GREEN
+    Zorba -> Designer: Route to responsible owner\n(requirements/product when appropriate)
+    Designer --> Zorba: Reviewed correction
+  else Implement slice
+    Implementer -> Implementer: Implement behavior; tests GREEN
     Implementer --> Zorba: Publish small PR + passing evidence
     Zorba -> Contributor: Present slice PR for review
     Contributor --> Zorba: Approve or return findings

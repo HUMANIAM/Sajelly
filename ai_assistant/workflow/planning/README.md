@@ -1,41 +1,43 @@
 # Planning — Zorba Workflow Protocol
 
-**Planning establishes an approved vertical feature slice, from product need through detailed design.** Zorba coordinates the handovers and Contributor reviews; the responsible engineers own the content and authoritative sources. Planning stops at design. [Realization](../realization/README.md) is the other workflow and requires separate authorization to execute.
+**Planning establishes an approved vertical feature slice, from product need through detailed design and human-readable test cases.** Zorba coordinates the handovers and Contributor reviews; engineers own their artifacts and the authoritative sources. Planning **stops before executable tests and implementation**. [Realization](../realization/README.md) is the second workflow and needs separate authorization.
 
 ## When to use
 
-Use Planning when a new feature, or a change across multiple engineering responsibilities, needs coordinated **product → requirements → architecture → design** decisions. For a greenfield vertical slice such as Voice Entry, review all four responsibilities, even when the system already contains relevant knowledge. A standalone question, exploration or single-role activity does not require the full workflow.
+Use Planning when a new feature or cross-responsibility change needs coordinated **product → requirements → architecture → design → test-case definition**. For a new vertical slice such as Voice Entry, involve all five responsibilities even when the system already contains relevant knowledge. A question, exploration or single-role activity does not automatically need this workflow.
 
-Zorba presents the proposed scope, sequence and review gates to the Contributor before beginning. Start only when authorized. Pass a concise interaction summary using the [shared Intent Guide](../../guides/intent.md); do not create `intent.md` automatically.
+Zorba presents the proposed scope, sequence and review gates to the Contributor. Start only when authorized. Pass a concise interaction summary using the [shared Intent Guide](../../guides/intent.md); do not create `intent.md` by default.
 
-## One feature, four focused artifacts
+## One feature, focused artifacts
 
-For a feature, the activity workspace is `ai_assistant/activities/feature/<feature>/`. Each stage **worked on** produces or updates its named artifact. These artifacts explain the feature's focused decisions and link to the owners of authoritative knowledge; **they are not copies** of the whole system documents.
+For a feature, Product, Requirements, Architecture and Design artifacts belong in `ai_assistant/activities/feature/<feature>/`. The Tester's scenario artifact belongs in `ai_assistant/activities/test/<feature>/`. Each worked stage creates or updates **one focused reviewable artifact**, using links to the authoritative system sources rather than copying them.
 
-| Stage and owner | Feature artifact | Authoritative source and what to check |
+| Stage and owner | Focused artifact | Authoritative source and responsibility |
 | --- | --- | --- |
-| **Product Engineer** | `product.md` | [Product definition](../../../docs/product_definition.md): identify the user problem, desired capability, boundaries and exact relevant product sections or IDs |
-| **System Analyst** | `requirements.md` | [System requirements](../../../docs/requirements/system_requirements.md) and relevant [feature requirements](../../../docs/requirements/): list the exact stable IDs, acceptance conditions and open behavior questions |
-| **Architect** | `architecture.md` | [System architecture](../../../docs/architecture/README.md), relevant subsystem documentation and ADRs: identify affected responsibilities, boundaries, interactions and decisions |
-| **Designer** | `design.md` | Approved requirements and architecture, plus relevant existing source contracts: define the focused internal design and the contracts required for realization, without implementing behavior |
+| **Product Engineer** | `product.md` | [Product definition](../../../docs/product_definition.md): identify the user problem, expected capability, scope and exact relevant sections or product IDs |
+| **System Analyst** | `requirements.md` | [System requirements](../../../docs/requirements/system_requirements.md) and relevant [requirement sections](../../../docs/requirements/): reference stable IDs, observable behavior and acceptance conditions |
+| **Architect** | `architecture.md` | [System architecture](../../../docs/architecture/README.md), affected subsystem architecture and ADRs: identify responsibilities, boundaries, interactions and decisions |
+| **Designer** | `design.md` | Approved requirements and architecture plus source contracts: define the focused internal design and interfaces without behavior implementation |
+| **Tester** | `test_cases.md` | Approved requirements and their acceptance conditions, informed by design: define **named, human-readable Given / When / Then scenarios** with unique test IDs and requirement links |
 
-Each artifact should briefly say **what this slice covers**, link the precise authoritative sections or IDs, document decisions **not already stated elsewhere**, and identify blocking questions. Refer to an existing definition instead of restating its fields, rules, boundaries or diagrams. If existing decisions completely cover a stage, its artifact may be a short, linked handover explaining why no authoritative change is needed. Do not create placeholder documents.
+Each artifact briefly states **what this slice covers**, links the specific authoritative sections or IDs, records decisions **not already defined elsewhere**, and identifies blocking questions. If existing sources already cover a stage, its artifact can be a short linked handover explaining that no authoritative change is needed. Avoid placeholder documents and duplicated requirements, schemas, boundaries or diagrams.
 
-**Source maintenance is owned by the relevant engineer.** When the slice discovers an agreed capability, requirement or architectural decision that is missing, changed or contradicted in the system source, the Product Engineer, System Analyst or Architect **updates the corresponding authoritative document**, within a reviewable change. The feature artifact then links to that decision. Do not silently revise another owner's source or use the feature artifact as an alternative authority. The Designer keeps accepted design and actual contracts aligned without moving system-level decisions into `design.md`.
+**Source maintenance is owned by the relevant engineer.** When an agreed capability, requirement or architectural decision is absent, changed or contradicted in a system-level source, the Product Engineer, System Analyst or Architect updates **their authoritative document** through review. The feature artifact references the updated source rather than becoming a competing source of truth. The Designer maintains consistency with accepted architecture and actual contracts. The Tester returns unclear or untestable behavior to its requirement owner; it does not invent expected behavior.
 
 ## Execution and review gates
 
-1. **Product:** Zorba involves Product Engineer; agree the focused user outcome and its canonical references. Publish the product slice PR for Contributor review.
-2. **Requirements:** After product approval, System Analyst specifies observable behavior and acceptance conditions. Publish the requirements slice PR for Contributor review.
-3. **Architecture:** After requirements approval, Architect checks the system and affected subsystems, defines necessary boundaries and decisions, and publishes the architecture slice PR.
-4. **Design:** After architecture approval, Designer prepares the feature's detailed design and relevant contracts, then publishes the design PR.
+1. **Product:** Product Engineer establishes the focused user outcome and canonical references. Present the product slice PR to the Contributor for review.
+2. **Requirements:** After product approval, System Analyst defines testable behavior and acceptance conditions. Present a requirements PR for review.
+3. **Architecture:** After requirements approval, Architect checks the affected system/subsystem boundaries and decisions. Present the architecture PR for review.
+4. **Design:** After architecture approval, Designer prepares the detailed design and necessary contracts. Present the design PR for review.
+5. **Test cases, no code:** After design approval, Tester derives scenarios **from the approved requirements**, using the design only to understand relevant boundaries. Give each scenario a stable ID, clear title, requirement reference, and **Given / When / Then** steps with observable expected outcomes. Cover meaningful success, failure and boundary cases. Link requirements and case IDs in both directions where the authoritative sources support this. **No automated tests, implementation code, dependencies, fixtures, mocks or API calls in this stage.** Present a separate test-case PR for Contributor review.
 
-**No gate is bypassed:** the Contributor approves or returns findings on each PR before Zorba starts the dependent stage. Keep each PR focused (ideally **at most four changed files**) and stack unmerged dependencies in order under the [review process](../../guides/reviewing.md). Zorba does not approve, merge or start another work package on the Contributor's behalf.
+**Every review is a handover gate.** The Contributor approves or requests corrections before Zorba moves to the dependent stage. Keep PRs small and focused (normally at most four changed files), stacking unmerged dependencies in review order under the [review process](../../guides/reviewing.md). Zorba does not approve, merge or start the next work package on the Contributor's behalf.
 
-When something is unclear, check existing sources first, then use the [Engineering Questions Guide](../../guides/engineering_questions.md) to reach the owner through Zorba. Product questions belong to the Product Engineer, who works with the Contributor. Keep unanswered blockers visible; continue independent work when safe.
+For unclear information, check existing sources first, then follow the [Engineering Questions Guide](../../guides/engineering_questions.md) through Zorba. Product questions belong to the Product Engineer, who works with the Contributor. Keep blockers visible while continuing independent work when safe.
 
 ## Handover to Realization
 
-Planning is complete when the Contributor has reviewed the **four focused artifacts** for the new feature and their referenced authoritative sources are consistent. Zorba hands their approved links, decisions, open questions and scope to [Realization](../realization/README.md) **only when the Contributor authorizes it**.
+Planning is complete when the Contributor has reviewed the **four feature artifacts and the separate human-readable test-case artifact**, and their referenced authoritative sources are consistent. The output is an approved design **and a shared agreement on expected behavior**, not running software.
 
-Realization must **reuse the accepted `design.md`**, not design the feature again from scratch. Its parallel Designer/Tester preparation focuses on any remaining testable contracts for the selected increment and requirement-derived test cases; approved choices are not duplicated or silently revised. A gap or change is returned to its owning planning role and reviewed against the authoritative requirement.
+With separate Contributor authorization, Zorba hands the accepted product, requirements, architecture, design and test-case references to [Realization](../realization/README.md). **Tester first automates the approved cases to demonstrate RED; Implementer then writes behavior to make them GREEN.** Realization reuses approved design and expectations; any discovered gap or proposed change returns to its owning role for review rather than silently redefining them.
