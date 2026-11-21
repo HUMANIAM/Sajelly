@@ -12,20 +12,20 @@ participant Tester
 participant Implementer
 
 note over Contributor,Implementer
-Planning approved: product, requirements,
-architecture, design, and named Given/When/Then cases.
-No automated tests or behavior implementation yet.
+Selected work has approved inputs and scenarios
+in test source files (from Planning or existing work).
+No executable tests or behavior implementation yet.
 end note
 Contributor -> Zorba: Authorize Realization
 
-Zorba -> Tester: Approved test cases + design contracts
+Zorba -> Tester: Approved source-file scenarios + contracts
 opt Missing contract or unclear expected behavior
   Tester --> Zorba: Raise blocker
   Zorba -> Designer: Resolve missing contract\n(or route behavior to requirement owner)
   Designer --> Zorba: Reviewed contract / decision
   Zorba -> Tester: Provide approved correction
 end
-Tester -> Tester: Automate approved scenarios
+Tester -> Tester: Make same test files executable
 Tester -> Tester: Execute; demonstrate meaningful RED
 Tester --> Zorba: Publish RED test PR + failing evidence
 Zorba -> Contributor: Present RED PR

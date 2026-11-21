@@ -8,9 +8,9 @@
 
 ## Start from agreed inputs
 
-The Contributor authorizes realization from the reviewed [Planning handover](../planning/README.md): the focused product, requirements, architecture and design artifacts, plus **approved human-readable test cases**. Zorba supplies their exact references and open decisions to the Tester and Implementer. The authoritative system documents retain ownership of product needs, required behavior and architecture.
+The Contributor authorizes Realization using **the approved inputs relevant to the selected work**: product needs, requirements and acceptance conditions, architecture, design/contracts, and any existing requirement-linked scenarios **in test source files**. These may come from [Planning](../planning/README.md) or already accepted work; a complete Planning run and four feature documents are **not prerequisites**. Zorba hands over the specific references and unresolved decisions. The authoritative system documents retain ownership of product, behavior and architecture.
 
-**Do not redefine test cases or redesign the approved feature in Realization.** If a missing contract prevents automation, Zorba returns the question to the Designer; if expected behavior changes, return it to the System Analyst and the responsible Product Engineer when necessary. Review an amended source and its affected test cases before proceeding. This workflow starts from approved cases, not test-case drafting.
+**Do not duplicate approved scenarios or redesign accepted decisions.** If a required scenario does not yet exist, Zorba involves the Tester in the **focused scenario-definition step** from Planning, writing it in the intended test file without executing it; do not force the entire Planning workflow. A missing design contract goes to the Designer; changed expected behavior goes to the System Analyst and, where appropriate, Product Engineer. Review affected sources and scenarios before proceeding.
 
 ## Questions and decision ownership
 
@@ -18,7 +18,7 @@ Zorba follows the [Engineering Questions Guide](../../guides/engineering_questio
 
 ## Phase 1 — Automated RED tests, separate PR
 
-When the Contributor authorizes Realization, Zorba gives the Tester the **approved Planning test cases and design contracts**. The Tester automates the cases at the appropriate observable contract (not necessarily an HTTP API), runs them and demonstrates a meaningful **RED** result for missing behavior. Publish the failing-test PR; Zorba presents it to the **Contributor for review**. The Contributor authorizes implementation only after reviewing this RED evidence. If an essential contract is absent, ask the Designer; do not invent an API just to run a test.
+When the Contributor authorizes Realization, Zorba gives the Tester the **approved requirement-linked scenarios already in the test source files**, together with the relevant contracts. The Tester makes those same files executable at the appropriate observable boundary (not necessarily an HTTP API), runs the tests and demonstrates meaningful **RED** for missing behavior. Publish the failing-test PR; Zorba presents it to the **Contributor for review**. The Contributor authorizes implementation only after reviewing this RED evidence. If an essential contract is absent, ask the Designer; do not invent an API just to run a test.
 
 Prefer **unit/component verification** for rules, validation and isolated responsibilities. Add only the **integration tests** needed to establish collaboration and end-to-end flows. One requirement may have several tests at different levels.
 
@@ -34,4 +34,4 @@ Run the affected tests before presenting each slice and the full relevant suite 
 
 **Ownership:** Contributor owns direction and approval; Zorba owns routing and handovers; each specialist owns their engineering artifacts.
 
-**Traceability:** Approved requirement ↔ Planning test-case ID → Realization automated test → execution result; requirement → approved design decision → actual contract. Each artifact owns its truth. Keep design choices, test scenarios, source declarations and results in their own places rather than repeating them here.
+**Traceability:** Requirement ↔ test-case ID in its test source file → executable test → execution result; requirement → accepted design decision → actual contract. Each artifact owns its truth. Keep design choices, test scenarios, source declarations and results in their own places rather than repeating them here.

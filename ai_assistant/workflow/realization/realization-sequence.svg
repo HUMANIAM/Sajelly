@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1558" viewBox="0 0 1640 1558" role="img" aria-label="Realization sequence: approved planning cases, RED automated tests, GREEN implementation with Contributor review gates">
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1558" viewBox="0 0 1640 1558" role="img" aria-label="Realization sequence: approved source-file scenarios, RED automated tests, GREEN implementation with Contributor review gates">
 <defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#486777"/></marker></defs><rect width="1640" height="1558" fill="white"/>
 <text x="820" y="41" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="700" text-anchor="middle">Realization — approved test cases → RED → GREEN</text>
 <text x="820" y="73" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="middle">Zorba coordinates individual Contributor PR review gates</text>
@@ -19,7 +19,7 @@
 <text x="1495" y="130" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="16" font-weight="700" text-anchor="middle">Implementer</text>
 <line x1="1495" y1="153" x2="1495" y2="1533" stroke="#b1c6d2" stroke-dasharray="6 8" stroke-width="1.3"/>
 <rect x="23" y="166" width="1594" height="36" rx="5" fill="#edf3f7" stroke="#b2c6d3"/>
-<text x="40" y="190" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="15" font-weight="700" text-anchor="start">APPROVED PLANNING — product • requirements • architecture • design • human-readable test cases</text>
+<text x="40" y="190" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="15" font-weight="700" text-anchor="start">APPROVED INPUTS — selected roles • authoritative sources • scenarios in test files</text>
 <line x1="130" y1="240" x2="465" y2="240" stroke="#486777" stroke-width="1.8"  marker-end="url(#arr)"/>
 <rect x="212.8" y="214" width="169.4" height="24" fill="white"/>
 <text x="297.5" y="231" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="13.5" font-weight="400" text-anchor="middle">Authorize Realization</text>
@@ -27,9 +27,9 @@
 <text x="40" y="302" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="15" font-weight="700" text-anchor="start">TESTER — automate approved cases to meaningful RED</text>
 <line x1="465" y1="352" x2="1110" y2="352" stroke="#486777" stroke-width="1.8"  marker-end="url(#arr)"/>
 <rect x="658.4" y="326" width="258.20000000000005" height="24" fill="white"/>
-<text x="787.5" y="343" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="13.5" font-weight="400" text-anchor="middle">Approved cases + design contracts</text>
+<text x="787.5" y="343" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="13.5" font-weight="400" text-anchor="middle">Source-file scenarios + contracts</text>
 <path d="M1110 415 h50 v23 h-50" stroke="#486777" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
-<text x="1170" y="408" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="14" font-weight="400" text-anchor="start">Automate approved scenarios</text>
+<text x="1170" y="408" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="14" font-weight="400" text-anchor="start">Make same test files executable</text>
 <rect x="370" y="456" width="1200" height="32" rx="6" fill="#fff8e8" stroke="#d9c28c"/>
 <text x="385" y="477" fill="#244457" font-family="Arial,DejaVu Sans,sans-serif" font-size="13.5" font-weight="400" text-anchor="start">Missing contracts return through Zorba to the Designer; behavior decisions return to their owner</text>
 <path d="M1110 524 h50 v23 h-50" stroke="#486777" stroke-width="1.8" fill="none" marker-end="url(#arr)"/>
