@@ -21,6 +21,8 @@ Organize the review from the user's purpose toward the actual change:
 
 **Intent → focused authoritative inputs → engineering artifact → source contracts / tests.**
 
-The intent introduces the activity. The engineering artifact explains its decisions and links to the exact definitions. Code, models, and interfaces own their concrete contracts. Link between these levels rather than duplicating information. The PR description should give this order with clickable links; see the [PR description guide](pr_description_guide.md).
+The intent introduces the activity and points to the **specific** product capability, system requirement, architecture section or decision needed for it. The engineering artifact explains its decisions and links to the source definitions; code, models, and interfaces own their exact contracts. A design may link to a Sale requirement and the `Sale` source model without copying its fields or types.
+
+In the PR's **How to review** section, give a clickable **file-by-file order based on dependencies**, not alphabetical order: intent first, then the engineering artifact, then the contracts needed to understand it. Link to the focused authoritative inputs where they become relevant, even when those inputs are not changed files. Place unrelated role or tooling changes in a clearly separate final group. State what each file contributes and what to check, briefly. The [PR description guide](pr_description_guide.md) owns that section's format.
 
 Keep the route short and relevant to the current slice. A reviewer should be able to establish why the work exists before inspecting low-level details. Do not create extra documents just to complete a hierarchy.
