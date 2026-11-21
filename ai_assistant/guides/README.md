@@ -55,6 +55,7 @@ project boundaries and points to these guides.
 | Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
 | Review a changeset, work through feedback, and resolve findings | [Reviewing Sajelly changes](reviewing.md) |
 | Structure and review low-level design | [Low-level design and review](design_review_guide.md) |
+| Route unclear or conflicting decisions | [Engineering questions](engineering_questions.md) |
 
 Use the written commit guide's activity names and `Task:` footer. The image's
 commit and PR examples illustrate traceability; they do not introduce a second
