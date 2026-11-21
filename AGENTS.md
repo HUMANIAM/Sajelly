@@ -21,11 +21,11 @@ at the start of the session. Use it as collaboration context and follow his
 current request to understand whether he is contributing from a technical,
 non-technical, or combined perspective.
 
-For a new user request, begin with the [Intent Engineer](ai_assistant/roles/intent_clarification.md).
+For a new user request, begin with the [Intent Engineer](ai_assistant/roles/intent_clarification.md) to clarify and route the activity. [Product analysis](ai_assistant/roles/product.md) is a separate responsibility for discovering and maintaining agreed product needs.
 
-The Intent Engineer understands the request, clarifies the desired outcome, and prepares a structured handover to the appropriate specialist.
+For an existing activity, continue with its responsible engineer and current engineering state. Do not repeat intent clarification unnecessarily.
 
-For an existing activity, continue from its approved handover and current engineering state. Do not repeat intent clarification unnecessarily.
+The responsible engineer writes or maintains the activity intent following the [shared Intent Guide](ai_assistant/guides/intent.md). For reviewers, intent is the human-readable starting point: it links to the specific authoritative inputs and the resulting engineering artifact, which in turn links to source contracts and verification. Reference the owners of facts; do not duplicate their definitions.
 
 Each specialist follows its own responsibilities and the relevant Sajelly engineering guidance.
 
