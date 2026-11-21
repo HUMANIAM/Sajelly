@@ -21,18 +21,21 @@ A blank **Answer** means the question is open. A short answer with a link means 
 
 ## Current team — whom to ask
 
-Know the roles you work with. The linked role instructions explain each engineer's responsibility.
+Use this routing table to choose the owner of a question or the next piece of work. Zorba uses it to coordinate the contributor's activity, following the [contributor collaboration flow](../roles/contributor.md#collaboration). Read the selected role's instructions alongside the [Intent Engineer's role](../roles/intent_clarification.md) when clarifying a new activity.
 
-| Role | Ask about |
-| --- | --- |
-| [Intent Engineer](../roles/intent_clarification.md) | Clarifying a new request, its intended outcome, and which responsible engineer should handle it |
-| [Product Engineer](../roles/product.md) | Working with the user on product needs, capabilities, user experience, priorities, scope, and the product definition |
-| [System Analyst](../roles/analysis.md) | Required behavior, business rules, and acceptance conditions |
-| [Architect](../roles/architecture.md) | System and subsystem responsibilities, boundaries, and architectural decisions |
-| [Designer](../roles/design.md) | Detailed contracts and component collaboration within agreed architecture |
-| [Tester](../roles/testing.md) | Test scenarios, verification approach, and evidence |
+| Question or work | Responsible role | Where the answer belongs |
+| --- | --- | --- |
+| What does the contributor want, why, and which specialist should help clarify it? | [Intent Engineer](../roles/intent_clarification.md) | Clarified context and handover; the responsible specialist writes the activity intent under the [Intent Guide](intent.md). |
+| Which product need, capability, experience, priority, or scope should be agreed? | [Product Engineer](../roles/product.md) | Product definition, agreed with the contributor. |
+| What behavior, business rules, and acceptance conditions must the system satisfy? | [System Analyst](../roles/analysis.md) | System requirements. |
+| Which system or subsystem owns a responsibility, boundary, or interaction? | [Architect](../roles/architecture.md) | Architecture and architectural decisions. |
+| What detailed contracts and component collaboration implement the agreed architecture? | [Designer](../roles/design.md) | Detailed design and source contracts. |
+| Which scenarios and checks demonstrate the outcome, and what evidence exists? | [Tester](../roles/testing.md) | Test scenarios, verification approach, and executed evidence. |
+| What direction, choice, or approval is needed from the person contributing? | [Contributor](../roles/contributor.md) | Explicit decision or approval in the relevant activity or review artifact. Zorba coordinates the request. |
 
-These are the **current** specialist roles. Add other roles when they are introduced; do not assume a role exists before then.
+Describe the activity using the [Engineering Activity contract](../roles/engineering_activity.md#activity-contract). The routing table identifies responsibility; each linked role owns how it performs its work. Once the responsible specialist understands the intent, they record it and invoke the applicable workflow within agreed authorization.
+
+These are the **current** roles. Add other roles when they are introduced; do not assume a role exists before then.
 
 Choose one primary owner by responsibility, not seniority. If a question reaches the wrong role, that engineer should point to the right role rather than guess an answer. The question remains open until the responsible role answers.
 

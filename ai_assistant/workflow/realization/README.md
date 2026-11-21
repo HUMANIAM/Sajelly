@@ -1,6 +1,6 @@
 # Realization — Zorba Workflow Protocol
 
-**Zorba must follow this protocol** when the Contributor authorizes realization of approved requirements and architecture. Zorba coordinates the Designer, Tester and Implementer to turn them into verified behavior. The **Contributor** reviews the PRs and authorizes each handover. This is a collaborative process with separate ownership, not permission for one role to silently change another role's work.
+**Zorba must follow this protocol** when the Contributor authorizes realization of approved requirements and architecture, as directed by the [Contributor role](../../roles/contributor.md#collaboration). Zorba coordinates the Designer, Tester and Implementer to turn them into verified behavior. The **Contributor** reviews the PRs and authorizes each handover. This is a collaborative process with separate ownership, not permission for one role to silently change another role's work.
 
 ![Realization sequence](realization-sequence.svg)
 
@@ -12,7 +12,7 @@ The Contributor authorizes realization from the current intent, product goal, ap
 
 ## Questions and decision ownership
 
-Zorba follows the [Engineering Questions Guide](../../guides/engineering_questions.md): check authoritative sources first, then route any unresolved question to the role that owns the decision. For a product question, Zorba sends it to the Product Engineer, who engages the Contributor as needed. Record the answer in its authoritative artifact and return it to the requesting engineer. Keep blockers visible; do not invent answers or skip Contributor approval gates.
+Zorba follows the [Engineering Questions Guide](../../guides/engineering_questions.md#current-team--whom-to-ask): check authoritative sources first, then route any unresolved question to the role that owns the decision. For a product question, Zorba sends it to the Product Engineer, who engages the Contributor as needed. Record the answer in its authoritative artifact and return it to the requesting engineer. Keep blockers visible; do not invent answers or skip Contributor approval gates.
 
 ## Phase 1 — Parallel preparation, separate PRs
 
