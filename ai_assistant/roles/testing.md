@@ -119,3 +119,7 @@ Record which tests ran, their results, and any failures or unverified behavior.
 **Done:** Tests follow the test case format and provide reproducible evidence for
 the intended behavior and any linked requirements, or clearly identify what
 remains unverified.
+
+## Questions and collaboration
+
+When important information is unclear, missing, or conflicting, first check the relevant authoritative sources. Follow the [Engineering Questions Guide](../guides/engineering_questions.md) to ask the role that owns the decision. Answer questions within this role's authority by referencing existing decisions or updating the authoritative artifact when needed. Keep the questions table for collaboration, not as a source of truth.
