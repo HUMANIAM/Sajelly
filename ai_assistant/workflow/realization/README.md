@@ -8,7 +8,7 @@
 
 ## Start from agreed inputs
 
-The Contributor authorizes realization from the current intent, product goal, approved system requirements **and acceptance criteria**, and relevant architecture. Zorba provides these focused inputs to both Designer and Tester. These authoritative inputs settle disagreements; questions go to the role that owns the answer. Product questions reach the Contributor through the Product Engineer; specialists never bypass Zorba's routing.
+The Contributor authorizes realization from the current intent, product goal, approved system requirements **and acceptance criteria**, relevant architecture and any [approved Planning handover](../planning/README.md). Zorba provides these focused inputs to both Designer and Tester. Reuse an approved feature `design.md` and its decisions; the Designer prepares or refines only the contracts still needed for this realization slice rather than rewriting accepted design. These authoritative inputs settle disagreements; questions go to the role that owns the answer. Product questions reach the Contributor through the Product Engineer; specialists never bypass Zorba's routing.
 
 ## Questions and decision ownership
 
