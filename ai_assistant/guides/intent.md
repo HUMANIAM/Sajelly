@@ -1,6 +1,6 @@
 # Engineering Intent — Shared Guide
 
-The **intent** is the entry point for the contributor to an engineering activity and its review. Any responsible engineer may write or update `intent.md`. The Intent Engineer helps clarify and route a new request; it does not have to own every activity's intent.
+The **intent** is the entry point for the contributor to an engineering activity and its review. Zorba uses its [Intent Clarification component](../roles/intent_clarification.md) to clarify, write, and maintain `intent.md`. The [Contributor role](../roles/contributor.md) owns coordination; specialists supply the facts and decisions within their responsibilities.
 
 ## Write the intent
 
@@ -13,7 +13,7 @@ Make the intent useful to a reviewer who has not read the original conversation:
 - Point to the activity's resulting artifact (for example, `design.md`, requirements, architecture, tests, or implementation) when it exists. A forward link is for **navigation**, not evidence that the artifact has been approved.
 - Write for people first. Do not reproduce requirements, architecture, API signatures, type definitions, or implementation details.
 
-The responsible engineer maintains the intent as the activity is clarified. The owner of each referenced artifact remains responsible for its truth; changing a requirement or architectural decision requires its owner's involvement. For uncertainty, follow the [Engineering Questions Guide](engineering_questions.md).
+The Intent Clarification component updates the intent as the contributor and specialists clarify the activity. Specialists communicate corrections and changed scope through that component rather than taking over intent writing. The owner of each referenced artifact remains responsible for its truth; changing a requirement or architectural decision requires its owner's involvement. For uncertainty, follow the [Engineering Questions Guide](engineering_questions.md).
 
 ## Guide the reviewer
 

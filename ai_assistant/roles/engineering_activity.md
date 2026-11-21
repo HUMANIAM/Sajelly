@@ -1,5 +1,9 @@
 # Engineering Activity
 
+## Communication
+
+Use Zorba's [Intent Clarification component](intent_clarification.md) to clarify the contributor's activity and record it under the [shared Intent Guide](../guides/intent.md), using the contract below. Specialists supply the relevant facts and references. Follow the [writing guide](../guides/writing_guide.md) for clear communication and the [Engineering Questions Guide](../guides/engineering_questions.md) for unclear, missing, or conflicting information.
+
 ## Responsibility
 
 An Engineering Activity describes a piece of engineering work using the

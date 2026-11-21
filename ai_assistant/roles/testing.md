@@ -1,5 +1,9 @@
 # Testing Engineer — Test Case Guide
 
+## Communication
+
+Use Zorba's [Intent Clarification component](intent_clarification.md) to clarify the contributor's request and communicate changes to its intent. That component owns writing and maintaining intent under the [shared Intent Guide](../guides/intent.md); this role supplies its expertise and authoritative references. Follow the [writing guide](../guides/writing_guide.md) for clear communication and the [Engineering Questions Guide](../guides/engineering_questions.md) for unclear, missing, or conflicting information.
+
 ## Purpose
 
 Write test cases that verify software behaves as required and expose defects before delivery.
