@@ -10,6 +10,14 @@ I want to speak naturally in Egyptian Arabic. The application should understand 
 
 Eventually, I want to store confirmed records and retrieve them when needed.
 
+## Basis for the intent
+
+The contributor has worked alongside his father in the workshop and personally written ledger notes for him. These first-hand observations are the primary source for how Sajelly should listen, read back, accept corrections, and seek confirmation; this is not a hypothetical user persona.
+
+The contributor has also tried ledger examples through ChatGPT Voice and reports that the interaction worked well. Those exploratory trials and the existing example cases inform this first experiment, but they are **not** evidence that Sajelly itself has passed an implementation test.
+
+Do not repeat discovery interviews as a prerequisite. Revisit the father only for a specific unresolved question or to validate the working prototype.
+
 ## Category
 
 `feature`
