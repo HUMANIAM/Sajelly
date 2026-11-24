@@ -24,7 +24,7 @@ Do not repeat discovery interviews as a prerequisite. Revisit the father only fo
 
 ## Expected outcome
 
-Demonstrate one complete voice interaction: the speaker enters a customer note, Sajelly reads it back briefly, accepts a spoken correction, and receives explicit confirmation that the note is accurate.
+Demonstrate one complete voice interaction: the speaker enters a customer note, Sajelly reads it back briefly, accepts a spoken correction using the same microphone control, and taps **Confirm** to accept the reviewed note.
 
 For this first experiment, confirmation **does not save** a record.
 
@@ -34,9 +34,9 @@ For this first experiment, confirmation **does not save** a record.
 
 - The speaker dictates a note in Egyptian Arabic, with natural pauses. Sajelly returns the note in a concise, ledger-like voice response, not a chatty explanation.
 - Preserve what was said: customer name, items, dimensions, quantities, unit prices, and the sequence of individual payments. Do not invent fields or calculate totals unless requested.
-- End the speaker's turn after a configurable silence interval. Start testing with **3 seconds**; response delay is a **per-user preference** in the product, not a model instruction.
-- Allow the speaker to interrupt Sajelly's read-back. Playback stops, the correction is heard, and only the affected part of the note changes.
-- The father is the person who confirms the note, even when a customer is present and listening. Confirmation here means “the note is correct,” not “save it.”
+- Use **two primary buttons only**: **Speak** (the same microphone control for initial speech and later corrections) and **Confirm** (manual acceptance). While recording, tapping the microphone again can submit immediately; otherwise a configurable silence interval ends the turn. Start testing with **3 seconds**; the delay is a **per-user preference** in the product, not a model instruction.
+- Play Sajelly's spoken read-back automatically when ready, without requiring a separate Play button. The speaker can interrupt the read-back and correct by voice using the same speech interaction; playback stops, the correction is heard, and only the affected part of the note changes. No separate Correct or Send button is required.
+- **Only a tap on the Confirm button counts as confirmation**; saying 'confirm' by voice must not confirm. Enable Confirm only after there is a response ready for review. The father is the person who confirms the note, even when a customer is present and listening. Confirmation here means “the note is correct,” not “save it.”
 
 **Exclude from this slice**
 
@@ -49,10 +49,10 @@ This first experiment is distinct from the existing [Speech Entry backend intent
 The following are **planned demonstrations**, not completed test results.
 
 1. In a browser, speak the “رضا الأصفر” example with two ovens of ١٠٠ × ٨٠ at ٦٥٠٠ EGP each, two ovens of ٧٠ × ٦٠ at ٤٥٠٠ EGP each, and three payments of ٢٠٠٠, ٢٥٠٠, and ٢٠٠٠ EGP.
-2. After the configured silence interval, Sajelly reads back the captured note clearly in Egyptian Arabic, grouping repeated products by quantity while preserving all three payment entries.
-3. Interrupt the read-back with a correction such as “لأ، ألفين ونص.” Sajelly stops speaking and corrects the intended payment without changing unrelated details.
-4. Confirm the corrected note by voice. Sajelly acknowledges the confirmation without claiming that anything was saved.
-5. Demonstrate that the silence interval can be configured for the interaction; test the initial 3-second value with real speech and record whether it cuts off a natural pause.
+2. After the configured silence interval **or a tap on the same microphone button to submit early**, Sajelly automatically reads back the captured note in Egyptian Arabic, grouping repeated products by quantity while preserving all three payment entries.
+3. Interrupt the read-back with a correction such as “لأ، ألفين ونص.” Sajelly stops speaking and corrects the intended payment without changing unrelated details; the same speech control is used for later corrections.
+4. Tap **Confirm** after reviewing the corrected note. Sajelly acknowledges the confirmation without claiming that anything was saved. A spoken confirmation alone does not confirm the note.
+5. Demonstrate that the silence interval can be configured for the interaction; test the initial 3-second value with real speech and record whether it cuts off a natural pause. Verify that the interface has only the two primary controls, Speak and Confirm.
 
 ## Open questions
 
