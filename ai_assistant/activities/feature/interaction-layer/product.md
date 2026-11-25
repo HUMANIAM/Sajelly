@@ -15,7 +15,7 @@ First delivery slice: enable a workshop owner to enter and review a spoken custo
 | [SPEECH-001](../../../../docs/product_definition.md#speech-001--describe-one-customer) | Speak a new entry for one customer | — |
 | [SPEECH-002](../../../../docs/product_definition.md#speech-002--review-customer-details) | Review readable details and hear/replay Sajelly's response | Review of saved records |
 | [SPEECH-003](../../../../docs/product_definition.md#speech-003--correct-by-voice-or-typing) | Correct by speaking, keeping unrelated details | Typing-based correction is not in this agreed slice |
-| [SPEECH-005](../../../../docs/product_definition.md#speech-005--confirm-customer-details) | Confirm the accuracy of the proposed note | Saving the confirmed note |
+| [SPEECH-005](../../../../docs/product_definition.md#speech-005--confirm-customer-details) | Review and acknowledge the proposed note (interaction demonstration only) | The product goal remains to **persist confirmed records** using [DRAFT-005](../../../../docs/requirements/drafts.md#draft-005--confirm-reviewed-draft); saving is not implemented in this slice |
 | [SPEECH-004](../../../../docs/product_definition.md#speech-004--resolve-incomplete-or-invalid-details) | — | Full incomplete/invalid-details workflow |
 | [SPEECH-006](../../../../docs/product_definition.md#speech-006--identify-customers-and-confirm-replacements) | — | Finding customers and replacing saved details |
 | [SPEECH-007](../../../../docs/product_definition.md#speech-007--resume-unfinished-work) | — | Persistence, recovery, or resumption across sessions |
@@ -27,7 +27,7 @@ The table selects existing capabilities; it does **not** redefine their product 
 - **Recording:** Record in natural Egyptian Arabic. **Pause** preserves the captured audio; the user can **Resume** or **Send**. Pause is not submission.
 - **Duration:** Up to **four minutes of recorded audio** (paused time does not count). On reaching the limit, automatically pause and offer **Send** or **Restart**. Never send automatically. Preserve the recording while the user decides.
 - **Response:** After Send, show a waiting/processing state. Then display the proposed ledger note in a human-readable form, with **Play / Replay** on user request rather than automatic playback.
-- **Review:** Allow spoken correction, re-review, or **Confirm**. Confirmation is a user action and means *the note is accurate*, **not** *the note was saved*.
+- **Review:** Allow spoken correction, re-review, or **Confirm**. In this slice, confirmation is acknowledgement of accuracy only and must never claim persistence. The **product goal** is to save confirmed records later under [DRAFT-005](../../../../docs/requirements/drafts.md#draft-005--confirm-reviewed-draft); this experiment does not change or replace that authoritative requirement.
 - **Notebook:** Any handwritten content is read aloud by a person. Direct image/handwriting recognition is out of this slice.
 
 ## Completion from the user's perspective
