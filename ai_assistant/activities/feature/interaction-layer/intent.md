@@ -24,7 +24,7 @@ Do not repeat discovery interviews as a prerequisite. Revisit the father only fo
 
 ## Expected outcome
 
-Demonstrate one complete voice interaction: the speaker enters a customer note, Sajelly reads it back briefly, accepts a spoken correction using the same microphone control, and taps **Confirm** to accept the reviewed note.
+Demonstrate one complete tap-controlled voice interaction: the speaker records and sends a customer note, waits for Sajelly to process it, taps Play to hear the response, then corrects the note by speaking again or manually editing it, or taps Confirm to accept the reviewed information.
 
 For this first experiment, confirmation **does not save** a record.
 
@@ -32,11 +32,14 @@ For this first experiment, confirmation **does not save** a record.
 
 **Include in the first interaction slice**
 
-- The speaker dictates a note in Egyptian Arabic, with natural pauses. Sajelly returns the note in a concise, ledger-like voice response, not a chatty explanation.
-- Preserve what was said: customer name, items, dimensions, quantities, unit prices, and the sequence of individual payments. Do not invent fields or calculate totals unless requested.
-- Use **two primary buttons only**: **Speak** (the same microphone control for initial speech and later corrections) and **Confirm** (manual acceptance). While recording, tapping the microphone again can submit immediately; otherwise a configurable silence interval ends the turn. Start testing with **3 seconds**; the delay is a **per-user preference** in the product, not a model instruction.
-- Play Sajelly's spoken read-back automatically when ready, without requiring a separate Play button. The speaker can interrupt the read-back and correct by voice using the same speech interaction; playback stops, the correction is heard, and only the affected part of the note changes. No separate Correct or Send button is required.
-- **Only a tap on the Confirm button counts as confirmation**; saying 'confirm' by voice must not confirm. Enable Confirm only after there is a response ready for review. The father is the person who confirms the note, even when a customer is present and listening. Confirmation here means “the note is correct,” not “save it.”
+- For a returning user who is already recognized, the initial screen shows only the full **سجّلي** logo, one large microphone button, and **اضغط عشان تبدأ التسجيل**. Do not show a greeting, extra “اتكلم” label, empty note, Edit Note, or Confirm. This specifies the returning-user experience; registration is not part of this experiment.
+- The user taps the microphone to **Record** an Egyptian Arabic entry (including information read aloud from a handwritten notebook). While recording, the same main button changes to **Send**. Tapping it again submits the recording. Changing between states requires tapping; the recording is not automatically sent by silence or a spoken command.
+- After Send, show a separate **Processing** state while waiting for the model. No reply or confirmation may appear before processing succeeds. A failure must be visible and must not be presented as a successful reply.
+- When ready, show the user's information as **structured, human-readable ledger content**: customer name, products, dimensions, quantities, unit prices, and individual payments in the original sequence. Do not invent missing details or announce calculated totals unless requested.
+- The same main button changes to **Play / Replay**. The user must tap it to hear Sajelly's response. There is no automatic playback. Once the response has been played, show **Correct** and **Confirm** beside the replay control.
+- **Correct** initiates a new spoken correction. Tap to start recording and tap to send; carry the existing note context to the voice service, update only the corrected details, and return to Processing → review → Play. There is no automatic barge-in or voice-triggered transition.
+- Once a note exists, provide a secondary **Edit Note / تعديل الملاحظة** action so the user can edit the proposed note manually instead of speaking. It must not appear before a note exists. Any manual edit requires reviewing the updated note again before confirming.
+- **Confirm** is exclusively manual: tap Confirm after reviewing the latest response. Spoken confirmation cannot confirm a note. The father is the final reviewer even when a customer is present. In this first experiment, confirmation means “the note is correct,” **not** “the note has been saved.”
 
 **Exclude from this slice**
 
@@ -48,16 +51,17 @@ This first experiment is distinct from the existing [Speech Entry backend intent
 
 The following are **planned demonstrations**, not completed test results.
 
-1. In a browser, speak the “رضا الأصفر” example with two ovens of ١٠٠ × ٨٠ at ٦٥٠٠ EGP each, two ovens of ٧٠ × ٦٠ at ٤٥٠٠ EGP each, and three payments of ٢٠٠٠, ٢٥٠٠, and ٢٠٠٠ EGP.
-2. After the configured silence interval **or a tap on the same microphone button to submit early**, Sajelly automatically reads back the captured note in Egyptian Arabic, grouping repeated products by quantity while preserving all three payment entries.
-3. Interrupt the read-back with a correction such as “لأ، ألفين ونص.” Sajelly stops speaking and corrects the intended payment without changing unrelated details; the same speech control is used for later corrections.
-4. Tap **Confirm** after reviewing the corrected note. Sajelly acknowledges the confirmation without claiming that anything was saved. A spoken confirmation alone does not confirm the note.
-5. Demonstrate that the silence interval can be configured for the interaction; test the initial 3-second value with real speech and record whether it cuts off a natural pause. Verify that the interface has only the two primary controls, Speak and Confirm.
+1. Open Sajelly as a recognized user and verify the screen shows only the complete **سجّلي** logo, microphone button, and **اضغط عشان تبدأ التسجيل**; there is no greeting or edit control.
+2. Tap Record, dictate the “رضا الأصفر” example with two ovens of ١٠٠ × ٨٠ at ٦٥٠٠ EGP each, two ovens of ٧٠ × ٦٠ at ٤٥٠٠ EGP each, and three payments of ٢٠٠٠, ٢٥٠٠, and ٢٠٠٠ EGP. Tap the same button, now Send, to finish recording.
+3. Verify Processing is displayed while the model responds. Once ready, verify the output is structured, human-readable content with all items and individual payments preserved. The main button becomes Play and does not start audio automatically.
+4. Tap Play, then tap Correct and record the correction “لأ، ألفين ونص.” Send it. Verify only the intended payment is changed, review the revised content, and play it again.
+5. Once the note exists, use Edit Note for one manual change; verify that the updated proposal requires another review and that Edit Note was not visible on the opening screen.
+6. Tap Confirm after review. Verify saying “confirm” has no effect and the response never claims the note was saved.
 
 ## Open questions
 
-- The product calls for a persistent preference per user. How to identify users and persist that preference belongs to later design; the first demonstration only needs a supplied configuration value.
-- Model, audio transport, and turn-detection mechanism are engineering choices to evaluate during implementation, not additional product questions for this intent.
+- Exact visual design and state colors belong to frontend design review; the button transitions above are the behavioral contract.
+- Model, audio transport, and conversation-state handling are engineering choices during implementation, not additional product questions for this intent.
 
 ## References
 
