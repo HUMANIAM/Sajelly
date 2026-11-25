@@ -119,6 +119,8 @@ The following MVP constraints shall apply to both initial and correction recordi
 
 Users shall be able to pause recording without discarding captured audio, then resume or send it. Reaching the 240-second limit shall pause capture, preserve the audio, and offer Send or Restart; the limit shall never trigger automatic submission.
 
+Before Restart discards an existing recording, Sajelly shall clearly explain that the captured audio will be lost and require an explicit choice to **Confirm Restart** or **Cancel**. Cancel shall retain the recording; Confirm Restart shall discard the previous audio and begin a new recording.
+
 Sajelly shall explain rejected recordings in simple language and allow the user to provide a valid recording.
 
 **Acceptance Criteria**
@@ -131,6 +133,9 @@ Sajelly shall explain rejected recordings in simple language and allow the user 
 - **Given** the user pauses an in-progress recording, **when** they choose Resume, **then** recording continues with the previously captured audio intact and paused time does not consume the duration allowance.
 - **Given** a recording reaches 240 seconds of captured audio, **when** the limit is reached, **then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything.
 - **Given** the recording is paused, **when** the user chooses Send, **then** the captured audio is submitted without requiring Resume.
+- **Given** the user selects Restart while captured audio exists, **when** the warning is displayed, **then** the user is informed that restarting will discard that audio and must explicitly choose Confirm Restart or Cancel.
+- **Given** the Restart warning is displayed, **when** the user chooses Cancel, **then** the existing recording remains intact and is not restarted or submitted.
+- **Given** the Restart warning is displayed, **when** the user chooses Confirm Restart, **then** the existing recording is discarded and a new recording can begin.
 - **Given** a correction recording, **when** submitted, **then** the same format, duration, and size rules apply.
 - **Given** a rejected recording, **when** Sajelly reports the result, **then** it does not claim successful submission.
 
