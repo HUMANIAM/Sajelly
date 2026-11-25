@@ -56,6 +56,8 @@ The business owner and trusted helpers work with the same business information.
 
 Users can describe a customer, their products, and financial details naturally through speech, one customer at a time.
 
+Speech recordings support up to **four minutes (240 seconds) of captured audio**. Pauses do not count toward this limit; [VOICE-005](requirements/voice_interaction.md#voice-005--record-customer-information) owns the detailed recording behavior.
+
 Sajelly helps users complete missing information, clarify uncertainties, and correct mistakes through conversation. Typing is also available.
 
 Users can review what Sajelly understood and explicitly confirm it before it becomes part of their business records.
