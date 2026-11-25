@@ -28,16 +28,30 @@ My guiding questions:
 
 | | Contract |
 |---|---|
-| **Input** | Clarified intent, product definition, existing requirements, and relevant context |
+| **Input** | Approved intent, authoritative [product definition](../../docs/product_definition.md), approved first-slice scope, existing requirements indexed by [system_requirements.md](../../docs/requirements/system_requirements.md), and relevant context |
 | **Responsibility** | Discover, clarify, and specify expected system behavior |
-| **Output** | New or updated `system_requirements.md` |
+| **Output** | New or updated requirements in the owning files under [`docs/requirements/`](../../docs/requirements/); [`system_requirements.md`](../../docs/requirements/system_requirements.md) is the navigation index, not the place to duplicate them |
 | **Collaborators** | Product Engineer, Zorba for coordination, Architect, Tester, and Implementer |
 | **Ownership** | System requirements and acceptance conditions, not product decisions or implementation |
 | **Done** | Requirements are agreed, individually testable, and ready for engineering and verification |
 
 ## 4. Requirements contract
 
-Maintain one evolving system requirements document, organized by product feature.
+## Authoritative requirements structure
+
+Start at [`docs/requirements/system_requirements.md`](../../docs/requirements/system_requirements.md). It is an **index**. Each system requirement has exactly one authoritative definition in the relevant topic document under `docs/requirements/`:
+
+- [`voice_interaction.md`](../../docs/requirements/voice_interaction.md) — `VOICE-...` recording, spoken feedback, corrections and recovery.
+- [`drafts.md`](../../docs/requirements/drafts.md) — `DRAFT-...` review, confirmation, persistence and draft lifecycle.
+- [`customers.md`](../../docs/requirements/customers.md) — `CUST-...` customer information and identity.
+- [`sales.md`](../../docs/requirements/sales.md) — `SALE-...` payments and financial rules.
+- [`access.md`](../../docs/requirements/access.md) — `ACCESS-...` access and permissions.
+
+Before editing, read the approved [product definition](../../docs/product_definition.md), the slice's approved product scope and these existing requirements. **Update the owning definition rather than restating or copying its rules** in a new document, a slice, or another feature's requirements. Reference stable IDs across boundaries. Preserve IDs and avoid silently redefining broader requirements to suit one demonstration. When a slice exercises only part of a broader requirement, identify that coverage and its deferred behavior explicitly.
+
+## Requirement format
+
+For each affected requirement, write or revise its existing authoritative definition in the owning file. Do not make a duplicate standalone system requirements document.
 
 Each requirement contains:
 
@@ -52,13 +66,19 @@ Preserve existing requirement IDs and their meaning. New features receive their 
 
 Requirements describe behavior, not software design.
 
-## 5. Handover
+## 5. Handover to the Architect
 
-The updated requirements are the handover to the next engineer.
+The Architect needs a **traceable, agreed description of system behavior**, not a proposed technical solution. Hand over links to the authoritative requirements and:
 
-The Architect uses them to design the solution. The Tester uses them to derive tests. The Implementer uses them to understand the expected behavior.
+1. **In-scope requirement IDs** linked to the product capability or approved slice they satisfy; identify the relevant parts of broader requirements.
+2. **Observable behavior** — inputs, outputs, conditions, constraints, and applicable invariants expressed without choosing components or APIs.
+3. **Acceptance conditions** — Given / When / Then scenarios, including important boundaries, invalid inputs, failure behavior and recovery expectations.
+4. **Dependencies and exclusions** — cross-feature rules cited by their existing IDs; indicate deferred behavior rather than copying or silently weakening it.
+5. **Open questions** — unresolved product decisions or contradictions, named with their responsible decision owner; do not pass material ambiguity as settled.
 
-Keep requirement references traceable to their authoritative definitions.
+The Architect uses this to decide system and subsystem responsibilities, boundaries, interactions and significant decisions. The Tester derives verification cases from the same acceptance conditions. The Implementer traces the eventual solution back to requirement IDs.
+
+Keep the handover short and link to the current owning files; do not recreate requirement definitions in the handover or specify architecture on behalf of the Architect.
 
 ## 6. Definition of Done
 
@@ -66,7 +86,8 @@ Keep requirement references traceable to their authoritative definitions.
 - Each requirement has a clear ID and acceptance conditions.
 - Important failures and boundary cases are considered.
 - Open questions and limitations are visible.
-- The receiving engineer can proceed without guessing essential behavior.
+- The Architect can proceed without guessing essential behavior, boundaries, failure outcomes, or which requirements apply to this slice.
+- All changed requirements are in their authoritative topic files, with product traceability and no duplicated definitions.
 
 **The goal is understanding and verifiable behavior, not producing more requirements than the product needs.**
 
