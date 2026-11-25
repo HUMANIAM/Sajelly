@@ -114,8 +114,10 @@ Sajelly shall allow users to record customer information and corrections directl
 The following MVP constraints shall apply to both initial and correction recordings:
 
 - Supported format: WebM only.
-- Maximum duration: 180 seconds.
+- Maximum duration: 240 seconds (4 minutes) of captured audio, excluding paused time.
 - Maximum size: 25,000,000 bytes (25 MB).
+
+Users shall be able to pause recording without discarding captured audio, then resume or send it. Reaching the 240-second limit shall pause capture, preserve the audio, and offer Send or Restart; the limit shall never trigger automatic submission.
 
 Sajelly shall explain rejected recordings in simple language and allow the user to provide a valid recording.
 
@@ -123,9 +125,12 @@ Sajelly shall explain rejected recordings in simple language and allow the user 
 
 - **Given** a valid WebM recording within the duration and size limits, **when** submitted, **then** Sajelly accepts it for processing.
 - **Given** an unsupported recording format, **when** submitted, **then** Sajelly rejects it and explains the issue.
-- **Given** a recording longer than 180 seconds, **when** submitted, **then** Sajelly rejects it and explains the duration limit.
+- **Given** a submitted recording longer than 240 seconds, **when** submitted, **then** Sajelly rejects it and explains the duration limit.
 - **Given** a recording larger than 25,000,000 bytes, **when** submitted, **then** Sajelly rejects it and explains the size limit.
 - **Given** a recording exactly at either limit, with the other limit satisfied, **when** submitted, **then** it is accepted if otherwise valid.
+- **Given** the user pauses an in-progress recording, **when** they choose Resume, **then** recording continues with the previously captured audio intact and paused time does not consume the duration allowance.
+- **Given** a recording reaches 240 seconds of captured audio, **when** the limit is reached, **then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything.
+- **Given** the recording is paused, **when** the user chooses Send, **then** the captured audio is submitted without requiring Resume.
 - **Given** a correction recording, **when** submitted, **then** the same format, duration, and size rules apply.
 - **Given** a rejected recording, **when** Sajelly reports the result, **then** it does not claim successful submission.
 
