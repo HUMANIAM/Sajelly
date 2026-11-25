@@ -1,7 +1,7 @@
 # Sajelly — Voice Entry and Review (First Slice)
 
-**Status:** Proposed — awaiting Product Engineer approval  
-**Date:** 2026-11-25  
+**Status:** Approved 
+**Creation Date:** 2026-11-25  
 **Authoritative product definition:** [Sajelly Speech Entry](../../../../docs/product_definition.md#speech-entry)
 
 ## Purpose
@@ -40,4 +40,4 @@ Should **Restart** warn before discarding the current recording? Suggested but *
 
 ## Review
 
-**Product Engineer approval:** Pending. The System Analyst should finalize detailed requirements only after this first-slice product scope is approved.
+Sign off: Ibrahim

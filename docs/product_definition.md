@@ -52,6 +52,8 @@ The business owner and trusted helpers work with the same business information.
 
 ### Speech Entry
 
+**Proposed delivery slice:** [Voice Entry and Review — scoped product IDs and first-slice decisions](../ai_assistant/activities/feature/interaction-layer/product.md). The product capabilities below remain authoritative.
+
 Users can describe a customer, their products, and financial details naturally through speech, one customer at a time.
 
 Sajelly helps users complete missing information, clarify uncertainties, and correct mistakes through conversation. Typing is also available.
@@ -99,32 +101,6 @@ Users can return to unfinished customer entries and continue where they left off
 Trusted helpers can continue work started by another person.
 
 After confirmation, users can revisit saved customer information, listen to the original recordings, and review previous corrections.
-
-
-#### First Slice — Voice Entry and Review (Proposed)
-
-**Status:** Pending Product Engineer review. This first slice validates the spoken interaction without storing a business record; the broader Speech Entry capabilities below and above remain future product scope where applicable.
-
-**Problem and goal:** A workshop owner depends on others to write orders and payments in a handwritten notebook and later look up entries. The first experience should let the owner speak a new order or payment entry, review Sajelly's understanding, and correct it independently.
-
-**Included experience:**
-- Speak one new customer order/payment entry naturally in Egyptian Arabic, without needing someone else to write it down.
-- Pause a recording, resume it without losing the captured speech, or choose Send.
-- Record up to **four minutes of spoken audio** for one entry. When this limit is reached, Sajelly pauses and preserves the recording, offering **Send** or **Restart**; it never sends automatically at the limit.
-- After sending, see that Sajelly is working while it prepares a response.
-- Read the proposed customer ledger note and choose to **Play / Replay** the spoken response.
-- Correct mistakes by speaking again, review the revised note without changing unrelated details, and explicitly **Confirm** its accuracy.
-- Understand that Confirm means the proposed note is correct for this interaction, **not** that any business record has been saved.
-
-**Excluded from this slice:** Database persistence, retrieval and editing of previously saved records, accounts and access control, customer identity management, and direct reading of handwritten images. A human reads notebook content aloud when needed.
-
-**Success from the user's perspective:** The owner can complete a spoken entry, pause and continue, send it, review and correct Sajelly's response, and confirm the result without writing or needing technical help. The four-minute limit never silently sends or loses the recording.
-
-**Pending product decision:** Whether Restart should display a warning before discarding a recording. Do not treat this suggestion as approved.
-
-**Related broader capabilities:** SPEECH-001, SPEECH-002, SPEECH-003 and the review part of SPEECH-005. Saved records, customer identification and unfinished-work recovery remain part of the broader product definition, not this first slice.
-
-**Review source:** [Voice Entry and Review product draft](../ai_assistant/activities/feature/interaction-layer/product.md). This proposed update is subject to the Product Engineer's approval.
 
 
 #### Speech Entry — Success Criteria
