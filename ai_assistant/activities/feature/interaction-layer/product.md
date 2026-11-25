@@ -34,9 +34,9 @@ The table selects existing capabilities; it does **not** redefine their product 
 
 The workshop owner can record an entry, pause and resume, send it, receive and replay Sajelly's response, correct an error, and confirm the result without needing someone to write for them. A four-minute recording is never sent or lost automatically.
 
-## Open product question
+## Product decision — Restart confirmation
 
-Should **Restart** warn before discarding the current recording? Suggested but **not approved**; do not treat it as a decided behavior.
+**Approved by the Product Engineer:** Before discarding an existing recording, Sajelly must clearly explain that restarting will remove the captured audio and ask the user to confirm. The user can cancel and keep the recording, or explicitly confirm to discard it and begin a fresh recording.
 
 ## Review
 
