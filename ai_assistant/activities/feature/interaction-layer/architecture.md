@@ -1,65 +1,42 @@
 # Sajelly — Interaction Layer Architecture
 
-**Status:** Proposed — Architect review required  
-**Input:** [Approved analysis](analysis.md) · [Approved product slice](product.md)  
-**System context:** [Sajelly Speech Entry architecture](../../../../docs/architecture/README.md)  
-**Requirements:** [System requirements index](../../../../docs/requirements/system_requirements.md)
+**Status:** Proposed — Architect review  
+**Inputs:** [Approved product scope](product.md) · [Updated analysis (PR #81)](https://github.com/HUMANIAM/WebAcademy/pull/81) · [System requirements](../../../../docs/requirements/system_requirements.md)  
+**System context:** [Speech Entry target architecture](../../../../docs/architecture/README.md)
 
-## 1. Architectural scope
+## 1. Architectural decision
 
-Realize one **record → process → review → correct → acknowledge** interaction for one customer, with user-controlled playback. Reuse the logical boundaries of Sajelly's existing Speech Entry architecture; implement only the responsibilities needed for this slice.
+Deliver one **record → process → review → spoken correction → acknowledge** interaction for one customer, using **one client and one backend**. Reuse the existing logical Speech Entry boundaries; keep the active note **temporary**. Do not implement database writes, durable drafts/audio, authentication, saved-record retrieval, or recovery across restarts for this demonstration.
 
-**Boundary:** No confirmed business writes, durable drafts, authentication, cross-session recovery, or saved-record retrieval. This is **not** an alternative architecture for the full product: the existing [Confirmation Service and persistence architecture](../../../../docs/architecture/README.md#4-components-and-responsibilities) remains the target for the broader [DRAFT-005](../../../../docs/requirements/drafts.md#draft-005--confirm-reviewed-draft) workflow.
+**Scope:** [VOICE-005](../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information) owns recording, the blocking processing state, and Cancel/Discard. [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) owns the optional short spoken summary. **[VOICE-006](../../../../docs/requirements/voice_interaction.md#voice-006--recover-from-recording-and-processing-failures) is not implemented in this slice**: no retry workflow, durable upload preservation, or recovery mechanism. [DRAFT-005](../../../../docs/requirements/drafts.md#draft-005--confirm-reviewed-draft) remains the future persistent-confirmation contract.
 
-## 2. Components and ownership
+## 2. Responsibilities and boundaries
 
-| Logical part | Responsibility in this slice | Boundary |
-| --- | --- | --- |
-| **Client interaction** | Own user-facing recording controls, warning before Restart, visible processing feedback, reviewed-note presentation, and Play/Replay/Correct/Acknowledge actions. | Never interprets ambiguous speech as authorization to confirm; never reports a business record as saved. |
-| **Recording boundary** | Capture/accept one audio submission, enforce media constraints and distinguish Pause, Resume, Send, and confirmed Restart. | Check [VOICE-005](../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information). Restart cancellation preserves audio; Send alone submits it. |
-| **Speech workflow** | Coordinate submission, speech interpretation, spoken correction, and readback preparation; return an outcome or explicit error. | Provider results are **proposals**, not authoritative customer facts or business writes. |
-| **Provider adapters** | Interface with external speech/interpretation and speech synthesis capabilities. | Keep provider-specific formats and failures behind this boundary; reuse the existing [provider-boundaries proposal](../../../../docs/architecture/adrs/voice-invocation/provider-boundaries.md). |
-| **Active interaction / draft state** | Hold the current unsaved proposed note, understood context, outstanding issues, and its current revision for the active interaction. | **Ephemeral** for this slice. Do not promise recovery across refresh, app close, or backend restart. |
-| **Review and correction** | Present the latest proposal for both visual review and optional spoken playback; apply only unambiguous intended changes and retain unrelated data. | Same current proposal informs visual review and playback; stale processing or speech output must not replace the latest correction. |
-| **Existing customer and sale rules** | Check/derive applicable customer and financial information for a proposal. | Keep domain rules centralized under [customer](../../../../docs/requirements/customers.md) and [sales](../../../../docs/requirements/sales.md) requirements; the model's guesses do not override them. |
+| Logical responsibility | Ownership |
+| --- | --- |
+| **Client interaction** | Capture audio; expose Pause/Resume/Send, confirmed Restart, Processing/Cancel, review, Play/Replay, spoken correction and Confirm. Show results and temporary notification; never claim data was saved. |
+| **Speech workflow (backend)** | Accept a submitted recording, request interpretation for one customer, apply spoken corrections against the active proposal, and return updated structured details and a short-summary representation. No business writes. |
+| **Provider boundary (backend)** | Isolate speech interpretation and spoken-summary audio generation from the workflow. External results are proposals, never permission to save. One provider may supply both capabilities. |
+| **Active proposal** | Hold the current unsaved customer/sale details and revision for this interaction only. The latest proposal is the source for both visible review and playback; no cross-session guarantees. |
+| **Customer/sale rules** | Reuse the existing domain validation and calculation rules when constructing or updating the proposal, without duplicating them here. |
 
-These are **responsibility boundaries inside one application**, not a mandate for new services, processes, or one class per row. The Designer decides concrete components and contracts while preserving this ownership.
+These are **logical responsibilities**, not separate deployments or a mandate for one class per row. The Designer chooses concrete contracts and state placement within these boundaries.
 
-## 3. Collaboration and runtime behavior
+## 3. Essential interactions
 
-1. **Capture:** Client records an entry. Recording boundary enforces [VOICE-005](../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information): 240 seconds of captured audio, independent of paused time, and the existing media size/format limits. At the limit, it pauses without submitting. A Restart request requires an explicit loss-of-audio warning and can be cancelled.
-2. **Interpret:** Only Send submits. Speech workflow passes accepted audio through the speech adapter and produces a candidate note for one customer ([VOICE-001](../../../../docs/requirements/voice_interaction.md#voice-001--describe-one-customer)); it updates active draft state only when the result still belongs to the current interaction.
-3. **Review:** Client displays the current proposal ([DRAFT-002](../../../../docs/requirements/drafts.md#draft-002--review-proposed-details)). On Play/Replay, the review responsibility obtains or reuses speech output corresponding to **that same proposal**, not an older revision ([VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback)). No automatic playback.
-4. **Correct:** A new spoken correction is interpreted against the current proposal and applied through its draft boundary. Unrelated details remain unchanged; an ambiguous correction does not silently change the proposal ([VOICE-003](../../../../docs/requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing), [DRAFT-003](../../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft)). A successful correction supersedes the previous review and playback output.
-5. **Acknowledge:** An explicit user action marks the current proposal **accepted in this interaction only**. It does **not** invoke persistent confirmation, call the full product's Confirmation Service, or claim successful saving.
+1. **Record:** The client captures audio subject to [VOICE-005](../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information). Pause does not submit. At the recording limit, stop capture without auto-send. Restart with existing audio requires an explicit warning; declining Restart keeps the audio.
+2. **Send and process:** Send starts one processing request and a **blocking loading state with Cancel**. Other interactions are disabled until a result or cancellation. The backend returns a proposed note for this interaction, not a saved record.
+3. **Cancel processing:** Cancel abandons the request, discards the captured audio, shows **«تم إلغاء الطلب وحذف التسجيل»**, and returns to Ready. The client invalidates the canceled request immediately and ignores any late result. Actual provider cancellation is best-effort; ignoring the result is mandatory. No recovery or retry is offered.
+4. **Review and play:** The client displays structured customer/product/payment details ([DRAFT-002](../../../../docs/requirements/drafts.md#draft-002--review-proposed-details)). Play/Replay produces **a short spoken summary** only on demand; never autoplay. Its content corresponds to the **current** proposal ([VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback)).
+5. **Correct:** A spoken correction changes only identified fields of the active proposal ([VOICE-003](../../../../docs/requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing), [DRAFT-003](../../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft)). The updated proposal replaces the prior review and summary; an earlier result must not overwrite it.
+6. **Confirm:** The user explicitly acknowledges the reviewed proposal. Show the approved temporary message: **«تمت مراجعة البيانات بنجاح. خاصية حفظ البيانات هتكون متاحة في الإصدار القادم.»** Return to Ready. **Do not invoke the future Confirmation Service, persist data, or report a save.**
 
-## 4. Architectural invariants and failure boundaries
+## 4. Designer handoff
 
-- **Single current proposal:** Every interpretation, correction, and readback outcome must belong to the active interaction and appropriate proposal revision. Late outputs must not overwrite newer user changes.
-- **User authority:** Pause, Send, Restart, playback, and acknowledgement occur only after the corresponding user action; reaching the recording limit cannot auto-send.
-- **No false success:** Processing failure and readback failure are reported as distinct outcomes; neither is represented as a saved business record.
-- **Recoverability within this interaction:** Keep available unsent audio or reviewed details after a recoverable error so the user can retry when possible. Do **not** assume durability across process or application restarts; that belongs to the wider [VOICE-006](../../../../docs/requirements/voice_interaction.md#voice-006--recover-from-recording-and-processing-failures) and [DRAFT-006](../../../../docs/requirements/drafts.md#draft-006--resume-unfinished-work) scope.
+Specify only the contracts and transitions needed for these responsibilities: recording lifecycle and limits; one active request with cancellation/late-result rejection; in-session proposal and correction revision; structured review plus current short-summary playback; and review-only Confirm.
 
-The existing [full-system architecture](../../../../docs/architecture/README.md) is a **proposed target**, not evidence that these components are implemented today. The repository currently provides a minimal backend health foundation; the Designer should not assume a working speech workflow exists.
+**Excluded from design:** VOICE-006 recovery/retries, persistent draft/history, authentication, typed correction, saved-customer lookup/replacement, and the full invalid-details clarification workflow. Failure reporting must not falsely claim success, but no durable recovery path is in scope.
 
-## 5. Designer handoff
+**One remaining requirements follow-up:** The Analyst must add the agreed **Confirm placeholder with no save** as an acceptance condition in its authoritative owning requirement. This handoff records the approved product decision but does not replace that requirement. No new product question is required.
 
-Design **only** the component contracts and state transitions needed to connect the responsibilities above. Focus on:
-
-- Recording control and media validation, including the four-minute limit and confirmed Restart.
-- Submission / processing result correlation, active proposal and revision ownership, and safe handling of late results.
-- Review-data / spoken-audio agreement, Play/Replay behavior, and spoken correction without unrelated changes.
-- An **acknowledgement-only** interaction boundary, clearly separate from future persistent confirmation.
-- Observable error outcomes and retry paths; focused verification seams for the linked requirements.
-
-Detailed transport schemas, routes, classes, concrete UI state machine, and provider selection belong to the **Designer**, not this architecture.
-
-## 6. Open requirement decisions
-
-| Question | Ask whom? | Answer |
-| --- | --- | --- |
-| What precisely must be visible during processing, including a failed submission or delayed response? | System Analyst | Awaiting acceptance conditions under [VOICE-006](../../../../docs/requirements/voice_interaction.md#voice-006--recover-from-recording-and-processing-failures). |
-| What exact events enable playback/replay, and what feedback is required if synthesized audio is unavailable? | System Analyst | Awaiting slice-specific conditions under [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback). |
-| How should review-only acknowledgement be specified without changing [DRAFT-005](../../../../docs/requirements/drafts.md#draft-005--confirm-reviewed-draft)'s persistent-confirmation meaning? | System Analyst | Awaiting authoritative requirement coverage. |
-
-**Architecture DoD:** Responsibilities and boundaries are reviewable and traceable to existing requirements; the Designer can derive detailed contracts without adding storage or confirmation authority. **The three requirements questions above remain explicit prerequisites to final design sign-off**, not decisions the Designer may silently invent.
+**Architecture DoD:** Designer can assign concrete component contracts and verify Record/Send, Cancel/Discard, Review/Play, Correct, and Confirm without adding excluded responsibilities. This is a proposal for review, not evidence of a working implementation.
