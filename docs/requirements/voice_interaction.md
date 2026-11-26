@@ -123,6 +123,10 @@ Before Restart discards an existing recording, Sajelly shall clearly explain tha
 
 Sajelly shall explain rejected recordings in simple language and allow the user to provide a valid recording.
 
+For the first voice-entry interaction slice, after Send, Sajelly shall display a blocking Processing state with a loading indicator and a Cancel action. Other interactions shall be unavailable until processing finishes or the user cancels. Successful processing shall present the proposed note for review; no business record is saved in this slice.
+
+If the user cancels during processing, Sajelly shall abandon the current request, discard its recording, show **"تم إلغاء الطلب وحذف التسجيل"**, and return to the ready-to-record state. Any result arriving after cancellation shall be ignored and shall not create or update a draft or record. Cancellation requires no additional confirmation or recovery step.
+
 **Acceptance Criteria**
 
 - **Given** a valid WebM recording within the duration and size limits, **when** submitted, **then** Sajelly accepts it for processing.
@@ -137,6 +141,11 @@ Sajelly shall explain rejected recordings in simple language and allow the user 
 - **Given** the Restart warning is displayed, **when** the user chooses Cancel, **then** the existing recording remains intact and is not restarted or submitted.
 - **Given** the Restart warning is displayed, **when** the user chooses Confirm Restart, **then** the existing recording is discarded and a new recording can begin.
 - **Given** a correction recording, **when** submitted, **then** the same format, duration, and size rules apply.
+
+- **Given** a valid recording is sent, **when** Sajelly starts processing, **then** a loading indicator and Cancel action are visible and other interactions are blocked.
+- **Given** processing succeeds without cancellation, **when** the proposed note is ready, **then** Sajelly exits Processing and presents the note for review without saving a business record.
+- **Given** Sajelly is processing a recording, **when** the user selects Cancel, **then** Sajelly abandons the request, discards the recording, shows "تم إلغاء الطلب وحذف التسجيل", and returns to the ready-to-record state without saving data.
+- **Given** the user has canceled a processing request, **when** a result from that request arrives afterward, **then** Sajelly ignores it and does not show or save its proposed details.
 - **Given** a rejected recording, **when** Sajelly reports the result, **then** it does not claim successful submission.
 
 ### VOICE-006 — Recover from Recording and Processing Failures
