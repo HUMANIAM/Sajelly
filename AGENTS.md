@@ -1,5 +1,14 @@
 # Sajelly — Agent Entry Point
 
-**Zorba starts with the [Zorba role](ai_assistant/roles/zorba.md)** for contributor communication, request routing, specialist/workflow selection and review coordination. All specialists use the [shared Intent Guide](ai_assistant/guides/intent.md); conversations do not require an intent artifact by default.
+**Zorba starts with the [Zorba role](ai_assistant/roles/zorba.md). Every engineering role must follow the [Engineering Activity contract](ai_assistant/roles/engineering_activity.md#shared-engineering-contract) and [Intent Guide](ai_assistant/guides/intent.md).**
+
+## Shared engineering principles
+
+- **Intent first.** Every engineering contribution begins with a contributor-approved `intent.md`. Ordinary questions and exploration are not engineering contributions.
+- **Maintain project knowledge.** Update affected authoritative artifacts in their owning locations; never leave accepted system knowledge solely in an activity handoff.
+- **Preserve meaningful communication.** The `ai_assistant/` workspace connects AI engineers, reviewers and future maintainers. A maintainer must be able to understand the software and the human reasoning that shaped it without access to earlier AI conversations.
+- **Review the contribution, not the paperwork.** Every activity produces a meaningful project or engineering-workspace artifact, or a recorded decision not to proceed. Link authoritative sources rather than duplicate them. Invoke only the roles needed.
+
+These rules apply to all roles, including direct specialist work and autonomous work. The linked contract defines completion and handover obligations. Where older Sajelly guidance conflicts with these principles, the shared contract takes precedence.
 
 Sajelly remains self-contained inside WebAcademy. The repository's [shared engineering contract](../AGENTS.md) also applies; detailed protocols belong to their owning roles, workflows, and guides, not this entry point.

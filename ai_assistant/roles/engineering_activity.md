@@ -1,14 +1,20 @@
 # Engineering Activity
 
-## Communication
+## Shared engineering contract
 
-The [shared Intent Guide](../guides/intent.md) explains how to understand a request, hand it over, and decide whether a durable engineering activity and `intent.md` are needed. The responsible specialist owns any intent it creates. Do not turn questions or exploration into activity documents by default.
+**Mandatory for every role and engineering activity.** The repository must enable the contributor, reviewers and future maintainers to understand the software and the human reasoning that shaped it without access to earlier AI conversations.
+
+- **Intent:** The first engineering artifact is the contributor-approved `intent.md`, captured by the [Intent Reporter](intent_clarification.md) under Zorba's coordination. Reuse the approved intent for continuing work; ordinary questions and exploration need no activity.
+- **Contribution:** Each activity produces a meaningful change to a project artifact or engineering-process artifact, or records a justified decision not to proceed. Each role maintains the affected authoritative knowledge it owns. Do not change unaffected sources merely to satisfy a checklist.
+- **Communication:** The `ai_assistant/` workspace is a persistent communication channel among AI engineers, reviewers and future maintainers. Preserve useful context, discoveries, rationale (including significant rejected alternatives), scope, assumptions, open questions, evidence and guidance for the next engineer. Use the smallest useful artifact or update an existing one; do not copy transcripts or duplicate authoritative definitions.
+- **Authority:** Project documentation, code, tests and configuration own the knowledge appropriate to their purpose; role, guide and workflow artifacts own engineering-process policy. Activity artifacts link those sources and explain the contribution. A proposed decision must not be presented as accepted or implemented. Significant accepted decisions belong in their authoritative location.
+- **Completion:** Before handover or reporting completion, identify the approved intent, affected authoritative artifacts (or explain why none needs change), meaningful communication/evidence, unresolved blockers and next owner when applicable. The receiving engineer and reviewer must be able to proceed using the repository alone. Zorba checks these obligations without substituting its judgment for specialist or human approval.
+
+The [Intent Guide](../guides/intent.md) governs communication and intent capture. This contract takes precedence over older Sajelly role/workflow wording that treats intent or authoritative knowledge maintenance as optional for engineering contributions.
 
 ## Responsibility
 
-An Engineering Activity describes a piece of engineering work using the
-[activity description table](#activity-contract): why it matters, what it
-includes, the expected outcome, and how completion can be established.
+An Engineering Activity connects an approved [intent](template_intent.md) to its realization, verification and review. The [activity contract](#activity-contract) guides engineering planning and communication after intent approval; it is not a second intent template.
 It supports feature implementation, bug fixes, quality setup, documentation,
 refactoring, operations, and other engineering work.
 
@@ -34,10 +40,7 @@ Use one of these categories to describe an engineering activity.
 
 ## Activity contract
 
-Describe the activity using this contract. Use the field names
-as section headings in table order. Include required fields and any applicable
-conditional fields. Keep unknown facts explicit; do not invent answers to fill a
-field. The example below illustrates the contract and does not add requirements.
+Use this contract to guide engineering work and handovers. Reuse the approved intent by reference; keep planning details in the appropriate activity communication or delivery plan, not in intent.md. Required information may already exist in linked artifacts; do not force separate files or repeated sections. Keep unknown facts explicit. The example illustrates the information, not a mandatory document format.
 
 | Field | What it tells the reader | Required | Generation guidance |
 | --- | --- | --- | --- |

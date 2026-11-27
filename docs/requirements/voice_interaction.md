@@ -123,6 +123,10 @@ Before Restart discards an existing recording, Sajelly shall clearly explain tha
 
 Sajelly shall explain rejected recordings in simple language and allow the user to provide a valid recording.
 
+For the first voice-entry interaction slice, after Send, Sajelly shall display a blocking Processing state with a loading indicator and a Cancel action. Other interactions shall be unavailable until processing finishes or the user cancels. Successful processing shall present the proposed note for review; no business record is saved in this slice.
+
+If the user cancels during processing, Sajelly shall abandon the current request, discard its recording, show **"تم إلغاء الطلب وحذف التسجيل"**, and return to the ready-to-record state. Any result arriving after cancellation shall be ignored and shall not create or update a draft or record. Cancellation requires no additional confirmation or recovery step.
+
 **Acceptance Criteria**
 
 - **Given** a valid WebM recording within the duration and size limits, **when** submitted, **then** Sajelly accepts it for processing.
@@ -137,6 +141,11 @@ Sajelly shall explain rejected recordings in simple language and allow the user 
 - **Given** the Restart warning is displayed, **when** the user chooses Cancel, **then** the existing recording remains intact and is not restarted or submitted.
 - **Given** the Restart warning is displayed, **when** the user chooses Confirm Restart, **then** the existing recording is discarded and a new recording can begin.
 - **Given** a correction recording, **when** submitted, **then** the same format, duration, and size rules apply.
+
+- **Given** a valid recording is sent, **when** Sajelly starts processing, **then** a loading indicator and Cancel action are visible and other interactions are blocked.
+- **Given** processing succeeds without cancellation, **when** the proposed note is ready, **then** Sajelly exits Processing and presents the note for review without saving a business record.
+- **Given** Sajelly is processing a recording, **when** the user selects Cancel, **then** Sajelly abandons the request, discards the recording, shows "تم إلغاء الطلب وحذف التسجيل", and returns to the ready-to-record state without saving data.
+- **Given** the user has canceled a processing request, **when** a result from that request arrives afterward, **then** Sajelly ignores it and does not show or save its proposed details.
 - **Given** a rejected recording, **when** Sajelly reports the result, **then** it does not claim successful submission.
 
 ### VOICE-006 — Recover from Recording and Processing Failures
@@ -185,11 +194,16 @@ Visual presentation and typing shall remain available as alternatives.
 
 Users shall be able to request repetition of spoken information.
 
+For the first voice-entry review slice, Sajelly shall display the proposed customer and sale details as structured information and offer a **short spoken summary** through user-initiated Play and Replay. Playback shall not start automatically. After a spoken correction, the summary shall reflect the updated proposal.
+
 Spoken interaction shall not bypass the explicit confirmation rules in [DRAFT-005](drafts.md#draft-005--confirm-reviewed-draft).
 
 **Acceptance Criteria**
 
 - **Given** a draft with customer and financial information, **when** the user requests spoken review, **then** Sajelly reads back the current details without requiring the user to read the screen.
+- **Given** Sajelly displays a proposed note in the first voice-entry slice, **when** the note becomes available for review, **then** the customer and sale details are visible and spoken playback does not start automatically.
+- **Given** the proposed note is available, **when** the user selects Play or Replay, **then** Sajelly plays the short spoken summary on request without modifying the note.
+- **Given** the user has corrected a proposed note, **when** they next select Play or Replay, **then** the spoken summary reflects the corrected note, not an earlier version.
 - **Given** a draft with a missing last name, **when** Sajelly identifies the issue, **then** it asks for the missing information through speech.
 - **Given** a user supplies the missing name through speech, **when** the response is understood, **then** Sajelly updates the draft and makes the revised information available for spoken review.
 - **Given** the user requests repetition, **when** Sajelly responds, **then** it repeats the relevant information without changing the draft.
