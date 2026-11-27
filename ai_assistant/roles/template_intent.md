@@ -33,4 +33,4 @@
 **Status:** [Draft | Awaiting contributor review | Approved]  
 **Contributor decision:** [Pending | Approved on YYYY-MM-DD | Changes requested]
 
-[Zorba presents the clarified intent for contributor approval before engineering review. Downstream specialists assess which product, requirements, architecture, design, code, or test artifacts need to change. Approval of intent is not approval to implement or merge.]
+[Zorba, the Intent Engineer, presents the complete intent for contributor approval. The approved document is the contract between the contributor and Zorba. Specialists consume it as their input; approval of intent is not approval to implement or merge.]

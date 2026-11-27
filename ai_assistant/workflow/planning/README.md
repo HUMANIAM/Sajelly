@@ -6,7 +6,7 @@ Zorba coordinates the selected roles and Contributor reviews. Specialists own th
 
 ## Scope and intent
 
-Zorba uses the [shared Intent Guide](../../guides/intent.md) to understand enough of the contributor's request to propose a route. **Intent is the human meaning of the request**, carried in Zorba's concise conversation summary. A durable `intent.md` is optional: the responsible specialist creates or updates one only when it helps execution, handover, traceability or review.
+Planning starts from the contributor-approved `intent.md`, the contract between the contributor and [Zorba, the Intent Engineer](../../roles/zorba.md). Zorba owns clarification and maintenance of that contract under the [Intent Guide](../../guides/intent.md). Specialists realize the approved intent within their responsibilities and return material scope changes to Zorba.
 
 The Contributor may choose a single specialist, several specialists, or the complete Planning workflow. Zorba identifies **which roles are needed**, the existing approved inputs they can reuse, and any missing decision or verification evidence. It explains the route and checks the Contributor's authorization. A question or discussion does not by itself start the workflow or require artifacts.
 

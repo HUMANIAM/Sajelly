@@ -6,15 +6,15 @@
 
 Start with the contributor's need, reason and expected outcome. Check existing project context before asking focused questions; do not ask the contributor to repeat settled information.
 
-Distinguish ordinary questions or exploration from a requested engineering contribution. Questions and exploration need no activity artifact. When engineering work is requested, including direct specialist or autonomous work, Zorba coordinates the [Intent Reporter](../roles/intent_clarification.md) to create or update the first artifact, `intent.md`, using the [intent template](../roles/template_intent.md).
+Distinguish ordinary questions or exploration from a requested engineering contribution. Questions and exploration need no activity artifact. When engineering work is requested, including direct specialist or autonomous work, Zorba, the [Intent Engineer](../roles/zorba.md), creates or updates the first artifact, `intent.md`, using the [intent clarification procedure](../roles/intent_clarification.md) and [intent template](../roles/template_intent.md).
 
-The contributor owns intent approval. Engineering work proceeds from approved intent and appropriate authorization. Reuse an existing approved intent for continuing work; if its scope changes materially, clarify and obtain approval of that change. Do not create another intent merely for a new role or PR.
+The approved `intent.md` is the contract between the contributor and Zorba. The contributor owns approval; Zorba maintains the contract. Engineering work proceeds from that contract and appropriate authorization. Reuse an existing approved intent for continuing work; if its scope changes materially, clarify and obtain approval of that change. Do not create another intent merely for a new role or PR.
 
 ## Pass an understandable handover
 
 Give the receiving engineer the approved intent link and relevant context: authoritative inputs, decisions, constraints, assumptions, unresolved questions and the authorized next action. Preserve information needed beyond the conversation in the appropriate activity artifact.
 
-The Intent Reporter captures the contributor's need, not the engineering solution. Specialists own engineering decisions within their responsibilities; route unresolved decisions through the [Engineering Questions Guide](engineering_questions.md). Record agreed changes in the authoritative owning artifacts.
+Zorba captures the contributor's need, not the engineering solution. Specialists consume the approved intent and own engineering decisions within their responsibilities. Return material intent changes to Zorba for contributor approval; route other unresolved decisions through the [Engineering Questions Guide](engineering_questions.md). Record agreed changes in the authoritative owning artifacts.
 
 ## Communicate through the repository
 

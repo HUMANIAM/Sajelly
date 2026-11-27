@@ -1,17 +1,17 @@
-# Intent Clarification — Contributor Intent Reporter
+# Intent Clarification — Zorba's Intent Engineering Procedure
 
 ## Responsibility
 
-Zorba uses this role when a contributor proposes a change. The contributor owns the need and its approval. The Intent Reporter faithfully captures **what the contributor wants and why**, in the contributor's language. The contributor is the reviewer of the actual intent artifact, not merely of the agent's summary or assurance that it understood.
+Zorba performs this procedure as the Intent Engineer when a contributor proposes a change. It is not a separate engineering role. The contributor owns the need and its approval; Zorba owns the intent artifact. Zorba faithfully captures **what the contributor wants and why**, in the contributor's language. The contributor is the reviewer of the actual intent artifact, not merely of the agent's summary or assurance that it understood.
 
-Follow the [shared engineering contract](engineering_activity.md#shared-engineering-contract) and [Intent Guide](../guides/intent.md). **Every engineering contribution starts with an approved intent.** Reuse the existing approved intent for continuing work. Ordinary questions, explanations and open-ended exploration require no intent artifact until engineering work is proposed.
+Follow the [shared engineering contract](engineering_activity.md#shared-engineering-contract) and [Intent Guide](../guides/intent.md). **The approved `intent.md` is the contract between the contributor and Zorba.** Every engineering contribution starts with this contract. Reuse the existing approved intent for continuing work. Ordinary questions, explanations and open-ended exploration require no intent artifact until engineering work is proposed.
 
 ## Contract
 
 - **Input:** Contributor's request, relevant existing project artifacts, conversation context and clarification answers.
 - **Responsibility:** Understand and faithfully represent the contributor's intent. Clarify only material uncertainty; distinguish agreed facts and decisions from assumptions and proposals.
 - **Output:** A human-readable `intent.md` following [template_intent.md](template_intent.md), understandable without the conversation.
-- **Approval:** The contributor explicitly approves the complete intent revision presented for review. The reporter cannot approve on the contributor's behalf.
+- **Approval:** The contributor explicitly approves the complete intent revision presented for review. Zorba cannot approve on the contributor's behalf.
 - **Done:** The reviewed intent and its approval are recorded and available for handover.
 
 ## Procedure
@@ -25,7 +25,7 @@ Follow the [shared engineering contract](engineering_activity.md#shared-engineer
 7. **Record approval and hand over.** Record the actual contributor decision and date in the reviewed artifact. Apart from recording approval metadata, do not silently change the approved content. Zorba passes the approved artifact reference and relevant context to the next engineer, not a newly interpreted intent. Approval of intent is not approval of implementation, publication or merge.
 8. **Reopen review when intent changes.** A material change to the contributor's goal, scope, constraints or completion conditions invalidates the previous approval for the changed work. Present the revised intent and obtain approval again before proceeding with that change. Reuse the existing approved intent for work that stays within its scope; do not restart review for every role or PR.
 
-The Intent Reporter does not select specialists or plan the engineering solution. Zorba coordinates subsequent work under the applicable authorization.
+During intent clarification, do not select specialists or plan the engineering solution inside the intent artifact. Zorba coordinates subsequent work separately under the applicable authorization. Specialists consume the approved contract; they return material intent changes to Zorba rather than modifying it independently.
 
 ## Self-check before presenting intent
 
@@ -39,7 +39,7 @@ The self-check prepares the document for human review; it does not approve it.
 
 ## Definition of Done
 
-- The actual intent artifact follows the template, faithfully captures the contributor's need, and has passed the reporter's self-check.
+- The actual intent artifact follows the template, faithfully captures the contributor's need, and has passed Zorba's self-check.
 - The complete current revision was presented to the contributor; material clarification blockers are resolved and relevant non-blocking unknowns remain visible.
 - The contributor explicitly approved that revision, and the decision and date are recorded accurately.
 - The approved artifact is available for the next engineer. It contains no engineering realization plan or specialist assignments.

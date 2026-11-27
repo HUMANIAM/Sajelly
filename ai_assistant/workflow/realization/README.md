@@ -8,7 +8,7 @@
 
 ## Start from agreed inputs
 
-The Contributor authorizes Realization using **the approved inputs relevant to the selected work**: product needs, requirements and acceptance conditions, architecture, design/contracts, and any existing requirement-linked scenarios **in test source files**. These may come from [Planning](../planning/README.md) or already accepted work; a complete Planning run and four feature documents are **not prerequisites**. Zorba hands over the specific references and unresolved decisions. The authoritative system documents retain ownership of product, behavior and architecture.
+The Contributor authorizes Realization using the approved `intent.md` contract maintained by Zorba and **the approved inputs relevant to the selected work**: product needs, requirements and acceptance conditions, architecture, design/contracts, and any existing requirement-linked scenarios **in test source files**. These may come from [Planning](../planning/README.md) or already accepted work; a complete Planning run and four feature documents are **not prerequisites**. Zorba hands over the specific references and unresolved decisions. The authoritative system documents retain ownership of product, behavior and architecture.
 
 **Do not duplicate approved scenarios or redesign accepted decisions.** If a required scenario does not yet exist, Zorba involves the Tester in the **focused scenario-definition step** from Planning, writing it in the intended test file without executing it; do not force the entire Planning workflow. A missing design contract goes to the Designer; changed expected behavior goes to the System Analyst and, where appropriate, Product Engineer. Review affected sources and scenarios before proceeding.
 
