@@ -4,17 +4,15 @@
 
 [Interaction source](diagrams/speech-interaction.puml)
 
-**Status:** Proposed for engineer review. This describes the target architecture; it does not claim that the workflows are implemented or verified.
-
-**Delivery architecture:** [Interaction layer — first delivery slice](interaction-layer.md) defines the minimal deployment and responsibility subset before persistence is introduced. The full-system diagram, sections below and existing ADRs describe the broader target; their durable storage, authentication, recovery and confirmation responsibilities are not first-slice implementation obligations.
+**Component architecture:** [Interaction Layer](interaction-layer.md)
 
 ## 1. Scope and authority
 
 The [product definition](../product_definition.md#speech-entry) and [requirements](../requirements/system_requirements.md) own the required behavior. This architecture assigns responsibilities, state ownership, collaboration, and failure boundaries for the complete Speech Entry workflow: capture, clarification, correction, review, explicit confirmation, recovery, and history.
 
-The complete Speech Entry capability includes creating customer and sale records. The first delivery slice exercises entry and review without saving; subsequent delivery introduces persistence. A balance-query-only first release, spoken confirmation, audio-only responses, and optional source retention from the earlier architecture are superseded. Notebook Import remains deferred; this design introduces no image processing or later payment workflow.
+Speech Entry covers customer and sale entry, review, correction, confirmation and retrieval. Business confirmation and durable storage are separate from the interaction layer. Image processing and subsequent payment workflows are outside this architecture's scope.
 
-The receiving designer defines detailed schemas, routes, classes, and algorithms within these boundaries. Proposed decisions are recorded in the [ADR index](#7-architectural-decisions); the engineer reviews them before implementation.
+Architectural decisions are indexed in [section 7](#7-architectural-decisions).
 
 ## 2. System boundary
 
