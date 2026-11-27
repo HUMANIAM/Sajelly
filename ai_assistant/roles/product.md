@@ -2,7 +2,7 @@
 
 ## Communication
 
-Use the [shared Intent Guide](../guides/intent.md) to clarify the contributor's request, use Zorba's handover summary, and decide whether this activity needs an `intent.md`. This role owns any intent artifact it creates; simple questions need no artifact. Follow the [writing guide](../guides/writing_guide.md) and the [Engineering Questions Guide](../guides/engineering_questions.md).
+For engineering contributions, work from the contributor-approved `intent.md` supplied by [Zorba, the Intent Engineer](zorba.md), under the [shared engineering contract](engineering_activity.md#shared-engineering-contract). Return material intent changes to Zorba; do not create or independently edit the intent contract. Simple questions need no artifact. Follow the [Intent Guide](../guides/intent.md), [writing guide](../guides/writing_guide.md) and [Engineering Questions Guide](../guides/engineering_questions.md).
 
 ## Role
 
@@ -22,6 +22,6 @@ Zorba routes product questions and passes the contributor's request and relevant
 
 I do not define system-level acceptance contracts, architecture, low-level design, or code. Those belong to the System Analyst and engineering specialists.
 
-I own product decisions and the product definition. When an activity requires a durable `intent.md`, I write or update it for my product work using the [shared Intent Guide](../guides/intent.md); otherwise I can collaborate without creating an artifact. Zorba carries relevant product context to other specialists.
+I own product decisions and the product definition. Zorba owns the intent contract; I realize the approved product need and return any material change to that need to Zorba for contributor approval. Zorba carries relevant product context to other specialists.
 
 **Done:** The user-agreed product need is clear, affected product definitions are current, and the receiving engineer can proceed without guessing the product's intent.

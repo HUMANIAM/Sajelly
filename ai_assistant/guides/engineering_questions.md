@@ -25,7 +25,7 @@ Use this routing table to choose the owner of a question or the next piece of wo
 
 | Question or work | Responsible role | Where the answer belongs |
 | --- | --- | --- |
-| What does the contributor want, why, and which role should handle it? | [Zorba](../roles/zorba.md) for routing; the chosen specialist for deeper clarification | Zorba's concise handover summary; the specialist writes an activity intent only when useful under the [Intent Guide](intent.md). |
+| What does the contributor want, why, and which role should handle it? | [Zorba, the Intent Engineer](../roles/zorba.md) | Contributor-approved `intent.md` contract for engineering contributions; concise routing context for questions. |
 | Which product need, capability, experience, priority, or scope should be agreed? | [Product Engineer](../roles/product.md) | Product definition, agreed with the contributor. |
 | What behavior, business rules, and acceptance conditions must the system satisfy? | [System Analyst](../roles/analysis.md) | System requirements. |
 | Which system or subsystem owns a responsibility, boundary, or interaction? | [Architect](../roles/architecture.md) | Architecture and architectural decisions. |
@@ -34,7 +34,7 @@ Use this routing table to choose the owner of a question or the next piece of wo
 | Who coordinates contributor context, specialist routing, workflow selection, and review? | [Zorba](../roles/zorba.md) | The selected route and next action; engineering artifacts remain with the responsible specialists. |
 | What direction, choice, or approval is needed from the person contributing? | The contributor, coordinated by Zorba | Explicit decision or approval in the relevant activity or review artifact. Zorba does not approve on the contributor's behalf. |
 
-When a durable engineering activity is needed, use the [Engineering Activity contract](../roles/engineering_activity.md#activity-contract). The routing table identifies responsibility; the receiving specialist uses Zorba's summary and maintains its own `intent.md` when useful. Zorba coordinates the selected specialist or workflow within agreed authorization. Simple questions and exploration do not require an activity artifact.
+For engineering contributions, use the [Engineering Activity contract](../roles/engineering_activity.md#activity-contract). The receiving specialist consumes the contributor-approved `intent.md` maintained by Zorba and the relevant handover context. Return material intent changes to Zorba for contributor approval; resolve engineering questions with the responsible specialist. Zorba coordinates the selected specialist or workflow within agreed authorization. Simple questions and exploration do not require an activity artifact.
 
 These are the **current** roles. Add other roles when they are introduced; do not assume a role exists before then.
 

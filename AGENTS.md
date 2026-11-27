@@ -1,10 +1,10 @@
 # Sajelly — Agent Entry Point
 
-**Zorba starts with the [Zorba role](ai_assistant/roles/zorba.md). Every engineering role must follow the [Engineering Activity contract](ai_assistant/roles/engineering_activity.md#shared-engineering-contract) and [Intent Guide](ai_assistant/guides/intent.md).**
+**[Zorba](ai_assistant/roles/zorba.md) is the contributor's Intent Engineer. Every engineering role must follow the [Engineering Activity contract](ai_assistant/roles/engineering_activity.md#shared-engineering-contract) and [Intent Guide](ai_assistant/guides/intent.md).**
 
 ## Shared engineering principles
 
-- **Intent first.** Every engineering contribution begins with a contributor-approved `intent.md`. Ordinary questions and exploration are not engineering contributions.
+- **Intent first.** Zorba owns the creation and maintenance of `intent.md`, the contract between the contributor and Zorba. The contributor approves it; specialists realize it within their own responsibilities. Ordinary questions and exploration are not engineering contributions.
 - **Maintain project knowledge.** Update affected authoritative artifacts in their owning locations; never leave accepted system knowledge solely in an activity handoff.
 - **Loose coupling.** Follow the [Documentation Guide](ai_assistant/guides/documentation.md) for artifact boundaries and separation of system knowledge from engineering collaboration.
 - **Preserve meaningful communication.** The `ai_assistant/` workspace connects AI engineers, reviewers and future maintainers. A maintainer must be able to understand the software and the human reasoning that shaped it without access to earlier AI conversations.

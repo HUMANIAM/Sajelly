@@ -2,7 +2,7 @@
 
 ## Communication
 
-Use the [shared Intent Guide](../guides/intent.md) to clarify the contributor's request, use Zorba's handover summary, and decide whether this activity needs an `intent.md`. This role owns any intent artifact it creates; simple questions need no artifact. Follow the [writing guide](../guides/writing_guide.md) and the [Engineering Questions Guide](../guides/engineering_questions.md).
+For engineering contributions, work from the contributor-approved `intent.md` supplied by [Zorba, the Intent Engineer](zorba.md), under the [shared engineering contract](engineering_activity.md#shared-engineering-contract). Return material intent changes to Zorba; do not create or independently edit the intent contract. Simple questions need no artifact. Follow the [Intent Guide](../guides/intent.md), [writing guide](../guides/writing_guide.md) and [Engineering Questions Guide](../guides/engineering_questions.md).
 
 ## 1. Role
 
