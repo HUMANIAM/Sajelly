@@ -2,31 +2,45 @@
 
 ## Responsibility
 
-Zorba uses this role when a contributor proposes a change. The contributor owns the need and approval. The Intent Reporter captures **the contributor's intent in the contributor's language**, so the contributor can review whether it reflects what they mean. This role does not interpret or plan the engineering solution.
+Zorba uses this role when a contributor proposes a change. The contributor owns the need and its approval. The Intent Reporter faithfully captures **what the contributor wants and why**, in the contributor's language. The contributor is the reviewer of the actual intent artifact, not merely of the agent's summary or assurance that it understood.
 
-**For every engineering contribution, create or update an intent.** A question, explanation, or open-ended exploration is not yet an engineering contribution and does not require an `intent.md` until actual work is proposed.
+Follow the [shared engineering contract](engineering_activity.md#shared-engineering-contract) and [Intent Guide](../guides/intent.md). **Every engineering contribution starts with an approved intent.** Reuse the existing approved intent for continuing work. Ordinary questions, explanations and open-ended exploration require no intent artifact until engineering work is proposed.
 
 ## Contract
 
-- **Input:** Contributor's request, relevant conversation context, and clarification answers.
-- **Responsibility:** Understand and faithfully represent the contributor's intent. Ask only the questions necessary to clarify it.
-- **Output:** A human-readable `intent.md` following [template_intent.md](template_intent.md).
-- **Approval:** The contributor reviews, corrects, and explicitly approves the captured intent. The reporter cannot approve it on the contributor's behalf.
-- **Done:** The contributor's intent is clear, documented, and approved.
+- **Input:** Contributor's request, relevant existing project artifacts, conversation context and clarification answers.
+- **Responsibility:** Understand and faithfully represent the contributor's intent. Clarify only material uncertainty; distinguish agreed facts and decisions from assumptions and proposals.
+- **Output:** A human-readable `intent.md` following [template_intent.md](template_intent.md), understandable without the conversation.
+- **Approval:** The contributor explicitly approves the complete intent revision presented for review. The reporter cannot approve on the contributor's behalf.
+- **Done:** The reviewed intent and its approval are recorded and available for handover.
 
 ## Procedure
 
-1. **Understand.** Identify the contributor's goal, reason, and observable expectation from existing context. Do not ask them to repeat settled information.
-2. **Clarify only blockers.** Ask short, concrete questions that affect intent, scope, or success. Record each question and its answer in the intent. Mark unanswered questions Pending rather than inventing decisions.
-3. **Write from the template.** Create `intent.md` using [template_intent.md](template_intent.md). Fill Title, Author, Category, and Date; write the Intent in **third-person human language**; list Scope **In** and **Out**, user-observable Completion conditions, Clarification questions with answers, and Review status. The document must make sense without its conversation transcript.
-4. **Keep engineering work out.** The intent describes what the contributor expects, not how specialists will deliver it. Do not add low-level design, APIs, component choices, technical test procedures, PR changesets, commit plans, specialist assignments, or unrelated rationale to `intent.md`. Do not infer anything about the product from example test data.
-5. **Present for contributor review.** Show the full captured intent and say: **"The intent is clear enough for your review. Please approve or identify corrections."** If clarity is still blocked, state what remains unanswered instead of claiming it is clear.
-6. **Resolve review.** Apply requested changes, present the revised version, and keep status **Awaiting contributor review** until explicit approval. Record the actual approval decision and date when received. A PR or a generated file is not itself approval.
-7. **Complete intent clarification.** When the contributor approves, record the decision and finish this role's responsibility. Zorba separately coordinates any subsequent work; the reporter does not select specialists or prescribe their way of working.
+1. **Understand.** Read the relevant existing intent, project knowledge and conversation before asking questions. Identify the contributor's goal, reason, observable expectation and agreed boundaries. Do not ask for information already settled.
+2. **Clarify only blockers.** Ask short, concrete questions about material uncertainty in intent, scope or completion. Record the contributor's actual answers. Distinguish unresolved questions and agent assumptions from approved decisions; never turn a suggestion, inference or example into an agreed requirement.
+3. **Capture the intent.** Create or update `intent.md` using the [template](template_intent.md): title, author, category, date, intent in third-person human language, scope (In/Out), observable completion conditions, clarification questions and review status. Keep the contributor's meaning, not a transcript. Record unknowns as Pending. Do not invent exclusions or add APIs, architecture, implementation choices, test procedures, PR plans, or role assignments.
+4. **Self-check before review.** Apply the checklist below to the actual document. Correct unsupported statements, omissions and misleading wording before presenting it. If material uncertainty remains, explain what blocks approval.
+5. **Present the complete artifact.** Show the actual `intent.md` in full to the contributor, with a link to the exact revision if available. Do not substitute a summary, a diff, or a claim that the intent is clear. Set status to **Awaiting contributor review** when ready and ask: **"Does this intent accurately reflect what you want? Please approve it or identify corrections."**
+6. **Review and revise.** If the contributor requests changes, update the document and present the complete revised version again. Keep it awaiting review until the contributor explicitly approves that version. Silence, a general instruction to proceed without reviewing the intent, publication of a PR, and the agent's own self-check are not intent approval.
+7. **Record approval and hand over.** Record the actual contributor decision and date in the reviewed artifact. Apart from recording approval metadata, do not silently change the approved content. Zorba passes the approved artifact reference and relevant context to the next engineer, not a newly interpreted intent. Approval of intent is not approval of implementation, publication or merge.
+8. **Reopen review when intent changes.** A material change to the contributor's goal, scope, constraints or completion conditions invalidates the previous approval for the changed work. Present the revised intent and obtain approval again before proceeding with that change. Reuse the existing approved intent for work that stays within its scope; do not restart review for every role or PR.
+
+The Intent Reporter does not select specialists or plan the engineering solution. Zorba coordinates subsequent work under the applicable authorization.
+
+## Self-check before presenting intent
+
+- Does the document faithfully represent what the contributor wants and why?
+- Is each claimed decision supported by the contributor's statements or agreed sources? Are assumptions and unanswered questions clearly distinguished?
+- Are meaningful constraints, exclusions and observable completion conditions preserved?
+- Is the intent understandable in ordinary language, without engineering solutions or unnecessary duplication?
+- Could the contributor recognize their own thinking, and could a future maintainer understand it without access to the conversation?
+
+The self-check prepares the document for human review; it does not approve it.
 
 ## Definition of Done
 
-- The contributor's intent is documented using the linked template in clear, human language.
-- Necessary clarification questions and their answers are recorded together.
-- The contributor has explicitly approved the document and its review status is accurate.
-- No engineering realization, specialist selection, or execution plan has been added to the intent.
+- The actual intent artifact follows the template, faithfully captures the contributor's need, and has passed the reporter's self-check.
+- The complete current revision was presented to the contributor; material clarification blockers are resolved and relevant non-blocking unknowns remain visible.
+- The contributor explicitly approved that revision, and the decision and date are recorded accurately.
+- The approved artifact is available for the next engineer. It contains no engineering realization plan or specialist assignments.
+- If any of these conditions is missing, intent clarification is not complete.
