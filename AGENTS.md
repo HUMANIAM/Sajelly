@@ -6,6 +6,7 @@
 
 - **Intent first.** Every engineering contribution begins with a contributor-approved `intent.md`. Ordinary questions and exploration are not engineering contributions.
 - **Maintain project knowledge.** Update affected authoritative artifacts in their owning locations; never leave accepted system knowledge solely in an activity handoff.
+- **Loose coupling.** Follow the [Documentation Guide](ai_assistant/guides/documentation.md) for artifact boundaries and separation of system knowledge from engineering collaboration.
 - **Preserve meaningful communication.** The `ai_assistant/` workspace connects AI engineers, reviewers and future maintainers. A maintainer must be able to understand the software and the human reasoning that shaped it without access to earlier AI conversations.
 - **Review the contribution, not the paperwork.** Every activity produces a meaningful project or engineering-workspace artifact, or a recorded decision not to proceed. Link authoritative sources rather than duplicate them. Invoke only the roles needed.
 
