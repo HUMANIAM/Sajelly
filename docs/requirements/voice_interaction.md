@@ -196,6 +196,10 @@ Users shall be able to request repetition of spoken information.
 
 For the first voice-entry review slice, Sajelly shall display the proposed customer and sale details as structured information and offer a **short spoken summary** through user-initiated Play and Replay. Playback shall not start automatically. After a spoken correction, the summary shall reflect the updated proposal.
 
+In that slice, a detail the user did not provide shall be displayed as **«غير محدد»** rather than invented. The slice does not report a separate list of issues requiring attention ([DRAFT-002](drafts.md#draft-002--review-proposed-details)); resolving incomplete or invalid details ([VOICE-004](#voice-004--resolve-incomplete-or-unclear-information)) is not part of that slice.
+
+The slice's Confirm action acknowledges the reviewed note without saving it. Sajelly shall show **«تمت مراجعة البيانات بنجاح. خاصية حفظ البيانات هتكون متاحة في الإصدار القادم.»**, save nothing, and return to the ready-to-record state. This acknowledgement is not a confirmation under [DRAFT-005](drafts.md#draft-005--confirm-reviewed-draft).
+
 Spoken interaction shall not bypass the explicit confirmation rules in [DRAFT-005](drafts.md#draft-005--confirm-reviewed-draft).
 
 **Acceptance Criteria**
@@ -204,6 +208,8 @@ Spoken interaction shall not bypass the explicit confirmation rules in [DRAFT-00
 - **Given** Sajelly displays a proposed note in the first voice-entry slice, **when** the note becomes available for review, **then** the customer and sale details are visible and spoken playback does not start automatically.
 - **Given** the proposed note is available, **when** the user selects Play or Replay, **then** Sajelly plays the short spoken summary on request without modifying the note.
 - **Given** the user has corrected a proposed note, **when** they next select Play or Replay, **then** the spoken summary reflects the corrected note, not an earlier version.
+- **Given** a recording that does not state a detail of the proposed note, **when** the note is displayed in the first voice-entry slice, **then** that detail is shown as «غير محدد» and no value is invented.
+- **Given** a reviewed note in the first voice-entry slice, **when** the user taps Confirm, **then** «تمت مراجعة البيانات بنجاح. خاصية حفظ البيانات هتكون متاحة في الإصدار القادم.» is shown, nothing is saved, and the user returns to the ready-to-record state.
 - **Given** a draft with a missing last name, **when** Sajelly identifies the issue, **then** it asks for the missing information through speech.
 - **Given** a user supplies the missing name through speech, **when** the response is understood, **then** Sajelly updates the draft and makes the revised information available for spoken review.
 - **Given** the user requests repetition, **when** Sajelly responds, **then** it repeats the relevant information without changing the draft.
