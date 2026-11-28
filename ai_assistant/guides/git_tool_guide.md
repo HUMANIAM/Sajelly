@@ -45,6 +45,8 @@ Put the complete commit message in a plain-text file, then run `git commit -F <m
 ## Fix a published stacked PR
 
 1. Commit the fix on the branch of the PR that owns the changed file.
-2. Merge each parent into its child, in stack order, and push normally.
-3. Do not amend, rebase or force-push a published branch. Reviewers' links and comments depend on its history.
-4. Update the description of every affected PR with the new evidence.
+2. Bring the fix up the stack, in stack order, in one of two ways:
+   - Merge each parent into its child and push normally.
+   - Rebase each child onto its updated parent and push with `git push --force-with-lease --force-if-includes`.
+3. Never use a plain `--force`. The lease refuses the push when the remote changed since your last fetch, and `--force-if-includes` also refuses when you have not integrated those changes.
+4. Update the description of every affected PR with the new evidence. A rebase marks existing review comments outdated and replaces commit links; refresh those links.

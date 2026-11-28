@@ -58,7 +58,7 @@ Each requirement contains:
 - **Requirement ID:** Stable, unique identifier.
 - **Product reference:** Link to the product need.
 - **Required behavior:** What Sajelly must do.
-- **Acceptance conditions:** Given / When / Then scenarios demonstrating expected behavior.
+- **Acceptance conditions:** Given / When / Then scenarios demonstrating expected behavior. A covered condition ends with `Tests: TC-…`; the Tester maintains these links and the System Analyst reviews them.
 
 Include constraints and open questions when relevant. Identify which unanswered questions block further work.
 
