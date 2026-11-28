@@ -1,49 +1,70 @@
 # Sajelly — Voice Interaction for Ledger Review
 
-**Author:** Sajelly contributor (name to confirm)  
+**Author:** Ibrahim  
 **Category:** `feature`  
-**Date:** 2026-11-25
+**Date:** 2026-11-28 (reconciled with the approved [product scope](product.md); first drafted 2026-11-25)
 
 ## Intent
 
-Sajelly enables a workshop user to dictate customer orders and payments in natural Egyptian Arabic, including entries read aloud from a handwritten notebook. It organizes what was said into a clear ledger note that the user can read or hear, correct if needed, and explicitly confirm.
+Sajelly enables a workshop user to dictate customer orders and payments in natural Egyptian Arabic, including entries read aloud from a handwritten notebook. It organizes what was said into a clear ledger note that the user can read or hear, correct by speaking if needed, and explicitly confirm.
 
-The experience should be simple enough to use with a small number of controls, without requiring the user to manage a conversation or learn a complicated interface.
+The experience should be simple enough to use with a small number of controls, without requiring the user to manage a conversation or learn a complicated interface. Nothing is sent, played or confirmed automatically, and a recording is never lost without the user choosing to discard it.
 
 ## Scope
 
 **In:**
-- A minimal opening screen showing the complete **سجّلي** name, one prominent microphone button, and **اضغط عشان تبدأ التسجيل**. No note editing or confirmation actions appear before a note exists.
-- The user taps the main button to begin speaking and taps it again to **Send** the recording.
-- Sajelly shows that it is processing the recording while the user waits.
-- The response presents the customer details as a readable ledger note: names, products, dimensions, quantities, unit prices, and each individual payment in its original order. Sajelly does not invent missing information or announce totals unless requested.
-- The same main button becomes **Play / Replay** once the response is ready. The user chooses when to hear it.
-- After hearing the response, the user can select **Correct** to speak another correction, or manually edit the proposed note. Only the intended details change.
-- The user can **Confirm** the reviewed note by tapping the confirmation button. For this first interaction, confirmation means the note is correct, not that it has been saved.
+- **Opening screen:** it shows the complete **سجّلي** name, one prominent microphone button, and **اضغط عشان تبدأ التسجيل**. No note, correction or confirmation actions appear before a note exists.
+- **Recording:** the user taps the microphone to start speaking.
+  - **Pause** keeps what was recorded. The user can then **Resume** or **Send**. Pausing never sends.
+- **Recording limit:** a recording can hold up to four minutes of speech; paused time does not count.
+  - At the limit, recording pauses by itself and offers **Send** or **Restart**. Nothing is sent automatically.
+  - **Restart** first warns that the recorded speech will be lost and asks the user to confirm or cancel.
+- **Processing:** after Send, Sajelly shows that it is processing while the user waits.
+  - The user can **Cancel** the wait. The request and its recording are then discarded, and Sajelly says so.
+- **Review:** the response presents the customer details as a readable ledger note: the customer's name, the products, and the amounts. Sajelly does not invent missing information.
+  - **Play / Replay** reads a short spoken summary of the note, only when the user taps it.
+- **Correction:** the user selects **Correct** and speaks the correction. Only the intended details change, and the updated note and its spoken summary are presented again.
+- **Confirm:** the user confirms the reviewed note by tapping the confirmation button.
+  - In this first interaction, confirming means the note is correct, not that it has been saved.
+  - Sajelly says the review succeeded and that saving comes in a later release, then returns to the opening screen.
 
 **Out:**
 - Reading handwriting directly from images or photos; the person reads the notebook aloud.
+- Correcting by typing or manually editing the note.
 - Saving records to a database, retrieving past records, account management, and unfinished-draft recovery.
 - Automatic sending, automatic playback, changing controls by voice, or confirming by spoken command.
 
 ## Completion conditions
 
 1. On opening Sajelly, the user sees only the complete **سجّلي** name, a microphone button, and **اضغط عشان تبدأ التسجيل**.
-2. The user can tap once to record an entry in Egyptian Arabic and tap the same button again to send it.
-3. While waiting, the user can tell that Sajelly is working and does not mistake the wait for a completed response.
-4. Sajelly presents the customer order and individual payments in a format that is easy to read. The user can tap the main button to hear or replay the response.
-5. After hearing the response, the user can speak a correction or manually edit an existing note, review the corrected result, and keep unrelated details unchanged.
-6. The user can accept the reviewed note through the Confirm button. Sajelly does not claim to have saved the note, and saying "confirm" does not approve it.
+2. Recording in Egyptian Arabic:
+   - The user can record an entry, pause it, and resume it without losing what was already said.
+   - They can send it while paused.
+   - A recording that reaches four minutes pauses and waits for the user's choice instead of being sent or lost.
+   - Restarting discards the recording only after the user confirms.
+3. While waiting, the user can tell that Sajelly is working and does not mistake the wait for a completed response. They can cancel, and Sajelly confirms the request and recording were discarded.
+4. Sajelly presents the customer, products and amounts in a format that is easy to read. The user can tap to hear or replay a short spoken summary.
+5. Correcting by speaking:
+   - The user can speak a correction.
+   - They then review the corrected note and hear its updated summary.
+   - Unrelated details stay unchanged.
+6. Confirming:
+   - The user can accept the reviewed note through the Confirm button.
+   - Sajelly does not claim to have saved the note. It says that saving comes later and returns to the opening screen.
+   - Saying "confirm" does not approve the note.
 
 ## Clarification questions
 
 | Question | Contributor's answer |
 | --- | --- |
 | Who reads a handwritten notebook? | The user reads it aloud. Sajelly does not read notebook photos in this interaction. |
-| How does recording end? | The user taps the same main button to send. It does not send automatically after silence. |
-| When is Sajelly's response heard? | The main button becomes Play / Replay when the response is ready. Playback starts only when tapped. |
-| How does the user correct an error? | After playback, Correct starts another spoken recording. Manual editing is also available once a note exists. |
-| What does Confirm mean for this first interaction? | The user accepts the reviewed note by tapping Confirm. This does not save anything to the database. |
+| How does recording end? | The user pauses, then sends. Pause keeps the recording, and nothing is sent automatically, including at the four-minute limit ([product scope](product.md#first-slice-decisions)). |
+| When is Sajelly's response heard? | Only when the user taps Play / Replay. |
+| How does the user correct an error? | By speaking a correction. Typing-based correction is not in this first slice ([product scope](product.md#product-capability-coverage)). |
+| What does Confirm mean for this first interaction? | The user accepts the reviewed note by tapping Confirm. This does not save anything; Sajelly shows the agreed temporary message and returns to the opening screen. |
+| What can the user do before restarting a recording? | Sajelly warns that the recording will be lost, and the user confirms or cancels ([product decision](product.md#product-decision--restart-confirmation)). |
+| How much detail does the ledger note show? | **Proposed:** the customer's name, the products, and the total, paid and remaining amounts. The earlier wish for quantities, unit prices and each individual payment is not in the agreed slice. |
+| Does the spoken summary include the amounts? | **Proposed:** yes. It reads back the current customer and sale details. The earlier "no totals unless requested" is dropped. |
 
 ## Review
 
