@@ -18,7 +18,7 @@ independent path against the agreed contract.
 end note
 Contributor -> Zorba: Authorize Realization
 
-group PR 1 — Low-level design
+group PR 1 — Low-level design (when no approved design exists)
   Zorba -> Designer: Approved requirements + architecture
   Designer -> Designer: Diagrams, physical structure, contracts
   Designer --> Zorba: Publish design PR
