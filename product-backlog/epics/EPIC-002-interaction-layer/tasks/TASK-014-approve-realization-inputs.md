@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `TASK-014` |
 | **Type** | `docs` |
-| **Status** | `planned` |
+| **Status** | `in-progress` |
 | **Epic** | `EPIC-002` — [Interaction Layer](../README.md) |
 | **Feature** | `None` (the slice is not decomposed into features) |
 | **Dependencies** | `None` |
@@ -47,7 +47,7 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
     - correction by voice only
     - Confirm as an acknowledgement that saves nothing
   - **And** it contains no excluded behavior: manual or typed editing, saving, login, one button that both records and sends
-  - **And** its status records the Contributor's approval.
+  - **And** the Contributor's approval is recorded in its PR.
 - [ ] **AC-2: Confirm has an acceptance condition**
   - **Given** the Product Engineer's decision on the review-only Confirm
   - **When** a reader opens the owning requirement
@@ -93,7 +93,7 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 ## Delivery
 
 - **PRs:**
-  - Intent reconciliation: —
+  - Intent reconciliation: [#101](https://github.com/HUMANIAM/WebAcademy/pull/101). The Contributor approved the intent on 2026-11-28.
   - Confirm acceptance condition and the `issues` answer: —
   - Architecture review: —
 - **Verification evidence:** —

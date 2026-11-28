@@ -65,8 +65,3 @@ The experience should be simple enough to use with a small number of controls, w
 | What can the user do before restarting a recording? | Sajelly warns that the recording will be lost, and the user confirms or cancels ([product decision](product.md#product-decision--restart-confirmation)). |
 | How much detail does the ledger note show? | The customer's name, the products as spoken, and the total, paid and remaining amounts. Quantities, unit prices and each individual payment are not in this slice. |
 | Does the spoken summary include the amounts? | Yes. It reads back the name, the products, and the total, paid and remaining amounts. Tapping Play is the user's request. |
-
-## Review
-
-**Status:** Awaiting contributor review  
-**Contributor decision:** Pending
