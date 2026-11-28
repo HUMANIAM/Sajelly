@@ -63,8 +63,8 @@ The experience should be simple enough to use with a small number of controls, w
 | How does the user correct an error? | By speaking a correction. Typing-based correction is not in this first slice ([product scope](product.md#product-capability-coverage)). |
 | What does Confirm mean for this first interaction? | The user accepts the reviewed note by tapping Confirm. This does not save anything; Sajelly shows the agreed temporary message and returns to the opening screen. |
 | What can the user do before restarting a recording? | Sajelly warns that the recording will be lost, and the user confirms or cancels ([product decision](product.md#product-decision--restart-confirmation)). |
-| How much detail does the ledger note show? | **Proposed:** the customer's name, the products, and the total, paid and remaining amounts. The earlier wish for quantities, unit prices and each individual payment is not in the agreed slice. |
-| Does the spoken summary include the amounts? | **Proposed:** yes. It reads back the current customer and sale details. The earlier "no totals unless requested" is dropped. |
+| How much detail does the ledger note show? | The customer's name, the products as spoken, and the total, paid and remaining amounts. Quantities, unit prices and each individual payment are not in this slice. |
+| Does the spoken summary include the amounts? | Yes. It reads back the name, the products, and the total, paid and remaining amounts. Tapping Play is the user's request. |
 
 ## Review
 
