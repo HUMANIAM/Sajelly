@@ -1,6 +1,6 @@
 # Sajelly — Interaction Layer Architecture Handoff
 
-**Status:** Proposed — awaiting architecture review.  
+**Status:** Reviewed on 2026-11-28 against the approved inputs: no architectural change is needed, and three design items go to the Designer. Awaiting the Contributor's sign-off.  
 **Inputs:** [Feature intent](intent.md) · [Approved product scope](product.md) · [Analysis](analysis.md).  
 **Review correction:** [Approved engineering communication intent](../../doc/engineering-knowledge-and-communication/intent.md) (PR #91).
 
@@ -14,15 +14,26 @@ The first delivery uses one client and one backend, without a database, authenti
 
 **Review learning:** The original PR kept architecture only in the activity. The next revision moved it into project documentation but retained review status, delivery terminology and handoff commentary. The contributor clarified that project documentation describes the component itself, not the human–AI collaboration. Review status, delivery scope and open work belong in the activity and PR; the system architecture is a reference, not a second narrative about the activity.
 
+## Architecture review
+
+The [component architecture](../../../../docs/architecture/interaction-layer.md) was checked against the approved [intent](intent.md), [product scope](product.md), the requirements selected in the [analysis](analysis.md#applicable-requirements), and the decisions already settled for the slice: a single audio model with function calling, and a client–backend contract that carries a proposal identity and revision.
+
+- **Coverage:** every in-scope requirement has an owning component. Recording limits and Processing ([VOICE-005](../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)) belong to the client and Speech Workflow. Review, Play/Replay, missing details and the review-only Confirm ([VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback), [DRAFT-002](../../../../docs/requirements/drafts.md#draft-002--review-proposed-details)) belong to the client, using the proposal revision. Spoken correction ([VOICE-003](../../../../docs/requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing), [DRAFT-003](../../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft)) belongs to Speech Workflow, the active proposal and the shared rules.
+- **Provider:** one audio model that both interprets and speaks fits the Provider Adapters boundary; the [provider ADR](../../../../docs/architecture/adrs/voice-invocation/provider-boundaries.md) allows one provider to implement several capabilities.
+- **Confirm:** the acknowledgement needs no backend operation and has no write authority, as the component architecture states.
+- **Boundaries kept:** nothing in the slice needs durable storage, access control or a confirmation path, so the system architecture and its ADRs stay unchanged.
+
 ## Open items
 
 | Owner | Finding / next action |
 | --- | --- |
-| Contributor / Intent Reporter | The [feature intent](intent.md) is still awaiting approval and predates the approved Pause/Resume and spoken-only correction scope. Reconcile and present the complete revised intent for approval before downstream engineering. This documentation correction is authorized by the approved PR #91 intent; it is not approval of the feature intent. |
-| System Analyst | Add the agreed review-only Confirm acceptance condition to the owning requirements, preserving DRAFT-005. The contributor agreed to the temporary message: «تمت مراجعة البيانات بنجاح. خاصية حفظ البيانات هتكون متاحة في الإصدار القادم.» See [analysis](analysis.md#remaining-requirement-work-and-handoff). |
+| Contributor | Sign off this review, or return findings. |
+| Designer ([TASK-015](../../../../product-backlog/epics/EPIC-002-interaction-layer/README.md#tasks)) | Cancellation must prevent a late result from modifying the proposal, but the agreed contract has no cancel operation: the backend sees only a closed request. Design how a correction that completes after the user cancelled is kept from replacing the revision the user sees. |
+| Designer (TASK-015) | Decide how long the temporary proposal state lives after Confirm, after Cancel and when the user abandons the interaction, so the backend does not keep notes indefinitely. |
+| Designer (TASK-015) | Decide how the backend establishes a WebM recording's duration before invoking the provider, so the 240-second limit is enforced on the server as well as by the client. |
 
 ## Next engineer — Designer
 
-After the open items and architecture review are resolved, use the [component responsibilities](../../../../docs/architecture/interaction-layer.md#responsibilities) and [component interactions](../../../../docs/architecture/interaction-layer.md#component-interactions) to define implementable contracts and state transitions. Concrete interfaces, temporary state placement, provider selection, summary synthesis timing and audio reuse remain design decisions. Use non-sensitive fixtures until data-handling safeguards are established. Follow the requirements selected in [analysis.md](analysis.md#applicable-requirements); do not design deferred persistence or recovery.
+After the Contributor signs off this review, use the [component responsibilities](../../../../docs/architecture/interaction-layer.md#responsibilities) and [component interactions](../../../../docs/architecture/interaction-layer.md#component-interactions) to define implementable contracts and state transitions. Concrete interfaces, temporary state placement, provider selection, summary synthesis timing and audio reuse remain design decisions. Use non-sensitive fixtures until data-handling safeguards are established. Follow the requirements selected in [analysis.md](analysis.md#applicable-requirements); do not design deferred persistence or recovery.
 
 Review the architecture against those inputs and the target architecture. This is documentation work; runtime behavior has not been verified.
