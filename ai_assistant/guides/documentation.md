@@ -18,6 +18,10 @@ Do not put PR review or approval status, delivery-slice plans, agent instruction
 
 The engineering activity is the persistent communication channel between contributors, agents, reviewers and future maintainers. Preserve the relevant intent, scope, reasoning, review decisions, unresolved questions and evidence there, linking to the authoritative project artifacts. Engineering-process instructions belong in their owning role, guide or workflow.
 
+## Name frontend activity artifacts
+
+An activity folder can hold work for both the backend and the frontend. Start the name of every artifact produced for the frontend with `frontend-`, for example `frontend-design.md`. Unprefixed artifacts in the activity are shared by the activity or belong to the backend.
+
 ## Examples
 
 | Artifact | Describe | Avoid |
@@ -37,5 +41,6 @@ Before handing over or reviewing an artifact, ask:
 - Are dependencies explicit through their contracts rather than their internal mechanics?
 - If a consumer changes without changing the shared contract, would this artifact still be valid?
 - Does lasting technical knowledge live in its authoritative location, with collaboration context kept in the engineering workspace?
+- Does every frontend artifact in an activity folder start with `frontend-`?
 
 If not, remove unnecessary coupling or move the information to its owning artifact. Keep necessary technical context and rationale; loose coupling is not a reason to omit real dependencies.
