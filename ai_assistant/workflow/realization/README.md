@@ -2,9 +2,7 @@
 
 **Zorba must follow this protocol** when the Contributor authorizes realization of approved requirements and architecture, as coordinated by [Zorba](../../roles/zorba.md#how-i-coordinate). Zorba coordinates the Designer, Tester and Implementer to turn them into verified behavior. The **Contributor** reviews the PRs and authorizes each handover. This is a collaborative process with separate ownership, not permission for one role to silently change another role's work.
 
-![Realization sequence](realization-sequence.svg)
-
-[Editable PlantUML sequence](realization-sequence.puml) · [SVG diagram](realization-sequence.svg)
+[Realization sequence (PlantUML)](realization-sequence.puml)
 
 ## Start from agreed inputs
 
