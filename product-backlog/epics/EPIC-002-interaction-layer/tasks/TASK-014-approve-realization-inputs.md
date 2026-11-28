@@ -94,7 +94,7 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 
 - **PRs:**
   - Intent reconciliation: [#101](https://github.com/HUMANIAM/WebAcademy/pull/101). The Contributor approved the intent on 2026-11-28.
-  - Confirm acceptance condition and the `issues` answer: —
+  - Confirm acceptance condition and the `issues` answer: [#102](https://github.com/HUMANIAM/WebAcademy/pull/102). Both are in [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback); `drafts.md` is unchanged.
   - Architecture review: —
 - **Verification evidence:** —
 - **Notes / decisions:** —
