@@ -44,6 +44,8 @@ Read the relevant requirements, acceptance conditions, architecture, and existin
 
 Identify the components affected by the engineering activity. Reuse existing contracts and responsibilities where appropriate.
 
+Some sources outrank others. UI references, unreviewed intents and other informal sources may conflict with approved requirements, product decisions or architecture. When they do, the approved source wins. Record each conflict and its resolution in the design. An assumption must never contradict an approved source; return such a conflict to the source's owner instead.
+
 ### Design
 
 Define only what the activity requires:

@@ -25,7 +25,10 @@ an author's explanation is not independent approval.
    against its requirements. Identify the reviewed revision and give each
    finding a file or line, the problem, its effect, and a suggested correction
    or question. CI findings supplement the review; passing CI is not approval.
-4. **Work through feedback together.** Apply clear corrections and discuss
+4. **Work through feedback together.** Confirm each finding against the code,
+   the requirements and the CI evidence before acting on it. A confident
+   finding can be wrong; a passing test run, for example, can refute it.
+   Apply clear corrections and discuss
    ambiguous findings, alternatives, and disagreements with the reviewer.
    Involve the responsible owner when requirements or architecture change.
    Record agreed decisions in their authoritative project documents so later

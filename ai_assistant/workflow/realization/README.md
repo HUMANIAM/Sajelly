@@ -22,9 +22,13 @@ When the Contributor authorizes Realization, Zorba gives the Tester the **approv
 
 Prefer **unit/component verification** for rules, validation and isolated responsibilities. Add only the **integration tests** needed to establish collaboration and end-to-end flows. One requirement may have several tests at different levels.
 
+**RED evidence must come from the tests themselves.** Where practical, the application already renders before RED, so tests fail on missing behavior rather than on missing modules. When a type check fails only because the tested modules do not exist yet, CI must still run the tests. Report that type-check failure as expected.
+
 ## Phase 2 — Small implementation PRs
 
 When the Contributor authorizes implementation, Zorba gives the Implementer the accepted contracts and failing tests. The Implementer makes the relevant tests pass **without changing test expectations**, then publishes one small PR (at most **four changed files**). Stack dependent PRs in review order. Zorba presents every GREEN slice PR and its test evidence to the **Contributor**, who approves or requests changes before the next slice.
+
+**Slice vertically.** Each GREEN PR delivers behavior that its tests exercise end to end. Order the slices so that no PR ships a control without its behavior. When the next slice depends on a shared part, such as the backend boundary, land that part first.
 
 For conflicts, missing contracts or invalid tests, the Implementer raises a question to Zorba. Zorba routes it to the responsible Designer, Tester, Architect, System Analyst or Product Engineer. Review any necessary changes with their owner **against the original requirement** before resuming; never silently rewrite tests to fit code.
 

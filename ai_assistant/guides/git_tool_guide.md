@@ -41,3 +41,10 @@ Read the staged diff to confirm exactly what will be committed. The second comma
 ## Record and confirm a commit
 
 Put the complete commit message in a plain-text file, then run `git commit -F <message-file>`. Use `git show --format=fuller HEAD` to confirm the recorded hash, message, and changes. Use `git status --untracked-files=all` to see what remains.
+
+## Fix a published stacked PR
+
+1. Commit the fix on the branch of the PR that owns the changed file.
+2. Merge each parent into its child, in stack order, and push normally.
+3. Do not amend, rebase or force-push a published branch. Reviewers' links and comments depend on its history.
+4. Update the description of every affected PR with the new evidence.
