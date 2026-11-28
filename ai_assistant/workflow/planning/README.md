@@ -1,6 +1,6 @@
 # Planning — Zorba Workflow Protocol
 
-**Planning helps the Contributor establish what to build and how to verify it, using only the engineering responsibilities needed for the request.** The full path is **Product → Requirements → Architecture → Design → human-readable test scenarios**. It is an available workflow, **not a mandatory sequence for every request**. [Realization](../realization/README.md) is the second workflow; it makes approved scenarios executable and implements the behavior.
+**Planning helps the Contributor establish what to build and how to verify it, using only the engineering responsibilities needed for the request.** The full path is **Product → Requirements → Architecture → Design → human-readable test scenarios**. It is an available workflow, **not a mandatory sequence for every request**. [Realization](../realization/README.md) is the second workflow; it turns the approved work into verified behavior.
 
 Zorba coordinates the selected roles and Contributor reviews. Specialists own their decisions, artifacts and authoritative sources. Planning ends **before executable tests and implementation**.
 
@@ -43,7 +43,7 @@ When the selected work needs verification—particularly when changing product b
 # Then the product remains unchanged and the corrected amount is shown
 ```
 
-Use real, approved requirement IDs for the actual feature; the above is illustrative. **No executable test bodies, fake passing tests, imports, dependencies, fixtures, mocks or API calls** at this stage. A comment-only file is not an executed or passing test. In Realization, the Tester makes these **same files** executable, demonstrates meaningful RED, and the Implementer makes the tests GREEN. This avoids copying scenarios between Markdown and code.
+Use real, approved requirement IDs for the actual feature; the above is illustrative. **No executable test bodies, fake passing tests, imports, dependencies, fixtures, mocks or API calls** at this stage. A comment-only file is not an executed or passing test. In [Realization](../realization/README.md), these **same files** become the executable tests. This avoids copying scenarios between Markdown and code.
 
 If the requirements or chosen work do not need new scenarios, reuse the existing tests and references rather than creating files. The Tester raises missing or untestable expected behavior with the System Analyst instead of inventing it.
 
@@ -57,7 +57,7 @@ Zorba coordinates only the stages needed for the authorized scope. When multiple
 4. **Design** (when needed): establish or reference the detailed physical structure and contracts.
 5. **Tester** (when needed): review requirement-based scenarios **directly in test source files**, without making them executable.
 
-A specialist may proceed directly when its authoritative inputs already exist and are approved. When a stage produces or changes an artifact, Zorba presents its **focused PR** for Contributor review before starting work that depends on that change. If nothing changed, point to the existing source or decision; **do not require a PR for a no-op stage**. Keep PRs small (normally at most four changed files) and use the [review process](../../guides/reviewing.md).
+A specialist may proceed directly when its authoritative inputs already exist and are approved. When a stage produces or changes an artifact, Zorba presents its **focused PR** for Contributor review before starting work that depends on that change. If nothing changed, point to the existing source or decision; **do not require a PR for a no-op stage**. Follow [one phase per review](../../guides/README.md#one-phase-per-review) and the [review process](../../guides/reviewing.md).
 
 Resolve unclear information through the [Engineering Questions Guide](../../guides/engineering_questions.md). Product questions go to the Product Engineer, who works with the Contributor. Do not silently expand scope or approve changes on the Contributor's behalf.
 
@@ -65,4 +65,4 @@ Resolve unclear information through the [Engineering Questions Guide](../../guid
 
 Planning ends when **the selected planning work** has been reviewed, its important decisions and open questions are visible, and any needed human-readable scenarios are approved in their intended test files. A complete five-role run is **not** a prerequisite.
 
-With separate Contributor authorization, Zorba passes the agreed outcome, exact authoritative references, relevant design contracts and existing scenario files to [Realization](../realization/README.md). The Tester automates approved scenarios **in place** to establish RED; the Implementer then makes them GREEN. Realization can also be invoked directly when sufficient approved inputs already exist. Missing prerequisites are routed to the relevant owner; they do not trigger an automatic full Planning run.
+With separate Contributor authorization, Zorba passes the agreed outcome, exact authoritative references, relevant design contracts and existing scenario files to [Realization](../realization/README.md). Realization proceeds as its workflow describes. Realization can also be invoked directly when sufficient approved inputs already exist. Missing prerequisites are routed to the relevant owner; they do not trigger an automatic full Planning run.

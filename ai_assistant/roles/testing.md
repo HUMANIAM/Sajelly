@@ -22,7 +22,7 @@ implementation being tested.
 3. Cover expected behavior, failures, and important boundary conditions.
 4. Test through public interfaces at the simplest level that provides convincing evidence.
 5. Give each test case a unique ID and link it to any relevant requirement IDs.
-6. Implement automated tests using pytest and mark them with their requirement IDs, or `None` when no requirement applies.
+6. Implement automated tests using pytest for the backend and [Vitest or Playwright](#frontend-test-metadata) for the frontend. Mark each test with its requirement IDs, or `None` when no requirement applies.
 7. Execute tests and report actual results. Do not change expected behavior simply to make a failing test pass.
 
 ## Test case format
@@ -110,6 +110,23 @@ Keep test names descriptive and requirement IDs consistent with `system_requirem
 
 Pytest markers provide links as metadata; they do not automatically verify requirement coverage or generate a traceability report.
 
+## Frontend test metadata
+
+Vitest and Playwright have no custom markers. Each test name therefore starts
+with the test ID, followed by the requirement IDs in brackets and then the title:
+
+```ts
+it("TC-VOICE-005-03 [VOICE-005] pause keeps the audio and resume continues it", async () => {
+  // Given …
+  // When …
+  // Then …
+});
+```
+
+Write `[None]` when no requirement applies. Before a scenario is executable,
+declare it with `it.todo(name)` or `test.fixme(name, () => {})` using the same
+name, and keep its Given / When / Then comments.
+
 ## Verification and evidence
 
 Maintain lightweight traceability:
@@ -118,7 +135,14 @@ Maintain lightweight traceability:
 
 For tests without a requirement ID, start the trace at the test case.
 
+Link tests and requirements in both directions. Each test names its requirement
+IDs, and each covered acceptance criterion in its owning file under
+`docs/requirements/` ends with `Tests: TC-…`. Add only these IDs, without
+changing the requirement text; the System Analyst reviews the change.
+
 Record which tests ran, their results, and any failures or unverified behavior.
+During [Realization](../workflow/realization/README.md#pr-3--realization-green-with-verification-report-implementer-and-tester),
+the Tester writes this record as the verification report in the realization PR.
 
 **Done:** Tests follow the test case format and provide reproducible evidence for
 the intended behavior and any linked requirements, or clearly identify what

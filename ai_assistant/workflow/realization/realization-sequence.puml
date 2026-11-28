@@ -4,7 +4,7 @@ skinparam shadowing false
 skinparam sequenceMessageAlign center
 skinparam monochrome true
 hide footbox
-title Realization — automate approved cases, then implement
+title Realization — per path: design, RED, GREEN with verification; then integrate
 actor Contributor
 participant "Zorba\nCoordinator" as Zorba
 participant Designer
@@ -12,40 +12,56 @@ participant Tester
 participant Implementer
 
 note over Contributor,Implementer
-Selected work has approved inputs and scenarios
-in test source files (from Planning or existing work).
-No executable tests or behavior implementation yet.
+Approved inputs exist for the selected work.
+Backend and frontend each run this sequence on an
+independent path against the agreed contract.
 end note
 Contributor -> Zorba: Authorize Realization
 
-Zorba -> Tester: Approved source-file scenarios + contracts
-opt Missing contract or unclear expected behavior
-  Tester --> Zorba: Raise blocker
-  Zorba -> Designer: Resolve missing contract\n(or route behavior to requirement owner)
-  Designer --> Zorba: Reviewed contract / decision
-  Zorba -> Tester: Provide approved correction
+group PR 1 — Low-level design
+  Zorba -> Designer: Approved requirements + architecture
+  Designer -> Designer: Diagrams, physical structure, contracts
+  Designer --> Zorba: Publish design PR
+  Zorba -> Contributor: Present design PR
+  Contributor --> Zorba: Approve or return findings
 end
-Tester -> Tester: Make same test files executable
-Tester -> Tester: Execute; demonstrate meaningful RED
-Tester --> Zorba: Publish RED test PR + failing evidence
-Zorba -> Contributor: Present RED PR
-Contributor --> Zorba: Review; authorize implementation
 
-loop One small implementation PR at a time (max 4 changed files)
-  Zorba -> Implementer: Approved design + RED tests
-  alt Missing contract or conflict
-    Implementer --> Zorba: Raise question
-    Zorba -> Designer: Route to responsible owner\n(requirements/product when appropriate)
-    Designer --> Zorba: Reviewed correction
-  else Implement slice
+group PR 2 — RED tests linked to requirements
+  Zorba -> Tester: Approved design + scenarios
+  opt Missing contract or unclear expected behavior
+    Tester --> Zorba: Raise blocker
+    Zorba -> Designer: Route to responsible owner
+    Designer --> Zorba: Reviewed contract / decision
+  end
+  Tester -> Tester: Executable tests; link test <-> requirement
+  Tester -> Tester: Execute; demonstrate meaningful RED
+  Tester --> Zorba: Publish RED PR + failing evidence
+  Zorba -> Contributor: Present RED PR
+  Contributor --> Zorba: Review; authorize implementation
+end
+
+group PR 3 — GREEN with verification report
+  loop Each coherent slice (a single PR when it is one outcome)
+    Zorba -> Implementer: Approved design + RED tests
+    opt Missing contract or conflict
+      Implementer --> Zorba: Raise question
+      Zorba -> Designer: Route to responsible owner
+      Designer --> Zorba: Reviewed correction
+      Zorba -> Implementer: Approved correction
+    end
     Implementer -> Implementer: Implement behavior; tests GREEN
-    Implementer --> Zorba: Publish small PR + passing evidence
-    Zorba -> Contributor: Present slice PR for review
-    Contributor --> Zorba: Approve or return findings
+    Implementer --> Zorba: Publish GREEN PR
+    Zorba -> Tester: GREEN revision
+    Tester -> Tester: Run relevant suite;\nupdate verification report in the PR
+    Tester --> Zorba: Passed / failed / unverified
+    Zorba -> Contributor: Present PR with verification report
+    Contributor --> Zorba: Accept or return findings
   end
 end
-Zorba -> Tester: Execute full relevant suite
-Tester --> Zorba: Passed / failed / unverified
-Zorba -> Contributor: Present final evidence
-Contributor --> Zorba: Accept or request changes
+
+note over Contributor,Implementer
+When both paths are GREEN, an integration PR follows the
+same gates: end-to-end tests RED against the real backend,
+the mock replaced, GREEN, and the report updated.
+end note
 @enduml

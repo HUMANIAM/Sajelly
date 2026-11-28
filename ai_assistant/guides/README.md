@@ -19,9 +19,11 @@ work packages. Keep their review requests separate and obtain agreement from the
 responsible reviewer before moving to the next package. These rules apply to
 the contributor and all agents.
 
-Each review has one focused outcome, one or two responsibilities, and at most
-four changed files. Split work into smaller review slices when needed rather
-than expanding the review. Split implementation into small PRs with clear
+Each review has one coherent outcome that a reviewer can follow end to end, with
+one or two responsibilities. Coherence, not a file count, sets the boundary;
+many changed files is a signal to check that the change is still one outcome.
+Split work into smaller review slices when needed rather than expanding the
+review. Split implementation into small PRs with clear
 responsibilities that deliver the agreed requirements and architecture.
 For work spanning several PRs, create branches in dependency order and publish
 each finished slice as a draft PR before continuing with the next slice in the
