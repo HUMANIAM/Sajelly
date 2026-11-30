@@ -47,4 +47,4 @@ relationship counts, and rules when doing so. Call out intentional design change
 ## Owner and reviewer responsibilities
 
 - **Design owner:** Structure the design using the sections above, link its supporting files, and complete the self-review checks before requesting review. Correct findings or explain the decision clearly.
-- **Design reviewer:** Follow the design from requirements through responsibilities, interfaces, and flows. Challenge unclear ownership, missing rules, failure handling, and unsupported verification claims. Check every contract against the [code and documentation principles](reviewing.md#code-and-documentation-principles). Inspect the exported diagrams using the same self-review checks and point findings to the relevant design section or source definition.
+- **Design reviewer:** Follow the design from requirements through responsibilities, interfaces, and flows. Challenge unclear ownership, missing rules, failure handling, and unsupported verification claims. Inspect the exported diagrams using the same self-review checks and point findings to the relevant design section or source definition.

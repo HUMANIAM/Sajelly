@@ -88,32 +88,6 @@ an applied change from a suggestion or a decision still awaiting agreement.
 - Give each changed file a concise
   [GitHub file comment](pr_description_guide.md#file-comments) explaining its
   contribution to the review.
-- Review code, interfaces and their documentation against the
-  [code and documentation principles](#code-and-documentation-principles).
-
-## Code and documentation principles
-
-Code should tell the story of its runtime behavior clearly. Documentation is a
-contract, not commentary. Every abstraction speaks its own language. Knowledge
-belongs to its owner. Simplicity does not mean less meaning.
-
-These principles apply wherever code is designed or written: in design
-contracts, source, tests and their documentation. Each one is a question the
-author asks before review and the reviewer asks during it.
-
-| Principle | Review question |
-| --- | --- |
-| **Domain language** | Does the name communicate its meaning without additional context? |
-| **Semantic documentation** | Does the documentation describe meaning, guarantees and constraints? |
-| **Abstraction independence** | Does this component unnecessarily know about its consumers? |
-| **Knowledge ownership** | Is knowledge maintained and controlled by its rightful owner? |
-| **Intent-oriented interfaces** | Can the caller express what it wants without knowing how it is achieved? |
-| **Simplicity** | Can we remove words or dependencies without losing meaning? |
-
-For example, a field called `name` leaves the reader asking "whose name?";
-`customer_name` does not. A comment saying a type "is used by the upload route"
-describes a consumer; one saying "WAV audio with signed 16-bit PCM encoding,
-mono, at 24 kHz" describes the type itself.
 
 ## Publication and phase boundaries
 
