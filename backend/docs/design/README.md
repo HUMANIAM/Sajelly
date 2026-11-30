@@ -1,24 +1,24 @@
-# Speech-Entry Backend Design
+# Sajelly Backend — Low-Level Design
 
 **Implementation status:** the modules exist as documented contracts; their behavior is not yet implemented.
 
 **Decisions:**
-- [One audio model understands and speaks](../architecture/adrs/voice-invocation/single-audio-model.md)
-- [The backend checks every recording before the model hears it](../architecture/adrs/voice-invocation/server-side-recording-checks.md)
-- [Temporary proposals in a bounded store](../architecture/adrs/drafts/temporary-proposals.md)
+- [One audio model understands and speaks](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)
+- [The backend checks every recording before the model hears it](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)
+- [Temporary proposals in a bounded store](../../../docs/architecture/adrs/drafts/temporary-proposals.md)
 
 ## 1. Component
 
-The `speech_entry` package realizes the [Interaction Layer](../architecture/interaction-layer.md)'s **Speech Workflow**, **Provider Adapters**, **Active proposal** and the balance part of **Customer and Sale Rules**. It offers three operations on a proposal:
+The `speech_entry` package realizes the [Interaction Layer](../../../docs/architecture/interaction-layer.md)'s **Speech Workflow**, **Provider Adapters**, **Active proposal** and the balance part of **Customer and Sale Rules**. It offers three operations on a proposal:
 - **create** a proposal from a recording
 - **correct** it with another recording
 - **speak** its summary on request
 
 Requirements realized:
-- [VOICE-001](../requirements/voice_interaction.md#voice-001--describe-one-customer): one customer
-- [VOICE-003](../requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing) and [DRAFT-003](../requirements/drafts.md#draft-003--apply-corrections-to-a-draft): spoken correction
-- the recording rules of [VOICE-005](../requirements/voice_interaction.md#voice-005--record-customer-information)
-- the backend side of [VOICE-007](../requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) and [DRAFT-002](../requirements/drafts.md#draft-002--review-proposed-details): the note, its summary, and failures explained in plain language
+- [VOICE-001](../../../docs/requirements/voice_interaction.md#voice-001--describe-one-customer): one customer
+- [VOICE-003](../../../docs/requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing) and [DRAFT-003](../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft): spoken correction
+- the recording rules of [VOICE-005](../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)
+- the backend side of [VOICE-007](../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) and [DRAFT-002](../../../docs/requirements/drafts.md#draft-002--review-proposed-details): the note, its summary, and failures explained in plain language
 
 The component does not:
 - store anything durably, authenticate, or save on Confirm
@@ -38,30 +38,30 @@ Each module documents its own contracts in code.
 
 | Path (`Sajelly/backend/`) | Responsibility |
 | --- | --- |
-| [`pyproject.toml`](../../backend/pyproject.toml) | Declares the [dependencies](#dependencies) and finds the packages under `src`. |
-| [`src/app.py`](../../backend/src/app.py) | Assembles the application and includes the speech-entry router. |
-| [`src/speech_entry/route.py`](../../backend/src/speech_entry/route.py) | The three endpoints of the [HTTP contract](#4-http-contract), the wiring of settings, model and service, and the status for each failure. No rules. |
-| [`src/speech_entry/schema.py`](../../backend/src/speech_entry/schema.py) | What the endpoints receive and send. |
-| [`src/speech_entry/messages.py`](../../backend/src/speech_entry/messages.py) | The human message for each failure, filled in with its context. |
-| [`src/speech_entry/errors.py`](../../backend/src/speech_entry/errors.py) | Why a request could not be completed, one error per failure. |
-| [`src/speech_entry/media.py`](../../backend/src/speech_entry/media.py) | Checks a recording against the limits and decodes it. |
-| [`src/speech_entry/proposal.py`](../../backend/src/speech_entry/proposal.py) | The customer note, its revisions, its balance, and the bounded store. |
-| [`src/speech_entry/audio_model.py`](../../backend/src/speech_entry/audio_model.py) | The audio model: what it understands and speaks. |
-| [`src/speech_entry/openai_audio_model.py`](../../backend/src/speech_entry/openai_audio_model.py) | The audio model backed by `gpt-audio-1.5`. |
-| [`src/speech_entry/fake_audio_model.py`](../../backend/src/speech_entry/fake_audio_model.py) | A scripted audio model for tests and for runs without a key. |
-| [`src/speech_entry/settings.py`](../../backend/src/speech_entry/settings.py) | Which audio model to use, from the environment. |
-| [`src/speech_entry/service.py`](../../backend/src/speech_entry/service.py) | Creates, corrects and speaks proposals. |
+| [`pyproject.toml`](../../pyproject.toml) | Declares the [dependencies](#dependencies) and finds the packages under `src`. |
+| [`src/app.py`](../../src/app.py) | Assembles the application and includes the speech-entry router. |
+| [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The three endpoints of the [HTTP contract](#4-http-contract), the wiring of settings, model and service, and the status for each failure. No rules. |
+| [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send. |
+| [`src/speech_entry/messages.py`](../../src/speech_entry/messages.py) | The human message for each failure, filled in with its context. |
+| [`src/speech_entry/errors.py`](../../src/speech_entry/errors.py) | Why a request could not be completed, one error per failure. |
+| [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Checks a recording against the limits and decodes it. |
+| [`src/speech_entry/proposal.py`](../../src/speech_entry/proposal.py) | The customer note, its revisions, its balance, and the bounded store. |
+| [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | The audio model: what it understands and speaks. |
+| [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by `gpt-audio-1.5`. |
+| [`src/speech_entry/fake_audio_model.py`](../../src/speech_entry/fake_audio_model.py) | A scripted audio model for tests and for runs without a key. |
+| [`src/speech_entry/settings.py`](../../src/speech_entry/settings.py) | Which audio model to use, from the environment. |
+| [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Creates, corrects and speaks proposals. |
 
 ### Dependencies
 
-The [architecture](../architecture/README.md#external-dependencies) lists the system's external dependencies. This is where the component relies on them, and why.
+The [architecture](../../../docs/architecture/README.md#external-dependencies) lists the system's external dependencies. This is where the component relies on them, and why.
 
 | Dependency | Relied on by | Why |
 | --- | --- | --- |
-| OpenAI API (`gpt-audio-1.5`) | `openai_audio_model.py` | One model understands recordings and speaks summaries ([decision](../architecture/adrs/voice-invocation/single-audio-model.md)). |
+| OpenAI API (`gpt-audio-1.5`) | `openai_audio_model.py` | One model understands recordings and speaks summaries ([decision](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)). |
 | FastAPI and Uvicorn | `app.py`, `route.py` | The backend's HTTP framework and server. |
 | python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
-| PyAV (`av`) | `media.py` | Decodes WebM for the model and measures the duration ([decision](../architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
+| PyAV (`av`) | `media.py` | Decodes WebM for the model and measures the duration ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
 | httpx2 | `openai_audio_model.py` | An async HTTP client for the provider, so no provider SDK is added. |
 
 ## 3. Logical structure
@@ -140,5 +140,5 @@ errors  { "detail": string }      a human message in Egyptian Arabic
 | --- | --- | --- | --- |
 | **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, store revisions and eviction, size and duration limits, messages with their context | none |
 | **Component** | `src/speech_entry/test/component/` | `ProposalService` through its public methods: create, correct, unchanged note, clarification, unusable reply, speak and its failure, stale base | `FakeAudioModel` |
-| **Integration** | `test/integration/` | The OpenAI model against the real provider with the four [voice-entry fixtures](../../product-backlog/data/voice_entry/audio_transcript.json), including a correction that must keep every other detail; skipped without `OPENAI_API_KEY` | real |
+| **Integration** | `test/integration/` | The OpenAI model against the real provider with the four [voice-entry fixtures](../../../product-backlog/data/voice_entry/audio_transcript.json), including a correction that must keep every other detail; skipped without `OPENAI_API_KEY` | real |
 | **System** | `test/system/` | The assembled app over HTTP: the three endpoints, every status with its message, and the health endpoint | `FakeAudioModel` |

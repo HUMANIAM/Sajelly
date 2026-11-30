@@ -1,5 +1,5 @@
 @startuml speech-entry-classes
-' Speech-entry backend classes. Design: ../speech-entry.md. Contracts: ../../../backend/src/speech_entry/.
+' Speech-entry backend classes. Design: ../README.md. Contracts: ../../../src/speech_entry/.
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
