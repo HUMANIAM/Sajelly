@@ -31,7 +31,7 @@ End a description written by an agent with its attribution, one line each:
 ⚙️ Backend: [<coding agent>](<link to that agent's documentation>)
 ```
 
-The role is the one the agent played for this change. Add the role's name when its charter gives one, such as **Designer (Daedalus)** for the [Designer](../roles/design.md); otherwise give the role alone, such as **System Analyst**. Zorba coordinates the other roles and stays the agent. The coding agent fills in its own name and link.
+The role is the one the agent played for this change. Add the role's name when its charter gives one, such as **Designer (Senenmut)** for the [Designer](../roles/design.md) or **Implementer (Imhotep)** for the [Implementer](../roles/implementation.md); otherwise give the role alone, such as **System Analyst**. Zorba coordinates the other roles and stays the agent. The coding agent fills in its own name and link.
 
 Keep a single `Depends On: #<PR refs>` line, or `Depends On: none`. For a linear
 stack, target the direct parent's branch so Files changed contains only this
