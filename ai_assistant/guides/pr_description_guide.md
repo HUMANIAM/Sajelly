@@ -13,7 +13,7 @@ Use the section names below as Markdown headings, including their emojis.
 | --- | --- |
 | **🎯 Why** | Explain the need and how this change addresses it. Link an existing activity description or issue when relevant. Setup work can explain the collaboration need directly; do not invent an activity record retrospectively. |
 | **📝 Changes** | Summarize the overall change in plain language, linking the files, folders, or documents mentioned inline. Leave individual file explanations in file comments. |
-| **👀 How to review** | Link a useful starting point and highlight what deserves attention. The reviewer chooses which details to inspect. For dependent PRs, include a compact linked dependency graph and the direct parent. |
+| **👀 How to review** | Link a useful starting point and highlight what deserves attention. List the assumptions you made, so the reviewer can confirm them. The reviewer chooses which details to inspect. For dependent PRs, include a compact linked dependency graph and the direct parent. |
 | **✅ Verification** | Summarize what was checked, the result, CI status, and any meaningful gap. Use ✅ for passed checks, ❌ for failures, ⏳ for pending checks, and ⏭️ for checks not run, with a reason. Link detailed evidence or include commands only when they help the review. |
 | **👥 Review status** | Name the author and the role they played. Then log each review cycle in order: **Cycle N — reviewer, date:** the findings, and the commits that resolve them, or the reason a finding stays open. End with what the PR is waiting for, such as a re-review, a decision or the merge. Before the first review, say it is awaiting engineering review. |
 
