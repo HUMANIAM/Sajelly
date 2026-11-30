@@ -5,6 +5,7 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam classAttributeIconSize 0
 hide empty members
+set separator none
 title speech_entry — planned classes
 
 package "route.py" {
@@ -13,7 +14,8 @@ package "route.py" {
 
 package "service.py" {
   class SpeechTurnService {
-    +submit_turn(recording: bytes, proposal_id: str | None,\n  base_revision: int | None, is_connected): TurnResult
+    +SpeechTurnService(model: AudioModel, store: ProposalStore)
+    +submit_turn(recording: bytes, target: CorrectionTarget | None,\n  is_connected: Callable[[], Awaitable[bool]]): TurnResult
   }
   class TurnResult {
     proposal: Proposal
@@ -50,7 +52,7 @@ package "proposal.py" {
   class ProposalStore {
     capacity 100, expiry 60 min
     +create(note: Note): Proposal
-    +current(id: str): Proposal
+    +current(id: str): Proposal  (raises StaleProposal)
     +commit(id: str, base_revision: int, note: Note): Proposal
   }
 }
@@ -89,8 +91,8 @@ class FakeAudioModel <<fake_audio_model.py>>
 
 Route --> SpeechTurnService : calls
 SpeechTurnService --> Media : 1. validate
-SpeechTurnService --> AudioModel : 2. respond, 4. speak
-SpeechTurnService --> ProposalStore : 3. create / commit
+SpeechTurnService --> AudioModel : 2. respond, 3. speak
+SpeechTurnService --> ProposalStore : current, then 4. create / commit (last)
 SpeechTurnService --> Summary : summary text
 SpeechTurnService ..> TurnResult : returns
 ProposalStore "1" o-- "0..100" Proposal
