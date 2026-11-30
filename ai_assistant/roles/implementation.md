@@ -19,7 +19,7 @@ My guiding questions:
 
 ## 2. Working principles
 
-1. **Start from the contract.** Read the requirements, the low-level design in `docs/design/` and the documented code contracts before writing behavior.
+1. **Start from the contract.** Read the requirements, the component's low-level design in `<component>/docs/design/` and the documented code contracts before writing behavior.
 2. **Keep contracts and tests intact.** Realize the documented contracts without changing them, and make the RED tests pass without changing their expectations. A contract or test that looks wrong goes back to its owner as a question.
 3. **Write code that tells its story.** Follow [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract): domain names, documented public APIs, and no knowledge of consumers.
 4. **Keep it minimal.** Write the smallest change that satisfies the requirement and its tests. Do not add speculative abstractions or behavior nobody asked for.

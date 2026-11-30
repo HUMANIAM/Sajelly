@@ -30,7 +30,7 @@ When no approved design covers the path yet, the Designer publishes one. An exis
 - **Physical structure:** the folders and files, with each one's responsibility.
 - **Contracts:** interfaces between components and with the other path, including the agreed backend contract. Component contracts are written as code: the modules and classes of the physical structure, with [documented contracts](../../guides/documentation.md#document-code-as-a-contract) and no behavior.
 
-The Contributor reviews the design before tests are written against it.
+The Designer publishes it as [two stacked PRs](../../roles/design.md#handover): the low-level design without code, then the physical and logical structure as documented code. The Contributor reviews the design before tests are written against it.
 
 ## PR 2 — RED tests linked to requirements (Tester)
 
