@@ -196,7 +196,7 @@ Users shall be able to request repetition of spoken information.
 
 For the first voice-entry review slice, Sajelly shall display the proposed customer and sale details as structured information and offer a **short spoken summary** through user-initiated Play and Replay. Playback shall not start automatically. After a spoken correction, the summary shall reflect the updated proposal.
 
-In that slice, a detail the user did not provide shall be displayed as **«غير محدد»** rather than invented. The slice does not report a separate list of issues requiring attention ([DRAFT-002](drafts.md#draft-002--review-proposed-details)); resolving incomplete or invalid details ([VOICE-004](#voice-004--resolve-incomplete-or-unclear-information)) is not part of that slice.
+In that slice, a detail the user did not provide shall be displayed as **«غير محدد»** rather than invented.
 
 The slice's Confirm action acknowledges the reviewed note without saving it. Sajelly shall show **«تمت مراجعة البيانات بنجاح. خاصية حفظ البيانات هتكون متاحة في الإصدار القادم.»**, save nothing, and return to the ready-to-record state. This acknowledgement is not a confirmation under [DRAFT-005](drafts.md#draft-005--confirm-reviewed-draft).
 
