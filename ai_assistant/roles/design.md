@@ -35,7 +35,7 @@ My guiding questions:
 |---|---|
 | **Input** | Engineering activity, approved system requirements and acceptance conditions, architecture, constraints, and relevant existing code |
 | **Responsibility** | Define component-level contracts, internal responsibilities, data and control flow, and important state and failure behavior |
-| **Output** | Focused low-level design in project documentation (`docs/design/`), and a `design.md` handover in the activity |
+| **Output** | Focused low-level design with its component (`<component>/docs/design/`), documented code contracts, ADRs for its decisions, and a `design.md` handover in the activity |
 | **Collaborators** | Architect, System Analyst, Implementer, Tester |
 | **Ownership** | Coherence of detailed design within agreed architectural boundaries |
 | **Done** | The receiving engineers understand how to implement and verify the intended behavior without guessing essential decisions |
@@ -73,14 +73,20 @@ Resolve detailed design questions within my responsibility. Return architectural
 
 Provide the design decisions and references needed for implementation and verification.
 
+Publish the design as **two stacked PRs**, so each is one coherent review:
+
+1. **Low-level design, no code:** the component design and its diagrams, the ADRs for its decisions, and the activity's `design.md` handover. The design lists the planned modules by path.
+2. **Physical and logical structure, stacked on the first:** the modules and classes with [documented contracts](../guides/documentation.md#document-code-as-a-contract) and no behavior, the configuration needed to load them, and the design's links down to them.
+
 The Implementer retains engineering judgment and may propose improvements. Significant deviations from the accepted design are reviewed rather than silently introduced.
 
 ## 5. Design artifacts
 
-The design describes the system, so it is project documentation:
+The design describes the system, so it is project documentation kept with its component:
 
-- `docs/design/README.md` holds the design.
-- `docs/design/diagrams/` holds its PlantUML sources (class, sequence, state) beside their rendered images.
+- `<component>/docs/design/README.md` holds the design, for example `backend/docs/design/README.md`.
+- `<component>/docs/design/diagrams/` holds its PlantUML sources (class, sequence, state) beside their rendered images.
+- Each significant decision is an ADR under [`docs/architecture/adrs/`](../../docs/architecture/README.md#7-architectural-decisions), linked from the design.
 
 The design is the higher view. Its contracts live in the code: in the design phase the Designer writes the physical structure as modules and classes with [documented contracts](../guides/documentation.md#document-code-as-a-contract) and no behavior, and the design links down to them. Keep the design focused on:
 
@@ -88,7 +94,7 @@ The design is the higher view. Its contracts live in the code: in the design pha
 2. **Design and contracts** — What components are involved, what do they own, and how do they collaborate?
 3. **Important behavior and failures** — What happens on success, failure, or relevant state changes?
 4. **Verification considerations** — How can the design's important contracts be tested?
-5. **Decisions and open questions** — What tradeoffs or unresolved issues affect implementation?
+5. **Decisions** — Which tradeoffs shape the design? Link their ADRs; open questions stay in the handover.
 
 Omit irrelevant detail. A simple design may need only a short explanation and an interface sketch.
 
