@@ -1,5 +1,5 @@
-@startuml backend-turn-sequence
-' Create, correct and speak a proposal. Design: ../design.md (section 5).
+@startuml speech-entry-sequence
+' Create, correct and speak a proposal. Design: ../README.md (section 4).
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false

@@ -1,5 +1,5 @@
-@startuml backend-classes
-' Planned speech_entry classes. Design: ../design.md (sections 3 and 4).
+@startuml speech-entry-classes
+' Speech-entry backend classes. Design: ../README.md (sections 2 and 3).
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
