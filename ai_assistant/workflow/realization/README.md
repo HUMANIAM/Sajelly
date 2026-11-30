@@ -28,7 +28,7 @@ When no approved design covers the path yet, the Designer publishes one. An exis
 
 - **Diagrams:** PlantUML class, state or sequence diagrams where they clarify behavior.
 - **Physical structure:** the folders and files, with each one's responsibility.
-- **Contracts:** interfaces between components and with the other path, including the agreed backend contract.
+- **Contracts:** interfaces between components and with the other path, including the agreed backend contract. Component contracts are written as code: the modules and classes of the physical structure, with [documented contracts](../../guides/documentation.md#document-code-as-a-contract) and no behavior.
 
 The Contributor reviews the design before tests are written against it.
 
@@ -47,7 +47,7 @@ Prefer **unit/component verification** for rules, validation and isolated respon
 
 ## PR 3 — Realization GREEN with verification report (Implementer and Tester)
 
-The Implementer makes the RED tests pass **without changing test expectations**. For conflicts, missing contracts or invalid tests, the Implementer raises a question to Zorba, who routes it to the responsible owner. Review any change with that owner **against the original requirement** before resuming; never silently rewrite tests to fit code.
+The [Implementer](../../roles/implementation.md) makes the RED tests pass **without changing test expectations** or the documented contracts. For conflicts, missing contracts or invalid tests, the Implementer raises a question to Zorba, who routes it to the responsible owner. Review any change with that owner **against the original requirement** before resuming; never silently rewrite tests to fit code.
 
 **Slice vertically.** The PR delivers behavior that its tests exercise end to end, and never ships a control without its behavior. When the realization is too large to review as one outcome, split it into stacked slices, each a coherent vertical outcome. When a later slice depends on a shared part, such as the backend boundary, land that part first.
 

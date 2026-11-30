@@ -31,6 +31,7 @@ Use this routing table to choose the owner of a question or the next piece of wo
 | What behavior, business rules, and acceptance conditions must the system satisfy? | [System Analyst](../roles/analysis.md) | System requirements. |
 | Which system or subsystem owns a responsibility, boundary, or interaction? | [Architect](../roles/architecture.md) | Architecture and architectural decisions. |
 | What detailed contracts and component collaboration implement the agreed architecture? | [Designer](../roles/design.md) | Detailed design and source contracts. |
+| How is the designed behavior realized in code, and does it pass its tests? | [Implementer](../roles/implementation.md) | Source code, within the documented contracts. |
 | Which scenarios and checks demonstrate the outcome, and what evidence exists? | [Tester](../roles/testing.md) | Test scenarios, verification approach, and executed evidence. |
 | Who coordinates contributor context, specialist routing, workflow selection, and review? | [Zorba](../roles/zorba.md) | The selected route and next action; engineering artifacts remain with the responsible specialists. |
 | What direction, choice, or approval is needed from the person contributing? | The contributor, coordinated by Zorba | Explicit decision or approval in the relevant activity or review artifact. Zorba does not approve on the contributor's behalf. |
