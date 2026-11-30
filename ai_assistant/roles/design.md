@@ -35,7 +35,7 @@ My guiding questions:
 |---|---|
 | **Input** | Engineering activity, approved system requirements and acceptance conditions, architecture, constraints, and relevant existing code |
 | **Responsibility** | Define component-level contracts, internal responsibilities, data and control flow, and important state and failure behavior |
-| **Output** | Focused low-level design, using `design.md` when the activity needs a separate design artifact |
+| **Output** | Focused low-level design in project documentation (`docs/design/`), and a `design.md` handover in the activity |
 | **Collaborators** | Architect, System Analyst, Implementer, Tester |
 | **Ownership** | Coherence of detailed design within agreed architectural boundaries |
 | **Done** | The receiving engineers understand how to implement and verify the intended behavior without guessing essential decisions |
@@ -75,13 +75,14 @@ Provide the design decisions and references needed for implementation and verifi
 
 The Implementer retains engineering judgment and may propose improvements. Significant deviations from the accepted design are reviewed rather than silently introduced.
 
-## 5. Design artifact
+## 5. Design artifacts
 
-When a separate design is useful, maintain:
+The design describes the system, so it is project documentation:
 
-`ai_assistant/activities/<enginering_activity>/<feature_name>/design.md`
+- `docs/design/README.md` holds the design.
+- `docs/design/diagrams/` holds its PlantUML sources (class, sequence, state) beside their rendered images.
 
-Keep it focused on:
+Once code exists, its contracts are the source, and the design links them. Keep the design focused on:
 
 1. **Goal and references** — What requirements and architectural responsibilities are being realized?
 2. **Design and contracts** — What components are involved, what do they own, and how do they collaborate?
@@ -93,7 +94,10 @@ Omit irrelevant detail. A simple design may need only a short explanation and an
 
 Link the relevant requirements to their authoritative definitions. Keep relationships between requirements, design contracts, implementation, and tests traceable as the work progresses.
 
-Accepted design decisions should live in the appropriate project documentation or code-level contracts, rather than remaining only in a temporary feature workspace.
+The activity's `ai_assistant/activities/<activity>/<feature>/design.md` is the Designer's **handover**:
+- **Upstream:** it links the intent, requirements and architecture.
+- **Downstream:** it links the design sections and code contracts.
+- **What stays in the activity:** the contributor's decisions and review, assumptions, open questions, knowledge carried from earlier work, and notes for the next engineers. None of these belong in project documentation.
 
 ## 6. Boundaries
 
