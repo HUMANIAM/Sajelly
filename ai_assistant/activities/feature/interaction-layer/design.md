@@ -87,7 +87,9 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
   - A run without a key reports the accuracy as unverified, not passed.
 - **Fixture key:** the fixtures use `remain`, but the contract uses `remaining`. The scorer maps that one key and applies no other normalization.
 
-**Implementer (TASK-017):** re-check the provider facts against the provider's current documentation before writing the adapter.
+**Implementer (TASK-017):**
+- Re-check the provider facts against the provider's current documentation before writing the adapter.
+- Remove the coverage exclusion of `raise NotImplementedError` from `pyproject.toml` once every contract has behavior. It exists only for the design phase, and would otherwise hide a real unimplemented path.
 
 **Frontend Designer (TASK-018):**
 - Reference the design's HTTP contract.
