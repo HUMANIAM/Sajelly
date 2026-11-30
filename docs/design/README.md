@@ -128,45 +128,68 @@ errors  { "detail": string }      a human message in Egyptian Arabic
 
 ### 3.2 Provider contract (`audio_model.py`)
 
-The adapter mirrors the three endpoints.
+The audio model understands spoken notes and speaks text. It knows nothing about HTTP, proposals or revisions.
 
 ```python
 @dataclass(frozen=True)
-class AudioInput:          # decoded recording: WAV, mono, 24 kHz, 16-bit
+class AudioInput:
+    """WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz."""
+
     wav: bytes
 
+
 @dataclass(frozen=True)
-class ModelReply:
-    note: Note | None      # the whole note, or None for a clarification
-    summary: str           # the summary of that note, or the question
+class Interpretation:
+    """What the model understood from one recording.
+
+    Either the whole note with a short summary of it, or no note and a
+    question, when the model cannot tell what the user means.
+    """
+
+    note: Note | None
+    summary: str
+
 
 @dataclass(frozen=True)
 class SpokenAudio:
-    mime: str              # audio/mpeg
-    data: bytes
+    """Speech encoded as MP3."""
 
-class AudioModelError(Exception): ...   # unreachable, error status or unusable reply
+    mp3: bytes
+
+
+class AudioModelError(Exception):
+    """The model was unreachable, returned an error, or replied in an unusable shape."""
+
 
 class AudioModel(Protocol):
-    async def propose(self, audio: AudioInput) -> ModelReply: ...
-    async def correct(self, audio: AudioInput, current: Note) -> ModelReply: ...
-    async def speak(self, text: str) -> SpokenAudio: ...
+    """Understands a customer note spoken in Egyptian Arabic, and speaks text.
+
+    It cannot save anything, and it sees only the note it is given.
+    """
+
+    async def propose(self, audio: AudioInput) -> Interpretation:
+        """Understand a recording that describes one customer's purchase."""
+
+    async def correct(self, audio: AudioInput, note: Note) -> Interpretation:
+        """Understand a spoken correction to `note`; any note returned is complete."""
+
+    async def speak(self, text: str) -> SpokenAudio:
+        """Read `text` aloud in Egyptian Arabic."""
 ```
 
-- **`propose` and `correct`** ask the model to call the `update_note` function with the **whole** note, or to answer with a question when it is unsure. They return the note (or `None`) and the model's summary.
+- **`propose` and `correct`** ask the model to call the `update_note` function with the **whole** note, or to answer with a question when it is unsure.
 - **Unusable replies:** `AudioModelError` covers invalid JSON, wrong types, an unknown function, an amount that is not a whole, non-negative number of pounds, or an empty summary. The adapter validates the function arguments itself ([§5](#5-decisions)).
-- **`speak`** asks the same model to read a summary aloud, and raises `AudioModelError` when no usable audio comes back.
-- **No authority:** none of the operations can save anything. The model sees only the current note, never other proposals.
+- **`speak`** raises `AudioModelError` when no usable audio comes back.
 
-**`FakeAudioModel(replies, speech=...)`:**
-- **`replies`:** a sequence of `ModelReply` or `AudioModelError`. Each `propose` or `correct` call takes the next one, and returns it or raises it.
+**`FakeAudioModel(interpretations, speech=...)`:**
+- **`interpretations`:** a sequence of `Interpretation` or `AudioModelError`. Each `propose` or `correct` call takes the next one, and returns it or raises it.
 - **`speech`:** a `SpokenAudio` that every `speak` returns, or an `AudioModelError` that every `speak` raises.
-- **Recording:** it keeps `requests` (the operation, `AudioInput` and current note) and `spoken` (each text).
+- **Recording:** it keeps `requests` (the operation, `AudioInput` and note) and `spoken` (each text).
 - **Misuse:** a call after the script is used up raises `RuntimeError`. That is a test error, not a provider failure.
 
 ### 3.3 Proposal and balance (`proposal.py`)
 
-- **`Note`:** `name`, `products`, `total`, `paid`, `stated_remaining`; the currency is always EGP.
+- **`Note`:** one customer's purchase as the user described it: `customer_name`, `products`, `total`, `paid`, `stated_remaining`. The currency is always EGP.
 - **`Proposal`:** `id` (a random UUID in hex), `revision`, `note`, `summary`, and `remaining`, calculated:
   - `total − paid` when both are known and `paid ≤ total` ([SALE-002](../requirements/sales.md#sale-002--financial-rules); calculated is authoritative, [SALE-003](../requirements/sales.md#sale-003--financial-consistency))
   - `null` when both are known and `paid > total`
@@ -217,7 +240,7 @@ See the [sequence diagram](diagrams/speech-entry-sequence.puml).
 
 **Create and correct:**
 1. **Validate** the request and the recording. For a correction, look up the proposal (404) and its revision (409). Each failure returns its status in the [§3.1](#31-http-contract) order, and nothing reaches the model before this step passes.
-2. **Ask the model:** `propose(audio)` or `correct(audio, current note)`.
+2. **Ask the model:** `propose(audio)` or `correct(audio, note)`, with the proposal's current note.
 3. **Store the result:**
    - **A note:** calculate remaining. If the note differs from the current one, store it as the next revision (`create` gives revision 1, `replace` the next one); if it is the same, the revision stays.
    - **A clarification:** the revision stays, and the question becomes its summary (`set_summary`). A new proposal gets an empty revision 1, every detail «غير محدد», so the user has something to correct.

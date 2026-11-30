@@ -32,7 +32,7 @@ opt correct
     Service --> Client : 409 + message
   end
 end
-Service -> Model : propose(WAV) or correct(WAV, current note)
+Service -> Model : propose(audio) or correct(audio, note)
 alt unusable reply or provider failure
   Service --> Client : 502 + message (nothing stored)
 else whole note + summary
