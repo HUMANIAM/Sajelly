@@ -1,0 +1,99 @@
+# TASK-015 — Backend low-level design
+
+## Metadata
+
+| Field | Value |
+|---|---|
+| **ID** | `TASK-015` |
+| **Type** | `docs` |
+| **Status** | `in-progress` |
+| **Epic** | `EPIC-002` — [Interaction Layer](../README.md) |
+| **Feature** | `None` (the slice is not decomposed into features) |
+| **Dependencies** | `TASK-014` |
+| **Owner** | Contributor; Zorba drafts the design in the Designer role |
+
+## Purpose
+
+**Why is this task needed?**
+
+The backend path starts with a low-level design ([realization workflow, PR 1](../../../../ai_assistant/workflow/realization/README.md#pr-1--low-level-design-designer)). The Tester writes RED tests against it, and the frontend design references its HTTP contract. The [architecture review](../../../../ai_assistant/activities/feature/interaction-layer/architecture.md#open-items) routed three design items here, and the epic has two open questions for the Designer.
+
+## Scope
+
+**In scope**
+- `design.md` in the interaction-layer activity, with PlantUML diagrams, physical structure and contracts, including the HTTP contract agreed with the Contributor.
+- Provider feasibility for the settled single audio model with function calling.
+- Where each test level lives, decided with the Tester.
+- Answers to the architecture's three design items and the epic's open Designer questions.
+- A record of the backend knowledge carried from #57, #68 and #70, or the reason it was dropped.
+
+**Out of scope**
+- Tests, code or configuration changes (TASK-016 and TASK-017).
+- The frontend design (TASK-018).
+- Changing the agreed HTTP contract, requirements or architecture.
+
+## Acceptance Criteria
+
+- [ ] **AC-1: the design is one reviewable entry point**
+  - **Given** the approved inputs ([intent](../../../../ai_assistant/activities/feature/interaction-layer/intent.md), [analysis](../../../../ai_assistant/activities/feature/interaction-layer/analysis.md), [architecture](../../../../docs/architecture/interaction-layer.md))
+  - **When** a reader opens `design.md`
+  - **Then** it links the in-scope requirements, gives each planned file one responsibility, and shows the classes and the turn flow in PlantUML sources beside it.
+- [ ] **AC-2: the HTTP contract is defined without change**
+  - **Given** the contract agreed with the Contributor in #82
+  - **When** a reader compares it with `design.md`
+  - **Then** the route, form fields, 200 body and the 415, 413, 422, 409 and 502 meanings are the same
+  - **And** any status the agreed contract leaves to "any other status" is named as an assumption to confirm.
+- [ ] **AC-3: the provider and the spoken summary are designed**
+  - **Given** the settled single audio model with function calling
+  - **When** a reader opens `design.md`
+  - **Then** it states the provider facts the design relies on, how the spoken summary is produced, and what the user gets when the model returns a malformed function call
+  - **And** the epic's open question is answered.
+- [ ] **AC-4: each test level has a home**
+  - **Given** the unit, component, integration and system levels
+  - **When** a reader opens `design.md`
+  - **Then** each level has a folder and an example of what it verifies
+  - **And** the epic's open question is answered.
+- [ ] **AC-5: the architecture's design items are answered**
+  - **Given** the three Designer items in the [architecture](../../../../ai_assistant/activities/feature/interaction-layer/architecture.md#open-items)
+  - **When** a reader opens `design.md`
+  - **Then** cancellation, the lifetime of temporary proposal state and the server-side duration check each have a design decision.
+- [ ] **AC-6: old knowledge is carried or dropped on purpose**
+  - **Given** the TASK-015 items from #57, #68 and #70
+  - **When** a reader opens `design.md`
+  - **Then** each item is carried into the design or a named later task, or dropped with a reason.
+
+## Impact & Traceability
+
+- **Requirements:** VOICE-001, VOICE-003, VOICE-005, VOICE-007, DRAFT-002 and DRAFT-003 ([voice interaction](../../../../docs/requirements/voice_interaction.md), [drafts](../../../../docs/requirements/drafts.md)); SALE-002 and SALE-003 for the balance ([sales](../../../../docs/requirements/sales.md)).
+- **Affected artifacts:** `design.md` and its diagrams in the interaction-layer activity; the epic and this task.
+- **Design references:** [Interaction Layer architecture](../../../../docs/architecture/interaction-layer.md), [provider ADR](../../../../docs/architecture/adrs/voice-invocation/provider-boundaries.md).
+- **Risks / compatibility considerations:** the native audio model's extraction accuracy has never been measured. The design keeps it visible and does not claim it.
+
+## Verification Plan
+
+- **Tests:** not applicable; this task changes documentation only. The design names the planned tests for TASK-016.
+- **Other evidence:**
+  - every acceptance criterion checked against the text
+  - relative links resolve
+  - PlantUML sources reviewed by the Contributor, who renders the images
+  - the PR body matches the [PR guide](../../../../ai_assistant/guides/pr_description_guide.md)
+
+## Definition of Done
+
+- [ ] AC-1 to AC-6 are met in the merged text.
+- [ ] Every PR is linked under Delivery and in the [epic's task table](../README.md#tasks).
+- [ ] Commits and PRs reference `TASK-015`.
+- [ ] The Contributor has reviewed the design; every finding is answered and the PR is merged.
+- [ ] The task status is `done`, and TASK-016 and TASK-018 are unblocked.
+
+## Delivery
+
+- **PR slices:**
+
+  | Slice | Outcome | Depends on | Reviewer focus |
+  | --- | --- | --- | --- |
+  | Backend design | `design.md` and its PlantUML sources | none | HTTP contract fidelity, cancellation, summary production, test locations |
+
+- **PRs:** Backend design: [#104](https://github.com/HUMANIAM/WebAcademy/pull/104).
+- **Verification evidence:** —
+- **Notes / decisions:** —
