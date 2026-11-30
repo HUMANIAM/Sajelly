@@ -4,7 +4,15 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, FastAPI, File, Form, Response, UploadFile
 
-from src.speech_entry.audio_model import AudioModel
+from src.speech_entry.audio_model import AudioModel, AudioModelError
+from src.speech_entry.errors import (
+    AudioModelNotConfigured,
+    ProposalNotFound,
+    RecordingTooLarge,
+    RecordingTooLong,
+    StaleRevision,
+    UnsupportedRecording,
+)
 from src.speech_entry.fake_audio_model import FakeAudioModel
 from src.speech_entry.openai_audio_model import OpenAIAudioModel
 from src.speech_entry.schema import ProposalResponse, SpeakRequest
@@ -12,6 +20,17 @@ from src.speech_entry.service import ProposalService
 from src.speech_entry.settings import AudioModelSettings
 
 router = APIRouter(prefix="/api/speech-entry/proposals", tags=["speech-entry"])
+
+# The HTTP status that answers each speech-entry failure.
+FAILURE_STATUSES: dict[type[Exception], int] = {
+    RecordingTooLarge: 413,
+    UnsupportedRecording: 415,
+    RecordingTooLong: 422,
+    ProposalNotFound: 404,
+    StaleRevision: 409,
+    AudioModelNotConfigured: 503,
+    AudioModelError: 502,
+}
 
 Settings = Annotated[AudioModelSettings, Depends(AudioModelSettings.from_environment)]
 
@@ -109,10 +128,9 @@ async def speak_proposal(
 def add_failure_responses(app: FastAPI) -> None:
     """Answer each speech-entry failure with its status and a message for the user.
 
-    The statuses are: a malformed request 400, RecordingTooLarge 413,
-    UnsupportedRecording 415, RecordingTooLong 422, ProposalNotFound 404,
-    StaleRevision 409, AudioModelNotConfigured 503 and AudioModelError 502.
-    Each body is a FailureResponse whose detail comes from failure_message.
+    Each failure gets its status from FAILURE_STATUSES, and a malformed request
+    gets 400. Each body is a FailureResponse whose detail comes from
+    failure_message.
 
     Args:
         app: The application to configure.
