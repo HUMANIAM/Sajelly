@@ -39,7 +39,7 @@ package "messages.py" {
 
 package "proposal.py" {
   class Note {
-    name: str | None
+    customer_name: str | None
     products: list[str]
     total: int | None
     paid: int | None
@@ -63,20 +63,19 @@ package "proposal.py" {
 
 package "audio_model.py" {
   interface AudioModel {
-    +propose(audio: AudioInput): ModelReply
-    +correct(audio: AudioInput, current: Note): ModelReply
+    +propose(audio: AudioInput): Interpretation
+    +correct(audio: AudioInput, note: Note): Interpretation
     +speak(text: str): SpokenAudio
   }
   class AudioInput {
     wav: bytes
   }
-  class ModelReply {
+  class Interpretation {
     note: Note | None
     summary: str
   }
   class SpokenAudio {
-    mime: str
-    data: bytes
+    mp3: bytes
   }
 }
 
@@ -90,7 +89,7 @@ ProposalService --> ProposalStore : get, then store
 ProposalService --> AudioModel : propose / correct / speak
 ProposalStore "1" o-- "0..100" Proposal
 Proposal *-- "1" Note
-ModelReply --> "0..1" Note
+Interpretation --> "0..1" Note
 AudioModel <|.. OpenAIAudioModel
 AudioModel <|.. FakeAudioModel
 @enduml
