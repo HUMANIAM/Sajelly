@@ -4,7 +4,7 @@ This document describes how Sajelly's components are built inside the boundaries
 
 **Diagrams:** [speech-entry classes](diagrams/speech-entry-classes.puml) · [speech-entry sequence](diagrams/speech-entry-sequence.puml)
 
-**Implementation status:** the speech-entry backend below is designed but not yet implemented. Every path is planned.
+**Implementation status:** the speech-entry backend's modules exist as documented contracts; their behavior is not yet implemented.
 
 ## 1. Speech-entry backend
 
@@ -35,19 +35,19 @@ Confirm and Cancel send no request.
 
 | Path (`Sajelly/backend/`) | Responsibility |
 | --- | --- |
-| `pyproject.toml` | Declares the [dependencies](#dependencies); finds packages under `src` but leaves out the test packages; the test locations from [§6](#6-verification). |
-| `src/app.py` | Includes the speech-entry router; answers a malformed request with 400 and its human message, so that 422 keeps one meaning. |
-| `src/speech_entry/route.py` | The three endpoints ([§3.1](#31-http-contract)). Reads the request, calls the service, maps its errors to statuses. No rules. |
-| `src/speech_entry/schema.py` | Request and response DTOs, and the `{detail}` error body. |
-| `src/speech_entry/messages.py` | The human message for each failure, filled in with its context ([§3.1](#31-http-contract)). |
-| `src/speech_entry/errors.py` | The service's errors, one per status ([§3.4](#34-service-contract-servicepy-errorspy)). |
-| `src/speech_entry/media.py` | `validate_recording()`: size, WebM signature, decoding to WAV, duration. |
-| `src/speech_entry/proposal.py` | `Note`, `Proposal`, the balance rule and `ProposalStore`: temporary, in-memory, bounded. |
-| `src/speech_entry/audio_model.py` | The provider contract: the `AudioModel` protocol and its DTOs. |
-| `src/speech_entry/openai_audio_model.py` | The adapter for `gpt-audio-1.5`, over HTTP with `httpx2`, without an SDK. |
-| `src/speech_entry/fake_audio_model.py` | `FakeAudioModel`: scripted replies; records what it was asked. Used by tests, and by local or CI runs without a key. |
-| `src/speech_entry/settings.py` | Which audio model to use, its name and voice, and the API key, from the environment. |
-| `src/speech_entry/service.py` | `ProposalService`: create, correct and speak, each in order ([§4](#4-flows)). |
+| [`pyproject.toml`](../../backend/pyproject.toml) | Declares the [dependencies](#dependencies); finds packages under `src` but leaves out the test packages; the test locations from [§6](#6-verification). |
+| [`src/app.py`](../../backend/src/app.py) | Includes the speech-entry router; answers a malformed request with 400 and its human message, so that 422 keeps one meaning. |
+| [`src/speech_entry/route.py`](../../backend/src/speech_entry/route.py) | The three endpoints ([§3.1](#31-http-contract)). Reads the request, calls the service, maps its errors to statuses. No rules. |
+| [`src/speech_entry/schema.py`](../../backend/src/speech_entry/schema.py) | Request and response DTOs, and the `{detail}` error body. |
+| [`src/speech_entry/messages.py`](../../backend/src/speech_entry/messages.py) | The human message for each failure, filled in with its context ([§3.1](#31-http-contract)). |
+| [`src/speech_entry/errors.py`](../../backend/src/speech_entry/errors.py) | The service's errors, one per status ([§3.4](#34-service-and-wiring)). |
+| [`src/speech_entry/media.py`](../../backend/src/speech_entry/media.py) | `validate_recording()`: size, WebM signature, decoding to WAV, duration. |
+| [`src/speech_entry/proposal.py`](../../backend/src/speech_entry/proposal.py) | `Note`, `Proposal`, the balance rule and `ProposalStore`: temporary, in-memory, bounded. |
+| [`src/speech_entry/audio_model.py`](../../backend/src/speech_entry/audio_model.py) | The provider contract: the `AudioModel` protocol and its DTOs. |
+| [`src/speech_entry/openai_audio_model.py`](../../backend/src/speech_entry/openai_audio_model.py) | The adapter for `gpt-audio-1.5`, over HTTP with `httpx2`, without an SDK. |
+| [`src/speech_entry/fake_audio_model.py`](../../backend/src/speech_entry/fake_audio_model.py) | `FakeAudioModel`: scripted replies; records what it was asked. Used by tests, and by local or CI runs without a key. |
+| [`src/speech_entry/settings.py`](../../backend/src/speech_entry/settings.py) | Which audio model to use, its name and voice, and the API key, from the environment. |
+| [`src/speech_entry/service.py`](../../backend/src/speech_entry/service.py) | `ProposalService`: create, correct and speak, each in order ([§4](#4-flows)). |
 
 There is no repository module: nothing is stored durably.
 
@@ -126,113 +126,28 @@ errors  { "detail": string }      a human message in Egyptian Arabic
 | 409 | «في نسخة أحدث من الملاحظة دي. ابدأ تسجيل جديد.» |
 | 502 | «حصلت مشكلة واحنا بنفهم التسجيل، ومفيش حاجة اتغيرت في الملاحظة. جرّب تاني بعد شوية.» |
 
-### 3.2 Provider contract (`audio_model.py`)
+### 3.2 Audio model
 
-The audio model understands spoken notes and speaks text. It knows nothing about HTTP, proposals or revisions.
+[`AudioModel`](../../backend/src/speech_entry/audio_model.py) understands a customer note spoken in Egyptian Arabic and speaks text. It knows nothing about HTTP, proposals or revisions, and it cannot save anything.
+- `propose` and `correct` return an `Interpretation`: the whole note with a short summary, or no note and a question.
+- `speak` returns the text as MP3.
+- [`OpenAIAudioModel`](../../backend/src/speech_entry/openai_audio_model.py) realizes it with `gpt-audio-1.5` and an `update_note` function call. It validates the call's arguments itself ([§5](#5-decisions)).
+- [`FakeAudioModel`](../../backend/src/speech_entry/fake_audio_model.py) plays back a script and records what it was asked, for tests and for runs without a key.
 
-```python
-@dataclass(frozen=True)
-class AudioInput:
-    """WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz."""
+### 3.3 Proposals
 
-    wav: bytes
+[`proposal.py`](../../backend/src/speech_entry/proposal.py) owns the customer note, its revisions and its balance.
+- **`Note`:** one customer's purchase as the user described it.
+- **`Proposal`:** one revision of a note with its summary. Its `remaining` applies [SALE-002](../requirements/sales.md#sale-002--financial-rules): the calculated balance is authoritative ([SALE-003](../requirements/sales.md#sale-003--financial-consistency)). Amounts are otherwise taken as stated; SALE-002's limits and SALE-003's inconsistency report are not realized by this component.
+- **`ProposalStore`:** a bounded queue of 100 proposals in memory. A stale base revision raises `StaleRevision`, and a missing proposal raises `ProposalNotFound`.
 
+### 3.4 Service and wiring
 
-@dataclass(frozen=True)
-class Interpretation:
-    """What the model understood from one recording.
-
-    Either the whole note with a short summary of it, or no note and a
-    question, when the model cannot tell what the user means.
-    """
-
-    note: Note | None
-    summary: str
-
-
-@dataclass(frozen=True)
-class SpokenAudio:
-    """Speech encoded as MP3."""
-
-    mp3: bytes
-
-
-class AudioModelError(Exception):
-    """The model was unreachable, returned an error, or replied in an unusable shape."""
-
-
-class AudioModel(Protocol):
-    """Understands a customer note spoken in Egyptian Arabic, and speaks text.
-
-    It cannot save anything, and it sees only the note it is given.
-    """
-
-    async def propose(self, audio: AudioInput) -> Interpretation:
-        """Understand a recording that describes one customer's purchase."""
-
-    async def correct(self, audio: AudioInput, note: Note) -> Interpretation:
-        """Understand a spoken correction to `note`; any note returned is complete."""
-
-    async def speak(self, text: str) -> SpokenAudio:
-        """Read `text` aloud in Egyptian Arabic."""
-```
-
-- **`propose` and `correct`** ask the model to call the `update_note` function with the **whole** note, or to answer with a question when it is unsure.
-- **Unusable replies:** `AudioModelError` covers invalid JSON, wrong types, an unknown function, an amount that is not a whole, non-negative number of pounds, or an empty summary. The adapter validates the function arguments itself ([§5](#5-decisions)).
-- **`speak`** raises `AudioModelError` when no usable audio comes back.
-
-**`FakeAudioModel(interpretations, speech=...)`:**
-- **`interpretations`:** a sequence of `Interpretation` or `AudioModelError`. Each `propose` or `correct` call takes the next one, and returns it or raises it.
-- **`speech`:** a `SpokenAudio` that every `speak` returns, or an `AudioModelError` that every `speak` raises.
-- **Recording:** it keeps `requests` (the operation, `AudioInput` and note) and `spoken` (each text).
-- **Misuse:** a call after the script is used up raises `RuntimeError`. That is a test error, not a provider failure.
-
-### 3.3 Proposal and balance (`proposal.py`)
-
-- **`Note`:** one customer's purchase as the user described it: `customer_name`, `products`, `total`, `paid`, `stated_remaining`. The currency is always EGP.
-- **`Proposal`:** `id` (a random UUID in hex), `revision`, `note`, `summary`, and `remaining`, calculated:
-  - `total − paid` when both are known and `paid ≤ total` ([SALE-002](../requirements/sales.md#sale-002--financial-rules); calculated is authoritative, [SALE-003](../requirements/sales.md#sale-003--financial-consistency))
-  - `null` when both are known and `paid > total`
-  - the remaining the user stated, when total or paid is unknown
-  - otherwise `null`
-- **Amounts are taken as stated.** SALE-002's limits (zero, above 100,000, overpayment) and SALE-003's inconsistency report are not realized by this component.
-- **A correction replaces the whole note.** Each model reply is a complete note and becomes the next revision; there is no merging. Keeping unrelated details unchanged ([DRAFT-003](../requirements/drafts.md#draft-003--apply-corrections-to-a-draft)) is therefore the model's job, and the user checks it on review. The real-provider tests are its evidence ([§6](#6-verification)).
-- **`ProposalStore(capacity=100)`:**
-  - `create(note, summary)` stores revision 1.
-  - `get(id)` returns the proposal, or raises `ProposalNotFound` when it is not in the store.
-  - `replace(id, base_revision, note, summary)` stores the next revision, or raises `StaleRevision` when the base is no longer current.
-  - `set_summary(id, revision, summary)` keeps the revision but stores a clarification's question as its summary.
-  - None of them awaits, so each check and its write are atomic in the single event loop.
-  - It is a bounded queue: when a 101st proposal arrives, the one changed longest ago leaves.
-
-### 3.4 Service contract (`service.py`, `errors.py`)
-
-```python
-class ProposalService:
-    def __init__(self, model: AudioModel, store: ProposalStore) -> None: ...
-    async def create(self, recording: bytes) -> Proposal: ...
-    async def correct(self, proposal_id: str, base_revision: int,
-                      recording: bytes) -> Proposal: ...
-    async def speak(self, proposal_id: str, revision: int) -> SpokenAudio: ...
-```
-
-| Error (`errors.py`) | Status |
-| --- | --- |
-| `RecordingTooLarge(size)` | 413 |
-| `UnsupportedRecording` | 415 |
-| `RecordingTooLong(duration)` | 422 |
-| `ProposalNotFound` | 404 |
-| `StaleRevision` | 409 |
-| `AudioModelNotConfigured` | 503 |
-| `AudioModelError` | 502 |
-
-- **Route:** it builds the service through a FastAPI dependency, and turns each error into its status and its `messages.py` text.
-- **Tests:** system tests override that dependency with a `FakeAudioModel`; component tests construct the service directly.
-- **Choosing the model** (`settings.py`):
-  - `SAJELLY_AUDIO_MODEL` is `openai` (the default) or `fake`.
-  - `openai` needs `OPENAI_API_KEY`. Without it, the model step raises `AudioModelNotConfigured`.
-  - `SAJELLY_OPENAI_MODEL` defaults to `gpt-audio-1.5` and `SAJELLY_OPENAI_VOICE` to `coral`.
-  - `fake` uses a fixed script: the طارق حسين note, then the payment correction. It is for local and CI runs.
+- **[`ProposalService`](../../backend/src/speech_entry/service.py):** creates, corrects and speaks proposals, in the order of [§4](#4-flows).
+- **[`errors.py`](../../backend/src/speech_entry/errors.py):** names each failure, and [`route.py`](../../backend/src/speech_entry/route.py) answers each with its status from [§3.1](#31-http-contract).
+- **The route** chooses the audio model from [`AudioModelSettings`](../../backend/src/speech_entry/settings.py), passes it to the service, and serves the three endpoints.
+- **Model choice:** `SAJELLY_AUDIO_MODEL` selects the real model (`openai`, the default, which needs `OPENAI_API_KEY`) or the scripted `fake`.
+- **Tests:** system tests override the route's dependencies with a `FakeAudioModel`; component tests construct the service directly.
 
 ## 4. Flows
 
@@ -240,7 +155,7 @@ See the [sequence diagram](diagrams/speech-entry-sequence.puml).
 
 **Create and correct:**
 1. **Validate** the request and the recording. For a correction, look up the proposal (404) and its revision (409). Each failure returns its status in the [§3.1](#31-http-contract) order, and nothing reaches the model before this step passes.
-2. **Ask the model:** `propose(audio)` or `correct(audio, note)`, with the proposal's current note.
+2. **Ask the model:** `propose(audio)`, or `correct(audio, current)` with the proposal's current note.
 3. **Store the result:**
    - **A note:** calculate remaining. If the note differs from the current one, store it as the next revision (`create` gives revision 1, `replace` the next one); if it is the same, the revision stays.
    - **A clarification:** the revision stays, and the question becomes its summary (`set_summary`). A new proposal gets an empty revision 1, every detail «غير محدد», so the user has something to correct.
@@ -267,6 +182,10 @@ See the [sequence diagram](diagrams/speech-entry-sequence.puml).
 The model writes the summary with each note or question. The client asks for speech only when the user taps Play, so no audio is produced that the user may not need. Speech comes from the same model, in a separate request, for the proposal's current revision.
 
 The spoken summary may not match the note word for word. It helps the user check the note, and the note's fields stay the authority.
+
+### Corrections replace the whole note
+
+Each interpretation of a correction is a complete note and becomes the next revision; there is no merging. Keeping unrelated details unchanged ([DRAFT-003](../requirements/drafts.md#draft-003--apply-corrections-to-a-draft)) is therefore the model's job, and the user checks it on review. The real-provider tests are its evidence ([§6](#6-verification)).
 
 ### Malformed function call
 

@@ -15,6 +15,7 @@ The Designer's handover for the speech-entry backend. The design itself is proje
 
 - **[Low-level design](../../../../docs/design/README.md#1-speech-entry-backend):** structure, contracts, flows, decisions and test locations
 - **Diagrams:** [classes](../../../../docs/design/diagrams/speech-entry-classes.puml) and [sequence](../../../../docs/design/diagrams/speech-entry-sequence.puml). The Contributor renders the images.
+- **Code contracts:** the modules in [`src/speech_entry/`](../../../../backend/src/speech_entry/), each public API documented, with no behavior yet
 
 Each item routed here has its answer in the design:
 
