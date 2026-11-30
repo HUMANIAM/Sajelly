@@ -1,5 +1,5 @@
 @startuml speech-entry-sequence
-' Create, correct and speak a proposal. Design: ../README.md (section 4).
+' Create, correct and speak a proposal. Design: ../speech-entry.md.
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false

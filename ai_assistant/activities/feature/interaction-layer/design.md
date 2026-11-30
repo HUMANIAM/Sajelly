@@ -13,7 +13,8 @@ The Designer's handover for the speech-entry backend. The design itself is proje
 
 ## Downstream
 
-- **[Low-level design](../../../../docs/design/README.md#1-speech-entry-backend):** structure, contracts, flows, decisions and test locations
+- **[Speech-entry design](../../../../docs/design/speech-entry.md):** physical and logical structure, the HTTP contract and test locations
+- **Decisions:** [one audio model](../../../../docs/architecture/adrs/voice-invocation/single-audio-model.md), [recording checks](../../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md), [temporary proposals](../../../../docs/architecture/adrs/drafts/temporary-proposals.md)
 - **Diagrams:** [classes](../../../../docs/design/diagrams/speech-entry-classes.puml) and [sequence](../../../../docs/design/diagrams/speech-entry-sequence.puml). The Contributor renders the images.
 - **Code contracts:** the modules in [`src/speech_entry/`](../../../../backend/src/speech_entry/), each public API documented, with no behavior yet
 
@@ -21,12 +22,12 @@ Each item routed here has its answer in the design:
 
 | Item | Answer |
 | --- | --- |
-| Cancellation without a cancel operation (architecture) | [Cancellation](../../../../docs/design/README.md#cancellation) |
-| Lifetime of temporary proposal state (architecture) | [Lifetime of temporary state](../../../../docs/design/README.md#lifetime-of-temporary-state) |
-| Duration checked on the server (architecture) | [Duration on the server](../../../../docs/design/README.md#duration-on-the-server) |
-| How the spoken summary is produced (epic) | [Spoken summary](../../../../docs/design/README.md#spoken-summary) |
-| What a malformed function call does (epic) | [Malformed function call](../../../../docs/design/README.md#malformed-function-call) |
-| Which folders hold each test level (epic) | [Verification](../../../../docs/design/README.md#6-verification) |
+| Cancellation without a cancel operation (architecture) | [Temporary proposals](../../../../docs/architecture/adrs/drafts/temporary-proposals.md) |
+| Lifetime of temporary proposal state (architecture) | [Temporary proposals](../../../../docs/architecture/adrs/drafts/temporary-proposals.md) |
+| Duration checked on the server (architecture) | [Recording checks](../../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md) |
+| How the spoken summary is produced (epic) | [One audio model](../../../../docs/architecture/adrs/voice-invocation/single-audio-model.md) |
+| What a malformed function call does (epic) | [One audio model](../../../../docs/architecture/adrs/voice-invocation/single-audio-model.md) |
+| Which folders hold each test level (epic) | [Verification](../../../../docs/design/speech-entry.md#5-verification) |
 
 ## Contributor's decisions
 
@@ -42,11 +43,12 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 | Does the backend tolerate a recording slightly over 240 s? | No. It judges only what it receives; tolerance is the client's concern. |
 | How does a correction change the note? | The model returns the whole note, and it replaces the last revision. |
 | Must the spoken summary match the note word for word? | No. It helps the user check the note. |
-| Where does the design live? | In project documentation, `docs/design/`. This activity file is the handover. |
+| Where does the design live? | In project documentation: `docs/design/README.md` indexes the component designs, the decisions are ADRs, and the contracts are documented in the code. This activity file is the handover. |
+| What is the customer's name called? | `customer_name`, in the code and in the HTTP response: a bare `name` leaves the reader asking whose. |
 
 ## Assumptions to confirm
 
-- The wording of the failure messages in [the design](../../../../docs/design/README.md#31-http-contract) is product copy awaiting the Contributor's approval.
+- The wording of the failure messages in [the HTTP contract](../../../../docs/design/speech-entry.md#4-http-contract) is product copy awaiting the Contributor's approval.
 - DRAFT-003 now rests on the model keeping unrelated details and on the user's review. Only the real-provider tests can show it.
 - SALE-002's limits and SALE-003's inconsistency report are not realized in this slice ([analysis](analysis.md#changes-and-exclusions)).
 - The provider facts come from #70's feasibility note and the [experiment](experiments/README.md) (merged in #69).
@@ -77,7 +79,7 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 ## Next engineers
 
 **Tester (TASK-016):**
-- Apply the test locations and configuration from the [design's verification section](../../../../docs/design/README.md#6-verification), and update the [quality gates guide](../../../guides/quality_gates.md#test-scope-and-coverage).
+- Apply the test locations from the [design's verification section](../../../../docs/design/speech-entry.md#5-verification): pytest discovers `src` and `test` with `--import-mode=importlib`, coverage and Bandit skip `src/**/test`, and packaging leaves out the test packages. Update the [quality gates guide](../../../guides/quality_gates.md#test-scope-and-coverage).
 - **Real-provider reports** follow #70's SE-007 rules:
   - For each fixture, show the actual and expected fields, every exact mismatch, the model configuration and any failure, kept apart from fake-based tests.
   - Expected values never reach the model.
