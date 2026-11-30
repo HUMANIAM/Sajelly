@@ -15,7 +15,6 @@ requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.164,<1",  # Typed HTTP application and routing.
     "uvicorn>=0.54,<1",  # ASGI server used to start the installed backend.
-    "python-multipart>=0.0.20,<1",  # Reads recordings sent as form uploads.
 ]
 
 # Install only the extras needed, for example: pip install ".[test]".
@@ -32,9 +31,9 @@ quality = [  # Optional tools for local checks and the separate CI slice.
     "ruff>=0.16,<0.17",  # Lints and formats Python source and tests.
 ]
 
-# Package the application in src/ and its feature packages.
-[tool.setuptools.packages.find]
-include = ["src", "src.*"]
+# Package the application in src/.
+[tool.setuptools]
+packages = ["src"]
 
 # Discover tests throughout test/.
 # Tests import the installed application rather than adding src/ to sys.path.
@@ -59,8 +58,6 @@ source = ["src"]
 
 [tool.coverage.report]
 fail_under = 90  # A test run fails if application coverage falls below 90%.
-# A documented contract whose behavior is not written yet is not untested code.
-exclude_also = ["raise NotImplementedError"]
 show_missing = true
 skip_covered = true
 
