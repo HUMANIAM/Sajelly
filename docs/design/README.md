@@ -35,19 +35,19 @@ Confirm and Cancel send no request.
 
 | Path (`Sajelly/backend/`) | Responsibility |
 | --- | --- |
-| `pyproject.toml` | Declares the [dependencies](#dependencies); finds packages under `src` but leaves out the test packages; the test locations from §6. |
+| `pyproject.toml` | Declares the [dependencies](#dependencies); finds packages under `src` but leaves out the test packages; the test locations from [§6](#6-verification). |
 | `src/app.py` | Includes the speech-entry router; answers a malformed request with 400 and its human message, so that 422 keeps one meaning. |
-| `src/speech_entry/route.py` | The three endpoints (§3.1). Reads the request, calls the service, maps its errors to statuses. No rules. |
+| `src/speech_entry/route.py` | The three endpoints ([§3.1](#31-http-contract)). Reads the request, calls the service, maps its errors to statuses. No rules. |
 | `src/speech_entry/schema.py` | Request and response DTOs, and the `{detail}` error body. |
-| `src/speech_entry/messages.py` | The human message for each failure, filled in with its context (§3.1). |
-| `src/speech_entry/errors.py` | The service's errors, one per status (§3.4). |
+| `src/speech_entry/messages.py` | The human message for each failure, filled in with its context ([§3.1](#31-http-contract)). |
+| `src/speech_entry/errors.py` | The service's errors, one per status ([§3.4](#34-service-contract-servicepy-errorspy)). |
 | `src/speech_entry/media.py` | `validate_recording()`: size, WebM signature, decoding to WAV, duration. |
 | `src/speech_entry/proposal.py` | `Note`, `Proposal`, the balance rule and `ProposalStore`: temporary, in-memory, bounded. |
 | `src/speech_entry/audio_model.py` | The provider contract: the `AudioModel` protocol and its DTOs. |
 | `src/speech_entry/openai_audio_model.py` | The adapter for `gpt-audio-1.5`, over HTTP with `httpx2`, without an SDK. |
 | `src/speech_entry/fake_audio_model.py` | `FakeAudioModel`: scripted replies; records what it was asked. Used by tests, and by local or CI runs without a key. |
 | `src/speech_entry/settings.py` | Which audio model to use, its name and voice, and the API key, from the environment. |
-| `src/speech_entry/service.py` | `ProposalService`: create, correct and speak, each in order (§4). |
+| `src/speech_entry/service.py` | `ProposalService`: create, correct and speak, each in order ([§4](#4-flows)). |
 
 There is no repository module: nothing is stored durably.
 
@@ -57,10 +57,10 @@ The [architecture](../architecture/README.md#external-dependencies) lists the sy
 
 | Dependency | Relied on by | Why |
 | --- | --- | --- |
-| OpenAI API (`gpt-audio-1.5`) | `openai_audio_model.py` | One model both understands Egyptian-Arabic recordings through function calling and speaks summaries, so there is no separate transcription or speech service (§5). |
+| OpenAI API (`gpt-audio-1.5`) | `openai_audio_model.py` | One model both understands Egyptian-Arabic recordings through function calling and speaks summaries, so there is no separate transcription or speech service ([§5](#5-decisions)). |
 | FastAPI and Uvicorn | `app.py`, `route.py` | Already the backend's HTTP framework and server. |
 | python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
-| PyAV (`av`) | `media.py` | The model accepts WAV or MP3, not WebM, and the 240 s limit needs the decoded length. Its wheel bundles FFmpeg's libraries, so no system `ffmpeg` and no subprocess are needed (§5). |
+| PyAV (`av`) | `media.py` | The model accepts WAV or MP3, not WebM, and the 240 s limit needs the decoded length. Its wheel bundles FFmpeg's libraries, so no system `ffmpeg` and no subprocess are needed ([§5](#5-decisions)). |
 | httpx2 | `openai_audio_model.py` | An async HTTP client for the provider, so no provider SDK is added. |
 
 ## 3. Contracts
@@ -154,7 +154,7 @@ class AudioModel(Protocol):
 ```
 
 - **`propose` and `correct`** ask the model to call the `update_note` function with the **whole** note, or to answer with a question when it is unsure. They return the note (or `None`) and the model's summary.
-- **Unusable replies:** `AudioModelError` covers invalid JSON, wrong types, an unknown function, an amount that is not a whole, non-negative number of pounds, or an empty summary. The adapter validates the function arguments itself (§5).
+- **Unusable replies:** `AudioModelError` covers invalid JSON, wrong types, an unknown function, an amount that is not a whole, non-negative number of pounds, or an empty summary. The adapter validates the function arguments itself ([§5](#5-decisions)).
 - **`speak`** asks the same model to read a summary aloud, and raises `AudioModelError` when no usable audio comes back.
 - **No authority:** none of the operations can save anything. The model sees only the current note, never other proposals.
 
@@ -173,7 +173,7 @@ class AudioModel(Protocol):
   - the remaining the user stated, when total or paid is unknown
   - otherwise `null`
 - **Amounts are taken as stated.** SALE-002's limits (zero, above 100,000, overpayment) and SALE-003's inconsistency report are not realized by this component.
-- **A correction replaces the whole note.** Each model reply is a complete note and becomes the next revision; there is no merging. Keeping unrelated details unchanged ([DRAFT-003](../requirements/drafts.md#draft-003--apply-corrections-to-a-draft)) is therefore the model's job, and the user checks it on review. The real-provider tests are its evidence (§6).
+- **A correction replaces the whole note.** Each model reply is a complete note and becomes the next revision; there is no merging. Keeping unrelated details unchanged ([DRAFT-003](../requirements/drafts.md#draft-003--apply-corrections-to-a-draft)) is therefore the model's job, and the user checks it on review. The real-provider tests are its evidence ([§6](#6-verification)).
 - **`ProposalStore(capacity=100)`:**
   - `create(note, summary)` stores revision 1.
   - `get(id)` returns the proposal, or raises `ProposalNotFound` when it is not in the store.
@@ -216,7 +216,7 @@ class ProposalService:
 See the [sequence diagram](diagrams/speech-entry-sequence.puml).
 
 **Create and correct:**
-1. **Validate** the request and the recording. For a correction, look up the proposal (404) and its revision (409). Each failure returns its status in the §3.1 order, and nothing reaches the model before this step passes.
+1. **Validate** the request and the recording. For a correction, look up the proposal (404) and its revision (409). Each failure returns its status in the [§3.1](#31-http-contract) order, and nothing reaches the model before this step passes.
 2. **Ask the model:** `propose(audio)` or `correct(audio, current note)`.
 3. **Store the result:**
    - **A note:** calculate remaining. If the note differs from the current one, store it as the next revision (`create` gives revision 1, `replace` the next one); if it is the same, the revision stays.
@@ -275,7 +275,7 @@ The backend decodes the WebM audio with PyAV (`av` on PyPI). Duration is the num
 | **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, store revisions and eviction, size and duration limits, messages with their context | none |
 | **Component** | `src/speech_entry/test/component/` | `ProposalService` through its public methods: create, correct, unchanged note, clarification, unusable reply, speak and its failure, stale base, cancellation | `FakeAudioModel` |
 | **Integration** | `test/integration/` | The OpenAI adapter against the real provider with the four [voice-entry fixtures](../../product-backlog/data/voice_entry/audio_transcript.json); skipped without `OPENAI_API_KEY` | real |
-| **System** | `test/system/` | The assembled app over HTTP: the three endpoints, every status in §3.1 with its message, the request rules and the 200 bodies, plus the health endpoint | `FakeAudioModel` |
+| **System** | `test/system/` | The assembled app over HTTP: the three endpoints, every status in [§3.1](#31-http-contract) with its message, the request rules and the 200 bodies, plus the health endpoint | `FakeAudioModel` |
 
 - **Exact limits** are unit-tested on the checks themselves: 25,000,000 bytes passes and 25,000,001 fails; 240 s of decoded samples passes and one sample more fails.
 - **Over-limit recordings** at system level are generated with PyAV inside the test: a WebM of about 250 s for 422, and 25,000,001 bytes for 413. No large fixture is committed.
