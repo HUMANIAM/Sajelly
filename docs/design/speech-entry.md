@@ -1,6 +1,6 @@
 # Speech-Entry Backend Design
 
-**Implementation status:** planned; the `speech_entry` modules do not exist yet.
+**Implementation status:** the modules exist as documented contracts; their behavior is not yet implemented.
 
 **Decisions:**
 - [One audio model understands and speaks](../architecture/adrs/voice-invocation/single-audio-model.md)
@@ -40,17 +40,17 @@ Each module documents its own contracts in code.
 | --- | --- |
 | [`pyproject.toml`](../../backend/pyproject.toml) | Declares the [dependencies](#dependencies) and finds the packages under `src`. |
 | [`src/app.py`](../../backend/src/app.py) | Assembles the application and includes the speech-entry router. |
-| `src/speech_entry/route.py` | The three endpoints of the [HTTP contract](#4-http-contract), the wiring of settings, model and service, and the status for each failure. No rules. |
-| `src/speech_entry/schema.py` | What the endpoints receive and send. |
-| `src/speech_entry/messages.py` | The human message for each failure, filled in with its context. |
-| `src/speech_entry/errors.py` | Why a request could not be completed, one error per failure. |
-| `src/speech_entry/media.py` | Checks a recording against the limits and decodes it. |
-| `src/speech_entry/proposal.py` | The customer note, its revisions, its balance, and the bounded store. |
-| `src/speech_entry/audio_model.py` | The audio model: what it understands and speaks. |
-| `src/speech_entry/openai_audio_model.py` | The audio model backed by `gpt-audio-1.5`. |
-| `src/speech_entry/fake_audio_model.py` | A scripted audio model for tests and for runs without a key. |
-| `src/speech_entry/settings.py` | Which audio model to use, from the environment. |
-| `src/speech_entry/service.py` | Creates, corrects and speaks proposals. |
+| [`src/speech_entry/route.py`](../../backend/src/speech_entry/route.py) | The three endpoints of the [HTTP contract](#4-http-contract), the wiring of settings, model and service, and the status for each failure. No rules. |
+| [`src/speech_entry/schema.py`](../../backend/src/speech_entry/schema.py) | What the endpoints receive and send. |
+| [`src/speech_entry/messages.py`](../../backend/src/speech_entry/messages.py) | The human message for each failure, filled in with its context. |
+| [`src/speech_entry/errors.py`](../../backend/src/speech_entry/errors.py) | Why a request could not be completed, one error per failure. |
+| [`src/speech_entry/media.py`](../../backend/src/speech_entry/media.py) | Checks a recording against the limits and decodes it. |
+| [`src/speech_entry/proposal.py`](../../backend/src/speech_entry/proposal.py) | The customer note, its revisions, its balance, and the bounded store. |
+| [`src/speech_entry/audio_model.py`](../../backend/src/speech_entry/audio_model.py) | The audio model: what it understands and speaks. |
+| [`src/speech_entry/openai_audio_model.py`](../../backend/src/speech_entry/openai_audio_model.py) | The audio model backed by `gpt-audio-1.5`. |
+| [`src/speech_entry/fake_audio_model.py`](../../backend/src/speech_entry/fake_audio_model.py) | A scripted audio model for tests and for runs without a key. |
+| [`src/speech_entry/settings.py`](../../backend/src/speech_entry/settings.py) | Which audio model to use, from the environment. |
+| [`src/speech_entry/service.py`](../../backend/src/speech_entry/service.py) | Creates, corrects and speaks proposals. |
 
 ### Dependencies
 
