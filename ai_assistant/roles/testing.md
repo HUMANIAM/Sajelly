@@ -20,7 +20,7 @@ implementation being tested.
 1. Identify the behavior being verified and the approved system requirement, when one applies.
 2. Structure executable tests using **Given / When / Then** comments beside the setup, action, and assertions.
 3. Cover expected behavior, failures, and important boundary conditions.
-4. Test through public interfaces at the simplest level that provides convincing evidence.
+4. Test through public interfaces at the simplest level that provides convincing evidence. Their [documented contracts](../guides/documentation.md#document-code-as-a-contract) state what each one guarantees.
 5. Give each test case a unique ID and link it to any relevant requirement IDs.
 6. Implement automated tests using pytest for the backend and [Vitest or Playwright](#frontend-test-metadata) for the frontend. Mark each test with its requirement IDs, or `None` when no requirement applies.
 7. Execute tests and report actual results. Do not change expected behavior simply to make a failing test pass.

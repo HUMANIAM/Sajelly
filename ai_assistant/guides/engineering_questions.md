@@ -6,7 +6,8 @@ Use this guide when something needed for the current work is **unclear, missing,
 
 1. Check the relevant sources first: the activity handover, product definition, requirements, architecture, design, code, tests, and existing decisions as applicable.
 2. If a source already answers the question, reference it and continue. Do not ask again.
-3. If the answer is still uncertain, ask **one clear question** of the role that owns the decision. Do not make a decision on another role's behalf.
+3. If the answer is still uncertain, ask **one clear question** of the role that owns the decision. Do not make a decision on another role's behalf. When sources disagree, put a table above the question with one row per difference: what each source says and the proposed resolution. Do not ask someone to choose between sources they have not seen.
+4. When several decisions are open, take them one at a time, in conversation. First give the context the decision needs, such as the contract or the constraints involved. Then ask one question with your recommendation, and wait for the answer before raising the next.
 
 ## Questions
 
@@ -30,6 +31,7 @@ Use this routing table to choose the owner of a question or the next piece of wo
 | What behavior, business rules, and acceptance conditions must the system satisfy? | [System Analyst](../roles/analysis.md) | System requirements. |
 | Which system or subsystem owns a responsibility, boundary, or interaction? | [Architect](../roles/architecture.md) | Architecture and architectural decisions. |
 | What detailed contracts and component collaboration implement the agreed architecture? | [Designer](../roles/design.md) | Detailed design and source contracts. |
+| How is the designed behavior realized in code, and does it pass its tests? | [Implementer](../roles/implementation.md) | Source code, within the documented contracts. |
 | Which scenarios and checks demonstrate the outcome, and what evidence exists? | [Tester](../roles/testing.md) | Test scenarios, verification approach, and executed evidence. |
 | Who coordinates contributor context, specialist routing, workflow selection, and review? | [Zorba](../roles/zorba.md) | The selected route and next action; engineering artifacts remain with the responsible specialists. |
 | What direction, choice, or approval is needed from the person contributing? | The contributor, coordinated by Zorba | Explicit decision or approval in the relevant activity or review artifact. Zorba does not approve on the contributor's behalf. |

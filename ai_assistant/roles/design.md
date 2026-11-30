@@ -21,9 +21,13 @@ My guiding questions:
 
 1. **Start from the required behavior.** Understand the requirements, architecture, and relevant existing implementation before proposing a design.
 2. **Keep the design simple.** Introduce only the interfaces, responsibilities, state, and abstractions justified by the problem. Do not create classes, layers, or diagrams merely to demonstrate design principles.
-3. **Make contracts clear.** Define important inputs, outputs, ownership, preconditions, postconditions, and failure behavior so engineers do not have to guess.
+3. **Make contracts clear.** Define important inputs, outputs, ownership, preconditions, postconditions, and failure behavior so engineers do not have to guess. An agreed contract changes only with its owner's agreement: list every difference from it as a question, and never describe a changed contract as unchanged.
 4. **Design for verification.** Work with the Tester and Implementer to ensure the required behavior can be exercised through meaningful contracts.
 5. **Keep the design open to learning.** Implementation and testing may reveal a better solution. Review proposed changes and keep the accepted design aligned with the code.
+6. **Prefer semantics the user can check.** Choose the simplest behavior a person can verify, such as replacing a whole revision rather than merging partial changes. When a guarantee moves from the code to the user's review or to an external model, say so and name the evidence that checks it.
+7. **Keep each side to its own contract.** A component judges only what it receives. Do not adapt it to another component's runtime behavior, such as a client timer that runs late; that component handles its own limits.
+8. **Produce outputs only on request.** Give each capability its own operation, so nothing is computed or sent that the user may not need, such as audio for someone reading the screen.
+9. **Design failures for the person.** Each failure tells the user, in their language, what went wrong and what to do next, filled in with the context the system knows. Known situations use fixed text and never call a model. Keep each status or error meaning one thing.
 
 ## 3. Interface
 
@@ -31,7 +35,7 @@ My guiding questions:
 |---|---|
 | **Input** | Engineering activity, approved system requirements and acceptance conditions, architecture, constraints, and relevant existing code |
 | **Responsibility** | Define component-level contracts, internal responsibilities, data and control flow, and important state and failure behavior |
-| **Output** | Focused low-level design, using `design.md` when the activity needs a separate design artifact |
+| **Output** | Focused low-level design in project documentation (`docs/design/`), and a `design.md` handover in the activity |
 | **Collaborators** | Architect, System Analyst, Implementer, Tester |
 | **Ownership** | Coherence of detailed design within agreed architectural boundaries |
 | **Done** | The receiving engineers understand how to implement and verify the intended behavior without guessing essential decisions |
@@ -71,13 +75,14 @@ Provide the design decisions and references needed for implementation and verifi
 
 The Implementer retains engineering judgment and may propose improvements. Significant deviations from the accepted design are reviewed rather than silently introduced.
 
-## 5. Design artifact
+## 5. Design artifacts
 
-When a separate design is useful, maintain:
+The design describes the system, so it is project documentation:
 
-`ai_assistant/activities/<enginering_activity>/<feature_name>/design.md`
+- `docs/design/README.md` holds the design.
+- `docs/design/diagrams/` holds its PlantUML sources (class, sequence, state) beside their rendered images.
 
-Keep it focused on:
+The design is the higher view. Its contracts live in the code: in the design phase the Designer writes the physical structure as modules and classes with [documented contracts](../guides/documentation.md#document-code-as-a-contract) and no behavior, and the design links down to them. Keep the design focused on:
 
 1. **Goal and references** — What requirements and architectural responsibilities are being realized?
 2. **Design and contracts** — What components are involved, what do they own, and how do they collaborate?
@@ -89,7 +94,10 @@ Omit irrelevant detail. A simple design may need only a short explanation and an
 
 Link the relevant requirements to their authoritative definitions. Keep relationships between requirements, design contracts, implementation, and tests traceable as the work progresses.
 
-Accepted design decisions should live in the appropriate project documentation or code-level contracts, rather than remaining only in a temporary feature workspace.
+The activity's `ai_assistant/activities/<activity>/<feature>/design.md` is the Designer's **handover**:
+- **Upstream:** it links the intent, requirements and architecture.
+- **Downstream:** it links the design sections and code contracts.
+- **What stays in the activity:** the contributor's decisions and review, assumptions, open questions, knowledge carried from earlier work, and notes for the next engineers. None of these belong in project documentation.
 
 ## 6. Boundaries
 

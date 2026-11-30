@@ -13,7 +13,7 @@ Use the section names below as Markdown headings, including their emojis.
 | --- | --- |
 | **🎯 Why** | Explain the need and how this change addresses it. Link an existing activity description or issue when relevant. Setup work can explain the collaboration need directly; do not invent an activity record retrospectively. |
 | **📝 Changes** | Summarize the overall change in plain language, linking the files, folders, or documents mentioned inline. Leave individual file explanations in file comments. |
-| **👀 How to review** | Link a useful starting point and highlight what deserves attention. The reviewer chooses which details to inspect. For dependent PRs, include a compact linked dependency graph and the direct parent. |
+| **👀 How to review** | Link a useful starting point and highlight what deserves attention. List the assumptions you made, so the reviewer can confirm them. The reviewer chooses which details to inspect. For dependent PRs, include a compact linked dependency graph and the direct parent. |
 | **✅ Verification** | Summarize what was checked, the result, CI status, and any meaningful gap. Use ✅ for passed checks, ❌ for failures, ⏳ for pending checks, and ⏭️ for checks not run, with a reason. Link detailed evidence or include commands only when they help the review. |
 | **👥 Review status** | Name the author and the role they played. Then log each review cycle in order: **Cycle N — reviewer, date:** the findings, and the commits that resolve them, or the reason a finding stays open. End with what the PR is waiting for, such as a re-review, a decision or the merge. Before the first review, say it is awaiting engineering review. |
 
@@ -36,7 +36,8 @@ The role is the one the agent played for this change, such as the [System Analys
 Keep a single `Depends On: #<PR refs>` line, or `Depends On: none`. For a linear
 stack, target the direct parent's branch so Files changed contains only this
 PR's changes. Show published PR numbers in the review graph; label uncreated
-slices as planned. A simple linked chain is enough for a short linear stack.
+slices as planned. The same holds for task files and the epic: add a PR's
+number after it is published, because the next free number can be taken first. A simple linked chain is enough for a short linear stack.
 Use a larger diagram only when the dependencies need one. Link an existing
 native stack map when available.
 
