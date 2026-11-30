@@ -59,6 +59,11 @@ information, a proposed alternative, or the reason for disagreement, and leave
 the thread open. A justified decision not to change something is a valid
 resolution once agreed with the reviewer; do not silently ignore a finding.
 
+A review can also happen in conversation. Record its findings and decisions on
+the PR: log them as a review cycle in the description, and quote an approval
+given in conversation in a PR comment. Then link that comment from the artifact
+that records the approval.
+
 When later discussion changes an earlier decision, update the affected
 documents and leave a brief clarification on the original thread. Distinguish
 an applied change from a suggestion or a decision still awaiting agreement.
@@ -88,6 +93,8 @@ an applied change from a suggestion or a decision still awaiting agreement.
 - Give each changed file a concise
   [GitHub file comment](pr_description_guide.md#file-comments) explaining its
   contribution to the review.
+- Review code, interfaces and their documentation against
+  [documenting code as a contract](documentation.md#document-code-as-a-contract).
 
 ## Publication and phase boundaries
 
