@@ -35,7 +35,7 @@ Confirm and Cancel send no request.
 
 | Path (`Sajelly/backend/`) | Responsibility |
 | --- | --- |
-| `pyproject.toml` | Runtime `av`, `httpx2` and `python-multipart`; finds packages under `src` but leaves out the test packages; the test locations from §6. |
+| `pyproject.toml` | Declares the [dependencies](#dependencies); finds packages under `src` but leaves out the test packages; the test locations from §6. |
 | `src/app.py` | Includes the speech-entry router; answers a malformed request with 400 and its human message, so that 422 keeps one meaning. |
 | `src/speech_entry/route.py` | The three endpoints (§3.1). Reads the request, calls the service, maps its errors to statuses. No rules. |
 | `src/speech_entry/schema.py` | Request and response DTOs, and the `{detail}` error body. |
@@ -50,6 +50,18 @@ Confirm and Cancel send no request.
 | `src/speech_entry/service.py` | `ProposalService`: create, correct and speak, each in order (§4). |
 
 There is no repository module: nothing is stored durably.
+
+### Dependencies
+
+The [architecture](../architecture/README.md#external-dependencies) lists the system's external dependencies. This is where the speech-entry backend relies on them, and why.
+
+| Dependency | Relied on by | Why |
+| --- | --- | --- |
+| OpenAI API (`gpt-audio-1.5`) | `openai_audio_model.py` | One model both understands Egyptian-Arabic recordings through function calling and speaks summaries, so there is no separate transcription or speech service (§5). |
+| FastAPI and Uvicorn | `app.py`, `route.py` | Already the backend's HTTP framework and server. |
+| python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
+| PyAV (`av`) | `media.py` | The model accepts WAV or MP3, not WebM, and the 240 s limit needs the decoded length. Its wheel bundles FFmpeg's libraries, so no system `ffmpeg` and no subprocess are needed (§5). |
+| httpx2 | `openai_audio_model.py` | An async HTTP client for the provider, so no provider SDK is added. |
 
 ## 3. Contracts
 

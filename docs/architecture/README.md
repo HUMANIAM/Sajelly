@@ -26,6 +26,16 @@ Sajelly owns the client, one backend application, a relational database, and dur
 
 One backend deployment is sufficient. These responsibilities are modules within it, not separate network services. Provider calls run outside business database transactions; durable processing state supports retry after interruption without requiring a message broker.
 
+### External dependencies
+
+| Dependency | Purpose |
+| --- | --- |
+| OpenAI API (`gpt-audio-1.5`) | External speech model: understands recordings and speaks summaries |
+| FastAPI and Uvicorn | HTTP application and its server |
+| python-multipart | Receiving recordings as form uploads |
+| PyAV (bundles FFmpeg's libraries) | Decoding WebM recordings and measuring their duration |
+| httpx2 | HTTP client for calling external providers |
+
 ## 3. System structure
 
 <a id="3-the-system-in-four-views-c4"></a>
