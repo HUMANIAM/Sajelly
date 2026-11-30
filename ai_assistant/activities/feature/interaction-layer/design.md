@@ -36,7 +36,7 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 | How is the API shaped? | Three endpoints on a proposal resource: create, correct, speak. The audio model mirrors them. |
 | Is speech produced with every response? | No. Speech is a separate action the user triggers, so no audio is produced that the user may not need. `/speak` returns the audio itself. |
 | What does a clarification return? | The note unchanged, with the question as its summary. The user answers with a new correction. |
-| What does an unknown or expired proposal return? | 404. 409 means only a stale revision. |
+| What does an unknown proposal return? | 404. 409 means only a stale revision. |
 | How are failures explained? | A human message in Egyptian Arabic, filled in with context, written by the backend without a model call. Malformed requests (400) and missing configuration (503) say plainly that the problem is ours. |
 | Does the backend tolerate a recording slightly over 240 s? | No. It judges only what it receives; tolerance is the client's concern. |
 | How does a correction change the note? | The model returns the whole note, and it replaces the last revision. |

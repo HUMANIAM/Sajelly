@@ -92,7 +92,7 @@ errors  { "detail": string }      a human message in Egyptian Arabic
 | 413 | `audio` is larger than 25,000,000 bytes | the actual size and the limit |
 | 415 | `audio` is not a decodable WebM recording, including an empty file | that the recording could not be heard |
 | 422 | The decoded audio is longer than 240 s | the actual length and the limit |
-| 404 | The proposal does not exist: never created, expired, or lost in a restart | that the note is gone, and why |
+| 404 | The proposal is not in the store: never created, pushed out by newer proposals, or lost in a restart | that the note is gone |
 | 409 | `base_revision` or `revision` is not the current revision | that a newer version of the note exists |
 | 503 | The real model is selected but has no API key | our problem, not the user's |
 | 502 | The provider is unreachable, returns an error, or replies in an unusable shape | what failed, and that the note did not change |
@@ -110,7 +110,7 @@ errors  { "detail": string }      a human message in Egyptian Arabic
 | 413 | «حجم التسجيل {size} ميجا، والحد ٢٥ ميجا. سجّل تاني وخليه أقصر.» |
 | 415 | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
 | 422 | «التسجيل طوله {minutes} دقايق و{seconds} ثانية، والحد ٤ دقايق. سجّل تاني وخليه أقصر.» |
-| 404 | «الملاحظة دي مبقتش موجودة، عشان عدّى عليها أكتر من ساعة أو الخدمة اتقفلت. ابدأ تسجيل جديد.» |
+| 404 | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
 | 409 | «في نسخة أحدث من الملاحظة دي. ابدأ تسجيل جديد.» |
 | 502 | «حصلت مشكلة واحنا بنفهم التسجيل، ومفيش حاجة اتغيرت في الملاحظة. جرّب تاني بعد شوية.» |
 
@@ -162,25 +162,23 @@ class AudioModel(Protocol):
   - otherwise `null`
 - **Amounts are taken as stated.** SALE-002's limits (zero, above 100,000, overpayment) and SALE-003's inconsistency report are not realized by this component.
 - **A correction replaces the whole note.** Each model reply is a complete note and becomes the next revision; there is no merging. Keeping unrelated details unchanged ([DRAFT-003](../requirements/drafts.md#draft-003--apply-corrections-to-a-draft)) is therefore the model's job, and the user checks it on review. The real-provider tests are its evidence (§6).
-- **`ProposalStore(capacity=100, ttl=60 min, clock=now)`:**
+- **`ProposalStore(capacity=100)`:**
   - `create(note, summary)` stores revision 1.
-  - `get(id)` returns the live proposal, or raises `ProposalNotFound` when it is unknown or expired.
+  - `get(id)` returns the proposal, or raises `ProposalNotFound` when it is not in the store.
   - `replace(id, base_revision, note, summary)` stores the next revision, or raises `StaleRevision` when the base is no longer current.
   - `set_summary(id, revision, summary)` keeps the revision but stores a clarification's question as its summary.
   - None of them awaits, so each check and its write are atomic in the single event loop.
-  - When full, the store evicts the proposal changed longest ago. The injected `clock` lets tests expire a proposal without waiting.
+  - It is a bounded queue: when a 101st proposal arrives, the one changed longest ago leaves.
 
 ### 3.4 Service contract (`service.py`, `errors.py`)
 
 ```python
 class ProposalService:
     def __init__(self, model: AudioModel, store: ProposalStore) -> None: ...
-    async def create(self, recording: bytes, is_connected: Connected) -> Proposal: ...
+    async def create(self, recording: bytes) -> Proposal: ...
     async def correct(self, proposal_id: str, base_revision: int,
-                      recording: bytes, is_connected: Connected) -> Proposal: ...
+                      recording: bytes) -> Proposal: ...
     async def speak(self, proposal_id: str, revision: int) -> SpokenAudio: ...
-
-Connected = Callable[[], Awaitable[bool]]
 ```
 
 | Error (`errors.py`) | Status |
@@ -193,7 +191,7 @@ Connected = Callable[[], Awaitable[bool]]
 | `AudioModelNotConfigured` | 503 |
 | `AudioModelError` | 502 |
 
-- **Route:** it builds the service through a FastAPI dependency and passes `request.is_disconnected`, negated, as `is_connected`. It turns each error into its status and its `messages.py` text.
+- **Route:** it builds the service through a FastAPI dependency, and turns each error into its status and its `messages.py` text.
 - **Tests:** system tests override that dependency with a `FakeAudioModel`; component tests construct the service directly.
 - **Choosing the model** (`settings.py`):
   - `SAJELLY_AUDIO_MODEL` is `openai` (the default) or `fake`.
@@ -208,17 +206,16 @@ See the [sequence diagram](diagrams/speech-entry-sequence.puml).
 **Create and correct:**
 1. **Validate** the request and the recording. For a correction, look up the proposal (404) and its revision (409). Each failure returns its status in the §3.1 order, and nothing reaches the model before this step passes.
 2. **Ask the model:** `propose(audio)` or `correct(audio, current note)`.
-3. **Prepare the result, without storing it:**
-   - **A note:** calculate remaining. If the note differs from the current one, it becomes the next revision (1 for a new proposal); if it is the same, the revision stays.
-   - **A clarification:** the revision stays, and the question becomes its summary. A new proposal gets an empty revision 1, every detail «غير محدد», so the user has something to correct.
-4. **Store last:** only if the request is still connected (`create`, `replace` or `set_summary`).
-5. **Respond** 200 with the note and summary.
+3. **Store the result:**
+   - **A note:** calculate remaining. If the note differs from the current one, store it as the next revision (`create` gives revision 1, `replace` the next one); if it is the same, the revision stays.
+   - **A clarification:** the revision stays, and the question becomes its summary (`set_summary`). A new proposal gets an empty revision 1, every detail «غير محدد», so the user has something to correct.
+4. **Respond** 200 with the note and summary.
 
 **Speak:** look up the proposal (404) and check the revision (409), then call `speak(summary)`, and return the audio or 502. Nothing changes.
 
 **Failures:**
 - **Model failure or unusable reply** in step 2: nothing is stored and the backend returns 502. The note on screen stays as it was.
-- **Stale base:** if the base became stale during the request, the store in step 4 raises `StaleRevision` and the backend returns 409. Nothing is stored.
+- **Stale base:** if the base became stale during the request, the store in step 3 raises `StaleRevision` and the backend returns 409. Nothing is stored.
 
 ## 5. Decisions
 
@@ -242,17 +239,11 @@ Invalid JSON, wrong types, an unknown function or an empty summary is a provider
 
 ### Cancellation
 
-The API has no cancel operation; the backend only sees the client close the request. So `create` and `correct` store **last**, and only while `is_connected()` is still true. A request cancelled at any earlier point stores nothing.
-
-What remains is the moment between storing and delivering the response. A cancellation there leaves a revision the client never sees. A client that discards the note on Cancel never shows or corrects that revision, and it expires (below). Nothing is saved either way.
+The API has no cancel operation; a request is answered as usual. On Cancel the client discards the whole note and returns to Ready. A result the backend finishes after a cancel therefore reaches no one: no client holds that proposal any more, and the bounded store pushes it out with the oldest entries. Nothing is saved either way.
 
 ### Lifetime of temporary state
 
-Confirm, Cancel and abandoning send nothing, so the store limits itself:
-- at most 100 proposals; when full, it evicts the one changed longest ago
-- each proposal expires 60 minutes after its last change
-
-An expired or evicted proposal answers 404, as does every proposal after a backend restart.
+Confirm, Cancel and abandoning send nothing, so the store bounds itself: it holds at most 100 proposals, and when a 101st arrives, the one changed longest ago leaves. A proposal pushed out answers 404, as does every proposal after a backend restart.
 
 The backend keeps no recordings. Starlette may spool a large upload to a temporary file for the duration of the request and deletes it afterwards. The decoded audio lives only in memory for the request.
 
@@ -269,7 +260,7 @@ The backend decodes the WebM audio with PyAV (`av` on PyPI). Duration is the num
 
 | Level | Location | Verifies | Model |
 | --- | --- | --- | --- |
-| **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, store revisions, expiry and eviction, size and duration limits, messages with their context | none |
+| **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, store revisions and eviction, size and duration limits, messages with their context | none |
 | **Component** | `src/speech_entry/test/component/` | `ProposalService` through its public methods: create, correct, unchanged note, clarification, unusable reply, speak and its failure, stale base, cancellation | `FakeAudioModel` |
 | **Integration** | `test/integration/` | The OpenAI adapter against the real provider with the four [voice-entry fixtures](../../product-backlog/data/voice_entry/audio_transcript.json); skipped without `OPENAI_API_KEY` | real |
 | **System** | `test/system/` | The assembled app over HTTP: the three endpoints, every status in §3.1 with its message, the request rules and the 200 bodies, plus the health endpoint | `FakeAudioModel` |
