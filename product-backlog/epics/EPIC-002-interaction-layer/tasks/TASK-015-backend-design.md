@@ -37,7 +37,7 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
 
 - [ ] **AC-1: the design is project documentation with a handover**
   - **Given** the approved inputs ([intent](../../../../ai_assistant/activities/feature/interaction-layer/intent.md), [analysis](../../../../ai_assistant/activities/feature/interaction-layer/analysis.md), [architecture](../../../../docs/architecture/interaction-layer.md))
-  - **When** a reader opens `docs/design/README.md`
+  - **When** a reader opens `docs/design/speech-entry.md`
   - **Then** it links the in-scope requirements, gives each planned file one responsibility, and shows the classes and the flows in PlantUML sources beside it
   - **And** the activity's `design.md` links upstream to the approved inputs and downstream to the design.
 - [ ] **AC-2: the HTTP contract is defined and agreed**

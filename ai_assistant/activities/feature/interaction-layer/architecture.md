@@ -27,9 +27,9 @@ The [component architecture](../../../../docs/architecture/interaction-layer.md)
 
 | Owner | Finding / next action |
 | --- | --- |
-| Designer ([TASK-015](../../../../product-backlog/epics/EPIC-002-interaction-layer/README.md#tasks)) | Cancellation must prevent a late result from modifying the proposal, but the agreed contract has no cancel operation: the backend sees only a closed request. Design how a correction that completes after the user cancelled is kept from replacing the revision the user sees. Answered in the [design](../../../../docs/design/README.md#cancellation). |
-| Designer (TASK-015) | Decide how long the temporary proposal state lives after Confirm, after Cancel and when the user abandons the interaction, so the backend does not keep notes indefinitely. Answered in the [design](../../../../docs/design/README.md#lifetime-of-temporary-state). |
-| Designer (TASK-015) | Decide how the backend establishes a WebM recording's duration before invoking the provider, so the 240-second limit is enforced on the server as well as by the client. Answered in the [design](../../../../docs/design/README.md#duration-on-the-server). |
+| Designer ([TASK-015](../../../../product-backlog/epics/EPIC-002-interaction-layer/README.md#tasks)) | Cancellation must prevent a late result from modifying the proposal, but the agreed contract has no cancel operation: the backend sees only a closed request. Design how a correction that completes after the user cancelled is kept from replacing the revision the user sees. Answered in the [decision](../../../../docs/architecture/adrs/drafts/temporary-proposals.md). |
+| Designer (TASK-015) | Decide how long the temporary proposal state lives after Confirm, after Cancel and when the user abandons the interaction, so the backend does not keep notes indefinitely. Answered in the [decision](../../../../docs/architecture/adrs/drafts/temporary-proposals.md). |
+| Designer (TASK-015) | Decide how the backend establishes a WebM recording's duration before invoking the provider, so the 240-second limit is enforced on the server as well as by the client. Answered in the [decision](../../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md). |
 
 ## Next engineer — Designer
 
