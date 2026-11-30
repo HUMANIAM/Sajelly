@@ -112,6 +112,6 @@ The backend's design and its documented code contracts are merged ([design](../.
   | --- | --- | --- | --- |
   | Backend RED tests | Test cases at four levels, linked both ways, failing for missing behavior | none | Coverage of each criterion, tests through public contracts, meaningful RED |
 
-- **PRs:** —
+- **PRs:** Task definition: [#114](https://github.com/HUMANIAM/WebAcademy/pull/114). Backend RED tests: planned.
 - **Verification evidence:** —
 - **Notes / decisions:** —

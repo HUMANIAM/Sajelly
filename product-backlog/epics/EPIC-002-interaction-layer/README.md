@@ -23,7 +23,7 @@ Each task follows the [task template](../../task_template.md). A task gets its o
 | --- | --- | --- | --- | --- | --- |
 | [TASK-014](tasks/TASK-014-approve-realization-inputs.md) | Realization inputs approved: intent, Confirm acceptance condition, architecture | — | #101 (intent), #102 (Confirm condition, missing details), #103 (architecture review) | — | `done` |
 | [TASK-015](tasks/TASK-015-backend-design.md) | Backend low-level design (owns the HTTP contract) | TASK-014 | #105 (design), #111 (code contracts) | Carries design facts from #57 and the feasibility note from #70 | `done` |
-| [TASK-016](tasks/TASK-016-backend-red-tests.md) | Backend RED tests linked to requirements in both directions | TASK-015 | — | Carries #68, #62, #70 and #57's fake model. Closes #62, #70, #68. | `in-progress` |
+| [TASK-016](tasks/TASK-016-backend-red-tests.md) | Backend RED tests linked to requirements in both directions | TASK-015 | #114 (task) | Carries #68, #62, #70 and #57's fake model. Closes #62, #70, #68. | `in-progress` |
 | TASK-017 | Backend GREEN with `verification-report.md` | TASK-016 | — | Closes #57 | `planned` |
 | TASK-018 | `frontend-design.md` referencing TASK-015's contract | TASK-015 | — | Closes #82 | `planned` |
 | TASK-019 | Frontend RED tests | TASK-018 | — | Closes #83–#87 | `planned` |
