@@ -21,8 +21,8 @@ Each task follows the [task template](../../task_template.md). A task gets its o
 
 | ID | Outcome | Depends on | Linked PRs | Carries / closes | Status |
 | --- | --- | --- | --- | --- | --- |
-| [TASK-014](tasks/TASK-014-approve-realization-inputs.md) | Realization inputs approved: intent, Confirm acceptance condition, architecture | — | #101 (intent), #102 (Confirm condition, missing details), #103 (architecture review) | — | `in-progress` |
-| TASK-015 | Backend low-level design (owns the HTTP contract) | TASK-014 | — | Carries design facts from #57 and the feasibility note from #70 | `planned` |
+| [TASK-014](tasks/TASK-014-approve-realization-inputs.md) | Realization inputs approved: intent, Confirm acceptance condition, architecture | — | #101 (intent), #102 (Confirm condition, missing details), #103 (architecture review) | — | `done` |
+| [TASK-015](tasks/TASK-015-backend-design.md) | Backend low-level design (owns the HTTP contract) | TASK-014 | #105 (design), #111 (code contracts) | Carries design facts from #57 and the feasibility note from #70 | `in-progress` |
 | TASK-016 | Backend RED tests linked to requirements in both directions | TASK-015 | — | Carries #68, #62, #70 and #57's fake model. Closes #62, #70, #68. | `planned` |
 | TASK-017 | Backend GREEN with `verification-report.md` | TASK-016 | — | Closes #57 | `planned` |
 | TASK-018 | `frontend-design.md` referencing TASK-015's contract | TASK-015 | — | Closes #82 | `planned` |
@@ -36,9 +36,9 @@ Old-PR content that no task carries is superseded by `main`, or goes to its owne
 
 | Question | Ask whom? | Answer |
 | --- | --- | --- |
-| How is the spoken summary produced, and what does the user hear when the model returns a malformed function call? | Designer (TASK-015) | |
+| How is the spoken summary produced, and what does the user hear when the model returns a malformed function call? | Designer (TASK-015) | The model writes the summary with each note or question. The same audio model speaks it only when the user taps Play (`/speak`). A malformed call is a provider failure: 502, nothing stored, with a plain-language message ([design](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md), #105). |
 | Does the response carry an `issues` list (DRAFT-002)? | System Analyst (TASK-014) | No. A detail the user did not provide is shown as «غير محدد»; resolving incomplete details stays deferred with SPEECH-004 ([VOICE-007](../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback), [analysis](../../../ai_assistant/activities/feature/interaction-layer/analysis.md#changes-and-exclusions), #102). |
-| Which folders hold each test level? | Tester with Designer (TASK-015) | |
+| Which folders hold each test level? | Tester with Designer (TASK-015) | Unit and component tests beside the package in `src/speech_entry/test/`; integration and system tests in `test/integration/` and `test/system/` ([design](../../../backend/docs/design/README.md#5-verification), #105). |
 
 ## Done
 

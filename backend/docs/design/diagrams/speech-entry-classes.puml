@@ -1,0 +1,95 @@
+@startuml speech-entry-classes
+' Speech-entry backend classes. Design: ../README.md. Contracts: ../../../src/speech_entry/.
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+set separator none
+title speech_entry — planned classes
+
+package "route.py" {
+  class "proposal routes" as Route <<POST /proposals, /corrections, /speak>>
+}
+
+package "service.py" {
+  class ProposalService {
+    +ProposalService(model: AudioModel, store: ProposalStore)
+    +create(recording: bytes): Proposal
+    +correct(proposal_id: str, base_revision: int, recording: bytes): Proposal
+    +speak(proposal_id: str, revision: int): SpokenAudio
+  }
+}
+
+package "media.py" {
+  class "validate_recording()" as Media {
+    max 25,000,000 bytes → 413
+    WebM, decodable → 415
+    max 240 s decoded → 422
+    returns AudioInput (WAV)
+  }
+}
+
+package "messages.py" {
+  class "human messages" as Messages {
+    one Egyptian-Arabic message per status,
+    filled in with its context
+  }
+}
+
+package "proposal.py" {
+  class Note {
+    customer_name: str | None
+    products: tuple[str, ...]
+    total: int | None
+    paid: int | None
+    stated_remaining: int | None
+  }
+  class Proposal {
+    id: str
+    revision: int
+    note: Note
+    summary: str
+    +remaining: int | None
+  }
+  class ProposalStore {
+    bounded queue of 100
+    +create(note: Note, summary: str): Proposal
+    +get(id: str): Proposal  (ProposalNotFound)
+    +replace(id: str, base_revision: int, note: Note, summary: str): Proposal  (StaleRevision)
+    +set_summary(id: str, revision: int, summary: str): Proposal
+  }
+}
+
+package "audio_model.py" {
+  interface AudioModel {
+    +propose(audio: AudioInput): Interpretation
+    +correct(audio: AudioInput, current: Note): Interpretation
+    +speak(text: str): SpokenAudio
+  }
+  class AudioInput {
+    wav: bytes
+  }
+  class Interpretation {
+    note: Note | None
+    summary: str
+  }
+  class SpokenAudio {
+    mp3: bytes
+  }
+}
+
+class OpenAIAudioModel <<openai_audio_model.py>>
+class FakeAudioModel <<fake_audio_model.py>>
+
+Route --> ProposalService : calls
+Route --> Messages : error → status + message
+ProposalService --> Media : 1. validate
+ProposalService --> ProposalStore : get, then store
+ProposalService --> AudioModel : propose / correct / speak
+ProposalStore "1" o-- "0..100" Proposal
+Proposal *-- "1" Note
+Interpretation --> "0..1" Note
+AudioModel <|.. OpenAIAudioModel
+AudioModel <|.. FakeAudioModel
+@enduml

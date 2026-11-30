@@ -26,6 +26,16 @@ Sajelly owns the client, one backend application, a relational database, and dur
 
 One backend deployment is sufficient. These responsibilities are modules within it, not separate network services. Provider calls run outside business database transactions; durable processing state supports retry after interruption without requiring a message broker.
 
+### External dependencies
+
+| Dependency | Purpose |
+| --- | --- |
+| OpenAI API (`gpt-audio-1.5`) | External speech model: understands recordings and speaks summaries |
+| FastAPI and Uvicorn | HTTP application and its server |
+| python-multipart | Receiving recordings as form uploads |
+| PyAV (bundles FFmpeg's libraries) | Decoding WebM recordings and measuring their duration |
+| httpx2 | HTTP client for calling external providers |
+
 ## 3. System structure
 
 <a id="3-the-system-in-four-views-c4"></a>
@@ -110,7 +120,7 @@ Protected reads return the latest saved details or latest unfinished draft and t
 
 ## 7. Architectural decisions
 
-All ADRs below are **proposed for this review**, not previously accepted decisions. Responsibility folders group decisions that serve the same contract; cross-domain decisions link their relevant requirements.
+Each ADR states its status; one without an accepted status is a proposal. Responsibility folders group decisions that serve the same contract; cross-domain decisions link their relevant requirements.
 
 | Responsibility | Decision and tradeoff |
 | --- | --- |
@@ -119,7 +129,10 @@ All ADRs below are **proposed for this review**, not previously accepted decisio
 | Customers | [Stable identities and database-enforced uniqueness](adrs/customers/stable-identity.md): safe association and correction, with conflicts resolved rather than guessed. |
 | Drafts and confirmation | [Versioned review and atomic confirmation](adrs/drafts/versioned-confirmation.md): explicit state-bound confirmation and durable replay results, at the cost of revision and receipt management. |
 | Drafts and evidence | [Durable progress and immutable source evidence](adrs/drafts/durable-drafts-and-evidence.md): restart recovery and traceability, with storage growth and cross-store recovery responsibilities. |
+| Drafts | [Temporary proposals in a bounded store](adrs/drafts/temporary-proposals.md): interaction without persistence, at the cost of losing proposals on restart. |
 | Voice invocation | [Provider invocation outside business authority](adrs/voice-invocation/provider-boundaries.md): inspectable speech stages and safe retries, with separate provider and business failure outcomes. |
+| Voice invocation | [One audio model understands and speaks](adrs/voice-invocation/single-audio-model.md): one provider and speech only on request, with unchanged details resting on the model and the user's review. |
+| Voice invocation | [The backend checks every recording before the model hears it](adrs/voice-invocation/server-side-recording-checks.md): exact limits on decoded audio, at the cost of decoding every recording. |
 
 ## 8. Review and implementation handoff
 

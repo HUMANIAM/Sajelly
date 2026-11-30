@@ -52,6 +52,7 @@ context is needed; do not copy that context into another document.
 | [System requirements](docs/requirements/system_requirements.md) | Testable system behavior, constraints, requirement IDs, and acceptance examples. | Analysts, designers, implementers, and testers. |
 | [Backend architecture](docs/architecture/README.md) | System boundaries, components, responsibilities, interactions, and technical trade-offs. | Architects, designers, implementers, testers, and deployment engineers. |
 | [Architecture diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4) | Visual system context, containers, and backend components. | Technical contributors who need a structural overview. |
+| [Backend low-level design](backend/docs/design/README.md) | How the backend is built inside the architecture: structure, contracts and their diagrams. | Designers, implementers, and testers. |
 | [Feature workspaces](ai_assistant/features) | Epic boundaries, working artifacts, and feature-specific exploration. | Epic owners and contributing specialists. |
 | [Engineering guides](ai_assistant/guides/README.md) | How human and agent engineers collaborate and where their artifacts belong. | All human and agent contributors. |
 | [Zorba engineering entry point](ai_assistant/roles/intent_clarification.md) | User-request clarification and handover to engineering specialists. | Contributors using or improving the engineering workflow. |

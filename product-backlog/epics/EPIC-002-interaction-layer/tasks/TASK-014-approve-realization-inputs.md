@@ -6,7 +6,7 @@
 |---|---|
 | **ID** | `TASK-014` |
 | **Type** | `docs` |
-| **Status** | `in-progress` |
+| **Status** | `done` |
 | **Epic** | `EPIC-002` — [Interaction Layer](../README.md) |
 | **Feature** | `None` (the slice is not decomposed into features) |
 | **Dependencies** | `None` |
@@ -37,7 +37,7 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 
 ## Acceptance Criteria
 
-- [ ] **AC-1: the intent matches the approved product scope**
+- [x] **AC-1: the intent matches the approved product scope**
   - **Given** the approved [product scope](../../../../ai_assistant/activities/feature/interaction-layer/product.md)
   - **When** a reader opens `intent.md`
   - **Then** it describes:
@@ -48,17 +48,17 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
     - Confirm as an acknowledgement that saves nothing
   - **And** it contains no excluded behavior: manual or typed editing, saving, login, one button that both records and sends
   - **And** the Contributor's approval is recorded in its PR.
-- [ ] **AC-2: Confirm has an acceptance condition**
+- [x] **AC-2: Confirm has an acceptance condition**
   - **Given** the Product Engineer's decision on the review-only Confirm
   - **When** a reader opens the owning requirement
   - **Then** it states: **Given** a reviewed note, **when** the user taps Confirm, **then** «تمت مراجعة البيانات بنجاح. خاصية حفظ البيانات هتكون متاحة في الإصدار القادم.» is shown, nothing is saved, and the user returns to ready.
   - **And** DRAFT-005's persistence contract is unchanged.
-- [ ] **AC-3: the `issues` question is answered**
+- [x] **AC-3: the `issues` question is answered**
   - **Given** the open question on reporting issues (DRAFT-002)
   - **When** the System Analyst answers it
   - **Then** the answer is in the owning requirement or the [analysis](../../../../ai_assistant/activities/feature/interaction-layer/analysis.md)
   - **And** it is copied into the [epic's open questions](../README.md#open-questions).
-- [ ] **AC-4: the architecture is reviewed**
+- [x] **AC-4: the architecture is reviewed**
   - **Given** the reviewed [architecture](../../../../ai_assistant/activities/feature/interaction-layer/architecture.md)
   - **When** a reader opens it
   - **Then** its status shows the review outcome
@@ -83,12 +83,12 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 
 ## Definition of Done
 
-- [ ] AC-1 to AC-4 are met in the merged text.
-- [ ] Each change is in the artifact that owns it. Intent, requirement and architecture review are separate PRs, unless the Contributor combines them into one coherent outcome.
-- [ ] Every PR is linked under Delivery and in the [epic's task table](../README.md#tasks).
-- [ ] Commits and PRs reference `TASK-014`.
-- [ ] Zorba's second review and the Contributor's review are complete. Every finding is answered and every PR is merged.
-- [ ] The task status is `done`, and TASK-015 is unblocked.
+- [x] AC-1 to AC-4 are met in the merged text.
+- [x] Each change is in the artifact that owns it. Intent, requirement and architecture review are separate PRs, unless the Contributor combines them into one coherent outcome.
+- [x] Every PR is linked under Delivery and in the [epic's task table](../README.md#tasks).
+- [x] Commits and PRs reference `TASK-014`.
+- [x] Zorba's second review and the Contributor's review are complete. Every finding is answered and every PR is merged.
+- [x] The task status is `done`, and TASK-015 is unblocked.
 
 ## Delivery
 
@@ -96,5 +96,5 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
   - Intent reconciliation: [#101](https://github.com/HUMANIAM/WebAcademy/pull/101). The Contributor approved the intent on 2026-11-28.
   - Confirm acceptance condition and the `issues` answer: [#102](https://github.com/HUMANIAM/WebAcademy/pull/102). Both are in [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback); `drafts.md` is unchanged.
   - Architecture review: [#103](https://github.com/HUMANIAM/WebAcademy/pull/103). The review found no architectural change and routes three design items to TASK-015. The Contributor signed off the architecture on 2026-11-30 ([PR conversation](https://github.com/HUMANIAM/WebAcademy/pull/103)).
-- **Verification evidence:** —
-- **Notes / decisions:** —
+- **Verification evidence:** documentation only. Each PR records its link checks and a passing `sajelly-backend-ci` run: [#102](https://github.com/HUMANIAM/WebAcademy/actions/runs/46403652957), [#103](https://github.com/HUMANIAM/WebAcademy/actions/runs/46405276597).
+- **Notes / decisions:** Your review of #102 moved the slice exclusion out of VOICE-007 and into the analysis, and added review-cycle logging and the Role line to the [PR guide](../../../../ai_assistant/guides/pr_description_guide.md). Done on 2026-11-30.
