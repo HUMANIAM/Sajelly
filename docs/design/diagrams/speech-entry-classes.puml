@@ -1,5 +1,5 @@
 @startuml speech-entry-classes
-' Speech-entry backend classes. Design: ../README.md (sections 2 and 3).
+' Speech-entry backend classes. Design: ../README.md. Contracts: ../../../backend/src/speech_entry/.
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
@@ -40,7 +40,7 @@ package "messages.py" {
 package "proposal.py" {
   class Note {
     customer_name: str | None
-    products: list[str]
+    products: tuple[str, ...]
     total: int | None
     paid: int | None
     stated_remaining: int | None
@@ -64,7 +64,7 @@ package "proposal.py" {
 package "audio_model.py" {
   interface AudioModel {
     +propose(audio: AudioInput): Interpretation
-    +correct(audio: AudioInput, note: Note): Interpretation
+    +correct(audio: AudioInput, current: Note): Interpretation
     +speak(text: str): SpokenAudio
   }
   class AudioInput {
