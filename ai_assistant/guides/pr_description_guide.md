@@ -15,11 +15,23 @@ Use the section names below as Markdown headings, including their emojis.
 | **📝 Changes** | Summarize the overall change in plain language, linking the files, folders, or documents mentioned inline. Leave individual file explanations in file comments. |
 | **👀 How to review** | Link a useful starting point and highlight what deserves attention. The reviewer chooses which details to inspect. For dependent PRs, include a compact linked dependency graph and the direct parent. |
 | **✅ Verification** | Summarize what was checked, the result, CI status, and any meaningful gap. Use ✅ for passed checks, ❌ for failures, ⏳ for pending checks, and ⏭️ for checks not run, with a reason. Link detailed evidence or include commands only when they help the review. |
-| **👥 Review status** | State who has reviewed the change, the outcome, and any open findings. If review has not happened, say it is awaiting engineering review. |
+| **👥 Review status** | Name the author and the role they played. Then log each review cycle in order: **Cycle N — reviewer, date:** the findings, and the commits that resolve them, or the reason a finding stays open. End with what the PR is waiting for, such as a re-review, a decision or the merge. Before the first review, say it is awaiting engineering review. |
 
 Keep descriptions brief and make their references clickable. Link named artifacts
 to the reviewed revision on GitHub, using section or line anchors when useful.
 The reviewer can follow those links for detail without expanding the summary.
+
+End a description written by an agent with its attribution, one line each:
+
+```markdown
+🤖 Agent: [Zorba](https://github.com/HUMANIAM/WebAcademy/tree/main/Sajelly/ai_assistant)
+
+🎭 Role: [<role played>](<link to that role's charter>)
+
+⚙️ Backend: [<coding agent>](<link to that agent's documentation>)
+```
+
+The role is the one the agent played for this change, such as the [System Analyst](../roles/analysis.md). The coding agent fills in its own name and link.
 
 Keep a single `Depends On: #<PR refs>` line, or `Depends On: none`. For a linear
 stack, target the direct parent's branch so Files changed contains only this
