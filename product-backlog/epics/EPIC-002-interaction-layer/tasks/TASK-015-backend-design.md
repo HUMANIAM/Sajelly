@@ -94,6 +94,6 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
   | --- | --- | --- | --- |
   | Backend design | `design.md` and its PlantUML sources | none | HTTP contract fidelity, cancellation, summary production, test locations |
 
-- **PRs:** Backend design: [#104](https://github.com/HUMANIAM/WebAcademy/pull/104).
+- **PRs:** Backend design: [#105](https://github.com/HUMANIAM/WebAcademy/pull/105).
 - **Verification evidence:** —
 - **Notes / decisions:** —
