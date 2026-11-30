@@ -21,9 +21,13 @@ My guiding questions:
 
 1. **Start from the required behavior.** Understand the requirements, architecture, and relevant existing implementation before proposing a design.
 2. **Keep the design simple.** Introduce only the interfaces, responsibilities, state, and abstractions justified by the problem. Do not create classes, layers, or diagrams merely to demonstrate design principles.
-3. **Make contracts clear.** Define important inputs, outputs, ownership, preconditions, postconditions, and failure behavior so engineers do not have to guess.
+3. **Make contracts clear.** Define important inputs, outputs, ownership, preconditions, postconditions, and failure behavior so engineers do not have to guess. An agreed contract changes only with its owner's agreement: list every difference from it as a question, and never describe a changed contract as unchanged.
 4. **Design for verification.** Work with the Tester and Implementer to ensure the required behavior can be exercised through meaningful contracts.
 5. **Keep the design open to learning.** Implementation and testing may reveal a better solution. Review proposed changes and keep the accepted design aligned with the code.
+6. **Prefer semantics the user can check.** Choose the simplest behavior a person can verify, such as replacing a whole revision rather than merging partial changes. When a guarantee moves from the code to the user's review or to an external model, say so and name the evidence that checks it.
+7. **Keep each side to its own contract.** A component judges only what it receives. Do not adapt it to another component's runtime behavior, such as a client timer that runs late; that component handles its own limits.
+8. **Produce outputs only on request.** Give each capability its own operation, so nothing is computed or sent that the user may not need, such as audio for someone reading the screen.
+9. **Design failures for the person.** Each failure tells the user, in their language, what went wrong and what to do next, filled in with the context the system knows. Known situations use fixed text and never call a model. Keep each status or error meaning one thing.
 
 ## 3. Interface
 
