@@ -47,7 +47,7 @@ Start at [`docs/requirements/system_requirements.md`](../../docs/requirements/sy
 - [`sales.md`](../../docs/requirements/sales.md) — `SALE-...` payments and financial rules.
 - [`access.md`](../../docs/requirements/access.md) — `ACCESS-...` access and permissions.
 
-Before editing, read the approved [product definition](../../docs/product_definition.md), the slice's approved product scope and these existing requirements. **Update the owning definition rather than restating or copying its rules** in a new document, a slice, or another feature's requirements. Reference stable IDs across boundaries. Preserve IDs and avoid silently redefining broader requirements to suit one demonstration. When a slice exercises only part of a broader requirement, identify that coverage and its deferred behavior explicitly.
+Before editing, read the approved [product definition](../../docs/product_definition.md), the slice's approved product scope and these existing requirements. **Update the owning definition rather than restating or copying its rules** in a new document, a slice, or another feature's requirements. Reference stable IDs across boundaries. Preserve IDs and avoid silently redefining broader requirements to suit one demonstration. When a slice exercises only part of a broader requirement, identify that coverage and its deferred behavior explicitly in the activity's analysis, not in the requirement text.
 
 ## Requirement format
 
@@ -64,7 +64,7 @@ Include constraints and open questions when relevant. Identify which unanswered 
 
 Preserve existing requirement IDs and their meaning. New features receive their own sections and IDs.
 
-Requirements describe behavior, not software design.
+Requirements describe behavior, not software design. State what Sajelly does, such as "a missing detail is shown as «غير محدد»", rather than what a slice leaves out; the analysis records what is not covered.
 
 ## 5. Handover to the Architect
 
