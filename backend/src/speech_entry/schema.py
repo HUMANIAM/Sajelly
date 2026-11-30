@@ -11,7 +11,7 @@ class ProposalView(BaseModel):
     Attributes:
         id: The proposal's identity.
         revision: The revision shown.
-        name: The customer's name, or None if not given.
+        customer_name: The customer's name, or None if not given.
         products: The products as spoken; empty if none were given.
         total: The sale's total, or None if not given.
         paid: The amount paid so far, or None if not given.
@@ -21,7 +21,7 @@ class ProposalView(BaseModel):
 
     id: str
     revision: int
-    name: str | None
+    customer_name: str | None
     products: list[str]
     total: int | None
     paid: int | None
