@@ -97,6 +97,6 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
   | Backend design | `docs/design/` with its PlantUML sources, the ADRs, and the activity's `design.md` handover | none | HTTP contract fidelity, cancellation, summary production, test locations |
   | Code contracts | The `speech_entry` modules with documented public APIs and no behavior; `app.py` and `pyproject.toml` wired to them | Backend design | Docstring contracts against the design, CI and coverage |
 
-- **PRs:** Backend design: [#105](https://github.com/HUMANIAM/WebAcademy/pull/105).
+- **PRs:** Backend design: [#105](https://github.com/HUMANIAM/WebAcademy/pull/105). Code contracts: [#111](https://github.com/HUMANIAM/WebAcademy/pull/111), stacked on #105.
 - **Verification evidence:** —
 - **Notes / decisions:** —
