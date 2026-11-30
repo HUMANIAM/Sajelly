@@ -93,6 +93,8 @@ an applied change from a suggestion or a decision still awaiting agreement.
 - Give each changed file a concise
   [GitHub file comment](pr_description_guide.md#file-comments) explaining its
   contribution to the review.
+- Review code, interfaces and their documentation against
+  [documenting code as a contract](documentation.md#document-code-as-a-contract).
 
 ## Publication and phase boundaries
 

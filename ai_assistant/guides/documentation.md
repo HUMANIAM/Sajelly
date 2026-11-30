@@ -18,6 +18,50 @@ Do not put PR review or approval status, delivery-slice plans, agent instruction
 
 The engineering activity is the persistent communication channel between contributors, agents, reviewers and future maintainers. Preserve the relevant intent, scope, reasoning, review decisions, unresolved questions and evidence there, linking to the authoritative project artifacts. Engineering-process instructions belong in their owning role, guide or workflow.
 
+## Document code as a contract
+
+Documentation is a contract, not commentary. Code tells the story of its runtime behavior: every abstraction speaks its own language, knowledge belongs to its owner, and simplicity does not mean less meaning.
+
+**Contracts live once, in the code.** A component's modules, classes and public APIs carry its contracts in their documentation. The low-level design in `docs/design/` gives the higher view (responsibilities, collaboration and diagrams) and links down to that code instead of repeating it.
+- **Designer:** writes the physical structure in the design phase: the modules and classes with their documented contracts and no behavior.
+- **Implementer:** realizes the behavior without changing a documented contract unless the Designer agrees.
+- **Tester:** tests through those public contracts.
+
+**Document every public API, even one with a one-line body:**
+- **What it does:** one sentence, in domain language.
+- **`Args`, `Returns` and `Raises`:** every parameter, every result and every error it can produce.
+- **Guarantees:** the guarantees and constraints that hold for every caller, never how one particular caller uses it.
+- **Module docstrings:** a module docstring explains the module's responsibility. Mention transport, framework or other implementation details only when they are essential to that responsibility.
+
+```python
+async def correct(self, audio: AudioInput, current: Note) -> Interpretation:
+    """Interpret a spoken correction to an existing note.
+
+    Args:
+        audio: Spoken correction.
+        current: Note to which the correction refers.
+
+    Returns:
+        Proposed changes or a clarification question.
+
+    Raises:
+        AudioModelError: If a valid reply cannot be produced.
+    """
+```
+
+Each principle is a question the author asks before review and the reviewer asks during it:
+
+| Principle | Review question |
+| --- | --- |
+| **Domain language** | Does the name communicate its meaning without additional context? |
+| **Semantic documentation** | Does the documentation describe meaning, guarantees and constraints? |
+| **Abstraction independence** | Does this component unnecessarily know about its consumers? |
+| **Knowledge ownership** | Is knowledge maintained and controlled by its rightful owner? |
+| **Intent-oriented interfaces** | Can the caller express what it wants without knowing how it is achieved? |
+| **Simplicity** | Can we remove words or dependencies without losing meaning? |
+
+For example, a field called `name` leaves the reader asking "whose name?"; `customer_name` does not. A comment saying a type "is used by the upload route" describes a consumer; "WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz" describes the type itself.
+
 ## Keep agent knowledge in the workspace
 
 The Zorba workspace (`ai_assistant/`) is where human and agent engineers work together and improve it for those who come next. An agent's private memory and a contributor's home configuration, such as `~/.claude/`, are not reviewed and other engineers cannot see them. They also stay behind when Zorba is hosted in another environment.
@@ -49,6 +93,7 @@ Before handing over or reviewing an artifact, ask:
 - Are dependencies explicit through their contracts rather than their internal mechanics?
 - If a consumer changes without changing the shared contract, would this artifact still be valid?
 - Does lasting technical knowledge live in its authoritative location, with collaboration context kept in the engineering workspace?
+- Does code carry its contracts as [documented public APIs](#document-code-as-a-contract), with the design linking down to them?
 - Does every frontend artifact in an activity folder start with `frontend-`?
 - Does every lasting lesson live in the workspace, not only in an agent's private memory or a home configuration?
 

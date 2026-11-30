@@ -82,7 +82,7 @@ The design describes the system, so it is project documentation:
 - `docs/design/README.md` holds the design.
 - `docs/design/diagrams/` holds its PlantUML sources (class, sequence, state) beside their rendered images.
 
-Once code exists, its contracts are the source, and the design links them. Keep the design focused on:
+The design is the higher view. Its contracts live in the code: in the design phase the Designer writes the physical structure as modules and classes with [documented contracts](../guides/documentation.md#document-code-as-a-contract) and no behavior, and the design links down to them. Keep the design focused on:
 
 1. **Goal and references** — What requirements and architectural responsibilities are being realized?
 2. **Design and contracts** — What components are involved, what do they own, and how do they collaborate?
