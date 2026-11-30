@@ -1,6 +1,6 @@
 # Sajelly — Interaction Layer Architecture Handoff
 
-**Status:** Reviewed on 2026-11-28 against the approved inputs: no architectural change is needed, and three design items go to the Designer. Awaiting the Contributor's sign-off.  
+**Status:** Reviewed on 2026-11-28 against the approved inputs: no architectural change is needed, and three design items go to the Designer. Signed off by the Contributor on 2026-11-30.  
 **Inputs:** [Feature intent](intent.md) · [Approved product scope](product.md) · [Analysis](analysis.md).  
 **Review correction:** [Approved engineering communication intent](../../doc/engineering-knowledge-and-communication/intent.md) (PR #91).
 
@@ -27,13 +27,12 @@ The [component architecture](../../../../docs/architecture/interaction-layer.md)
 
 | Owner | Finding / next action |
 | --- | --- |
-| Contributor | Sign off this review, or return findings. |
 | Designer ([TASK-015](../../../../product-backlog/epics/EPIC-002-interaction-layer/README.md#tasks)) | Cancellation must prevent a late result from modifying the proposal, but the agreed contract has no cancel operation: the backend sees only a closed request. Design how a correction that completes after the user cancelled is kept from replacing the revision the user sees. |
 | Designer (TASK-015) | Decide how long the temporary proposal state lives after Confirm, after Cancel and when the user abandons the interaction, so the backend does not keep notes indefinitely. |
 | Designer (TASK-015) | Decide how the backend establishes a WebM recording's duration before invoking the provider, so the 240-second limit is enforced on the server as well as by the client. |
 
 ## Next engineer — Designer
 
-After the Contributor signs off this review, use the [component responsibilities](../../../../docs/architecture/interaction-layer.md#responsibilities) and [component interactions](../../../../docs/architecture/interaction-layer.md#component-interactions) to define implementable contracts and state transitions. Concrete interfaces, temporary state placement, provider selection, summary synthesis timing and audio reuse remain design decisions. Use non-sensitive fixtures until data-handling safeguards are established. Follow the requirements selected in [analysis.md](analysis.md#applicable-requirements); do not design deferred persistence or recovery.
+Use the [component responsibilities](../../../../docs/architecture/interaction-layer.md#responsibilities) and [component interactions](../../../../docs/architecture/interaction-layer.md#component-interactions) to define implementable contracts and state transitions. Concrete interfaces, temporary state placement, provider selection, summary synthesis timing and audio reuse remain design decisions. Use non-sensitive fixtures until data-handling safeguards are established. Follow the requirements selected in [analysis.md](analysis.md#applicable-requirements); do not design deferred persistence or recovery.
 
 Review the architecture against those inputs and the target architecture. This is documentation work; runtime behavior has not been verified.
