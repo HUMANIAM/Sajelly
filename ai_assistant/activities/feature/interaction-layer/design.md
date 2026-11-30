@@ -40,6 +40,7 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 | What does a clarification return? | The note unchanged, with the question as its summary. The user answers with a new correction. |
 | What does an unknown proposal return? | 404. 409 means only a stale revision. |
 | How are failures explained? | A human message in Egyptian Arabic, filled in with context, written by the backend without a model call. Malformed requests (400) and missing configuration (503) say plainly that the problem is ours. |
+| Should the client send WAV or MP3 instead of WebM, to avoid the conversion? | No. WebM keeps uploads small on mobile and uses the browser's own recorder; the conversion stays one step in the backend ([recording checks](../../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
 | Does the backend tolerate a recording slightly over 240 s? | No. It judges only what it receives; tolerance is the client's concern. |
 | How does a correction change the note? | The model returns the whole note, and it replaces the last revision. |
 | Must the spoken summary match the note word for word? | No. It helps the user check the note. |
