@@ -16,7 +16,7 @@ The Designer's handover for the speech-entry backend. The design itself is proje
 - **[Speech-entry design](../../../../docs/design/speech-entry.md):** physical and logical structure, the HTTP contract and test locations
 - **Decisions:** [one audio model](../../../../docs/architecture/adrs/voice-invocation/single-audio-model.md), [recording checks](../../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md), [temporary proposals](../../../../docs/architecture/adrs/drafts/temporary-proposals.md)
 - **Diagrams:** [classes](../../../../docs/design/diagrams/speech-entry-classes.puml) and [sequence](../../../../docs/design/diagrams/speech-entry-sequence.puml). The Contributor renders the images.
-- **Code contracts:** the modules in `src/speech_entry/`, each public API documented and with no behavior yet, are in their own PR, stacked on this one
+- **Code contracts:** the modules in [`src/speech_entry/`](../../../../backend/src/speech_entry/), each public API documented, with no behavior yet
 
 Each item routed here has its answer in the design:
 
