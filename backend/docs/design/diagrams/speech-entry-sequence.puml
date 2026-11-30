@@ -1,0 +1,64 @@
+@startuml speech-entry-sequence
+' Create, correct and speak a proposal. Design: ../README.md.
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+title Proposal — create, correct, speak
+
+participant Client
+participant "route" as Route
+participant "ProposalService" as Service
+participant "media" as Media
+participant "ProposalStore" as Store
+participant "AudioModel" as Model
+
+== Create: POST /proposals  |  Correct: POST /proposals/{id}/corrections ==
+Client -> Route : audio [+ base_revision]
+alt malformed request
+  Route --> Client : 400 + message
+end
+Route -> Service : create(recording) or correct(id, base_revision, recording)
+Service -> Media : validate_recording(bytes)
+alt too large / not WebM / longer than 240 s
+  Service --> Client : 413 / 415 / 422 + message (model not called)
+end
+opt correct
+  Service -> Store : get(id)
+  alt not in the store
+    Service --> Client : 404 + message
+  else base_revision not current
+    Service --> Client : 409 + message
+  end
+end
+Service -> Model : propose(audio) or correct(audio, note)
+alt unusable reply or provider failure
+  Service --> Client : 502 + message (nothing stored)
+else whole note + summary
+  Service -> Service : calculate remaining;\nnext revision if the note changed
+else question only (clarification)
+  Service -> Service : keep revision, question becomes the summary\n(create: empty revision 1)
+end
+Service -> Store : create / replace / set_summary
+alt base changed during the request
+  Service --> Client : 409 + message
+end
+Service --> Client : 200 proposal + summary
+
+== Speak: POST /proposals/{id}/speak {revision} ==
+Client -> Route : revision
+Route -> Service : speak(id, revision)
+Service -> Store : get(id)
+alt not in the store
+  Service --> Client : 404 + message
+else revision not current
+  Service --> Client : 409 + message
+end
+Service -> Model : speak(summary)
+alt provider failure
+  Service --> Client : 502 + message
+else
+  Service --> Client : 200 audio/mpeg
+end
+@enduml
