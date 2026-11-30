@@ -36,7 +36,8 @@ The role is the one the agent played for this change, such as the [System Analys
 Keep a single `Depends On: #<PR refs>` line, or `Depends On: none`. For a linear
 stack, target the direct parent's branch so Files changed contains only this
 PR's changes. Show published PR numbers in the review graph; label uncreated
-slices as planned. A simple linked chain is enough for a short linear stack.
+slices as planned. The same holds for task files and the epic: add a PR's
+number after it is published, because the next free number can be taken first. A simple linked chain is enough for a short linear stack.
 Use a larger diagram only when the dependencies need one. Link an existing
 native stack map when available.
 
