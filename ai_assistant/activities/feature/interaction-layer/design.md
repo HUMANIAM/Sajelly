@@ -2,21 +2,23 @@
 
 **Task:** [TASK-015](../../../../product-backlog/epics/EPIC-002-interaction-layer/tasks/TASK-015-backend-design.md)  
 **Inputs:** [Intent](intent.md) · [Analysis](analysis.md#applicable-requirements) · [Architecture](../../../../docs/architecture/interaction-layer.md) · [Architecture review](architecture.md#open-items)  
-**Diagrams:** [classes](diagrams/backend-classes.puml) · [turn sequence](diagrams/backend-turn-sequence.puml). The Contributor renders the images.
+**Diagrams:** [classes](diagrams/backend-classes.puml) · [proposal sequence](diagrams/backend-turn-sequence.puml). The Contributor renders the images.
 
 Nothing here is implemented yet. Every path below is **planned**.
 
 ## 1. Goal and scope
 
-The backend realizes the architecture's **Speech Workflow**, **Provider Adapters**, **Active proposal** and the balance part of **Customer and Sale Rules** for one interaction:
+The backend realizes the architecture's **Speech Workflow**, **Provider Adapters**, **Active proposal** and the balance part of **Customer and Sale Rules**. It offers three operations on a proposal:
 
-**receive a recording → validate it → interpret it with the audio model → prepare the note and its spoken summary → store the new revision → return them**
+- **create** a proposal from a recording
+- **correct** it with another recording
+- **speak** its summary when the user asks
 
 It covers:
 - [VOICE-001](../../../../docs/requirements/voice_interaction.md#voice-001--describe-one-customer): one customer
 - [VOICE-003](../../../../docs/requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing) and [DRAFT-003](../../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft): spoken correction
 - the recording rules of [VOICE-005](../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)
-- the backend side of [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) and [DRAFT-002](../../../../docs/requirements/drafts.md#draft-002--review-proposed-details): the note and its summary
+- the backend side of [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) and [DRAFT-002](../../../../docs/requirements/drafts.md#draft-002--review-proposed-details): the note, its summary, and failures explained in plain language
 
 It does **not**:
 - store anything durably, authenticate, or save on Confirm
@@ -29,13 +31,13 @@ Confirm and Cancel send no request.
 
 طارق حسين bought an عجانة حلة صغيرة for 15,000 EGP and paid 3,000 EGP (fixture `speech_001`).
 
-1. The user sends the recording with no `proposal_id`.
-2. The backend checks it is a WebM recording of at most 25,000,000 bytes and at most 240 s, and decodes it to WAV.
-3. The audio model calls `update_note` with name, products, total and paid.
-4. The backend prepares revision 1, calculates remaining 12,000, writes the summary text, and the same model speaks it.
-5. The request is still open, so the backend stores revision 1 and returns it.
-6. The user taps **تصحيح** and says «هو دفع ٤ آلاف مش ٣», sending the proposal's id and revision 1.
-7. The model calls `update_note` with only `paid: 4000`. The backend keeps every other field, recalculates remaining 11,000, and returns revision 2 with a new summary.
+1. The user's recording goes to `POST /proposals`.
+2. The backend checks that it is a WebM recording of at most 25,000,000 bytes and at most 240 s, and decodes it to WAV.
+3. The audio model returns the whole note and a summary.
+4. The backend calculates remaining 12,000, stores revision 1, and returns the note and summary.
+5. The user taps Play. The client calls `/speak` with revision 1 and plays the audio.
+6. The user taps **تصحيح** and says «هو دفع ٤ آلاف مش ٣». The recording goes to `POST /proposals/{id}/corrections` with `base_revision` 1.
+7. The model returns the whole corrected note (paid 4,000, everything else as before) and a new summary. The backend recalculates remaining 11,000 and returns revision 2.
 
 ## 3. Physical structure
 
@@ -44,18 +46,18 @@ All planned. One feature package, named after the route. It replaces #57's split
 | Path (`Sajelly/backend/`) | Responsibility |
 | --- | --- |
 | `pyproject.toml` | Existing. Adds runtime `av`, `httpx2` and `python-multipart`; finds packages under `src` but leaves out the test packages; test locations from §7. |
-| `src/app.py` | Existing. Includes the speech-entry router; answers malformed form data with 400, so that 422 keeps one meaning. |
-| `src/speech_entry/route.py` | `POST /api/speech-entry/turns`. Reads the form, calls the service, maps its errors to statuses (§4.1). No rules. |
-| `src/speech_entry/schema.py` | Response DTOs: `TurnResponse`, `ProposalOut`, `SummaryAudio`, and the `{detail}` error body. |
+| `src/app.py` | Existing. Includes the speech-entry router; answers a malformed request with 400 and its human message, so that 422 keeps one meaning. |
+| `src/speech_entry/route.py` | The three endpoints (§4.1). Reads the request, calls the service, maps its errors to statuses. No rules. |
+| `src/speech_entry/schema.py` | Request and response DTOs, and the `{detail}` error body. |
+| `src/speech_entry/messages.py` | The human message for each failure, filled in with its context (§4.1). |
 | `src/speech_entry/errors.py` | The service's errors, one per status (§4.4). |
 | `src/speech_entry/media.py` | `validate_recording()`: size, WebM signature, decoding to WAV, duration. |
-| `src/speech_entry/proposal.py` | `Note`, `Proposal`, the balance and merge rules, and `ProposalStore`: temporary, in-memory, bounded. |
-| `src/speech_entry/summary.py` | `summary_text(proposal)`: the Arabic readback, with «غير محدد» for a missing detail. |
+| `src/speech_entry/proposal.py` | `Note`, `Proposal`, the balance rule and `ProposalStore`: temporary, in-memory, bounded. |
 | `src/speech_entry/audio_model.py` | The provider contract: the `AudioModel` protocol and its DTOs. |
 | `src/speech_entry/openai_audio_model.py` | The adapter for `gpt-audio-1.5`, over HTTP with `httpx2`, without an SDK. |
 | `src/speech_entry/fake_audio_model.py` | `FakeAudioModel`: scripted replies; records what it was asked. Used by tests, and by local or CI runs without a key. |
 | `src/speech_entry/settings.py` | Which audio model to use, its name and voice, and the API key, from the environment. |
-| `src/speech_entry/service.py` | `SpeechTurnService.submit_turn()`: the turn's steps, in order (§5). |
+| `src/speech_entry/service.py` | `ProposalService`: create, correct and speak, each in order (§5). |
 
 Tests sit beside the package (§7). There is no `repo.py`: nothing is stored durably.
 
@@ -63,45 +65,74 @@ Tests sit beside the package (§7). There is no `repo.py`: nothing is stored dur
 
 ### 4.1 HTTP contract
 
-This design owns the contract; the frontend design references this section. It starts from the one agreed with the Contributor on 2026-11-27 (#82, `frontend-design.md` §3). The route, form fields, 200 body and client results are unchanged. **Three meanings go beyond the agreed text** and await the Contributor ([§9](#9-open-questions)):
-- 409 also covers an unknown or expired `proposal_id`.
-- A 200 can carry a clarification question instead of a summary, with the revision unchanged.
-- 400 and 503 fall under "any other status".
+This design owns the contract; the frontend design references this section. The Contributor agreed it during the review of #105 (2026-11-30). It replaces the single `/turns` endpoint agreed in #82:
+- the proposal is a resource
+- speech is a separate action the user triggers
+- every failure carries a human message
 
 ```
-POST /api/speech-entry/turns                      multipart/form-data
-  audio          WebM recording (required)
-  proposal_id    correction only
-  base_revision  correction only (integer ≥ 1); sent together with proposal_id
-
-200 { "proposal": { "id": string, "revision": int,
-                    "name": string|null, "products": string[],
-                    "total": int|null, "paid": int|null, "remaining": int|null,
-                    "currency": "EGP" },
-      "reply_text": string,
-      "summary_audio": { "mime": string, "base64": string } | null,
-      "summary_error": string|null }
-errors  { "detail": string }
+/api/speech-entry
+└── proposals
+    └── {proposal_id}
+        ├── corrections
+        ├── speak
+        └── confirmation   (future slice, not in this design)
 ```
 
-| Status | When | Client result |
+| Endpoint | Request | 200 response |
 | --- | --- | --- |
-| 200 | A new proposal, a correction, or a clarification | the note and its summary |
-| 400 | `audio` is missing; only one of `proposal_id` and `base_revision` is sent; `base_revision` is not an integer ≥ 1 | failed ("any other status") |
-| 413 | `audio` is larger than 25,000,000 bytes | rejected: size |
-| 415 | `audio` is not a decodable WebM recording, including an empty file | rejected: format |
-| 422 | The decoded audio is longer than 240 s | rejected: duration |
-| 409 | `proposal_id` is unknown or expired, or `base_revision` is not the current revision | failed |
-| 503 | The real model is selected but has no API key | failed ("any other status") |
-| 502 | The provider is unreachable, returns an error, or returns a malformed reply | failed |
+| `POST /proposals` | `multipart/form-data`: `audio` (WebM) | `ProposalResponse` |
+| `POST /proposals/{id}/corrections` | `multipart/form-data`: `audio` (WebM), `base_revision` (integer ≥ 1) | `ProposalResponse` |
+| `POST /proposals/{id}/speak` | JSON `{"revision": int}` | `audio/mpeg` body: the proposal's summary, spoken |
 
-- **Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the proposal is looked up. Starlette receives the whole form before the size check runs.
-- **`detail`:** a short English explanation for logs. It is not part of the contract: the client writes its own messages, and tests assert the status and a non-empty `detail`.
-- **Revision:** a new proposal starts at 1. A correction that changes the note adds 1. A clarification, or an update that changes nothing, keeps the current revision.
-- **`reply_text`:** the text Play speaks. For a note it is `summary_text()` of the returned revision; for a clarification it is the model's question.
-- **`summary_audio`:** MP3 (`audio/mpeg`), base64. When it is `null`, `summary_error` is `"speech_failed"` (`speak` failed) or `"no_audio"` (a clarification arrived without audio). The note is still returned.
+```
+ProposalResponse
+{ "proposal": { "id": string, "revision": int,
+                "name": string|null, "products": string[],
+                "total": int|null, "paid": int|null, "remaining": int|null,
+                "currency": "EGP" },
+  "summary": string }
+
+errors  { "detail": string }      a human message in Egyptian Arabic
+```
+
+- **`summary`** is the model's reply, in Egyptian Arabic. After an update it summarizes the note. After a clarification it is the model's question, and the note and revision are unchanged.
+- **`null`** means the user did not give that detail; the client shows «غير محدد». `products` is `[]` when none were given.
+- **Revision:** a new proposal starts at 1. A correction that changes the note adds 1. A clarification, or a correction that changes nothing, keeps the current revision.
+- **Speak** reads the summary stored with the proposal's current revision; `revision` must be that revision.
+
+| Status | When | `detail` carries |
+| --- | --- | --- |
+| 400 | A malformed request: no `audio`; `base_revision` or `revision` is not an integer ≥ 1 | our problem, not the user's |
+| 413 | `audio` is larger than 25,000,000 bytes | the actual size and the limit |
+| 415 | `audio` is not a decodable WebM recording, including an empty file | that the recording could not be heard |
+| 422 | The decoded audio is longer than 240 s | the actual length and the limit |
+| 404 | The proposal does not exist: never created, expired, or lost in a restart | that the note is gone, and why |
+| 409 | `base_revision` or `revision` is not the current revision | that a newer version of the note exists |
+| 503 | The real model is selected but has no API key | our problem, not the user's |
+| 502 | The provider is unreachable, returns an error, or replies in an unusable shape | what failed, and that the note did not change |
+
+**Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the proposal is looked up. Starlette receives the whole form before the size check runs.
+
+**Messages:** `detail` is written for the person first.
+- **Plain language:** short Egyptian Arabic, saying what went wrong and what to do next, filled in with the context the backend knows. No model is called for it.
+- **Logs:** a separate technical English line, never shown to the user.
+- **Spoken version:** a fixed, pre-voiced clip per status, played on tap. It belongs to the frontend design (TASK-018).
+- **Wording:** product copy, drafted below for the Contributor's approval. Tests assert the status and that `detail` names the context, such as the actual length.
+
+| Status | Draft `detail` |
+| --- | --- |
+| 400, 503 | «حصلت مشكلة عندنا، مش منك. جرّب تاني بعد شوية.» |
+| 413 | «حجم التسجيل {size} ميجا، والحد ٢٥ ميجا. سجّل تاني وخليه أقصر.» |
+| 415 | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
+| 422 | «التسجيل طوله {minutes} دقايق و{seconds} ثانية، والحد ٤ دقايق. سجّل تاني وخليه أقصر.» |
+| 404 | «الملاحظة دي مبقتش موجودة، عشان عدّى عليها أكتر من ساعة أو الخدمة اتقفلت. ابدأ تسجيل جديد.» |
+| 409 | «في نسخة أحدث من الملاحظة دي. ابدأ تسجيل جديد.» |
+| 502 | «حصلت مشكلة واحنا بنفهم التسجيل، ومفيش حاجة اتغيرت في الملاحظة. جرّب تاني بعد شوية.» |
 
 ### 4.2 Provider contract (`audio_model.py`)
+
+The adapter mirrors the three endpoints.
 
 ```python
 @dataclass(frozen=True)
@@ -109,109 +140,101 @@ class AudioInput:          # decoded recording: WAV, mono, 24 kHz, 16-bit
     wav: bytes
 
 @dataclass(frozen=True)
-class NoteUpdate:          # arguments of the update_note function call
-    name: str | None = None
-    products: list[str] | None = None
-    total: int | None = None
-    paid: int | None = None
-    stated_remaining: int | None = None
+class ModelReply:
+    note: Note | None      # the whole note, or None for a clarification
+    summary: str           # the summary of that note, or the question
 
 @dataclass(frozen=True)
 class SpokenAudio:
-    mime: str
+    mime: str              # audio/mpeg
     data: bytes
 
-@dataclass(frozen=True)
-class Clarification:       # the model answered without calling update_note
-    text: str
-    audio: SpokenAudio | None
-
-class AudioModelError(Exception): ...   # unreachable, error status or malformed reply
+class AudioModelError(Exception): ...   # unreachable, error status or unusable reply
 
 class AudioModel(Protocol):
-    async def respond(self, audio: AudioInput, current: Note | None) -> NoteUpdate | Clarification: ...
+    async def propose(self, audio: AudioInput) -> ModelReply: ...
+    async def correct(self, audio: AudioInput, current: Note) -> ModelReply: ...
     async def speak(self, text: str) -> SpokenAudio: ...
 ```
 
-- **`respond` raises `AudioModelError`** for an unreachable provider, an error status, or a reply that is neither a valid `update_note` call nor a non-empty answer.
-- **Arguments:** the adapter validates the function arguments itself (§6). An amount that is not a whole, non-negative number of pounds is malformed.
-- **`speak`** asks the same model to read `text` aloud. It raises `AudioModelError` when no usable audio comes back.
-- **No authority:** neither operation can save anything. The model sees only the current note, never other proposals.
+- **`propose` and `correct`** ask the model to call the `update_note` function with the **whole** note, or to answer with a question when it is unsure. They return the note (or `None`) and the model's summary.
+- **Unusable replies:** `AudioModelError` covers invalid JSON, wrong types, an unknown function, an amount that is not a whole, non-negative number of pounds, or an empty summary. The adapter validates the function arguments itself (§6).
+- **`speak`** asks the same model to read a summary aloud, and raises `AudioModelError` when no usable audio comes back.
+- **No authority:** none of the operations can save anything. The model sees only the current note, never other proposals.
 
 **`FakeAudioModel(replies, speech=...)`:**
-- **`replies`:** a sequence of `NoteUpdate`, `Clarification` or `AudioModelError`. Each `respond` call takes the next one and returns it, or raises it if it is an error.
+- **`replies`:** a sequence of `ModelReply` or `AudioModelError`. Each `propose` or `correct` call takes the next one, and returns it or raises it.
 - **`speech`:** a `SpokenAudio` that every `speak` returns, or an `AudioModelError` that every `speak` raises.
-- **Recording:** it keeps `requests` (each `(AudioInput, Note | None)`) and `spoken` (each text), so tests can assert what reached the model.
-- **Misuse:** a `respond` call after the script is used up raises `RuntimeError`. That is a test error, not a provider failure.
+- **Recording:** it keeps `requests` (the operation, `AudioInput` and current note) and `spoken` (each text).
+- **Misuse:** a call after the script is used up raises `RuntimeError`. That is a test error, not a provider failure.
 
 ### 4.3 Proposal and balance (`proposal.py`)
 
 - **`Note`:** `name`, `products`, `total`, `paid`, `stated_remaining`; the currency is always EGP.
-- **`Proposal`:** `id` (a random UUID in hex), `revision`, `note`, and `remaining`, calculated:
+- **`Proposal`:** `id` (a random UUID in hex), `revision`, `note`, `summary`, and `remaining`, calculated:
   - `total − paid` when both are known and `paid ≤ total` ([SALE-002](../../../../docs/requirements/sales.md#sale-002--financial-rules); calculated is authoritative, [SALE-003](../../../../docs/requirements/sales.md#sale-003--financial-consistency))
   - `null` when both are known and `paid > total`
   - the remaining the user stated, when total or paid is unknown
   - otherwise `null`
 - **Amounts are taken as stated.** SALE-002's limits (zero, above 100,000, overpayment) and SALE-003's inconsistency report belong to the deferred issues list ([analysis](analysis.md#changes-and-exclusions)), so this slice does not realize them.
-- **Merging a correction ([DRAFT-003](../../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft)):** a field present in `NoteUpdate` with a value replaces the current one; an absent or `null` field keeps it. So a scalar field the model leaves out cannot change.
-- **The `products` exception:** a new list replaces the whole list. A correction to one product therefore relies on the model returning the others unchanged. This is an assumption about the model; a real-provider scenario that corrects one of several products checks it (§7).
+- **A correction replaces the whole note.** Each model reply is a complete note and becomes the next revision; there is no merging. Keeping unrelated details unchanged ([DRAFT-003](../../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft)) is therefore the model's job, and the user checks it on review. The real-provider tests are its evidence (§7).
 - **`ProposalStore(capacity=100, ttl=60 min, clock=now)`:**
-  - `create(note)` stores revision 1.
-  - `current(id)` returns the live proposal or raises `StaleProposal` when it is unknown or expired.
-  - `commit(id, base_revision, note)` stores the next revision, or raises `StaleProposal` when the base is no longer current.
+  - `create(note, summary)` stores revision 1.
+  - `get(id)` returns the live proposal, or raises `ProposalNotFound` when it is unknown or expired.
+  - `replace(id, base_revision, note, summary)` stores the next revision, or raises `StaleRevision` when the base is no longer current.
+  - `set_summary(id, revision, summary)` keeps the revision but stores a clarification's question as its summary.
   - None of them awaits, so each check and its write are atomic in the single event loop.
-  - When full, the store evicts the proposal changed longest ago.
-  - The injected `clock` lets tests expire a proposal without waiting.
+  - When full, the store evicts the proposal changed longest ago. The injected `clock` lets tests expire a proposal without waiting.
 
 ### 4.4 Service contract (`service.py`, `errors.py`)
 
 ```python
-class SpeechTurnService:
+class ProposalService:
     def __init__(self, model: AudioModel, store: ProposalStore) -> None: ...
-    async def submit_turn(
-        self,
-        recording: bytes,
-        target: CorrectionTarget | None,          # proposal_id + base_revision
-        is_connected: Callable[[], Awaitable[bool]],
-    ) -> TurnResult: ...                         # proposal, reply_text, summary_audio, summary_error
+    async def create(self, recording: bytes, is_connected: Connected) -> Proposal: ...
+    async def correct(self, proposal_id: str, base_revision: int,
+                      recording: bytes, is_connected: Connected) -> Proposal: ...
+    async def speak(self, proposal_id: str, revision: int) -> SpokenAudio: ...
+
+Connected = Callable[[], Awaitable[bool]]
 ```
 
 | Error (`errors.py`) | Status |
 | --- | --- |
-| `RecordingTooLarge` | 413 |
+| `RecordingTooLarge(size)` | 413 |
 | `UnsupportedRecording` | 415 |
-| `RecordingTooLong` | 422 |
-| `StaleProposal` | 409 |
+| `RecordingTooLong(duration)` | 422 |
+| `ProposalNotFound` | 404 |
+| `StaleRevision` | 409 |
 | `AudioModelNotConfigured` | 503 |
 | `AudioModelError` | 502 |
 
-- **Route:** it builds the service through a FastAPI dependency and passes `request.is_disconnected`, negated, as `is_connected`.
+- **Route:** it builds the service through a FastAPI dependency and passes `request.is_disconnected`, negated, as `is_connected`. It turns each error into its status and its `messages.py` text.
 - **Tests:** system tests override that dependency with a `FakeAudioModel`; component tests construct the service directly.
 - **Choosing the model** (`settings.py`):
   - `SAJELLY_AUDIO_MODEL` is `openai` (the default) or `fake`.
-  - `openai` needs `OPENAI_API_KEY`. Without it, the provider step raises `AudioModelNotConfigured`.
+  - `openai` needs `OPENAI_API_KEY`. Without it, the model step raises `AudioModelNotConfigured`.
   - `SAJELLY_OPENAI_MODEL` defaults to `gpt-audio-1.5` and `SAJELLY_OPENAI_VOICE` to `coral`.
   - `fake` uses a fixed script: the طارق حسين note, then the payment correction. This is for local and CI runs; TASK-021 confirms what the end-to-end tests need from it.
 
 ## 5. Important flows
 
-See the [turn sequence](diagrams/backend-turn-sequence.puml).
+See the [proposal sequence](diagrams/backend-turn-sequence.puml).
 
-1. **Validate** the form and the recording. For a correction, look up the current proposal. Each failure returns its status in the §4.1 order, and nothing reaches the provider before this step passes.
-2. **Interpret:** `respond(audio, current note)`.
+**Create and correct:**
+1. **Validate** the request and the recording. For a correction, look up the proposal (404) and its revision (409). Each failure returns its status in the §4.1 order, and nothing reaches the model before this step passes.
+2. **Ask the model:** `propose(audio)` or `correct(audio, current note)`.
 3. **Prepare the result, without storing it:**
-   - **`NoteUpdate`:** merge it and calculate remaining. If the note changed, the result is the next revision (1 for a first recording). If nothing changed, it is the current revision.
-   - **`Clarification`:** a correction keeps the current revision. A first recording gets an empty revision 1, with every detail «غير محدد», so the user has something to correct.
-4. **Speak:**
-   - For a note, call `speak(summary_text(result))`.
-   - A clarification already carries its own audio.
-   - Missing audio sets `summary_error` (§4.1).
-5. **Store last:** only if the request is still connected, and only when there is a new revision (`create` or `commit`).
-6. **Respond** 200.
+   - **A note:** calculate remaining. If the note differs from the current one, it becomes the next revision (1 for a new proposal); if it is the same, the revision stays.
+   - **A clarification:** the revision stays, and the question becomes its summary. A new proposal gets an empty revision 1, every detail «غير محدد», so the user has something to correct.
+4. **Store last:** only if the request is still connected (`create`, `replace` or `set_summary`).
+5. **Respond** 200 with the note and summary.
+
+**Speak:** look up the proposal (404) and check the revision (409), then call `speak(summary)`, and return the audio or 502. Nothing changes.
 
 **Failures:**
-- **Provider failure or malformed reply** in step 2: nothing is stored and the backend returns 502. The user hears nothing; the client shows its failure message, and the previous note stays as it was.
-- **Stale base:** if the base became stale during the turn, the store in step 5 raises `StaleProposal` and the backend returns 409. Nothing is stored.
+- **Model failure or unusable reply** in step 2: nothing is stored and the backend returns 502. The note on screen stays as it was, and the user hears the fixed 502 message.
+- **Stale base:** if the base became stale during the turn, the store in step 4 raises `StaleRevision` and the backend returns 409. Nothing is stored.
 
 ## 6. Decisions
 
@@ -225,17 +248,17 @@ These are the provider facts the design relies on. TASK-017 re-checks them again
 
 ### Spoken summary (epic open question)
 
-The backend writes the summary text from the prepared revision, and the same audio model speaks it in a second request. There is no second model. The note and the summary describe the same revision ([architecture](../../../../docs/architecture/interaction-layer.md#component-interactions)), and `reply_text` is always the exact text.
+The model writes the summary with each note or question. The client asks for speech only when the user taps Play, so no audio is produced that the user may not need. Speech comes from the same model, in a separate request, for the proposal's current revision. There is no second model.
 
-**Assumption:** the model reads that text faithfully. A conversational model may still paraphrase it. TASK-017's real-provider tests compare the transcript the provider returns with `reply_text` and report any mismatch. Until they run, the faithfulness of the spoken numbers is unverified.
+**Accepted assumption:** the spoken summary may not match the note word for word. It helps the user check the note, and the note's fields stay the authority. TASK-017's real-provider tests report how close it is.
 
 ### Malformed function call (epic open question)
 
-Invalid JSON, wrong types, an unknown function or an empty reply is a provider failure: 502, nothing stored, no retry ([VOICE-006](../../../../docs/requirements/voice_interaction.md#voice-006--recover-from-recording-and-processing-failures) is out of scope). The user hears nothing from that turn, and the client explains the failure.
+Invalid JSON, wrong types, an unknown function or an empty summary is a provider failure. The backend returns 502 with its human message, stores nothing and does not retry ([VOICE-006](../../../../docs/requirements/voice_interaction.md#voice-006--recover-from-recording-and-processing-failures) is out of scope).
 
 ### Cancellation (architecture item 1)
 
-The contract has no cancel operation; the backend only sees the client close the request. So the service stores a new revision **last**, after both provider calls, and only while `is_connected()` is still true. That rule covers a first recording as well as a correction. A turn cancelled at any earlier point stores nothing.
+The contract has no cancel operation; the backend only sees the client close the request. So `create` and `correct` store **last**, and only while `is_connected()` is still true. A request cancelled at any earlier point stores nothing.
 
 What remains is the moment between storing and delivering the response. A cancellation there leaves a revision the client never sees. The client discards the note on Cancel and returns to Ready ([#82](https://github.com/HUMANIAM/WebAcademy/pull/82), `frontend-design.md` §4), so that revision is never shown or corrected, and it expires (below). Nothing is saved either way.
 
@@ -245,16 +268,16 @@ Confirm, Cancel and abandoning send nothing, so the store limits itself:
 - at most 100 proposals; when full, it evicts the one changed longest ago
 - each proposal expires 60 minutes after its last change
 
-An expired or evicted proposal answers 409, as does every proposal after a backend restart.
+An expired or evicted proposal answers 404, as does every proposal after a backend restart.
 
-The backend keeps no recordings. Starlette may spool a large upload to a temporary file for the duration of the request and deletes it afterwards. The decoded audio lives only in memory for the turn.
+The backend keeps no recordings. Starlette may spool a large upload to a temporary file for the duration of the request and deletes it afterwards. The decoded audio lives only in memory for the request.
 
 ### Duration on the server (architecture item 3)
 
 The backend decodes the WebM audio with PyAV (`av` on PyPI). Duration is the number of decoded samples divided by the decoder's sample rate, measured before resampling to the model's 24 kHz WAV.
 
 - More than 240 s is rejected; exactly 240 s is accepted ([VOICE-005](../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)).
-- There is no tolerance. The client must keep captured audio within 240 s. This is routed to the frontend design (TASK-018), because #82 assumed a tolerance.
+- The backend judges only what it receives and allows no tolerance. Keeping a recording within the limit is the client's concern (TASK-018).
 
 **Rejected alternative:** running a system `ffmpeg` in a subprocess, as the experiment did. It needs `ffmpeg` on every host and in CI, and Bandit exemptions for the subprocess calls. PyAV installs as a wheel that bundles FFmpeg's libraries.
 
@@ -264,10 +287,10 @@ This is planned for TASK-016; nothing has run.
 
 | Level | Location | Verifies | Model |
 | --- | --- | --- | --- |
-| **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, merge, `summary_text`, store revisions, expiry and eviction, size and duration limits | none |
-| **Component** | `src/speech_entry/test/component/` | `SpeechTurnService.submit_turn` through its public method: update, correction, unchanged update, clarification, malformed reply, speech failure, stale base, cancellation | `FakeAudioModel` |
+| **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, store revisions, expiry and eviction, size and duration limits, messages with their context | none |
+| **Component** | `src/speech_entry/test/component/` | `ProposalService` through its public methods: create, correct, unchanged note, clarification, unusable reply, speak and its failure, stale base, cancellation | `FakeAudioModel` |
 | **Integration** | `test/integration/` | The OpenAI adapter against the real provider with the four fixtures; skipped without `OPENAI_API_KEY` | real |
-| **System** | `test/system/` | The assembled app over HTTP: every status in §4.1, the form rules and the 200 body. The existing health test moves here. | `FakeAudioModel` |
+| **System** | `test/system/` | The assembled app over HTTP: the three endpoints, every status in §4.1 with its message, the request rules and the 200 bodies. The existing health test moves here. | `FakeAudioModel` |
 
 **Boundaries:**
 - **Exact limits** are unit-tested on the checks themselves: 25,000,000 bytes passes and 25,000,001 fails; 240 s of decoded samples passes and one sample more fails.
@@ -277,7 +300,7 @@ This is planned for TASK-016; nothing has run.
 - For each fixture, the report shows the actual and expected fields, every exact mismatch, the model configuration and any failure, kept apart from fake-based tests.
 - Expected values never reach the model.
 - A run without a key reports the accuracy as unverified, not passed.
-- A correction scenario changes one product out of several, which checks the `products` assumption (§4.3).
+- A payment-only correction checks that the model keeps every other detail, which is the evidence for DRAFT-003 (§4.3).
 - The fixtures use the key `remain`, but the contract uses `remaining`. The scorer maps that one key and applies no other normalization.
 
 **Configuration:** the test locations change the backend configuration and the [quality gates guide](../../../guides/quality_gates.md#test-scope-and-coverage). TASK-016 applies these with the first tests:
@@ -289,10 +312,10 @@ This is planned for TASK-016; nothing has run.
 
 | From | Item | Where it went |
 | --- | --- | --- |
-| #57 | `AudioModel.respond` and `AudioInput` | §4.2, reshaped for one recording plus the current note. The read tools are dropped: the slice has no stored records to read. |
+| #57 | `AudioModel.respond` and `AudioInput` | §4.2, split into `propose`, `correct` and `speak` to mirror the endpoints. The read tools are dropped: the slice has no stored records to read. |
 | #57 | `FakeAudioModel` (scripted, records requests) | §4.2; written in TASK-016 |
 | #57 | `stated_remaining` | §4.3 |
-| #57 | `ConversationSale` | `Proposal{id, revision, …}` in §4.3; `session_id` is replaced by `proposal_id` + `base_revision` |
+| #57 | `ConversationSale` | `Proposal{id, revision, …}` in §4.3; `session_id` is replaced by the proposal resource and its revision |
 | #57 | OpenAI notes | §6, provider feasibility |
 | #57 | `pyproject` `packages.find` | §3; applied in TASK-016, leaving out test packages |
 | #57 | `src/voice_entry/` and `src/adapters/audio_model/` | One `src/speech_entry/` package (§3) |
@@ -308,11 +331,24 @@ This is planned for TASK-016; nothing has run.
 | #70 | SE-007 reporting rules | §7; reported in TASK-017 |
 | #70 | Typed-edit scenarios (TC-SE-003-01…04), conflicting amounts (TC-SE-003-05), the manual test page | Dropped: typed correction and amount reporting are out of the slice, and the frontend path replaces the page |
 
-## 9. Open questions
+## 9. Decisions from the Contributor's review
 
-| Question | Ask whom? | Answer |
-| --- | --- | --- |
-| The agreed contract says 409 means a stale `base_revision`. May it also mean an unknown or expired `proposal_id`? The client result, failed, is the same. | Contributor (contract owner) | |
-| The agreed contract has no clarification. May a 200 carry the model's question in `reply_text`, with the revision unchanged, when a correction is ambiguous ([VOICE-003](../../../../docs/requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing))? Play would then speak the question, not a summary. | Contributor (contract owner) | |
-| Are 400 (malformed form) and 503 (no API key) acceptable as "any other status → failed"? | Contributor (contract owner) | |
-| May the client stop capture a little before 240 s, so that the decoded audio never exceeds the limit? | Designer (TASK-018) | |
+Agreed in the review of #105 on 2026-11-30:
+
+| Question | Answer |
+| --- | --- |
+| How is the API shaped? | Three endpoints on a proposal resource: create, correct, speak (§4.1). The audio model mirrors them (§4.2). |
+| Is speech produced with every response? | No. Speech is a separate action the user triggers, so no audio is produced that the user may not need. `/speak` returns the audio itself. |
+| What does a clarification return? | The note unchanged, with the question as its summary. The user answers with a new correction. |
+| What does an unknown or expired proposal return? | 404. 409 means only a stale revision. |
+| How are failures explained? | A human message in Egyptian Arabic, filled in with context, written by the backend without a model call. Malformed requests (400) and missing configuration (503) say plainly that the problem is ours. |
+| Does the backend tolerate a recording slightly over 240 s? | No. It judges only what it receives; tolerance is the client's concern. |
+| How does a correction change the note? | The model returns the whole note, and it replaces the last revision. |
+| Must the spoken summary match the note word for word? | No. It helps the user check the note. |
+
+**For the frontend design (TASK-018):**
+- the new endpoints
+- showing `detail` as it is
+- one pre-voiced clip per failure status
+- keeping recordings within 240 s
+- speaking a clarification through `/speak`, like any summary

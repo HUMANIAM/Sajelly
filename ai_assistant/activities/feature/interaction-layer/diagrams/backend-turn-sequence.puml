@@ -1,51 +1,68 @@
 @startuml backend-turn-sequence
-' One speech turn: a first recording or a correction. Design: ../design.md (section 5).
+' Create, correct and speak a proposal. Design: ../design.md (section 5).
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
 skinparam sequenceMessageAlign center
 hide footbox
-title Speech turn — POST /api/speech-entry/turns
+title Proposal — create, correct, speak
 
 participant Client
 participant "route" as Route
-participant "SpeechTurnService" as Service
+participant "ProposalService" as Service
 participant "media" as Media
 participant "ProposalStore" as Store
 participant "AudioModel" as Model
 
-Client -> Route : audio [+ proposal_id, base_revision]
-alt malformed form
-  Route --> Client : 400
+== Create: POST /proposals  |  Correct: POST /proposals/{id}/corrections ==
+Client -> Route : audio [+ base_revision]
+alt malformed request
+  Route --> Client : 400 + message
 end
-Route -> Service : submit_turn(recording, target, is_connected)
+Route -> Service : create(recording) or correct(id, base_revision, recording)
 Service -> Media : validate_recording(bytes)
 alt too large / not WebM / longer than 240 s
-  Service --> Client : 413 / 415 / 422 (model not called)
+  Service --> Client : 413 / 415 / 422 + message (model not called)
 end
-opt correction
-  Service -> Store : current(proposal_id)
-  alt unknown, expired or base_revision not current
-    Service --> Client : 409
+opt correct
+  Service -> Store : get(id)
+  alt unknown or expired
+    Service --> Client : 404 + message
+  else base_revision not current
+    Service --> Client : 409 + message
   end
 end
-Service -> Model : respond(WAV, current note)
-alt provider failure or malformed function call
-  Service --> Client : 502 (nothing stored)
-else update_note(fields)
-  Service -> Service : merge, calculate remaining,\nprepare next revision (or keep current if unchanged)
-  Service -> Model : speak(summary_text(prepared revision))
-  note right of Service : speech failure:\nsummary_audio = null,\nsummary_error = "speech_failed"
-else answer without a function call (clarification)
-  Service -> Service : keep current revision\n(first recording: empty revision 1)
+Service -> Model : propose(WAV) or correct(WAV, current note)
+alt unusable reply or provider failure
+  Service --> Client : 502 + message (nothing stored)
+else whole note + summary
+  Service -> Service : calculate remaining;\nnext revision if the note changed
+else question only (clarification)
+  Service -> Service : keep revision, question becomes the summary\n(create: empty revision 1)
 end
 alt client closed the request
   Service -> Service : store nothing
-else still connected and a new revision exists
-  Service -> Store : create(note) or commit(id, base_revision, note)
-  alt base changed during the turn
-    Service --> Client : 409
+else still connected
+  Service -> Store : create / replace / set_summary
+  alt base changed during the request
+    Service --> Client : 409 + message
   end
+  Service --> Client : 200 proposal + summary
 end
-Service --> Client : 200 proposal, reply_text, summary_audio, summary_error
+
+== Speak: POST /proposals/{id}/speak {revision} ==
+Client -> Route : revision
+Route -> Service : speak(id, revision)
+Service -> Store : get(id)
+alt unknown or expired
+  Service --> Client : 404 + message
+else revision not current
+  Service --> Client : 409 + message
+end
+Service -> Model : speak(summary)
+alt provider failure
+  Service --> Client : 502 + message
+else
+  Service --> Client : 200 audio/mpeg
+end
 @enduml
