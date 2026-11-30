@@ -38,11 +38,11 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
   - **Given** the approved inputs ([intent](../../../../ai_assistant/activities/feature/interaction-layer/intent.md), [analysis](../../../../ai_assistant/activities/feature/interaction-layer/analysis.md), [architecture](../../../../docs/architecture/interaction-layer.md))
   - **When** a reader opens `design.md`
   - **Then** it links the in-scope requirements, gives each planned file one responsibility, and shows the classes and the turn flow in PlantUML sources beside it.
-- [ ] **AC-2: the HTTP contract is defined without change**
-  - **Given** the contract agreed with the Contributor in #82
-  - **When** a reader compares it with `design.md`
-  - **Then** the route, form fields, 200 body and the 415, 413, 422, 409 and 502 meanings are the same
-  - **And** any status the agreed contract leaves to "any other status" is named as an assumption to confirm.
+- [ ] **AC-2: the HTTP contract is defined and agreed**
+  - **Given** the contract agreed with the Contributor in #82 as the starting point
+  - **When** a reader opens `design.md`
+  - **Then** every endpoint, request, response body and status is defined, each failure with a human message
+  - **And** every change from #82 is recorded with the Contributor's agreement.
 - [ ] **AC-3: the provider and the spoken summary are designed**
   - **Given** the settled single audio model with function calling
   - **When** a reader opens `design.md`
