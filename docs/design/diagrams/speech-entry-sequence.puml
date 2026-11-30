@@ -26,7 +26,7 @@ alt too large / not WebM / longer than 240 s
 end
 opt correct
   Service -> Store : get(id)
-  alt unknown or expired
+  alt not in the store
     Service --> Client : 404 + message
   else base_revision not current
     Service --> Client : 409 + message
@@ -40,21 +40,17 @@ else whole note + summary
 else question only (clarification)
   Service -> Service : keep revision, question becomes the summary\n(create: empty revision 1)
 end
-alt client closed the request
-  Service -> Service : store nothing
-else still connected
-  Service -> Store : create / replace / set_summary
-  alt base changed during the request
-    Service --> Client : 409 + message
-  end
-  Service --> Client : 200 proposal + summary
+Service -> Store : create / replace / set_summary
+alt base changed during the request
+  Service --> Client : 409 + message
 end
+Service --> Client : 200 proposal + summary
 
 == Speak: POST /proposals/{id}/speak {revision} ==
 Client -> Route : revision
 Route -> Service : speak(id, revision)
 Service -> Store : get(id)
-alt unknown or expired
+alt not in the store
   Service --> Client : 404 + message
 else revision not current
   Service --> Client : 409 + message
