@@ -10,7 +10,7 @@
 | **Epic** | `EPIC-002` — [Interaction Layer](../README.md) |
 | **Feature** | `None` (the slice is not decomposed into features) |
 | **Dependencies** | `TASK-014` |
-| **Owner** | Contributor; Zorba drafts the design in the Designer role |
+| **Owner** | Contributor, as Designer with an agent session in that role ([epic roles](../README.md#roles)); Zorba coordinates and gives the second review |
 
 ## Purpose
 

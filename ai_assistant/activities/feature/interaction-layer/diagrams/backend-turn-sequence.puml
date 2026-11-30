@@ -15,38 +15,37 @@ participant "ProposalStore" as Store
 participant "AudioModel" as Model
 
 Client -> Route : audio [+ proposal_id, base_revision]
-Route -> Service : submit_turn(...)
+alt malformed form
+  Route --> Client : 400
+end
+Route -> Service : submit_turn(recording, target, is_connected)
 Service -> Media : validate_recording(bytes)
 alt too large / not WebM / longer than 240 s
-  Media --> Client : 413 / 415 / 422 (provider not called)
+  Service --> Client : 413 / 415 / 422 (model not called)
 end
 opt correction
   Service -> Store : current(proposal_id)
   alt unknown, expired or base_revision not current
-    Store --> Client : 409
+    Service --> Client : 409
   end
 end
 Service -> Model : respond(WAV, current note)
 alt provider failure or malformed function call
-  Model --> Client : 502 (nothing committed)
+  Service --> Client : 502 (nothing stored)
 else update_note(fields)
-  Service -> Service : merge fields, calculate remaining
-  alt client closed the request
-    Service -> Service : commit nothing
-  else still connected
-    Service -> Store : create(note) or commit(id, base_revision, note)
-    alt base changed meanwhile
-      Store --> Client : 409
-    end
-    Service -> Model : speak(summary_text(revision))
-    alt speech fails
-      Service --> Client : 200 note, summary_audio = null, summary_error
-    else
-      Service --> Client : 200 note, reply_text, summary_audio
-    end
-  end
+  Service -> Service : merge, calculate remaining,\nprepare next revision (or keep current if unchanged)
+  Service -> Model : speak(summary_text(prepared revision))
+  note right of Service : speech failure:\nsummary_audio = null,\nsummary_error = "speech_failed"
 else answer without a function call (clarification)
-  Service -> Store : first recording only: create(empty note)
-  Service --> Client : 200 unchanged note, reply_text = question,\nsummary_audio = its audio or null
+  Service -> Service : keep current revision\n(first recording: empty revision 1)
 end
+alt client closed the request
+  Service -> Service : store nothing
+else still connected and a new revision exists
+  Service -> Store : create(note) or commit(id, base_revision, note)
+  alt base changed during the turn
+    Service --> Client : 409
+  end
+end
+Service --> Client : 200 proposal, reply_text, summary_audio, summary_error
 @enduml
