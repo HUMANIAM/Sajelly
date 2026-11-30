@@ -19,6 +19,7 @@ Recordings must be WebM, at most 25,000,000 bytes and at most 240 seconds of cap
 
 - **Rejected, running a system `ffmpeg` in a subprocess:** it needs `ffmpeg` on every host and in CI, plus security-scanner exemptions for the subprocess calls. PyAV installs as a wheel that bundles FFmpeg's libraries.
 - **Rejected, trusting the container's stated duration or the client's timer:** neither is reliable.
+- **Rejected, accepting WAV or MP3 from the client instead of WebM:** WAV would remove the conversion and give an exact duration from its header, but a 4-minute recording grows from about 1–2 MB to about 11.5 MB. That means a long, costly upload on a weak mobile connection for every recording and correction, plus capture code the browser's recorder provides for free with WebM. MP3 needs an encoder on the phone. Both would change VOICE-005.
 
 **Consequences:**
 - A client must stop slightly before the limit if its own timing can overshoot.
