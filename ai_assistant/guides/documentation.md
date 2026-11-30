@@ -22,7 +22,7 @@ The engineering activity is the persistent communication channel between contrib
 
 Documentation is a contract, not commentary. Code tells the story of its runtime behavior: every abstraction speaks its own language, knowledge belongs to its owner, and simplicity does not mean less meaning.
 
-**Contracts live once, in the code.** A component's modules, classes and public APIs carry its contracts in their documentation. The low-level design in `docs/design/` gives the higher view (responsibilities, collaboration and diagrams) and links down to that code instead of repeating it.
+**Contracts live once, in the code.** A component's modules, classes and public APIs carry its contracts in their documentation. The component's low-level design in `<component>/docs/design/` gives the higher view (responsibilities, collaboration and diagrams) and links down to that code instead of repeating it.
 - **Designer:** writes the physical structure in the design phase: the modules and classes with their documented contracts and no behavior.
 - **Implementer:** realizes the behavior without changing a documented contract unless the Designer agrees.
 - **Tester:** tests through those public contracts.
