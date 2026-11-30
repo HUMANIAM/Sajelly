@@ -1,0 +1,101 @@
+@startuml backend-classes
+' Planned speech_entry classes. Design: ../design.md (sections 3 and 4).
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+title speech_entry — planned classes
+
+package "route.py" {
+  class "submit_turn route" as Route <<POST /api/speech-entry/turns>>
+}
+
+package "service.py" {
+  class SpeechTurnService {
+    +submit_turn(recording: bytes, proposal_id: str | None,\n  base_revision: int | None, is_connected): TurnResult
+  }
+  class TurnResult {
+    proposal: Proposal
+    reply_text: str
+    summary_audio: SpokenAudio | None
+    summary_error: str | None
+  }
+}
+
+package "media.py" {
+  class "validate_recording()" as Media {
+    max 25,000,000 bytes → 413
+    WebM, decodable → 415
+    max 240 s decoded → 422
+    returns AudioInput (WAV)
+  }
+}
+
+package "proposal.py" {
+  class Note {
+    name: str | None
+    products: list[str]
+    total: int | None
+    paid: int | None
+    stated_remaining: int | None
+    +merged(update: NoteUpdate): Note
+  }
+  class Proposal {
+    id: str
+    revision: int
+    note: Note
+    +remaining: int | None
+  }
+  class ProposalStore {
+    capacity 100, expiry 60 min
+    +create(note: Note): Proposal
+    +current(id: str): Proposal
+    +commit(id: str, base_revision: int, note: Note): Proposal
+  }
+}
+
+package "summary.py" {
+  class "summary_text()" as Summary
+}
+
+package "audio_model.py" {
+  interface AudioModel {
+    +respond(audio: AudioInput, current: Note | None): NoteUpdate | Clarification
+    +speak(text: str): SpokenAudio
+  }
+  class AudioInput {
+    wav: bytes
+  }
+  class NoteUpdate {
+    name: str | None
+    products: list[str] | None
+    total: int | None
+    paid: int | None
+    stated_remaining: int | None
+  }
+  class Clarification {
+    text: str
+    audio: SpokenAudio | None
+  }
+  class SpokenAudio {
+    mime: str
+    data: bytes
+  }
+}
+
+class OpenAIAudioModel <<openai_audio_model.py>>
+class FakeAudioModel <<fake_audio_model.py>>
+
+Route --> SpeechTurnService : calls
+SpeechTurnService --> Media : 1. validate
+SpeechTurnService --> AudioModel : 2. respond, 4. speak
+SpeechTurnService --> ProposalStore : 3. create / commit
+SpeechTurnService --> Summary : summary text
+SpeechTurnService ..> TurnResult : returns
+ProposalStore "1" o-- "0..100" Proposal
+Proposal *-- "1" Note
+Note ..> NoteUpdate : merges
+AudioModel <|.. OpenAIAudioModel
+AudioModel <|.. FakeAudioModel
+@enduml
