@@ -31,7 +31,7 @@ The backend's design and its documented code contracts are merged ([design](../.
   - coverage and Bandit skip `src/**/test`
   - packaging leaves out the test packages
   - the health test moves to `test/system/`
-  - the [quality gates guide](../../../../ai_assistant/guides/quality_gates.md#test-scope-and-coverage) describes the layout
+  - the [quality gates guide](../../../../ai_assistant/guides/quality_gates.md) links to where the workflow, the configuration and the design define the gates and the test layout, without copying them
 - **The test double:** `FakeAudioModel` is realized to its [documented contract](../../../../backend/src/speech_entry/fake_audio_model.py), because the component and system tests depend on it. Nothing else in `src/` gains behavior.
 - **Links in both directions:**
   - each test carries `@pytest.mark.requirement(...)` and `@pytest.mark.id("TC-…")` ([test case format](../../../../ai_assistant/roles/testing.md#test-case-format))
