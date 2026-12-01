@@ -102,15 +102,15 @@ def evaluate_case(
         corrected = second["turn"]["entry"]
         unrelated_preserved = all(
             corrected[field] == actual[field]
-            for field in ("name", "products", "total", "currency")
+            for field in ("customer_name", "products", "total", "currency")
         )
-        expected_remain = (
+        expected_remaining = (
             actual["total"] - CORRECTED_PAID if actual["total"] is not None else None
         )
         correction_passed = (
             corrected["paid"] == CORRECTED_PAID
-            and expected_remain is not None
-            and corrected["remain"] == expected_remain
+            and expected_remaining is not None
+            and corrected["remaining"] == expected_remaining
             and unrelated_preserved
             and playable(second)
         )
@@ -119,7 +119,7 @@ def evaluate_case(
             "transcript": second["turn"]["transcript"],
             "actual": corrected,
             "expected_paid": CORRECTED_PAID,
-            "expected_remain": expected_remain,
+            "expected_remaining": expected_remaining,
             "unrelated_fields_preserved": unrelated_preserved,
             "reply": second["turn"]["reply"],
             "audio_error": second.get("audio_error"),
