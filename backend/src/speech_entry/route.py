@@ -6,15 +6,14 @@ from fastapi import APIRouter, Depends, FastAPI, File, Form, Response, UploadFil
 
 from src.config import Settings, get_settings
 from src.speech_entry.audio_model import AudioModel, AudioModelError
-from src.speech_entry.errors import (
-    ProposalNotFound,
+from src.speech_entry.fake_audio_model import FakeAudioModel
+from src.speech_entry.media import (
     RecordingTooLarge,
     RecordingTooLong,
-    StaleRevision,
     UnsupportedRecording,
 )
-from src.speech_entry.fake_audio_model import FakeAudioModel
 from src.speech_entry.openai_audio_model import OpenAIAudioModel
+from src.speech_entry.proposal import ProposalNotFound, StaleRevision
 from src.speech_entry.schema import ProposalResponse, SpeakRequest
 from src.speech_entry.service import ProposalService
 

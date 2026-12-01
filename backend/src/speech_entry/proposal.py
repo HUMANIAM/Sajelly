@@ -32,6 +32,14 @@ class Proposal:
         raise NotImplementedError
 
 
+class ProposalNotFound(Exception):
+    """No proposal with that id is in the store."""
+
+
+class StaleRevision(Exception):
+    """The revision given is not the proposal's current revision."""
+
+
 class ProposalStore:
     """Keeps the latest revision of a bounded number of proposals in memory.
 

@@ -31,9 +31,9 @@ class ProposalService:
             no note, the proposal starts with an empty note.
 
         Raises:
-            RecordingTooLarge: If the recording is larger than 25,000,000 bytes.
+            RecordingTooLarge: If the recording is larger than MAX_RECORDING_BYTES.
             UnsupportedRecording: If it is not decodable WebM audio.
-            RecordingTooLong: If it is longer than 240 seconds.
+            RecordingTooLong: If it is longer than MAX_RECORDING_SECONDS.
             AudioModelError: If the model cannot interpret it.
         """
         raise NotImplementedError
@@ -42,6 +42,9 @@ class ProposalService:
         self, proposal_id: str, base_revision: int, recording: bytes
     ) -> Proposal:
         """Correct a proposal with a spoken correction.
+
+        The recording, then the proposal and its revision, are checked before
+        the model is asked, so a refused correction costs no model call.
 
         Args:
             proposal_id: The proposal to correct.
@@ -53,9 +56,9 @@ class ProposalService:
             advances its revision even when the reply asks a question.
 
         Raises:
-            RecordingTooLarge: If the recording is larger than 25,000,000 bytes.
+            RecordingTooLarge: If the recording is larger than MAX_RECORDING_BYTES.
             UnsupportedRecording: If it is not decodable WebM audio.
-            RecordingTooLong: If it is longer than 240 seconds.
+            RecordingTooLong: If it is longer than MAX_RECORDING_SECONDS.
             ProposalNotFound: If the proposal is not in the store.
             StaleRevision: If base_revision is not the current revision.
             AudioModelError: If the model cannot interpret the correction.
@@ -64,6 +67,8 @@ class ProposalService:
 
     async def speak(self, proposal_id: str, revision: int) -> SpokenAudio:
         """Speak a proposal's summary.
+
+        The proposal and its revision are checked before the model is asked.
 
         Args:
             proposal_id: The proposal whose summary to speak.
