@@ -25,7 +25,7 @@ The component does not:
 - recover from failures
 - validate amounts or report inconsistencies
 
-Confirm and Cancel send no request.
+Confirm sends no request. Cancel sends the ID of the request it cancels, so a cancelled request leaves no change ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)).
 
 **Language and currency:** a new note names the language it is spoken in and the currency of its amounts; the proposal keeps both for its corrections and its speech. The first release supports Egyptian Arabic (`ar-EG`) and Egyptian pounds (`EGP`), listed in [`schema.py`](../../src/speech_entry/schema.py); the rest of the component takes them as values.
 
@@ -43,7 +43,7 @@ Each module documents its own contracts in code.
 | [`pyproject.toml`](../../pyproject.toml) | Declares the [dependencies](#dependencies) and finds the packages under `src`. |
 | [`src/app.py`](../../src/app.py) | Assembles the application, reads its configuration when it starts, and includes the speech-entry router. |
 | [`src/config.py`](../../src/config.py) | Sajelly's configuration, read once from the environment; it builds the audio model settings. |
-| [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The three endpoints of the [HTTP contract](#4-http-contract), the wiring of configuration, model and service, and the status for each failure. No rules. |
+| [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The endpoints of the [HTTP contract](#4-http-contract), the wiring of configuration, model and service, and the status for each failure. No rules. |
 | [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send, and the supported languages and currencies. |
 | [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Checks a recording against the limits and decodes it, and defines the error for each refused recording. |
 | [`src/speech_entry/proposal_model.py`](../../src/speech_entry/proposal_model.py) | The proposal tables and the integrity rules the database enforces on them, in an in-memory SQLite database. |
@@ -80,18 +80,21 @@ The Contributor renders the images.
 
 ```
 /api/speech-entry
-└── proposals
-    └── {proposal_id}
-        ├── corrections
-        ├── speak
-        └── confirmation   (future, not designed here)
+├── proposals
+│   └── {proposal_id}
+│       ├── corrections
+│       ├── speak
+│       └── confirmation   (future, not designed here)
+└── requests
+    └── {request_id}
 ```
 
 | Endpoint | Request | 200 response |
 | --- | --- | --- |
-| `POST /proposals` | `multipart/form-data`: `audio` (WebM), `language` (`ar-EG`), `currency` (`EGP`) | `ProposalResponse` |
-| `POST /proposals/{id}/corrections` | `multipart/form-data`: `audio` (WebM), `base_revision` (integer ≥ 1) | `ProposalResponse` |
+| `POST /proposals` | `multipart/form-data`: `audio` (WebM), `language` (`ar-EG`), `currency` (`EGP`), `request_id` (UUID) | `ProposalResponse` |
+| `POST /proposals/{id}/corrections` | `multipart/form-data`: `audio` (WebM), `base_revision` (integer ≥ 1), `request_id` (UUID) | `ProposalResponse` |
 | `POST /proposals/{id}/speak` | JSON `{"revision": int}` | `audio/mpeg` body: the proposal's summary, spoken |
+| `DELETE /requests/{request_id}` | none | 204, no body |
 
 ```
 ProposalResponse
@@ -110,18 +113,20 @@ errors  { "error": string,       a stable code the client maps to its own words
 - **`null`** means the user did not give that detail; the client shows «غير محدد». `products` is `[]` when none were given.
 - **Revision:** a new proposal starts at 1. A correction advances the revision when the note changes, including when a question accompanies the update. A reply that changes only the summary keeps the current revision.
 - **Speak** reads the summary stored with the proposal's current revision; `revision` must be that revision.
+- **Cancel:** the client generates a `request_id` for each create or correction and sends it to `DELETE /requests/{request_id}` on Cancel. If the request is still running, its save is refused and it is answered 499. If it already saved, its change is undone while it is still the proposal's last change: a created proposal is removed, and a correction's note and summary are restored. Cancel answers 204 for a running, finished or unknown request, so repeating it is safe. Speaking saves nothing and needs no ID.
 
 | Status | `error` | When | `context` |
 | --- | --- | --- | --- |
-| 400 | `malformed_request` | A malformed request: no `audio`; `base_revision` or `revision` is not an integer ≥ 1; `language` or `currency` is missing or not supported | none |
+| 400 | `malformed_request` | A malformed request: no `audio`; `base_revision` or `revision` is not an integer ≥ 1; `language` or `currency` is missing or not supported; `request_id` is missing or not a UUID | none |
 | 413 | `recording_too_large` | `audio` is larger than 25,000,000 bytes | `size_bytes`, `limit_bytes` |
 | 415 | `unsupported_recording` | `audio` is not a decodable WebM recording, including an empty file | none |
 | 422 | `recording_too_long` | The decoded audio is longer than 240 s | `duration_seconds`, `limit_seconds` |
 | 404 | `proposal_not_found` | The proposal is not in the store: never created, pushed out by newer proposals, or lost in a restart | none |
 | 409 | `stale_revision` | `base_revision` or `revision` is not the current revision | none |
 | 502 | `audio_model_failed` | The provider is unreachable, returns an error, or replies in an unusable shape | none |
+| 499 | `request_cancelled` | The request was cancelled while it was running; nothing was saved | none |
 
-**Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the proposal is looked up.
+**Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the proposal is looked up. A cancel is noticed when the request saves, so 499 comes last.
 
 **Startup:** the server reads its configuration when it starts. If the real model is selected without a `SAJELLY_AUDIO_MODEL_API_KEY`, or the model choice is unknown, it refuses to start and logs why. A misconfigured deployment is an operational failure to investigate, never an answer to a request. With `SAJELLY_AUDIO_MODEL=fake` it starts without a key.
 
@@ -142,6 +147,7 @@ In Egyptian Arabic, the first release's language:
 | `proposal_not_found` | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
 | `stale_revision` | «في نسخة أحدث من الملاحظة دي. ابدأ تسجيل جديد.» |
 | `audio_model_failed` | «حصلت مشكلة واحنا بنفهم التسجيل، ومفيش حاجة اتغيرت في الملاحظة. جرّب تاني بعد شوية.» |
+| `request_cancelled` | «تم إلغاء الطلب وحذف التسجيل» |
 
 ## 5. Verification
 
@@ -150,4 +156,4 @@ In Egyptian Arabic, the first release's language:
 | **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, store revisions and eviction, size and duration limits, each failure's code and explanation | none |
 | **Component** | `src/speech_entry/test/component/` | `ProposalService` through its public methods: create, correct, unchanged note, clarification, unusable reply, speak and its failure, stale base | `FakeAudioModel` |
 | **Integration** | `test/integration/` | The OpenAI model against the real provider with the four [voice-entry fixtures](../../../product-backlog/data/voice_entry/audio_transcript.json), including a correction that must keep every other detail; skipped without `SAJELLY_AUDIO_MODEL_API_KEY` | real |
-| **System** | `test/system/` | The assembled app over HTTP: the three endpoints, every status with its code and explanation, the language and currency a proposal keeps, and the health endpoint | `FakeAudioModel` |
+| **System** | `test/system/` | The assembled app over HTTP: the endpoints, every status with its code and explanation, the language and currency a proposal keeps, and the health endpoint | `FakeAudioModel` |

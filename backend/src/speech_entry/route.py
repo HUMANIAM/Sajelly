@@ -1,6 +1,7 @@
-"""HTTP endpoints for creating, correcting and speaking proposals."""
+"""HTTP endpoints for creating, correcting and speaking proposals, and cancelling."""
 
 from typing import Annotated, ClassVar, Protocol
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, FastAPI, File, Form, Response, UploadFile
 
@@ -13,7 +14,11 @@ from src.speech_entry.media import (
     UnsupportedRecording,
 )
 from src.speech_entry.openai_audio_model import OpenAIAudioModel
-from src.speech_entry.proposal_store import ProposalNotFound, StaleRevision
+from src.speech_entry.proposal_store import (
+    ProposalNotFound,
+    RequestCancelled,
+    StaleRevision,
+)
 from src.speech_entry.schema import (
     CorrectProposalRequest,
     CreateProposalRequest,
@@ -22,7 +27,7 @@ from src.speech_entry.schema import (
 )
 from src.speech_entry.service import ProposalService
 
-router = APIRouter(prefix="/api/speech-entry/proposals", tags=["speech-entry"])
+router = APIRouter(prefix="/api/speech-entry", tags=["speech-entry"])
 
 
 class DescribedFailure(Protocol):
@@ -71,6 +76,7 @@ FAILURE_STATUSES: dict[type[Exception], int] = {
     ProposalNotFound: 404,
     StaleRevision: 409,
     AudioModelError: 502,
+    RequestCancelled: 499,  # Client Closed Request, as for a cancelled call.
 }
 
 Config = Annotated[Settings, Depends(get_settings)]
@@ -110,7 +116,7 @@ CreateForm = Annotated[CreateProposalRequest, Form()]
 CorrectForm = Annotated[CorrectProposalRequest, Form()]
 
 
-@router.post("")
+@router.post("/proposals")
 async def create_proposal(
     audio: Recording, form: CreateForm, service: Service
 ) -> ProposalResponse:
@@ -118,7 +124,8 @@ async def create_proposal(
 
     Args:
         audio: The WebM recording.
-        form: The recording's language and currency, which the proposal keeps.
+        form: The recording's language and currency, which the proposal keeps,
+            and the id to cancel this request by.
         service: The proposal service.
 
     Returns:
@@ -127,7 +134,7 @@ async def create_proposal(
     raise NotImplementedError
 
 
-@router.post("/{proposal_id}/corrections")
+@router.post("/proposals/{proposal_id}/corrections")
 async def correct_proposal(
     proposal_id: str,
     audio: Recording,
@@ -139,7 +146,8 @@ async def correct_proposal(
     Args:
         proposal_id: The proposal to correct.
         audio: The WebM recording of the correction.
-        form: The revision the user is looking at.
+        form: The revision the user is looking at, and the id to cancel this
+            request by.
         service: The proposal service.
 
     Returns:
@@ -149,7 +157,7 @@ async def correct_proposal(
 
 
 @router.post(
-    "/{proposal_id}/speak",
+    "/proposals/{proposal_id}/speak",
     response_class=Response,
     responses={200: {"content": {"audio/mpeg": {}}}},
 )
@@ -165,6 +173,21 @@ async def speak_proposal(
 
     Returns:
         The spoken summary as audio/mpeg.
+    """
+    raise NotImplementedError
+
+
+@router.delete("/requests/{request_id}", status_code=204)
+async def cancel_request(request_id: UUID, service: Service) -> None:
+    """Cancel a request to create or correct a proposal.
+
+    The request leaves no change, whether it is still running or already
+    saved. The answer is 204 for a running, finished or unknown request, so
+    repeating a cancel is safe.
+
+    Args:
+        request_id: The id the client gave the request.
+        service: The proposal service.
     """
     raise NotImplementedError
 

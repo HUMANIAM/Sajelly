@@ -1,6 +1,7 @@
 """What the speech-entry endpoints receive and send."""
 
 from typing import Literal
+from uuid import UUID
 
 from pydantic import BaseModel, Field
 
@@ -19,10 +20,12 @@ class CreateProposalRequest(BaseModel):
     Attributes:
         language: The language the recording is spoken in, as a BCP 47 tag.
         currency: The currency of the amounts in it, as an ISO 4217 code.
+        request_id: An id the client generates, to cancel the request by.
     """
 
     language: Language
     currency: Currency
+    request_id: UUID
 
 
 class CorrectProposalRequest(BaseModel):
@@ -30,9 +33,11 @@ class CorrectProposalRequest(BaseModel):
 
     Attributes:
         base_revision: The revision the user is looking at.
+        request_id: An id the client generates, to cancel the request by.
     """
 
     base_revision: int = Field(ge=1)
+    request_id: UUID
 
 
 class ProposalView(BaseModel):

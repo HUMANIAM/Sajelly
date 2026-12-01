@@ -9,15 +9,16 @@ set separator none
 title speech_entry — planned classes
 
 package "route.py" {
-  class "proposal routes" as Route <<POST /proposals, /corrections, /speak>>
+  class "proposal routes" as Route <<POST /proposals, /corrections, /speak; DELETE /requests>>
 }
 
 package "service.py" {
   class ProposalService {
     +ProposalService(model: AudioModel, store: ProposalStore)
-    +create(recording: bytes, locale: Locale): Proposal
-    +correct(proposal_id: str, base_revision: int, recording: bytes): Proposal
+    +create(recording: bytes, locale: Locale, request_id: str): Proposal
+    +correct(proposal_id: str, base_revision: int, recording: bytes, request_id: str): Proposal
     +speak(proposal_id: str, revision: int): SpokenAudio
+    +cancel(request_id: str)
   }
 }
 
@@ -50,10 +51,11 @@ package "proposal_store.py" {
   }
   class ProposalStore {
     bounded queue of 100
-    +create(note: Note, summary: str, locale: Locale): Proposal
+    +create(note: Note, summary: str, locale: Locale, request_id: str): Proposal  (RequestCancelled)
     +get(id: str): Proposal  (ProposalNotFound)
-    +replace(id: str, base_revision: int, note: Note, summary: str): Proposal  (StaleRevision)
-    +set_summary(id: str, revision: int, summary: str): Proposal
+    +replace(id: str, base_revision: int, note: Note, summary: str, request_id: str): Proposal  (StaleRevision, RequestCancelled)
+    +set_summary(id: str, revision: int, summary: str, request_id: str): Proposal
+    +cancel(request_id: str)  undoes the request's last change
   }
 }
 
