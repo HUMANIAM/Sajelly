@@ -21,8 +21,9 @@ dependencies = [
 # Install only the extras needed, for example: pip install ".[test]".
 [project.optional-dependencies]
 test = [
+    "av>=18.1,<19",  # Generates the WebM recordings the speech-entry tests submit.
     "httpx2>=2.16.2,<3",  # HTTP client used by FastAPI/Starlette's TestClient.
-    "pytest>=9,<10",  # Discovers and runs the health integration tests.
+    "pytest>=9,<10",  # Discovers and runs the tests at every level.
     "pytest-cov>=7.1,<8",  # Collects application coverage during pytest runs.
 ]
 quality = [  # Optional tools for local checks and the separate CI slice.
@@ -32,20 +33,25 @@ quality = [  # Optional tools for local checks and the separate CI slice.
     "ruff>=0.16,<0.17",  # Lints and formats Python source and tests.
 ]
 
-# Package the application in src/ and its feature packages.
+# Package the application in src/ and its feature packages, without their tests.
 [tool.setuptools.packages.find]
 include = ["src", "src.*"]
+exclude = ["src.*.test", "src.*.test.*"]
 
-# Discover tests throughout test/.
-# Tests import the installed application rather than adding src/ to sys.path.
+# Discover unit and component tests beside each package in src/**/test/, and
+# integration and system tests in test/. The importlib mode imports test files
+# without adding their folders to sys.path; the backend folder is put on it, so
+# tests import the source and its test helpers however pytest is started.
 [tool.pytest.ini_options]
-testpaths = ["test"]
+testpaths = ["src", "test"]
+pythonpath = ["."]
 markers = [
     "requirement(id): associate a test with a system requirement ID, such as IMG-007",
     "id(value): assign a unique test case ID, such as TC-HEALTH-001",
 ]
 addopts = [
     "-ra",  # Summarize skipped and failed tests.
+    "--import-mode=importlib",  # Import tests without changing sys.path.
     "--strict-config",  # Treat invalid pytest configuration as an error.
     "--strict-markers",  # Catch misspelled or undeclared test markers.
     "--cov",  # Enable coverage using the source selection below.
@@ -53,9 +59,11 @@ addopts = [
 ]
 
 # Measure all production code in src/, including both sides of branches.
+# The tests beside each package are not production code.
 [tool.coverage.run]
 branch = true
 source = ["src"]
+omit = ["*/src/*/test/*"]
 
 [tool.coverage.report]
 fail_under = 90  # A test run fails if application coverage falls below 90%.
@@ -91,7 +99,8 @@ quote-style = "double"
 indent-style = "space"
 line-ending = "auto"
 
-# Scan shipped code, excluding tests; run: bandit -c pyproject.toml -r src.
+# Scan shipped code, excluding the tests in src/**/test/;
+# run: bandit -c pyproject.toml -r src.
 # No [toml] extra is needed on the project's Python >=3.11 runtime.
 [tool.bandit]
 exclude_dirs = ["test"]
