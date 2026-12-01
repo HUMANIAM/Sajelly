@@ -35,4 +35,3 @@ class ProposalNotFound(Exception):
 
 class StaleRevision(Exception):
     """The revision given is not the proposal's current revision."""
-
