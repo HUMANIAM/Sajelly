@@ -60,7 +60,7 @@ Each principle is a question the author asks before review and the reviewer asks
 | **Intent-oriented interfaces** | Can the caller express what it wants without knowing how it is achieved? |
 | **Simplicity** | Can we remove words or dependencies without losing meaning? |
 
-For example, a field called `name` leaves the reader asking "whose name?"; `customer_name` does not. A comment saying a type "is used by the upload route" describes a consumer; "WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz" describes the type itself.
+For example, a field called `name` leaves the reader asking "whose name?"; `customer_name` does not. A comment saying a type "is used by the upload route" describes a consumer; "WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz" describes the type itself. A comment that repeats the values or steps of the code beside it adds nothing and goes stale when the code changes; it should say what the code cannot, such as why, or which guarantee the code keeps.
 
 ## Keep agent knowledge in the workspace
 
