@@ -4,6 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, FastAPI, File, Form, Response, UploadFile
 
+from src.config import Settings, get_settings
 from src.speech_entry.audio_model import AudioModel, AudioModelError
 from src.speech_entry.errors import (
     ProposalNotFound,
@@ -16,7 +17,6 @@ from src.speech_entry.fake_audio_model import FakeAudioModel
 from src.speech_entry.openai_audio_model import OpenAIAudioModel
 from src.speech_entry.schema import ProposalResponse, SpeakRequest
 from src.speech_entry.service import ProposalService
-from src.speech_entry.settings import AudioModelSettings
 
 router = APIRouter(prefix="/api/speech-entry/proposals", tags=["speech-entry"])
 
@@ -30,17 +30,18 @@ FAILURE_STATUSES: dict[type[Exception], int] = {
     AudioModelError: 502,
 }
 
-Settings = Annotated[AudioModelSettings, Depends(AudioModelSettings.from_environment)]
+Config = Annotated[Settings, Depends(get_settings)]
 
 
-def audio_model(settings: Settings) -> FakeAudioModel | OpenAIAudioModel:
-    """Choose the audio model the settings name.
+def audio_model(config: Config) -> FakeAudioModel | OpenAIAudioModel:
+    """Choose the audio model the configuration names.
 
     Args:
-        settings: The audio model settings read from the environment.
+        config: The configuration read when the application started.
 
     Returns:
-        The scripted sample model for "fake"; the OpenAI model otherwise.
+        The scripted sample model for "fake"; otherwise the OpenAI model, with
+        the configured audio model settings.
     """
     raise NotImplementedError
 

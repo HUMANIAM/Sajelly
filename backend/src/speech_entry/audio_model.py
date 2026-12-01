@@ -52,6 +52,21 @@ class SpokenAudio:
     mp3: bytes
 
 
+@dataclass(frozen=True)
+class AudioModelSettings:
+    """How an audio model reaches the provider behind it.
+
+    Attributes:
+        api_key: The key that authorizes calls to the provider.
+        model: The provider's model name; empty for the audio model's default.
+        voice: The voice the model speaks with; empty for the audio model's default.
+    """
+
+    api_key: str
+    model: str = ""
+    voice: str = ""
+
+
 class AudioModelError(Exception):
     """The model was unreachable, returned an error, or replied unusably."""
 

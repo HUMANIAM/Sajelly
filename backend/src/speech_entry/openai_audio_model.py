@@ -1,7 +1,15 @@
-"""The audio model, backed by OpenAI's gpt-audio-1.5."""
+"""The audio model, backed by OpenAI."""
 
-from src.speech_entry.audio_model import AudioInput, Interpretation, Note, SpokenAudio
-from src.speech_entry.settings import AudioModelSettings
+from src.speech_entry.audio_model import (
+    AudioInput,
+    AudioModelSettings,
+    Interpretation,
+    Note,
+    SpokenAudio,
+)
+
+DEFAULT_MODEL = "gpt-audio-1.5"
+DEFAULT_VOICE = "coral"
 
 
 class OpenAIAudioModel:
@@ -16,10 +24,8 @@ class OpenAIAudioModel:
         """Prepare a model that calls OpenAI.
 
         Args:
-            settings: The model, voice and API key to use.
-
-        Raises:
-            AudioModelNotConfigured: If the settings carry no API key.
+            settings: The API key, and the model and voice to use. An empty model
+                means DEFAULT_MODEL; an empty voice means DEFAULT_VOICE.
         """
         raise NotImplementedError
 

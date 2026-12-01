@@ -15,6 +15,7 @@ requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.164,<1",  # Typed HTTP application and routing.
     "uvicorn>=0.54,<1",  # ASGI server used to start the installed backend.
+    "pydantic-settings>=2.10,<3",  # Reads the configuration from the environment.
     "python-multipart>=0.0.20,<1",  # Reads recordings sent as form uploads.
 ]
 

@@ -39,17 +39,17 @@ Each module documents its own contracts in code.
 | Path (`Sajelly/backend/`) | Responsibility |
 | --- | --- |
 | [`pyproject.toml`](../../pyproject.toml) | Declares the [dependencies](#dependencies) and finds the packages under `src`. |
-| [`src/app.py`](../../src/app.py) | Assembles the application and includes the speech-entry router. |
-| [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The three endpoints of the [HTTP contract](#4-http-contract), the wiring of settings, model and service, and the status for each failure. No rules. |
+| [`src/app.py`](../../src/app.py) | Assembles the application, reads its configuration when it starts, and includes the speech-entry router. |
+| [`src/config.py`](../../src/config.py) | Sajelly's configuration, read once from the environment; it builds the audio model settings. |
+| [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The three endpoints of the [HTTP contract](#4-http-contract), the wiring of configuration, model and service, and the status for each failure. No rules. |
 | [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send. |
 | [`src/speech_entry/messages.py`](../../src/speech_entry/messages.py) | The human message for each failure, filled in with its context. |
 | [`src/speech_entry/errors.py`](../../src/speech_entry/errors.py) | Why a request could not be completed, one error per failure. |
 | [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Checks a recording against the limits and decodes it. |
 | [`src/speech_entry/proposal.py`](../../src/speech_entry/proposal.py) | Wraps an interpreted note in a revisioned proposal, calculates the remaining balance, and defines the bounded in-memory store. |
-| [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface and the `Note` it returns in an `Interpretation` or receives as context for a correction. |
-| [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by `gpt-audio-1.5`. |
+| [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the provider-neutral settings an audio model is constructed with, and the `Note` it returns in an `Interpretation` or receives as context for a correction. |
+| [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by OpenAI. |
 | [`src/speech_entry/fake_audio_model.py`](../../src/speech_entry/fake_audio_model.py) | A scripted audio model for tests and for runs without a key. |
-| [`src/speech_entry/settings.py`](../../src/speech_entry/settings.py) | Which audio model to use, from the environment. |
 | [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Creates, corrects and speaks proposals. |
 
 ### Dependencies
@@ -60,6 +60,7 @@ The [architecture](../../../docs/architecture/README.md#external-dependencies) l
 | --- | --- | --- |
 | OpenAI API (`gpt-audio-1.5`) | `openai_audio_model.py` | One model understands recordings and speaks summaries ([decision](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)). |
 | FastAPI and Uvicorn | `app.py`, `route.py` | The backend's HTTP framework and server. |
+| pydantic-settings | `config.py` | Reads and checks the configuration from the environment once, when the server starts. |
 | python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
 | PyAV (`av`) | `media.py` | Decodes WebM for the model and measures the duration ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
 | httpx2 | `openai_audio_model.py` | An async HTTP client for the provider, so no provider SDK is added. |
@@ -118,7 +119,7 @@ errors  { "detail": string }      a human message in Egyptian Arabic
 
 **Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the proposal is looked up.
 
-**Startup:** the server reads its audio-model settings when it starts. If the real model is selected without an `OPENAI_API_KEY`, or the model choice is unknown, it refuses to start and logs why. A misconfigured deployment is an operational failure to investigate, never an answer to a request. With `SAJELLY_AUDIO_MODEL=fake` it starts without a key.
+**Startup:** the server reads its configuration when it starts. If the real model is selected without a `SAJELLY_AUDIO_MODEL_API_KEY`, or the model choice is unknown, it refuses to start and logs why. A misconfigured deployment is an operational failure to investigate, never an answer to a request. With `SAJELLY_AUDIO_MODEL=fake` it starts without a key.
 
 **Messages:** `detail` is written for the person first.
 - **Plain language:** short Egyptian Arabic, saying what went wrong and what to do next, filled in with the context the backend knows. No model is called for it.
@@ -141,5 +142,5 @@ errors  { "detail": string }      a human message in Egyptian Arabic
 | --- | --- | --- | --- |
 | **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, store revisions and eviction, size and duration limits, messages with their context | none |
 | **Component** | `src/speech_entry/test/component/` | `ProposalService` through its public methods: create, correct, unchanged note, clarification, unusable reply, speak and its failure, stale base | `FakeAudioModel` |
-| **Integration** | `test/integration/` | The OpenAI model against the real provider with the four [voice-entry fixtures](../../../product-backlog/data/voice_entry/audio_transcript.json), including a correction that must keep every other detail; skipped without `OPENAI_API_KEY` | real |
+| **Integration** | `test/integration/` | The OpenAI model against the real provider with the four [voice-entry fixtures](../../../product-backlog/data/voice_entry/audio_transcript.json), including a correction that must keep every other detail; skipped without `SAJELLY_AUDIO_MODEL_API_KEY` | real |
 | **System** | `test/system/` | The assembled app over HTTP: the three endpoints, every status with its message, and the health endpoint | `FakeAudioModel` |
