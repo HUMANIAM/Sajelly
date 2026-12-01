@@ -1,6 +1,7 @@
 """A scripted audio model, for tests and for runs without a provider."""
 
 from collections.abc import Iterable
+from dataclasses import replace
 from typing import Self
 
 from src.speech_entry.audio_model import (
@@ -10,6 +11,17 @@ from src.speech_entry.audio_model import (
     SpokenAudio,
 )
 from src.speech_entry.proposal import Note
+
+# The worked example: طارق حسين bought an عجانة حلة صغيرة for 15,000 EGP and
+# paid 3,000 EGP; the user then corrects the payment to 4,000 EGP.
+_SAMPLE_NOTE = Note(
+    customer_name="طارق حسين",
+    products=("عجانة حلة صغيرة",),
+    total=15_000,
+    paid=3_000,
+)
+_SAMPLE_SUMMARY = "طارق حسين: عجانة حلة صغيرة بخمستاشر ألف، دفع ٣ آلاف."
+_SAMPLE_CORRECTION = "طارق حسين دفع ٤ آلاف من خمستاشر ألف، والباقي حداشر ألف."
 
 
 class FakeAudioModel:
@@ -39,7 +51,10 @@ class FakeAudioModel:
             speech: What every speak call returns, or raises if it is an
                 AudioModelError. None gives empty audio.
         """
-        raise NotImplementedError
+        self._script = iter(list(interpretations))
+        self._speech = SpokenAudio(b"") if speech is None else speech
+        self.requests = []
+        self.spoken = []
 
     @classmethod
     def sample(cls) -> Self:
@@ -49,7 +64,12 @@ class FakeAudioModel:
             A model that understands the Tarek Hussein note first, then the
             correction of the payment to 4,000 EGP.
         """
-        raise NotImplementedError
+        return cls(
+            [
+                Interpretation(_SAMPLE_NOTE, _SAMPLE_SUMMARY),
+                Interpretation(replace(_SAMPLE_NOTE, paid=4_000), _SAMPLE_CORRECTION),
+            ]
+        )
 
     async def propose(self, audio: AudioInput) -> Interpretation:
         """Return the next scripted answer, as AudioModel.propose does.
@@ -64,7 +84,8 @@ class FakeAudioModel:
             AudioModelError: If that is what the script holds next.
             RuntimeError: If the script is used up.
         """
-        raise NotImplementedError
+        self.requests.append((audio, None))
+        return self._next_answer()
 
     async def correct(self, audio: AudioInput, current: Note) -> Interpretation:
         """Return the next scripted answer, as AudioModel.correct does.
@@ -80,7 +101,8 @@ class FakeAudioModel:
             AudioModelError: If that is what the script holds next.
             RuntimeError: If the script is used up.
         """
-        raise NotImplementedError
+        self.requests.append((audio, current))
+        return self._next_answer()
 
     async def speak(self, text: str) -> SpokenAudio:
         """Return the scripted speech, as AudioModel.speak does.
@@ -94,4 +116,15 @@ class FakeAudioModel:
         Raises:
             AudioModelError: If the script holds an error for speech.
         """
-        raise NotImplementedError
+        self.spoken.append(text)
+        if isinstance(self._speech, AudioModelError):
+            raise self._speech
+        return self._speech
+
+    def _next_answer(self) -> Interpretation:
+        answer = next(self._script, None)
+        if answer is None:
+            raise RuntimeError("The scripted answers are used up.")
+        if isinstance(answer, AudioModelError):
+            raise answer
+        return answer
