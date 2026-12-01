@@ -24,11 +24,13 @@ Replacing a customer's details shall preserve their internal identity according 
 
 **Acceptance Criteria**
 
-- **Given** an existing saved record and a proposed replacement, **when** the user reviews the replacement, **then** the existing and proposed details are available for comparison.
-- **Given** a valid, current replacement proposal, **when** the user selects Overwrite, **then** the replacement is committed according to DRAFT-005 without requiring another confirmation.
-- **Given** a proposed replacement, **when** the user selects Cancel, **then** the confirmed business record remains unchanged.
-- **Given** a proposed replacement, **when** no confirmation occurs, **then** the confirmed business record remains unchanged.
-- **Given** a confirmed replacement, **when** the record is retrieved, **then** the customer's internal identity and associated history are preserved.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Compare replacement with saved record | **Given** an existing saved record and a proposed replacement<br>**When** the user reviews the replacement<br>**Then** the existing and proposed details are available for comparison. | — |
+| Overwrite commits the replacement | **Given** a valid, current replacement proposal<br>**When** the user selects Overwrite<br>**Then** the replacement is committed according to DRAFT-005 without requiring another confirmation. | — |
+| Cancel keeps the saved record | **Given** a proposed replacement<br>**When** the user selects Cancel<br>**Then** the confirmed business record remains unchanged. | — |
+| No confirmation, no change | **Given** a proposed replacement<br>**When** no confirmation occurs<br>**Then** the confirmed business record remains unchanged. | — |
+| Identity kept after replacement | **Given** a confirmed replacement<br>**When** the record is retrieved<br>**Then** the customer's internal identity and associated history are preserved. | — |
 
 ### DRAFT-002 — Review Proposed Details
 
@@ -46,9 +48,11 @@ Draft corrections shall follow [DRAFT-003](#draft-003--apply-corrections-to-a-dr
 
 **Acceptance Criteria**
 
-- **Given** a draft with complete information, **when** the user opens it for review, **then** the customer and sale details are presented.
-- **Given** a draft with unresolved issues, **when** it is reviewed, **then** the known information and specific issues are visible.
-- **Given** a draft that has been corrected, **when** the user reviews it again, **then** the latest corrected information is presented.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Complete draft presented | **Given** a draft with complete information<br>**When** the user opens it for review<br>**Then** the customer and sale details are presented. | — |
+| Unresolved issues visible | **Given** a draft with unresolved issues<br>**When** it is reviewed<br>**Then** the known information and specific issues are visible. | — |
+| Corrected draft presented | **Given** a draft that has been corrected<br>**When** the user reviews it again<br>**Then** the latest corrected information is presented. | — |
 
 ### DRAFT-003 — Apply Corrections to a Draft
 
@@ -66,10 +70,12 @@ Corrections shall not automatically confirm a draft, as defined in [DRAFT-005](#
 
 **Acceptance Criteria**
 
-- **Given** a draft for طارق حسين with total 15,000 EGP and paid 3,000 EGP, **when** paid is corrected to 4,000 EGP, **then** remaining becomes 11,000 EGP while customer information, products, and total remain unchanged.
-- **Given** a draft with several fields, **when** one field is corrected, **then** unrelated fields remain unchanged except dependent calculated values.
-- **Given** a customer name correction, **when** the correction is applied, **then** the customer's internal identity and existing associations are preserved.
-- **Given** a corrected draft, **when** the correction is preserved, **then** it is available for later review without modifying confirmed business records.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Payment corrected | **Given** a draft for طارق حسين with total 15,000 EGP and paid 3,000 EGP<br>**When** paid is corrected to 4,000 EGP<br>**Then** remaining becomes 11,000 EGP while customer information, products, and total remain unchanged. | — |
+| One field corrected | **Given** a draft with several fields<br>**When** one field is corrected<br>**Then** unrelated fields remain unchanged except dependent calculated values. | — |
+| Customer name corrected | **Given** a customer name correction<br>**When** the correction is applied<br>**Then** the customer's internal identity and existing associations are preserved. | — |
+| Corrected draft kept for review | **Given** a corrected draft<br>**When** the correction is preserved<br>**Then** it is available for later review without modifying confirmed business records. | — |
 
 ### DRAFT-004 — Handle Incomplete or Invalid Drafts
 
@@ -85,11 +91,13 @@ Sajelly shall preserve partial drafts when required information is missing, uncl
 
 **Acceptance Criteria**
 
-- **Given** a draft missing required customer or financial information, **when** validation runs, **then** the missing information is identified and confirmation is blocked.
-- **Given** a draft containing invalid financial values, **when** validation runs, **then** the relevant issues are reported and confirmation is blocked.
-- **Given** a partial draft, **when** it is preserved, **then** known values remain available without inventing missing values.
-- **Given** a user resolves an issue, **when** the draft is validated again, **then** the resolved issue is cleared while any remaining issues stay visible.
-- **Given** a draft with all blocking issues resolved, **when** validation succeeds, **then** it becomes eligible for confirmation but is not automatically confirmed.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Missing required information | **Given** a draft missing required customer or financial information<br>**When** validation runs<br>**Then** the missing information is identified and confirmation is blocked. | — |
+| Invalid financial values | **Given** a draft containing invalid financial values<br>**When** validation runs<br>**Then** the relevant issues are reported and confirmation is blocked. | — |
+| Partial draft kept | **Given** a partial draft<br>**When** it is preserved<br>**Then** known values remain available without inventing missing values. | — |
+| Issue resolved | **Given** a user resolves an issue<br>**When** the draft is validated again<br>**Then** the resolved issue is cleared while any remaining issues stay visible. | — |
+| All blocking issues resolved | **Given** a draft with all blocking issues resolved<br>**When** validation succeeds<br>**Then** it becomes eligible for confirmation but is not automatically confirmed. | — |
 
 ### DRAFT-005 — Confirm Reviewed Draft
 
@@ -120,14 +128,16 @@ These checks shall apply again to every subsequent confirmation attempt.
 
 **Acceptance Criteria**
 
-- **Given** a complete, valid, current draft, **when** the user explicitly confirms it, **then** its reviewed customer and sale information are committed together and success is returned only after the commit succeeds.
-- **Given** a recording containing a spoken instruction to save, **when** it is processed, **then** no confirmation occurs and no confirmed business record is created.
-- **Given** another user changes a draft after it was reviewed, **when** confirmation of the older version is attempted, **then** no commit occurs and the latest draft is presented for review.
-- **Given** an existing saved record changes after a replacement draft was reviewed, **when** the user attempts Overwrite, **then** the replacement is rejected and the latest saved details must be reviewed before confirmation.
-- **Given** the latest details have been presented after a conflict, **when** the user cancels, **then** no replacement occurs.
-- **Given** a failure occurs while committing customer and sale information, **when** the operation fails, **then** confirmed business records remain unchanged and the draft remains available for retry.
-- **Given** confirmation succeeded but its response was lost, **when** the same confirmation is retried, **then** the original committed result is returned without creating another customer or sale or applying another replacement.
-- **Given** the commit outcome cannot be determined, **when** Sajelly reports the result, **then** it does not claim success without confirmation of the committed state.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Explicit confirmation commits | **Given** a complete, valid, current draft<br>**When** the user explicitly confirms it<br>**Then** its reviewed customer and sale information are committed together and success is returned only after the commit succeeds. | — |
+| Spoken save instruction | **Given** a recording containing a spoken instruction to save<br>**When** it is processed<br>**Then** no confirmation occurs and no confirmed business record is created. | — |
+| Draft changed by another user | **Given** another user changes a draft after it was reviewed<br>**When** confirmation of the older version is attempted<br>**Then** no commit occurs and the latest draft is presented for review. | — |
+| Saved record changed before Overwrite | **Given** an existing saved record changes after a replacement draft was reviewed<br>**When** the user attempts Overwrite<br>**Then** the replacement is rejected and the latest saved details must be reviewed before confirmation. | — |
+| Cancel after a conflict | **Given** the latest details have been presented after a conflict<br>**When** the user cancels<br>**Then** no replacement occurs. | — |
+| Commit failure | **Given** a failure occurs while committing customer and sale information<br>**When** the operation fails<br>**Then** confirmed business records remain unchanged and the draft remains available for retry. | — |
+| Retried confirmation | **Given** confirmation succeeded but its response was lost<br>**When** the same confirmation is retried<br>**Then** the original committed result is returned without creating another customer or sale or applying another replacement. | — |
+| Uncertain commit outcome | **Given** the commit outcome cannot be determined<br>**When** Sajelly reports the result<br>**Then** it does not claim success without confirmation of the committed state. | — |
 
 ### DRAFT-006 — Resume Unfinished Work
 
@@ -144,12 +154,14 @@ Sajelly shall preserve unfinished draft progress across application closures and
 
 **Acceptance Criteria**
 
-- **Given** an unfinished draft with multiple corrections, **when** the application is closed and reopened, **then** the latest draft information and unresolved issues remain available.
-- **Given** an unfinished draft, **when** the backend restarts, **then** an authorized user can retrieve and resume its latest persisted state.
-- **Given** multiple corrections to the same draft, **when** unfinished entries are listed, **then** they appear as one unfinished draft rather than separate entries.
-- **Given** one authorized user starts a draft, **when** another authorized user resumes it, **then** the latest information is available according to ACCESS-002.
-- **Given** a confirmed draft, **when** unfinished entries are listed, **then** that draft no longer appears in the list.
-- **Given** an unfinished draft is resumed, **when** the user continues working, **then** no confirmation occurs automatically.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Reopen the application | **Given** an unfinished draft with multiple corrections<br>**When** the application is closed and reopened<br>**Then** the latest draft information and unresolved issues remain available. | — |
+| Backend restart | **Given** an unfinished draft<br>**When** the backend restarts<br>**Then** an authorized user can retrieve and resume its latest persisted state. | — |
+| One draft across corrections | **Given** multiple corrections to the same draft<br>**When** unfinished entries are listed<br>**Then** they appear as one unfinished draft rather than separate entries. | — |
+| Another user resumes | **Given** one authorized user starts a draft<br>**When** another authorized user resumes it<br>**Then** the latest information is available according to ACCESS-002. | — |
+| Confirmed draft leaves the list | **Given** a confirmed draft<br>**When** unfinished entries are listed<br>**Then** that draft no longer appears in the list. | — |
+| Resume without confirming | **Given** an unfinished draft is resumed<br>**When** the user continues working<br>**Then** no confirmation occurs automatically. | — |
 
 ### DRAFT-007 — Preserve Record History
 
@@ -168,9 +180,11 @@ Access to history and attribution of changes shall follow [Access Requirements](
 
 **Acceptance Criteria**
 
-- **Given** a draft with an original recording and corrections, **when** its history is retrieved, **then** the original recording and correction history remain associated with the draft.
-- **Given** a correction made through a new recording, **when** the correction is preserved, **then** the correction recording remains available with its history.
-- **Given** a confirmed business record, **when** an authorized user retrieves its history, **then** the source recordings, corrections, and confirmed details remain available.
-- **Given** a saved record is replaced, **when** its history is reviewed, **then** earlier source recordings and corrections have not been erased.
-- **Given** the application or backend restarts, **when** an authorized user retrieves a record's history, **then** its previously preserved information remains available.
-- **Given** an original recording or correction history exists, **when** the MVP continues operating, **then** no automatic retention expiration removes that information.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Recording and corrections kept | **Given** a draft with an original recording and corrections<br>**When** its history is retrieved<br>**Then** the original recording and correction history remain associated with the draft. | — |
+| Correction recording kept | **Given** a correction made through a new recording<br>**When** the correction is preserved<br>**Then** the correction recording remains available with its history. | — |
+| History of a confirmed record | **Given** a confirmed business record<br>**When** an authorized user retrieves its history<br>**Then** the source recordings, corrections, and confirmed details remain available. | — |
+| History after replacement | **Given** a saved record is replaced<br>**When** its history is reviewed<br>**Then** earlier source recordings and corrections have not been erased. | — |
+| History after a restart | **Given** the application or backend restarts<br>**When** an authorized user retrieves a record's history<br>**Then** its previously preserved information remains available. | — |
+| No automatic expiry | **Given** an original recording or correction history exists<br>**When** the MVP continues operating<br>**Then** no automatic retention expiration removes that information. | — |
