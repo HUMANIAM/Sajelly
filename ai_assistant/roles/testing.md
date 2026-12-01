@@ -137,8 +137,9 @@ For tests without a requirement ID, start the trace at the test case.
 
 Link tests and requirements in both directions. Each test names its requirement
 IDs, and each covered acceptance criterion in its owning file under
-`docs/requirements/` ends with `Tests: TC-…`. Add only these IDs, without
-changing the requirement text; the System Analyst reviews the change.
+`docs/requirements/` lists its test cases in the Verification column of its
+table, each linked to its test file with its level. Change only that column,
+never the scenario or the criterion; the System Analyst reviews the change.
 
 Record which tests ran, their results, and any failures or unverified behavior.
 During [Realization](../workflow/realization/README.md#pr-3--realization-green-with-verification-report-implementer-and-tester),
