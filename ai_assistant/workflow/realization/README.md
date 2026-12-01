@@ -37,7 +37,7 @@ The Designer publishes it as [two stacked PRs](../../roles/design.md#handover): 
 The Tester turns the approved scenarios into executable tests at the appropriate observable boundary (not necessarily an HTTP API). If a needed scenario does not exist yet, the Tester writes it in the intended test file in this PR. Tests are **linked to requirements in both directions**:
 
 - **Test → requirement:** each test carries its test-case ID and requirement IDs ([test metadata](../../roles/testing.md#test-case-format)).
-- **Requirement → test:** each covered acceptance criterion in its owning requirement file under [`docs/requirements/`](../../../docs/requirements/) ends with `Tests: TC-…`. The Tester adds only these IDs; the System Analyst reviews the change.
+- **Requirement → test:** each covered acceptance criterion in its owning requirement file under [`docs/requirements/`](../../../docs/requirements/) lists its test cases in the Verification column of its table, each linked to its test file. The Tester changes only that column; the System Analyst reviews the change.
 
 The Tester runs the tests and demonstrates meaningful **RED** for the missing behavior. If an essential contract is absent, ask the Designer; do not invent an API just to run a test.
 
