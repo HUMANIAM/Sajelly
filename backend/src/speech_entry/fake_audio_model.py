@@ -12,8 +12,6 @@ from src.speech_entry.audio_model import (
     SpokenAudio,
 )
 
-# The worked example: طارق حسين bought an عجانة حلة صغيرة for 15,000 EGP and
-# paid 3,000 EGP; the user then corrects the payment to 4,000 EGP.
 _SAMPLE_NOTE = Note(
     customer_name="طارق حسين",
     products=("عجانة حلة صغيرة",),
@@ -32,11 +30,11 @@ class FakeAudioModel:
     Attributes:
         requests: Each recording it was asked to interpret, with the note given
             for a correction, or None for a new proposal.
-        spoken: Each text it was asked to speak.
+        spoken_texts: Each text it was asked to speak.
     """
 
     requests: list[tuple[AudioInput, Note | None]]
-    spoken: list[str]
+    spoken_texts: list[str]
 
     def __init__(
         self,
@@ -54,15 +52,15 @@ class FakeAudioModel:
         self._script = iter(list(interpretations))
         self._speech = SpokenAudio(b"") if speech is None else speech
         self.requests = []
-        self.spoken = []
+        self.spoken_texts = []
 
     @classmethod
     def sample(cls) -> Self:
-        """Script the worked example, for runs without a provider.
+        """Script one sale and a correction of its payment, for runs without a provider.
 
         Returns:
-            A model that understands the Tarek Hussein note first, then the
-            correction of the payment to 4,000 EGP.
+            A model that interprets its first recording as one customer's sale
+            and its second as a correction of the amount paid.
         """
         return cls(
             [
@@ -108,7 +106,7 @@ class FakeAudioModel:
         """Return the scripted speech, as AudioModel.speak does.
 
         Args:
-            text: The text, kept in spoken.
+            text: The text, kept in spoken_texts.
 
         Returns:
             The scripted audio.
@@ -116,7 +114,7 @@ class FakeAudioModel:
         Raises:
             AudioModelError: If the script holds an error for speech.
         """
-        self.spoken.append(text)
+        self.spoken_texts.append(text)
         if isinstance(self._speech, AudioModelError):
             raise self._speech
         return self._speech
