@@ -6,7 +6,6 @@ from fastapi import APIRouter, Depends, FastAPI, File, Form, Response, UploadFil
 
 from src.speech_entry.audio_model import AudioModel, AudioModelError
 from src.speech_entry.errors import (
-    AudioModelNotConfigured,
     ProposalNotFound,
     RecordingTooLarge,
     RecordingTooLong,
@@ -28,7 +27,6 @@ FAILURE_STATUSES: dict[type[Exception], int] = {
     RecordingTooLong: 422,
     ProposalNotFound: 404,
     StaleRevision: 409,
-    AudioModelNotConfigured: 503,
     AudioModelError: 502,
 }
 
@@ -43,9 +41,6 @@ def audio_model(settings: Settings) -> FakeAudioModel | OpenAIAudioModel:
 
     Returns:
         The scripted sample model for "fake"; the OpenAI model otherwise.
-
-    Raises:
-        AudioModelNotConfigured: If the real model is selected without an API key.
     """
     raise NotImplementedError
 

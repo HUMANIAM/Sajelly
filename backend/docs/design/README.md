@@ -114,10 +114,11 @@ errors  { "detail": string }      a human message in Egyptian Arabic
 | 422 | The decoded audio is longer than 240 s | the actual length and the limit |
 | 404 | The proposal is not in the store: never created, pushed out by newer proposals, or lost in a restart | that the note is gone |
 | 409 | `base_revision` or `revision` is not the current revision | that a newer version of the note exists |
-| 503 | The real model is selected but has no API key | our problem, not the user's |
 | 502 | The provider is unreachable, returns an error, or replies in an unusable shape | what failed, and that the note did not change |
 
 **Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the proposal is looked up.
+
+**Startup:** the server reads its audio-model settings when it starts. If the real model is selected without an `OPENAI_API_KEY`, or the model choice is unknown, it refuses to start and logs why. A misconfigured deployment is an operational failure to investigate, never an answer to a request. With `SAJELLY_AUDIO_MODEL=fake` it starts without a key.
 
 **Messages:** `detail` is written for the person first.
 - **Plain language:** short Egyptian Arabic, saying what went wrong and what to do next, filled in with the context the backend knows. No model is called for it.
@@ -126,7 +127,7 @@ errors  { "detail": string }      a human message in Egyptian Arabic
 
 | Status | `detail` |
 | --- | --- |
-| 400, 503 | «حصلت مشكلة عندنا، مش منك. جرّب تاني بعد شوية.» |
+| 400 | «حصلت مشكلة عندنا، مش منك. جرّب تاني بعد شوية.» |
 | 413 | «حجم التسجيل {size} ميجا، والحد ٢٥ ميجا. سجّل تاني وخليه أقصر.» |
 | 415 | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
 | 422 | «التسجيل طوله {minutes} دقايق و{seconds} ثانية، والحد ٤ دقايق. سجّل تاني وخليه أقصر.» |

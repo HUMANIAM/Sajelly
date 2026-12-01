@@ -33,5 +33,7 @@ class AudioModelSettings:
 
         Raises:
             ValueError: If SAJELLY_AUDIO_MODEL is neither "openai" nor "fake".
+            AudioModelNotConfigured: If the real model is selected and
+                OPENAI_API_KEY is not set.
         """
         raise NotImplementedError

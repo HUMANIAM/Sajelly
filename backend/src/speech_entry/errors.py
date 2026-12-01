@@ -38,4 +38,8 @@ class StaleRevision(Exception):
 
 
 class AudioModelNotConfigured(Exception):
-    """The real audio model is selected, but no API key is set."""
+    """The real audio model is selected, but no API key is set.
+
+    The server refuses to start: a misconfigured deployment is an operational
+    failure, never an answer to a request.
+    """
