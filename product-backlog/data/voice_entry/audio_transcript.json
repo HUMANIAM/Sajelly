@@ -9,13 +9,13 @@
         "audio_file": "note_1_client_1.webm"
       },
       "expected_output": {
-        "name": "طارق حسين",
+        "customer_name": "طارق حسين",
         "products": [
           "عجانة حلة صغيرة"
         ],
         "total": 15000,
         "paid": 3000,
-        "remain": 12000,
+        "remaining": 12000,
         "currency": "EGP"
       }
     },
@@ -25,7 +25,7 @@
         "audio_file": "note_1_client_2.webm"
       },
       "expected_output": {
-        "name": "الحج وائل أبو عبية",
+        "customer_name": "الحج وائل أبو عبية",
         "products": [
           "فرن كبير",
           "فرن صغير",
@@ -34,7 +34,7 @@
         ],
         "total": 30000,
         "paid": 20000,
-        "remain": 10000,
+        "remaining": 10000,
         "currency": "EGP"
       }
     },
@@ -44,11 +44,11 @@
         "audio_file": "note_1_client_3.webm"
       },
       "expected_output": {
-        "name": "السيد أبو الدنيا",
+        "customer_name": "السيد أبو الدنيا",
         "products": ["فرن ١٠٠ × ٨٠"],
         "total": 7500,
         "paid": 4000,
-        "remain": 3500,
+        "remaining": 3500,
         "currency": "EGP"
       }
     },
@@ -58,13 +58,13 @@
         "audio_file": "note_1_client_4.webm"
       },
       "expected_output": {
-        "name": "رضا جلا",
+        "customer_name": "رضا جلا",
         "products": [
           "فرن ٧٠ × ٦٠"
         ],
         "total": 5000,
         "paid": 1200,
-        "remain": 3800,
+        "remaining": 3800,
         "currency": "EGP"
       }
     }
