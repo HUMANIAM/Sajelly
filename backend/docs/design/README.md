@@ -45,8 +45,8 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/messages.py`](../../src/speech_entry/messages.py) | The human message for each failure, filled in with its context. |
 | [`src/speech_entry/errors.py`](../../src/speech_entry/errors.py) | Why a request could not be completed, one error per failure. |
 | [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Checks a recording against the limits and decodes it. |
-| [`src/speech_entry/proposal.py`](../../src/speech_entry/proposal.py) | The customer note, its revisions, its balance, and the bounded store. |
-| [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | The audio model: what it understands and speaks. |
+| [`src/speech_entry/proposal.py`](../../src/speech_entry/proposal.py) | Wraps an interpreted note in a revisioned proposal, calculates the remaining balance, and defines the bounded in-memory store. |
+| [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface and the `Note` it returns in an `Interpretation` or receives as context for a correction. |
 | [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by `gpt-audio-1.5`. |
 | [`src/speech_entry/fake_audio_model.py`](../../src/speech_entry/fake_audio_model.py) | A scripted audio model for tests and for runs without a key. |
 | [`src/speech_entry/settings.py`](../../src/speech_entry/settings.py) | Which audio model to use, from the environment. |
@@ -101,9 +101,9 @@ ProposalResponse
 errors  { "detail": string }      a human message in Egyptian Arabic
 ```
 
-- **`summary`** is the model's reply, in Egyptian Arabic. After an update it summarizes the note. After a clarification it is the model's question, and the note and revision are unchanged.
+- **`summary`** carries the model's Egyptian-Arabic reply. It can summarize an updated note and ask about a detail that is still unclear.
 - **`null`** means the user did not give that detail; the client shows «غير محدد». `products` is `[]` when none were given.
-- **Revision:** a new proposal starts at 1. A correction that changes the note adds 1. A clarification, or a correction that changes nothing, keeps the current revision.
+- **Revision:** a new proposal starts at 1. A correction advances the revision when the note changes, including when a question accompanies the update. A reply that changes only the summary keeps the current revision.
 - **Speak** reads the summary stored with the proposal's current revision; `revision` must be that revision.
 
 | Status | When | `detail` carries |

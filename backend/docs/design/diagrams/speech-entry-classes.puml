@@ -38,13 +38,6 @@ package "messages.py" {
 }
 
 package "proposal.py" {
-  class Note {
-    customer_name: str | None
-    products: tuple[str, ...]
-    total: int | None
-    paid: int | None
-    stated_remaining: int | None
-  }
   class Proposal {
     id: str
     revision: int
@@ -62,6 +55,13 @@ package "proposal.py" {
 }
 
 package "audio_model.py" {
+  class Note {
+    customer_name: str | None
+    products: tuple[str, ...]
+    total: int | None
+    paid: int | None
+    stated_remaining: int | None
+  }
   interface AudioModel {
     +propose(audio: AudioInput): Interpretation
     +correct(audio: AudioInput, current: Note): Interpretation

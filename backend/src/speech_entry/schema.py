@@ -34,7 +34,7 @@ class ProposalResponse(BaseModel):
 
     Attributes:
         proposal: The proposal's current revision.
-        summary: What the model said: a summary of the note, or a question.
+        summary: The model's reply about the note, including any question.
     """
 
     proposal: ProposalView

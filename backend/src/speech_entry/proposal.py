@@ -2,24 +2,7 @@
 
 from dataclasses import dataclass
 
-
-@dataclass(frozen=True)
-class Note:
-    """One customer's purchase as the user described it, in whole Egyptian pounds.
-
-    Attributes:
-        customer_name: The customer's name as spoken, or None if not given.
-        products: The products as spoken; empty if none were given.
-        total: The sale's total, or None if not given.
-        paid: The amount paid so far, or None if not given.
-        stated_remaining: The remaining amount the user stated, or None.
-    """
-
-    customer_name: str | None = None
-    products: tuple[str, ...] = ()
-    total: int | None = None
-    paid: int | None = None
-    stated_remaining: int | None = None
+from src.speech_entry.audio_model import Note as Note
 
 
 @dataclass(frozen=True)
@@ -30,7 +13,7 @@ class Proposal:
         id: The proposal's identity, a random UUID in hex.
         revision: 1 for a new proposal; one more for each change to the note.
         note: The note at this revision.
-        summary: What the model said about this revision: a summary or a question.
+        summary: The model's reply about this revision, including any question.
     """
 
     id: str
@@ -117,7 +100,7 @@ class ProposalStore:
         Args:
             proposal_id: The proposal's id.
             revision: The proposal's current revision.
-            summary: The model's new summary or question.
+            summary: The model's latest reply.
 
         Returns:
             The proposal at the same revision, with the new summary.

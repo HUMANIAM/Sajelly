@@ -3,8 +3,6 @@
 from dataclasses import dataclass
 from typing import Protocol
 
-from src.speech_entry.proposal import Note
-
 
 @dataclass(frozen=True)
 class AudioInput:
@@ -14,12 +12,33 @@ class AudioInput:
 
 
 @dataclass(frozen=True)
+class Note:
+    """One customer's purchase as understood by the model, in whole Egyptian pounds.
+
+    Attributes:
+        customer_name: The customer's name as spoken, or None if not given.
+        products: The products as spoken; empty if none were given.
+        total: The sale's total, or None if not given.
+        paid: The amount paid so far, or None if not given.
+        stated_remaining: The remaining amount the user stated, or None.
+    """
+
+    customer_name: str | None = None
+    products: tuple[str, ...] = ()
+    total: int | None = None
+    paid: int | None = None
+    stated_remaining: int | None = None
+
+
+@dataclass(frozen=True)
 class Interpretation:
     """What the model understood from one recording.
 
     Attributes:
-        note: The whole note, or None when the model asks a question instead.
-        summary: A short summary of the note, or the question, in Egyptian Arabic.
+        note: The whole note as currently understood, including any clear updates.
+            None means the model has no note to propose.
+        summary: The model's reply in Egyptian Arabic. It can summarize the note
+            and ask for clarification about details that are still unclear.
     """
 
     note: Note | None
@@ -50,7 +69,8 @@ class AudioModel(Protocol):
             audio: Spoken customer and transaction information.
 
         Returns:
-            The whole note the user described, or a clarification question.
+            The interpretation and reply. A note can accompany a question about
+            a detail the model still needs.
 
         Raises:
             AudioModelError: If a valid reply cannot be produced.
@@ -64,7 +84,8 @@ class AudioModel(Protocol):
             current: Note to which the correction refers.
 
         Returns:
-            The whole corrected note, or a clarification question.
+            The interpretation and reply. The whole updated note can include a
+            clear correction while the reply asks about another detail.
 
         Raises:
             AudioModelError: If a valid reply cannot be produced.

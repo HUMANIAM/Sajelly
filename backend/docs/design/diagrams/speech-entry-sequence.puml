@@ -35,7 +35,7 @@ end
 Service -> Model : propose(audio) or correct(audio, note)
 alt unusable reply or provider failure
   Service --> Client : 502 + message (nothing stored)
-else whole note + summary
+else whole note + reply (may include a question)
   Service -> Service : calculate remaining;\nnext revision if the note changed
 else question only (clarification)
   Service -> Service : keep revision, question becomes the summary\n(create: empty revision 1)

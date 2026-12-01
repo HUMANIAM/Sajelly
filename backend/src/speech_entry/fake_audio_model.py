@@ -8,9 +8,9 @@ from src.speech_entry.audio_model import (
     AudioInput,
     AudioModelError,
     Interpretation,
+    Note,
     SpokenAudio,
 )
-from src.speech_entry.proposal import Note
 
 # The worked example: طارق حسين bought an عجانة حلة صغيرة for 15,000 EGP and
 # paid 3,000 EGP; the user then corrects the payment to 4,000 EGP.

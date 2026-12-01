@@ -26,8 +26,9 @@ class ProposalService:
             recording: The submitted WebM recording.
 
         Returns:
-            The new proposal at revision 1: the note the model understood, or an
-            empty note whose summary is the model's question.
+            A proposal at revision 1 with the interpreted note and the model's
+            reply, including any clarification question. If the model supplied
+            no note, the proposal starts with an empty note.
 
         Raises:
             RecordingTooLarge: If the recording is larger than 25,000,000 bytes.
@@ -48,8 +49,8 @@ class ProposalService:
             recording: The submitted WebM recording of the correction.
 
         Returns:
-            The next revision when the note changed. Otherwise the same
-            revision, whose summary is the model's latest summary or question.
+            The proposal with the model's latest reply. A change to the note
+            advances its revision even when the reply asks a question.
 
         Raises:
             RecordingTooLarge: If the recording is larger than 25,000,000 bytes.
