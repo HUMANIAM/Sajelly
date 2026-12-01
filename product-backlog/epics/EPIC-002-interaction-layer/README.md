@@ -45,6 +45,6 @@ Old-PR content that no task carries is superseded by `main`, or goes to its owne
 The epic is done when all of the following hold:
 
 - The intent's completion conditions are demonstrated.
-- Every covered acceptance criterion carries `Tests: TC-…`.
+- Every covered acceptance criterion lists its test cases in its Verification column.
 - The Contributor has accepted the TASK-017, TASK-020 and TASK-021 verification reports.
 - Every superseded PR is closed with a carry-over note.
