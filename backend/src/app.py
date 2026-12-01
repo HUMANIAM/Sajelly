@@ -1,4 +1,8 @@
-"""Assemble the Sajelly application and register its capabilities."""
+"""Assemble the Sajelly application and register its capabilities.
+
+The application reads the audio-model settings when it starts, and refuses to
+start if they are invalid (see AudioModelSettings.from_environment).
+"""
 
 from fastapi import FastAPI
 
