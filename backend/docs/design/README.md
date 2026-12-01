@@ -18,7 +18,7 @@ Requirements realized:
 - [VOICE-001](../../../docs/requirements/voice_interaction.md#voice-001--describe-one-customer): one customer
 - [VOICE-003](../../../docs/requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing) and [DRAFT-003](../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft): spoken correction
 - the recording rules of [VOICE-005](../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)
-- the backend side of [VOICE-007](../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) and [DRAFT-002](../../../docs/requirements/drafts.md#draft-002--review-proposed-details): the note, its summary, and failures explained in plain language
+- the backend side of [VOICE-007](../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) and [DRAFT-002](../../../docs/requirements/drafts.md#draft-002--review-proposed-details): the note, its summary, and failures with a code the client maps and an explanation in the user's language
 
 The component does not:
 - store anything durably, authenticate, or save on Confirm
@@ -27,8 +27,10 @@ The component does not:
 
 Confirm and Cancel send no request.
 
+**Language and currency:** a new note names the language it is spoken in and the currency of its amounts; the proposal keeps both for its corrections and its speech. The first release supports Egyptian Arabic (`ar-EG`) and Egyptian pounds (`EGP`), listed in [`schema.py`](../../src/speech_entry/schema.py); the rest of the component takes them as values.
+
 **Example:** طارق حسين bought an عجانة حلة صغيرة for 15,000 EGP and paid 3,000 EGP.
-1. The recording goes to `POST /proposals`. The model returns the whole note and a summary, and the backend calculates remaining 12,000 and stores revision 1.
+1. The recording goes to `POST /proposals` with `language` `ar-EG` and `currency` `EGP`. The model returns the whole note and a summary, and the backend calculates remaining 12,000 and stores revision 1.
 2. The user taps Play; the client calls `/speak` for revision 1.
 3. The user says «هو دفع ٤ آلاف مش ٣». The recording goes to `POST /proposals/{id}/corrections` with `base_revision` 1. The model returns the whole corrected note, and the backend recalculates remaining 11,000 and returns revision 2.
 
@@ -42,8 +44,7 @@ Each module documents its own contracts in code.
 | [`src/app.py`](../../src/app.py) | Assembles the application, reads its configuration when it starts, and includes the speech-entry router. |
 | [`src/config.py`](../../src/config.py) | Sajelly's configuration, read once from the environment; it builds the audio model settings. |
 | [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The three endpoints of the [HTTP contract](#4-http-contract), the wiring of configuration, model and service, and the status for each failure. No rules. |
-| [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send. |
-| [`src/speech_entry/messages.py`](../../src/speech_entry/messages.py) | The human message for each failure, filled in with its context. |
+| [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send, and the supported languages and currencies. |
 | [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Checks a recording against the limits and decodes it, and defines the error for each refused recording. |
 | [`src/speech_entry/proposal_store.py`](../../src/speech_entry/proposal_store.py) | Wraps an interpreted note in a revisioned proposal, calculates the remaining balance, and defines the bounded in-memory store with its errors for a missing proposal or an outdated revision. |
 | [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the provider-neutral settings an audio model is constructed with, and the `Note` it returns in an `Interpretation` or receives as context for a correction. |
@@ -86,7 +87,7 @@ The Contributor renders the images.
 
 | Endpoint | Request | 200 response |
 | --- | --- | --- |
-| `POST /proposals` | `multipart/form-data`: `audio` (WebM) | `ProposalResponse` |
+| `POST /proposals` | `multipart/form-data`: `audio` (WebM), `language` (`ar-EG`), `currency` (`EGP`) | `ProposalResponse` |
 | `POST /proposals/{id}/corrections` | `multipart/form-data`: `audio` (WebM), `base_revision` (integer ≥ 1) | `ProposalResponse` |
 | `POST /proposals/{id}/speak` | JSON `{"revision": int}` | `audio/mpeg` body: the proposal's summary, spoken |
 
@@ -95,51 +96,56 @@ ProposalResponse
 { "proposal": { "id": string, "revision": int,
                 "customer_name": string|null, "products": string[],
                 "total": int|null, "paid": int|null, "remaining": int|null,
-                "currency": "EGP" },
+                "language": string, "currency": string },
   "summary": string }
 
-errors  { "detail": string }      a human message in Egyptian Arabic
+errors  { "error": string,       a stable code the client maps to its own words
+          "detail": string,      the failure explained to the user
+          "context": { string: number } }   the values the explanation uses
 ```
 
-- **`summary`** carries the model's Egyptian-Arabic reply. It can summarize an updated note and ask about a detail that is still unclear.
+- **`summary`** carries the model's reply in the note's language. It can summarize an updated note and ask about a detail that is still unclear.
 - **`null`** means the user did not give that detail; the client shows «غير محدد». `products` is `[]` when none were given.
 - **Revision:** a new proposal starts at 1. A correction advances the revision when the note changes, including when a question accompanies the update. A reply that changes only the summary keeps the current revision.
 - **Speak** reads the summary stored with the proposal's current revision; `revision` must be that revision.
 
-| Status | When | `detail` carries |
-| --- | --- | --- |
-| 400 | A malformed request: no `audio`; `base_revision` or `revision` is not an integer ≥ 1 | our problem, not the user's |
-| 413 | `audio` is larger than 25,000,000 bytes | the actual size and the limit |
-| 415 | `audio` is not a decodable WebM recording, including an empty file | that the recording could not be heard |
-| 422 | The decoded audio is longer than 240 s | the actual length and the limit |
-| 404 | The proposal is not in the store: never created, pushed out by newer proposals, or lost in a restart | that the note is gone |
-| 409 | `base_revision` or `revision` is not the current revision | that a newer version of the note exists |
-| 502 | The provider is unreachable, returns an error, or replies in an unusable shape | what failed, and that the note did not change |
+| Status | `error` | When | `context` |
+| --- | --- | --- | --- |
+| 400 | `malformed_request` | A malformed request: no `audio`; `base_revision` or `revision` is not an integer ≥ 1; `language` or `currency` is missing or not supported | none |
+| 413 | `recording_too_large` | `audio` is larger than 25,000,000 bytes | `size_bytes`, `limit_bytes` |
+| 415 | `unsupported_recording` | `audio` is not a decodable WebM recording, including an empty file | none |
+| 422 | `recording_too_long` | The decoded audio is longer than 240 s | `duration_seconds`, `limit_seconds` |
+| 404 | `proposal_not_found` | The proposal is not in the store: never created, pushed out by newer proposals, or lost in a restart | none |
+| 409 | `stale_revision` | `base_revision` or `revision` is not the current revision | none |
+| 502 | `audio_model_failed` | The provider is unreachable, returns an error, or replies in an unusable shape | none |
 
 **Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the proposal is looked up.
 
 **Startup:** the server reads its configuration when it starts. If the real model is selected without a `SAJELLY_AUDIO_MODEL_API_KEY`, or the model choice is unknown, it refuses to start and logs why. A misconfigured deployment is an operational failure to investigate, never an answer to a request. With `SAJELLY_AUDIO_MODEL=fake` it starts without a key.
 
-**Messages:** `detail` is written for the person first.
-- **Plain language:** short Egyptian Arabic, saying what went wrong and what to do next, filled in with the context the backend knows. No model is called for it.
+**Messages:** the client maps each `error` to its own words; `detail` is the backend's explanation for the person.
+- **Owned by the error:** each failure explains itself in a supported language, filled in with its `context`. No model is called for it.
+- **Language:** the first supported language the request's `Accept-Language` names, or Egyptian Arabic.
 - **Logs:** a separate technical English line, never shown to the user.
-- **Spoken version:** the client gives each status a fixed, pre-voiced clip.
+- **Spoken version:** the client gives each `error` a fixed, pre-voiced clip.
 
-| Status | `detail` |
+In Egyptian Arabic, the first release's language:
+
+| `error` | `detail` |
 | --- | --- |
-| 400 | «حصلت مشكلة عندنا، مش منك. جرّب تاني بعد شوية.» |
-| 413 | «حجم التسجيل {size} ميجا، والحد ٢٥ ميجا. سجّل تاني وخليه أقصر.» |
-| 415 | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
-| 422 | «التسجيل طوله {minutes} دقايق و{seconds} ثانية، والحد ٤ دقايق. سجّل تاني وخليه أقصر.» |
-| 404 | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
-| 409 | «في نسخة أحدث من الملاحظة دي. ابدأ تسجيل جديد.» |
-| 502 | «حصلت مشكلة واحنا بنفهم التسجيل، ومفيش حاجة اتغيرت في الملاحظة. جرّب تاني بعد شوية.» |
+| `malformed_request` | «حصلت مشكلة عندنا، مش منك. جرّب تاني بعد شوية.» |
+| `recording_too_large` | «حجم التسجيل {size} ميجا، والحد ٢٥ ميجا. سجّل تاني وخليه أقصر.» |
+| `unsupported_recording` | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
+| `recording_too_long` | «التسجيل طوله {minutes} دقايق و{seconds} ثانية، والحد ٤ دقايق. سجّل تاني وخليه أقصر.» |
+| `proposal_not_found` | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
+| `stale_revision` | «في نسخة أحدث من الملاحظة دي. ابدأ تسجيل جديد.» |
+| `audio_model_failed` | «حصلت مشكلة واحنا بنفهم التسجيل، ومفيش حاجة اتغيرت في الملاحظة. جرّب تاني بعد شوية.» |
 
 ## 5. Verification
 
 | Level | Location | Verifies | Model |
 | --- | --- | --- | --- |
-| **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, store revisions and eviction, size and duration limits, messages with their context | none |
+| **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, store revisions and eviction, size and duration limits, each failure's code and explanation | none |
 | **Component** | `src/speech_entry/test/component/` | `ProposalService` through its public methods: create, correct, unchanged note, clarification, unusable reply, speak and its failure, stale base | `FakeAudioModel` |
 | **Integration** | `test/integration/` | The OpenAI model against the real provider with the four [voice-entry fixtures](../../../product-backlog/data/voice_entry/audio_transcript.json), including a correction that must keep every other detail; skipped without `SAJELLY_AUDIO_MODEL_API_KEY` | real |
-| **System** | `test/system/` | The assembled app over HTTP: the three endpoints, every status with its message, and the health endpoint | `FakeAudioModel` |
+| **System** | `test/system/` | The assembled app over HTTP: the three endpoints, every status with its code and explanation, the language and currency a proposal keeps, and the health endpoint | `FakeAudioModel` |

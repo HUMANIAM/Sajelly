@@ -15,7 +15,7 @@ package "route.py" {
 package "service.py" {
   class ProposalService {
     +ProposalService(model: AudioModel, store: ProposalStore)
-    +create(recording: bytes): Proposal
+    +create(recording: bytes, locale: Locale): Proposal
     +correct(proposal_id: str, base_revision: int, recording: bytes): Proposal
     +speak(proposal_id: str, revision: int): SpokenAudio
   }
@@ -27,13 +27,15 @@ package "media.py" {
     WebM, decodable → 415
     max 240 s decoded → 422
     returns AudioInput (WAV)
+    each error: code, context, describe(language)
   }
 }
 
-package "messages.py" {
-  class "human messages" as Messages {
-    one Egyptian-Arabic message per status,
-    filled in with its context
+package "schema.py" {
+  class "supported locales" as Schema {
+    Language: ar-EG
+    Currency: EGP
+    FailureResponse: error, detail, context
   }
 }
 
@@ -43,11 +45,12 @@ package "proposal_store.py" {
     revision: int
     note: Note
     summary: str
+    locale: Locale
     +remaining: int | None
   }
   class ProposalStore {
     bounded queue of 100
-    +create(note: Note, summary: str): Proposal
+    +create(note: Note, summary: str, locale: Locale): Proposal
     +get(id: str): Proposal  (ProposalNotFound)
     +replace(id: str, base_revision: int, note: Note, summary: str): Proposal  (StaleRevision)
     +set_summary(id: str, revision: int, summary: str): Proposal
@@ -55,6 +58,10 @@ package "proposal_store.py" {
 }
 
 package "audio_model.py" {
+  class Locale {
+    language: str
+    currency: str
+  }
   class Note {
     customer_name: str | None
     products: tuple[str, ...]
@@ -63,9 +70,9 @@ package "audio_model.py" {
     stated_remaining: int | None
   }
   interface AudioModel {
-    +propose(audio: AudioInput): Interpretation
-    +correct(audio: AudioInput, current: Note): Interpretation
-    +speak(text: str): SpokenAudio
+    +propose(audio: AudioInput, locale: Locale): Interpretation
+    +correct(audio: AudioInput, current: Note, locale: Locale): Interpretation
+    +speak(text: str, locale: Locale): SpokenAudio
   }
   class AudioInput {
     wav: bytes
@@ -83,12 +90,13 @@ class OpenAIAudioModel <<openai_audio_model.py>>
 class FakeAudioModel <<fake_audio_model.py>>
 
 Route --> ProposalService : calls
-Route --> Messages : error → status + message
+Route --> Schema : validates requests, shapes failures
 ProposalService --> Media : 1. validate
 ProposalService --> ProposalStore : get, then store
 ProposalService --> AudioModel : propose / correct / speak
 ProposalStore "1" o-- "0..100" Proposal
 Proposal *-- "1" Note
+Proposal *-- "1" Locale
 Interpretation --> "0..1" Note
 AudioModel <|.. OpenAIAudioModel
 AudioModel <|.. FakeAudioModel

@@ -4,6 +4,7 @@ from src.speech_entry.audio_model import (
     AudioInput,
     AudioModelSettings,
     Interpretation,
+    Locale,
     Note,
     SpokenAudio,
 )
@@ -29,14 +30,16 @@ class OpenAIAudioModel:
         """
         raise NotImplementedError
 
-    async def propose(self, audio: AudioInput) -> Interpretation:
+    async def propose(self, audio: AudioInput, locale: Locale) -> Interpretation:
         """Interpret a new recording, as AudioModel.propose promises."""
         raise NotImplementedError
 
-    async def correct(self, audio: AudioInput, current: Note) -> Interpretation:
+    async def correct(
+        self, audio: AudioInput, current: Note, locale: Locale
+    ) -> Interpretation:
         """Interpret a spoken correction, as AudioModel.correct promises."""
         raise NotImplementedError
 
-    async def speak(self, text: str) -> SpokenAudio:
+    async def speak(self, text: str, locale: Locale) -> SpokenAudio:
         """Speak the text, as AudioModel.speak promises."""
         raise NotImplementedError

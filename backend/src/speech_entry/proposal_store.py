@@ -1,8 +1,9 @@
 """Proposals: the customer notes under review and their revisions."""
 
 from dataclasses import dataclass
+from typing import ClassVar
 
-from src.speech_entry.audio_model import Note as Note
+from src.speech_entry.audio_model import Locale, Note
 
 
 @dataclass(frozen=True)
@@ -14,12 +15,15 @@ class Proposal:
         revision: 1 for a new proposal; one more for each change to the note.
         note: The note at this revision.
         summary: The model's reply about this revision, including any question.
+        locale: The language the note is spoken in and the currency of its
+            amounts, fixed when the proposal is created.
     """
 
     id: str
     revision: int
     note: Note
     summary: str
+    locale: Locale
 
     @property
     def remaining(self) -> int | None:
@@ -35,9 +39,45 @@ class Proposal:
 class ProposalNotFound(Exception):
     """No proposal with that id is in the store."""
 
+    code: ClassVar[str] = "proposal_not_found"
+
+    @property
+    def context(self) -> dict[str, int | float]:
+        """The details a client needs to explain the failure; none here."""
+        raise NotImplementedError
+
+    def describe(self, language: str) -> str:
+        """Explain the failure to the user.
+
+        Args:
+            language: A supported language, such as "ar-EG".
+
+        Returns:
+            That the note is gone, and to start a new recording.
+        """
+        raise NotImplementedError
+
 
 class StaleRevision(Exception):
     """The revision given is not the proposal's current revision."""
+
+    code: ClassVar[str] = "stale_revision"
+
+    @property
+    def context(self) -> dict[str, int | float]:
+        """The details a client needs to explain the failure; none here."""
+        raise NotImplementedError
+
+    def describe(self, language: str) -> str:
+        """Explain the failure to the user.
+
+        Args:
+            language: A supported language, such as "ar-EG".
+
+        Returns:
+            That a newer version of the note exists, and to start a new recording.
+        """
+        raise NotImplementedError
 
 
 class ProposalStore:
@@ -56,12 +96,13 @@ class ProposalStore:
         """
         raise NotImplementedError
 
-    def create(self, note: Note, summary: str) -> Proposal:
+    def create(self, note: Note, summary: str, locale: Locale) -> Proposal:
         """Store a new proposal at revision 1.
 
         Args:
             note: The note the user described.
             summary: What the model said about it.
+            locale: The note's language and currency, kept for its revisions.
 
         Returns:
             The stored proposal, with a new id.

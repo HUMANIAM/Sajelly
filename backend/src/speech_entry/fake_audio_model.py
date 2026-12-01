@@ -8,6 +8,7 @@ from src.speech_entry.audio_model import (
     AudioInput,
     AudioModelError,
     Interpretation,
+    Locale,
     Note,
     SpokenAudio,
 )
@@ -31,10 +32,12 @@ class FakeAudioModel:
         requests: Each recording it was asked to interpret, with the note given
             for a correction, or None for a new proposal.
         spoken_texts: Each text it was asked to speak.
+        locales: The locale of each call, in the order of the calls.
     """
 
     requests: list[tuple[AudioInput, Note | None]]
     spoken_texts: list[str]
+    locales: list[Locale]
 
     def __init__(
         self,
@@ -53,6 +56,7 @@ class FakeAudioModel:
         self._speech = SpokenAudio(b"") if speech is None else speech
         self.requests = []
         self.spoken_texts = []
+        self.locales = []
 
     @classmethod
     def sample(cls) -> Self:
@@ -69,11 +73,12 @@ class FakeAudioModel:
             ]
         )
 
-    async def propose(self, audio: AudioInput) -> Interpretation:
+    async def propose(self, audio: AudioInput, locale: Locale) -> Interpretation:
         """Return the next scripted answer, as AudioModel.propose does.
 
         Args:
             audio: The recording, kept in requests.
+            locale: The locale, kept in locales.
 
         Returns:
             The next scripted interpretation.
@@ -83,14 +88,18 @@ class FakeAudioModel:
             RuntimeError: If the script is used up.
         """
         self.requests.append((audio, None))
+        self.locales.append(locale)
         return self._next_answer()
 
-    async def correct(self, audio: AudioInput, current: Note) -> Interpretation:
+    async def correct(
+        self, audio: AudioInput, current: Note, locale: Locale
+    ) -> Interpretation:
         """Return the next scripted answer, as AudioModel.correct does.
 
         Args:
             audio: The recording, kept in requests.
             current: The note being corrected, kept in requests.
+            locale: The locale, kept in locales.
 
         Returns:
             The next scripted interpretation.
@@ -100,13 +109,15 @@ class FakeAudioModel:
             RuntimeError: If the script is used up.
         """
         self.requests.append((audio, current))
+        self.locales.append(locale)
         return self._next_answer()
 
-    async def speak(self, text: str) -> SpokenAudio:
+    async def speak(self, text: str, locale: Locale) -> SpokenAudio:
         """Return the scripted speech, as AudioModel.speak does.
 
         Args:
             text: The text, kept in spoken_texts.
+            locale: The locale, kept in locales.
 
         Returns:
             The scripted audio.
@@ -115,6 +126,7 @@ class FakeAudioModel:
             AudioModelError: If the script holds an error for speech.
         """
         self.spoken_texts.append(text)
+        self.locales.append(locale)
         if isinstance(self._speech, AudioModelError):
             raise self._speech
         return self._speech

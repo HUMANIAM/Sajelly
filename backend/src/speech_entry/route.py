@@ -1,6 +1,6 @@
 """HTTP endpoints for creating, correcting and speaking proposals."""
 
-from typing import Annotated
+from typing import Annotated, ClassVar, Protocol
 
 from fastapi import APIRouter, Depends, FastAPI, File, Form, Response, UploadFile
 
@@ -14,10 +14,53 @@ from src.speech_entry.media import (
 )
 from src.speech_entry.openai_audio_model import OpenAIAudioModel
 from src.speech_entry.proposal_store import ProposalNotFound, StaleRevision
-from src.speech_entry.schema import ProposalResponse, SpeakRequest
+from src.speech_entry.schema import (
+    CorrectProposalRequest,
+    CreateProposalRequest,
+    ProposalResponse,
+    SpeakRequest,
+)
 from src.speech_entry.service import ProposalService
 
 router = APIRouter(prefix="/api/speech-entry/proposals", tags=["speech-entry"])
+
+
+class DescribedFailure(Protocol):
+    """A failure that names itself and explains itself to the user."""
+
+    code: ClassVar[str]
+
+    @property
+    def context(self) -> dict[str, int | float]:
+        """The values its explanation uses, such as a size and its limit."""
+
+    def describe(self, language: str) -> str:
+        """Explain the failure to the user in a supported language."""
+
+
+class MalformedRequest(Exception):
+    """The request does not follow the HTTP contract: a field is missing or invalid.
+
+    The client sent it, so the problem is ours, not the user's.
+    """
+
+    code: ClassVar[str] = "malformed_request"
+
+    @property
+    def context(self) -> dict[str, int | float]:
+        """The details a client needs to explain the failure; none here."""
+        raise NotImplementedError
+
+    def describe(self, language: str) -> str:
+        """Explain the failure to the user.
+
+        Args:
+            language: A supported language, such as "ar-EG".
+
+        Returns:
+            That the problem is ours, not the user's, and to try again later.
+        """
+        raise NotImplementedError
 
 # The HTTP status that answers each speech-entry failure.
 FAILURE_STATUSES: dict[type[Exception], int] = {
@@ -62,14 +105,19 @@ def proposal_service(model: Model) -> ProposalService:
 
 Service = Annotated[ProposalService, Depends(proposal_service)]
 Recording = Annotated[UploadFile, File(description="A WebM recording.")]
+CreateForm = Annotated[CreateProposalRequest, Form()]
+CorrectForm = Annotated[CorrectProposalRequest, Form()]
 
 
 @router.post("")
-async def create_proposal(audio: Recording, service: Service) -> ProposalResponse:
+async def create_proposal(
+    audio: Recording, form: CreateForm, service: Service
+) -> ProposalResponse:
     """Create a proposal from a recording.
 
     Args:
         audio: The WebM recording.
+        form: The recording's language and currency, which the proposal keeps.
         service: The proposal service.
 
     Returns:
@@ -82,7 +130,7 @@ async def create_proposal(audio: Recording, service: Service) -> ProposalRespons
 async def correct_proposal(
     proposal_id: str,
     audio: Recording,
-    base_revision: Annotated[int, Form(ge=1)],
+    form: CorrectForm,
     service: Service,
 ) -> ProposalResponse:
     """Correct a proposal with a spoken correction.
@@ -90,7 +138,7 @@ async def correct_proposal(
     Args:
         proposal_id: The proposal to correct.
         audio: The WebM recording of the correction.
-        base_revision: The revision the user is looking at.
+        form: The revision the user is looking at.
         service: The proposal service.
 
     Returns:
@@ -121,11 +169,12 @@ async def speak_proposal(
 
 
 def add_failure_responses(app: FastAPI) -> None:
-    """Answer each speech-entry failure with its status and a message for the user.
+    """Answer each speech-entry failure with its status and a FailureResponse.
 
-    Each failure gets its status from FAILURE_STATUSES, and a malformed request
-    gets 400. Each body is a FailureResponse whose detail comes from
-    failure_message.
+    Each failure gets its status from FAILURE_STATUSES; a request that fails
+    validation is a MalformedRequest and gets 400. The body carries the
+    failure's code and context, and its description in the first supported
+    language the request's Accept-Language names, or in DEFAULT_LANGUAGE.
 
     Args:
         app: The application to configure.

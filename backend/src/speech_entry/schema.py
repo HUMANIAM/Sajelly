@@ -4,9 +4,39 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+# The languages and currencies Sajelly supports. The first release supports
+# Egyptian Arabic and Egyptian pounds; another one is added here.
+Language = Literal["ar-EG"]
+Currency = Literal["EGP"]
+
+# The language failures are explained in when a request names no supported one.
+DEFAULT_LANGUAGE: Language = "ar-EG"
+
+
+class CreateProposalRequest(BaseModel):
+    """The form fields that come with a new recording.
+
+    Attributes:
+        language: The language the recording is spoken in, as a BCP 47 tag.
+        currency: The currency of the amounts in it, as an ISO 4217 code.
+    """
+
+    language: Language
+    currency: Currency
+
+
+class CorrectProposalRequest(BaseModel):
+    """The form fields that come with a spoken correction.
+
+    Attributes:
+        base_revision: The revision the user is looking at.
+    """
+
+    base_revision: int = Field(ge=1)
+
 
 class ProposalView(BaseModel):
-    """A proposal revision as the client sees it, in whole Egyptian pounds.
+    """A proposal revision as the client sees it, in whole currency units.
 
     Attributes:
         id: The proposal's identity.
@@ -16,7 +46,8 @@ class ProposalView(BaseModel):
         total: The sale's total, or None if not given.
         paid: The amount paid so far, or None if not given.
         remaining: The balance still owed, calculated by the backend, or None.
-        currency: Always "EGP".
+        language: The language the note is spoken in, given when it was created.
+        currency: The currency of its amounts, given when it was created.
     """
 
     id: str
@@ -26,7 +57,8 @@ class ProposalView(BaseModel):
     total: int | None
     paid: int | None
     remaining: int | None
-    currency: Literal["EGP"] = "EGP"
+    language: Language
+    currency: Currency
 
 
 class ProposalResponse(BaseModel):
@@ -52,10 +84,15 @@ class SpeakRequest(BaseModel):
 
 
 class FailureResponse(BaseModel):
-    """A failure explained to the user.
+    """A failure, for the client to act on and to explain to the user.
 
     Attributes:
-        detail: What went wrong and what to do next, in Egyptian Arabic.
+        error: What failed, as a stable code the client maps to its own words.
+        detail: The failure explained to the user, in the language the request
+            accepts (Accept-Language), or in DEFAULT_LANGUAGE.
+        context: The values the explanation uses, such as a size and its limit.
     """
 
+    error: str
     detail: str
+    context: dict[str, int | float] = Field(default_factory=dict)

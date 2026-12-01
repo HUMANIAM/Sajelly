@@ -1,6 +1,6 @@
 """Turns recordings into proposal revisions and speaks their summaries."""
 
-from src.speech_entry.audio_model import AudioModel, SpokenAudio
+from src.speech_entry.audio_model import AudioModel, Locale, SpokenAudio
 from src.speech_entry.proposal_store import Proposal, ProposalStore
 
 
@@ -19,11 +19,13 @@ class ProposalService:
         """
         raise NotImplementedError
 
-    async def create(self, recording: bytes) -> Proposal:
+    async def create(self, recording: bytes, locale: Locale) -> Proposal:
         """Create a proposal from a recording.
 
         Args:
             recording: The submitted WebM recording.
+            locale: The language it is spoken in and the currency of its amounts.
+                The model hears it in that locale, and the proposal keeps it.
 
         Returns:
             A proposal at revision 1 with the interpreted note and the model's
@@ -44,7 +46,8 @@ class ProposalService:
         """Correct a proposal with a spoken correction.
 
         The recording, then the proposal and its revision, are checked before
-        the model is asked, so a refused correction costs no model call.
+        the model is asked, so a refused correction costs no model call. The
+        model hears the correction in the proposal's locale.
 
         Args:
             proposal_id: The proposal to correct.
@@ -68,7 +71,8 @@ class ProposalService:
     async def speak(self, proposal_id: str, revision: int) -> SpokenAudio:
         """Speak a proposal's summary.
 
-        The proposal and its revision are checked before the model is asked.
+        The proposal and its revision are checked before the model is asked,
+        which speaks in the proposal's language.
 
         Args:
             proposal_id: The proposal whose summary to speak.
