@@ -45,7 +45,7 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send. |
 | [`src/speech_entry/messages.py`](../../src/speech_entry/messages.py) | The human message for each failure, filled in with its context. |
 | [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Checks a recording against the limits and decodes it, and defines the error for each refused recording. |
-| [`src/speech_entry/proposal.py`](../../src/speech_entry/proposal.py) | Wraps an interpreted note in a revisioned proposal, calculates the remaining balance, and defines the bounded in-memory store with its errors for a missing proposal or an outdated revision. |
+| [`src/speech_entry/proposal_store.py`](../../src/speech_entry/proposal_store.py) | Wraps an interpreted note in a revisioned proposal, calculates the remaining balance, and defines the bounded in-memory store with its errors for a missing proposal or an outdated revision. |
 | [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the provider-neutral settings an audio model is constructed with, and the `Note` it returns in an `Interpretation` or receives as context for a correction. |
 | [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by OpenAI. |
 | [`src/speech_entry/fake_audio_model.py`](../../src/speech_entry/fake_audio_model.py) | A scripted audio model for tests and for runs without a key. |

@@ -13,7 +13,7 @@ from src.speech_entry.media import (
     UnsupportedRecording,
 )
 from src.speech_entry.openai_audio_model import OpenAIAudioModel
-from src.speech_entry.proposal import ProposalNotFound, StaleRevision
+from src.speech_entry.proposal_store import ProposalNotFound, StaleRevision
 from src.speech_entry.schema import ProposalResponse, SpeakRequest
 from src.speech_entry.service import ProposalService
 

@@ -1,7 +1,7 @@
 """Turns recordings into proposal revisions and speaks their summaries."""
 
 from src.speech_entry.audio_model import AudioModel, SpokenAudio
-from src.speech_entry.proposal import Proposal, ProposalStore
+from src.speech_entry.proposal_store import Proposal, ProposalStore
 
 
 class ProposalService:
