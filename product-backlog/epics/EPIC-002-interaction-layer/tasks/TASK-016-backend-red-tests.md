@@ -35,7 +35,7 @@ The backend's design and its documented code contracts are merged ([design](../.
 - **The test double:** `FakeAudioModel` is realized to its [documented contract](../../../../backend/src/speech_entry/fake_audio_model.py), because the component and system tests depend on it. Nothing else in `src/` gains behavior.
 - **Links in both directions:**
   - each test carries `@pytest.mark.requirement(...)` and `@pytest.mark.id("TC-…")` ([test case format](../../../../ai_assistant/roles/testing.md#test-case-format))
-  - each covered acceptance criterion in [`voice_interaction.md`](../../../../docs/requirements/voice_interaction.md) and [`drafts.md`](../../../../docs/requirements/drafts.md) ends with `Tests: TC-…`
+  - each covered acceptance criterion in [`voice_interaction.md`](../../../../docs/requirements/voice_interaction.md), [`drafts.md`](../../../../docs/requirements/drafts.md) and [`sales.md`](../../../../docs/requirements/sales.md) ends with `Tests: TC-…`
 - **Carried scenarios** ([handover](../../../../ai_assistant/activities/feature/interaction-layer/design.md#carried-from-earlier-prs)):
   - from #62: TC-VOICE-003-01, -03, -04 and -06, reworded to the flat note
   - from #70: the component, system and real-provider scenarios, re-keyed to VOICE and DRAFT IDs and to 240 s
@@ -62,7 +62,7 @@ The backend's design and its documented code contracts are merged ([design](../.
   - **Given** the four [voice-entry fixtures](../../../../product-backlog/data/voice_entry/audio_transcript.json)
   - **When** the integration tests run without `OPENAI_API_KEY`
   - **Then** they are skipped with that reason, never reported as passed
-  - **And** with a key, each fixture's actual and expected fields and every mismatch are reported; expected values never reach the model, and only the `remain` → `remaining` key is mapped.
+  - **And** with a key, each fixture's actual and expected fields and every mismatch are reported; expected values never reach the model, and the fixtures use the contract's field names, so no key is mapped and no value is normalized.
 - [ ] **AC-4: RED is meaningful**
   - **Given** the contracts without behavior
   - **When** CI runs the tests
@@ -77,7 +77,8 @@ The backend's design and its documented code contracts are merged ([design](../.
   - `FakeAudioModel`
   - `pyproject.toml`
   - the quality gates guide
-  - the two requirement files (`Tests:` lines only; the System Analyst reviews them)
+  - the three requirement files (`Tests:` lines only; the System Analyst reviews them)
+  - the voice-entry fixtures, whose keys take the contract's names (`customer_name`, `remaining`)
 - **Design references:** [backend design](../../../../backend/docs/design/README.md), [single audio model](../../../../docs/architecture/adrs/voice-invocation/single-audio-model.md), [recording checks](../../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md), [temporary proposals](../../../../docs/architecture/adrs/drafts/temporary-proposals.md).
 - **Risks / compatibility considerations:**
   - RED tests make the tests gate fail by design (see the open question).
