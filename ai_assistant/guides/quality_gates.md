@@ -1,81 +1,31 @@
-# Sajelly quality gates
+# Quality gates
 
-The [Sajelly backend workflow](../../../.github/workflows/sajelly-backend-ci.yml) runs for pull
-requests targeting any branch, including a parent PR's branch, and pushes to
-`main`. It runs only when `Sajelly/**` or the workflow itself changes. All five
-gates run even for documentation changes inside Sajelly. Other projects keep
-their existing workflows.
+A quality gate is an automated check that every proposed revision must pass before it can be approved. This guide says how engineers use the gates. The project owns what each gate checks; read that in its configuration rather than in a copy here.
 
-| Gate | What it verifies |
+## Where the gates are defined
+
+| What | Owned by |
 | --- | --- |
-| Sajelly tests | Unit and integration tests with at least 90% coverage across production source code |
-| Sajelly lint and format | Ruff checks Python source and tests |
-| Sajelly static analysis | Strict mypy checks source and tests |
-| Sajelly code security | Bandit scans Python source for security issues |
-| Sajelly dependency security | pip-audit checks installed application and development dependencies for known vulnerabilities |
+| Which gates run, when, and the reports they keep | The backend CI workflow, [`.github/workflows/sajelly-backend-ci.yml`](../../../.github/workflows/sajelly-backend-ci.yml): one job per gate |
+| Each tool's rules and thresholds, such as the coverage minimum | The backend's [`pyproject.toml`](../../backend/pyproject.toml) |
+| Which test level verifies what, and where it lives | The component's low-level design, such as the backend's [verification section](../../backend/docs/design/README.md#5-verification) |
+| The development environment | The [dev container](../../backend/.devcontainer/README.md) |
 
-JUnit test results (`integration.xml`), coverage XML (`coverage.xml`), and HTML
-coverage (`coverage-html/index.html`) are available in the workflow's
-`sajelly-test-reports` artifact when generated, including when tests fail.
-Download and extract the artifact, then open `coverage-html/index.html` locally.
-Reports are retained for 14 days.
+When a gate changes, change its configuration. Update this guide only when the way engineers use the gates changes.
 
 ## Before approving a contribution
 
-Review all five results for the latest proposed revision. A failed, missing,
-cancelled, skipped, or pending gate is not approval evidence. Fix failures and
-wait for a fresh successful run before merging. There are no blanket security
-exceptions or successful fallbacks for missing tests.
+- **The latest revision only:** review every gate for the latest proposed revision.
+- **Only a pass is evidence:** a failed, missing, cancelled, skipped or pending gate is not approval evidence.
+- **Fix, then rerun:** fix the failure and wait for a fresh successful run before merging.
+- **No way around a gate:** there are no blanket security exceptions and no successful fallbacks for missing tests.
+- **A skipped test is unverified:** a test skipped for lack of credentials, such as a real-provider test, verifies nothing. Report it as unverified, never as passed.
+- **Approval is manual:** the workflow does not block a merge by itself.
 
-This is a manual review requirement. This workflow does not configure automatic
-merge protection.
+## Reading a failure
 
-## Run locally
+Open the failed job in the workflow run. Each job prints its tool's own output; a formatter, for example, prints the change it expects. The test job also keeps its reports as a downloadable artifact, as the workflow defines.
 
-Use Python 3.11, matching CI and the dev container. From `Sajelly/backend`:
+## Running the gates locally
 
-```bash
-python3.11 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip setuptools wheel
-.venv/bin/python -m pip install ".[test,quality]"
-.venv/bin/python -m pytest
-.venv/bin/python -m ruff check src test
-.venv/bin/python -m ruff format --check src test
-.venv/bin/python -m mypy
-.venv/bin/python -m bandit -c pyproject.toml -r src
-.venv/bin/python -m pip list --local --format=freeze --exclude=sajelly > /tmp/sajelly-audit-requirements.txt
-.venv/bin/python -m pip_audit --strict --no-deps --disable-pip -r /tmp/sajelly-audit-requirements.txt
-```
-
-In the dev container, use `python` instead of `python3.11` when creating the
-environment. Commands use Sajelly's installed package, not a parent project's
-source or tooling. Dependency auditing needs internet access; an audit error
-does not count as a clean security result.
-
-The audit excludes only the local `sajelly` distribution, whose own code is
-scanned by Bandit. All installed third-party packages, including development
-tools, are audited at their exact versions. An unauditable dependency fails the
-strict audit.
-
-## Test scope and coverage
-
-Use unit tests for isolated behavior and integration tests for collaborating
-components. Choose scenarios and public interfaces appropriate to the feature,
-following the [testing guide](../roles/testing.md).
-
-Mirror the production feature structure under `backend/test/`. Within each
-feature's `test/` directory, keep unit test files directly in that directory and
-integration test files in its `integration/` subdirectory. For example:
-
-```text
-backend/
-├── src/notebook_import/
-└── test/notebook_import/test/
-    ├── test_extraction.py
-    └── integration/
-        └── test_notebook_import.py
-```
-
-Pytest discovers the full test tree. The combined suite must achieve at least
-90% coverage across all production Python code under `backend/src/`; the configured
-coverage gate fails below this threshold.
+Not yet available. A local pipeline that runs the same gates before a contributor publishes is planned, so a failure can be understood with full local context. Until then, CI is the runner of record: say so in the PR when a check could not run locally.
