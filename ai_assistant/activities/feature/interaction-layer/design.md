@@ -86,7 +86,7 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
   - For each fixture, show the actual and expected fields, every exact mismatch, the model configuration and any failure, kept apart from fake-based tests.
   - Expected values never reach the model.
   - A run without a key reports the accuracy as unverified, not passed.
-- **Fixture key:** the fixtures use `remain`, but the contract uses `remaining`. The scorer maps that one key and applies no other normalization.
+- **Fixture keys:** the fixtures use the contract's names, `customer_name` and `remaining`; the Contributor chose on 2026-12-01 to rename them rather than map them. The scorer applies no normalization.
 
 **Implementer (TASK-017):**
 - Re-check the provider facts against the provider's current documentation before writing the adapter.

@@ -18,11 +18,11 @@ from app import (
 
 RECORDING = base64.b64encode(b"\x1a\x45\xdf\xa3controlled audio").decode("ascii")
 INITIAL = {
-    "name": "طارق حسين",
+    "customer_name": "طارق حسين",
     "products": ["عجانة حلة صغيرة"],
     "total": 15000,
     "paid": 3000,
-    "remain": 12000,
+    "remaining": 12000,
     "currency": "EGP",
 }
 
@@ -100,7 +100,7 @@ def test_second_recording_carries_the_same_conversation(
     assert base64.b64decode(first["audio_base64"]) == b"speech"
 
     provider.transcript = "هو دفع أربعة آلاف مش تلاتة"
-    provider.entry = {**INITIAL, "paid": 4000, "remain": 11000}
+    provider.entry = {**INITIAL, "paid": 4000, "remaining": 11000}
     second = client.post(
         "/turn", json={"audio_base64": RECORDING, "history": [first["turn"]]}
     )
