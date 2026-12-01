@@ -62,6 +62,7 @@ class MalformedRequest(Exception):
         """
         raise NotImplementedError
 
+
 # The HTTP status that answers each speech-entry failure.
 FAILURE_STATUSES: dict[type[Exception], int] = {
     RecordingTooLarge: 413,
