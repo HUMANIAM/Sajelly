@@ -18,10 +18,12 @@ Each sale shall be associated with a customer identified according to [Customer 
 
 **Acceptance Criteria**
 
-- **Given** a sale with one product and complete financial details, **when** the sale is validated, **then** its information is available for review.
-- **Given** a sale with multiple products, **when** the sale is saved and retrieved, **then** all products remain associated with the same sale and customer.
-- **Given** a sale missing products, total, or initial payment, **when** confirmation is attempted, **then** saving is blocked and the missing information is identified.
-- **Given** a confirmed sale, **when** it is retrieved, **then** its products, financial details, and customer association are preserved.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| One product, complete details | **Given** a sale with one product and complete financial details<br>**When** the sale is validated<br>**Then** its information is available for review. | — |
+| Several products | **Given** a sale with multiple products<br>**When** the sale is saved and retrieved<br>**Then** all products remain associated with the same sale and customer. | — |
+| Missing products or amounts | **Given** a sale missing products, total, or initial payment<br>**When** confirmation is attempted<br>**Then** saving is blocked and the missing information is identified. | — |
+| Confirmed sale retrieved | **Given** a confirmed sale<br>**When** it is retrieved<br>**Then** its products, financial details, and customer association are preserved. | — |
 
 ### SALE-002 — Financial Rules
 
@@ -39,13 +41,15 @@ Sajelly shall enforce the following financial rules:
 
 **Acceptance Criteria**
 
-- **Given** total 15,000 EGP and paid 3,000 EGP, **when** the amounts are validated, **then** remaining is 12,000 EGP.
-- **Given** total 100,000 EGP and paid 100,000 EGP, **when** validated, **then** the amounts are valid and remaining is zero.
-- **Given** total or paid equal to zero or a negative amount, **when** validated, **then** validation fails with the relevant field issue.
-- **Given** paid greater than total, **when** validated, **then** validation fails and overpayment is reported.
-- **Given** an amount exceeding 100,000 EGP, **when** validated, **then** validation fails.
-- **Given** a fractional amount or currency other than EGP, **when** validated, **then** validation fails with an explanation of the unsupported value.
-- **Given** valid total and paid amounts, **when** paid changes, **then** remaining is recalculated accordingly.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Remaining is total minus paid | **Given** total 15,000 EGP and paid 3,000 EGP<br>**When** the amounts are validated<br>**Then** remaining is 12,000 EGP. | — |
+| Paid in full | **Given** total 100,000 EGP and paid 100,000 EGP<br>**When** validated<br>**Then** the amounts are valid and remaining is zero. | — |
+| Zero or negative amount | **Given** total or paid equal to zero or a negative amount<br>**When** validated<br>**Then** validation fails with the relevant field issue. | — |
+| Overpayment | **Given** paid greater than total<br>**When** validated<br>**Then** validation fails and overpayment is reported. | — |
+| Above 100,000 EGP | **Given** an amount exceeding 100,000 EGP<br>**When** validated<br>**Then** validation fails. | — |
+| Fraction or other currency | **Given** a fractional amount or currency other than EGP<br>**When** validated<br>**Then** validation fails with an explanation of the unsupported value. | — |
+| Remaining follows paid | **Given** valid total and paid amounts<br>**When** paid changes<br>**Then** remaining is recalculated accordingly. | — |
 
 ### SALE-003 — Financial Consistency
 
@@ -60,7 +64,9 @@ Sajelly shall detect inconsistencies between user-provided financial information
 
 **Acceptance Criteria**
 
-- **Given** total 15,000 EGP, paid 3,000 EGP, and a stated remaining of 13,000 EGP, **when** validated, **then** Sajelly calculates 12,000 EGP and reports the inconsistency.
-- **Given** inconsistent financial information, **when** the user has not clarified it, **then** the original provided values remain available and confirmation is blocked.
-- **Given** the user corrects an inconsistent amount, **when** validation runs again, **then** remaining is recalculated and the inconsistency is resolved if the values now agree.
-- **Given** total and paid are valid and no conflicting remaining amount was provided, **when** remaining is calculated, **then** no unnecessary clarification is requested.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Stated remaining conflicts | **Given** total 15,000 EGP, paid 3,000 EGP, and a stated remaining of 13,000 EGP<br>**When** validated<br>**Then** Sajelly calculates 12,000 EGP and reports the inconsistency. | — |
+| Unclarified inconsistency | **Given** inconsistent financial information<br>**When** the user has not clarified it<br>**Then** the original provided values remain available and confirmation is blocked. | — |
+| Inconsistency corrected | **Given** the user corrects an inconsistent amount<br>**When** validation runs again<br>**Then** remaining is recalculated and the inconsistency is resolved if the values now agree. | — |
+| Consistent amounts | **Given** total and paid are valid and no conflicting remaining amount was provided<br>**When** remaining is calculated<br>**Then** no unnecessary clarification is requested. | — |

@@ -20,11 +20,13 @@ Processing shall not create or modify confirmed business records.
 
 **Acceptance Criteria**
 
-- **Given** a recording describing one customer with one product, **when** processing succeeds, **then** the draft contains the understood customer, product, and financial information.
-- **Given** a recording describing one customer with multiple products, **when** processing succeeds, **then** all products remain associated with that customer's draft.
-- **Given** each of the [four supplied recordings and expected customer records](../../product-backlog/data/voice_entry/audio_transcript.json), **when** processing succeeds, **then** the draft matches the approved structured expected output.
-- **Given** a recording describing multiple customers, **when** Sajelly identifies more than one customer, **then** it preserves the recording and asks the user to provide or clarify one customer at a time without merging their information.
-- **Given** a successfully processed recording, **when** the draft is created, **then** confirmed business records remain unchanged.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| One customer, one product | **Given** a recording describing one customer with one product<br>**When** processing succeeds<br>**Then** the draft contains the understood customer, product, and financial information. | — |
+| One customer, several products | **Given** a recording describing one customer with multiple products<br>**When** processing succeeds<br>**Then** all products remain associated with that customer's draft. | — |
+| The four supplied recordings | **Given** each of the [four supplied recordings and expected customer records](../../product-backlog/data/voice_entry/audio_transcript.json)<br>**When** processing succeeds<br>**Then** the draft matches the approved structured expected output. | — |
+| Several customers in one recording | **Given** a recording describing multiple customers<br>**When** Sajelly identifies more than one customer<br>**Then** it preserves the recording and asks the user to provide or clarify one customer at a time without merging their information. | — |
+| Confirmed records untouched | **Given** a successfully processed recording<br>**When** the draft is created<br>**Then** confirmed business records remain unchanged. | — |
 
 **Fixture verification note**
 
@@ -48,11 +50,13 @@ Financial values shall not be guessed or silently adjusted.
 
 **Acceptance Criteria**
 
-- **Given** a recording without an initial payment, **when** Sajelly interprets it, **then** it asks how much was paid as عربون without requiring the other details again.
-- **Given** a financial value that violates SALE-002, **when** validation reports the issue, **then** Sajelly explains the problem and requests correction.
-- **Given** total 15,000 EGP, paid 3,000 EGP, and spoken remaining 13,000 EGP, **when** Sajelly checks the amounts, **then** it explains that the calculated remaining is 12,000 EGP and asks which amount should be corrected.
-- **Given** an unresolved financial inconsistency, **when** the user has not clarified it, **then** Sajelly preserves the provided information without treating the issue as resolved.
-- **Given** corrected financial information, **when** the correction is understood, **then** the draft is updated according to DRAFT-003 and remains available for review.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| No initial payment | **Given** a recording without an initial payment<br>**When** Sajelly interprets it<br>**Then** it asks how much was paid as عربون without requiring the other details again. | — |
+| An amount that breaks SALE-002 | **Given** a financial value that violates SALE-002<br>**When** validation reports the issue<br>**Then** Sajelly explains the problem and requests correction. | — |
+| Stated remaining conflicts | **Given** total 15,000 EGP, paid 3,000 EGP, and spoken remaining 13,000 EGP<br>**When** Sajelly checks the amounts<br>**Then** it explains that the calculated remaining is 12,000 EGP and asks which amount should be corrected. | — |
+| Unresolved inconsistency | **Given** an unresolved financial inconsistency<br>**When** the user has not clarified it<br>**Then** Sajelly preserves the provided information without treating the issue as resolved. | — |
+| Corrected amounts | **Given** corrected financial information<br>**When** the correction is understood<br>**Then** the draft is updated according to DRAFT-003 and remains available for review. | — |
 
 ### VOICE-003 — Correct Through Voice or Typing
 
@@ -73,12 +77,14 @@ Conversational clarification shall follow VOICE-004.
 
 **Acceptance Criteria**
 
-- **Given** طارق حسين is the unambiguous active customer with total 15,000 EGP and paid 3,000 EGP, **when** the user says "هو دفع ٤ آلاف مش ٣", **then** paid becomes 4,000 EGP and remaining becomes 11,000 EGP while unrelated information remains unchanged.
-- **Given** a user resumes a selected draft in a new session, **when** they make an unambiguous correction, **then** Sajelly uses that draft as context without requiring the customer's name again.
-- **Given** no unambiguous customer context, **when** the user makes a pronoun-only correction, **then** Sajelly requests clarification without modifying customer or sale information.
-- **Given** طارق حسين is active, **when** the user says "لا، محمد أحمد دفع ٤ آلاف" and the intended action is unclear, **then** Sajelly asks whether the user means a different customer or intends to correct the active customer's name and payment. No changes are applied before clarification.
-- **Given** a typed correction changes one field, **when** it is applied, **then** the draft changes according to DRAFT-003.
-- **Given** a spoken instruction to save a record, **when** Sajelly interprets it, **then** it does not trigger confirmation, according to DRAFT-005.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Spoken payment correction | **Given** طارق حسين is the unambiguous active customer with total 15,000 EGP and paid 3,000 EGP<br>**When** the user says "هو دفع ٤ آلاف مش ٣"<br>**Then** paid becomes 4,000 EGP and remaining becomes 11,000 EGP while unrelated information remains unchanged. | — |
+| Correction after resuming | **Given** a user resumes a selected draft in a new session<br>**When** they make an unambiguous correction<br>**Then** Sajelly uses that draft as context without requiring the customer's name again. | — |
+| Pronoun with no customer | **Given** no unambiguous customer context<br>**When** the user makes a pronoun-only correction<br>**Then** Sajelly requests clarification without modifying customer or sale information. | — |
+| Another name: clarify first | **Given** طارق حسين is active<br>**When** the user says "لا، محمد أحمد دفع ٤ آلاف" and the intended action is unclear<br>**Then** Sajelly asks whether the user means a different customer or intends to correct the active customer's name and payment. No changes are applied before clarification. | — |
+| Typed correction | **Given** a typed correction changes one field<br>**When** it is applied<br>**Then** the draft changes according to DRAFT-003. | — |
+| Spoken save instruction | **Given** a spoken instruction to save a record<br>**When** Sajelly interprets it<br>**Then** it does not trigger confirmation, according to DRAFT-005. | — |
 
 ### VOICE-004 — Resolve Incomplete or Unclear Information
 
@@ -98,12 +104,14 @@ Financial clarification shall follow [VOICE-002](#voice-002--clarify-financial-i
 
 **Acceptance Criteria**
 
-- **Given** a recording provides a first name but not a last name, **when** Sajelly processes it, **then** it preserves the first name and asks for the missing last name.
-- **Given** partially understood speech, **when** Sajelly presents the result, **then** known information is preserved and the unresolved information is identified.
-- **Given** a user supplies missing information, **when** Sajelly processes it, **then** the draft incorporates the new information without losing unrelated details.
-- **Given** an ambiguous value, **when** the intended value cannot be determined safely, **then** Sajelly requests clarification instead of guessing.
-- **Given** all required information is present, unambiguous, valid, and free of unresolved issues, **when** Sajelly evaluates the draft, **then** it does not request unnecessary clarification.
-- **Given** all issues are resolved, **when** the draft is updated, **then** it remains available for review without automatic confirmation.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Missing last name | **Given** a recording provides a first name but not a last name<br>**When** Sajelly processes it<br>**Then** it preserves the first name and asks for the missing last name. | — |
+| Partly understood speech | **Given** partially understood speech<br>**When** Sajelly presents the result<br>**Then** known information is preserved and the unresolved information is identified. | — |
+| Missing information supplied | **Given** a user supplies missing information<br>**When** Sajelly processes it<br>**Then** the draft incorporates the new information without losing unrelated details. | — |
+| Ambiguous value | **Given** an ambiguous value<br>**When** the intended value cannot be determined safely<br>**Then** Sajelly requests clarification instead of guessing. | — |
+| Nothing left to clarify | **Given** all required information is present, unambiguous, valid, and free of unresolved issues<br>**When** Sajelly evaluates the draft<br>**Then** it does not request unnecessary clarification. | — |
+| All issues resolved | **Given** all issues are resolved<br>**When** the draft is updated<br>**Then** it remains available for review without automatic confirmation. | — |
 
 ### VOICE-005 — Record Customer Information
 
@@ -129,24 +137,25 @@ If the user cancels during processing, Sajelly shall abandon the current request
 
 **Acceptance Criteria**
 
-- **Given** a valid WebM recording within the duration and size limits, **when** submitted, **then** Sajelly accepts it for processing.
-- **Given** an unsupported recording format, **when** submitted, **then** Sajelly rejects it and explains the issue.
-- **Given** a submitted recording longer than 240 seconds, **when** submitted, **then** Sajelly rejects it and explains the duration limit.
-- **Given** a recording larger than 25,000,000 bytes, **when** submitted, **then** Sajelly rejects it and explains the size limit.
-- **Given** a recording exactly at either limit, with the other limit satisfied, **when** submitted, **then** it is accepted if otherwise valid.
-- **Given** the user pauses an in-progress recording, **when** they choose Resume, **then** recording continues with the previously captured audio intact and paused time does not consume the duration allowance.
-- **Given** a recording reaches 240 seconds of captured audio, **when** the limit is reached, **then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything.
-- **Given** the recording is paused, **when** the user chooses Send, **then** the captured audio is submitted without requiring Resume.
-- **Given** the user selects Restart while captured audio exists, **when** the warning is displayed, **then** the user is informed that restarting will discard that audio and must explicitly choose Confirm Restart or Cancel.
-- **Given** the Restart warning is displayed, **when** the user chooses Cancel, **then** the existing recording remains intact and is not restarted or submitted.
-- **Given** the Restart warning is displayed, **when** the user chooses Confirm Restart, **then** the existing recording is discarded and a new recording can begin.
-- **Given** a correction recording, **when** submitted, **then** the same format, duration, and size rules apply.
-
-- **Given** a valid recording is sent, **when** Sajelly starts processing, **then** a loading indicator and Cancel action are visible and other interactions are blocked.
-- **Given** processing succeeds without cancellation, **when** the proposed note is ready, **then** Sajelly exits Processing and presents the note for review without saving a business record.
-- **Given** Sajelly is processing a recording, **when** the user selects Cancel, **then** Sajelly abandons the request, discards the recording, shows "تم إلغاء الطلب وحذف التسجيل", and returns to the ready-to-record state without saving data.
-- **Given** the user has canceled a processing request, **when** a result from that request arrives afterward, **then** Sajelly ignores it and does not show or save its proposed details.
-- **Given** a rejected recording, **when** Sajelly reports the result, **then** it does not claim successful submission.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Valid recording accepted | **Given** a valid WebM recording within the duration and size limits<br>**When** submitted<br>**Then** Sajelly accepts it for processing. | — |
+| Unsupported format | **Given** an unsupported recording format<br>**When** submitted<br>**Then** Sajelly rejects it and explains the issue. | — |
+| Longer than 240 seconds | **Given** a submitted recording longer than 240 seconds<br>**When** submitted<br>**Then** Sajelly rejects it and explains the duration limit. | — |
+| Larger than 25,000,000 bytes | **Given** a recording larger than 25,000,000 bytes<br>**When** submitted<br>**Then** Sajelly rejects it and explains the size limit. | — |
+| Exactly at a limit | **Given** a recording exactly at either limit, with the other limit satisfied<br>**When** submitted<br>**Then** it is accepted if otherwise valid. | — |
+| Pause and resume | **Given** the user pauses an in-progress recording<br>**When** they choose Resume<br>**Then** recording continues with the previously captured audio intact and paused time does not consume the duration allowance. | — |
+| 240-second limit reached | **Given** a recording reaches 240 seconds of captured audio<br>**When** the limit is reached<br>**Then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything. | — |
+| Send while paused | **Given** the recording is paused<br>**When** the user chooses Send<br>**Then** the captured audio is submitted without requiring Resume. | — |
+| Restart warning | **Given** the user selects Restart while captured audio exists<br>**When** the warning is displayed<br>**Then** the user is informed that restarting will discard that audio and must explicitly choose Confirm Restart or Cancel. | — |
+| Restart cancelled | **Given** the Restart warning is displayed<br>**When** the user chooses Cancel<br>**Then** the existing recording remains intact and is not restarted or submitted. | — |
+| Restart confirmed | **Given** the Restart warning is displayed<br>**When** the user chooses Confirm Restart<br>**Then** the existing recording is discarded and a new recording can begin. | — |
+| Correction recording | **Given** a correction recording<br>**When** submitted<br>**Then** the same format, duration, and size rules apply. | — |
+| Processing state | **Given** a valid recording is sent<br>**When** Sajelly starts processing<br>**Then** a loading indicator and Cancel action are visible and other interactions are blocked. | — |
+| Processing succeeds | **Given** processing succeeds without cancellation<br>**When** the proposed note is ready<br>**Then** Sajelly exits Processing and presents the note for review without saving a business record. | — |
+| Cancel during processing | **Given** Sajelly is processing a recording<br>**When** the user selects Cancel<br>**Then** Sajelly abandons the request, discards the recording, shows "تم إلغاء الطلب وحذف التسجيل", and returns to the ready-to-record state without saving data. | — |
+| Late result after cancel | **Given** the user has canceled a processing request<br>**When** a result from that request arrives afterward<br>**Then** Sajelly ignores it and does not show or save its proposed details. | — |
+| Rejected recording reported | **Given** a rejected recording<br>**When** Sajelly reports the result<br>**Then** it does not claim successful submission. | — |
 
 ### VOICE-006 — Recover from Recording and Processing Failures
 
@@ -166,15 +175,17 @@ Draft preservation and record history follow [DRAFT-006](drafts.md#draft-006--re
 
 **Acceptance Criteria**
 
-- **Given** speech cannot be understood, **when** processing completes, **then** Sajelly asks the user to repeat it without inventing customer information.
-- **Given** a recording was uploaded successfully but processing failed, **when** the user retries, **then** Sajelly can process the preserved recording without requiring a new one.
-- **Given** an upload fails while the original recording remains available, **when** the user retries, **then** they can submit the same recording.
-- **Given** a submission has already created a draft, **when** the same submission is retried, **then** no duplicate draft is created.
-- **Given** the initial recording states paid 3,000 EGP and the user later corrects it to 4,000 EGP, **when** the original recording finishes processing again, **then** its stale result does not overwrite the newer correction.
-- **Given** recording processing begins for draft A, **when** the user switches to draft B before processing completes, **then** the result remains associated with draft A and does not modify draft B.
-- **Given** partial information was successfully preserved before a failure, **when** the user resumes the work, **then** the preserved information remains available.
-- **Given** processing fails or its outcome is uncertain, **when** Sajelly reports the result, **then** it does not claim successful processing.
-- **Given** processing fails after a successful recording upload, **when** the backend restarts, **then** the uploaded recording remains available for recovery.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Speech not understood | **Given** speech cannot be understood<br>**When** processing completes<br>**Then** Sajelly asks the user to repeat it without inventing customer information. | — |
+| Retry after a processing failure | **Given** a recording was uploaded successfully but processing failed<br>**When** the user retries<br>**Then** Sajelly can process the preserved recording without requiring a new one. | — |
+| Retry after an upload failure | **Given** an upload fails while the original recording remains available<br>**When** the user retries<br>**Then** they can submit the same recording. | — |
+| Retried submission | **Given** a submission has already created a draft<br>**When** the same submission is retried<br>**Then** no duplicate draft is created. | — |
+| Stale result after a correction | **Given** the initial recording states paid 3,000 EGP and the user later corrects it to 4,000 EGP<br>**When** the original recording finishes processing again<br>**Then** its stale result does not overwrite the newer correction. | — |
+| Result for another draft | **Given** recording processing begins for draft A<br>**When** the user switches to draft B before processing completes<br>**Then** the result remains associated with draft A and does not modify draft B. | — |
+| Partial information kept | **Given** partial information was successfully preserved before a failure<br>**When** the user resumes the work<br>**Then** the preserved information remains available. | — |
+| Uncertain outcome reported | **Given** processing fails or its outcome is uncertain<br>**When** Sajelly reports the result<br>**Then** it does not claim successful processing. | — |
+| Recording survives a restart | **Given** processing fails after a successful recording upload<br>**When** the backend restarts<br>**Then** the uploaded recording remains available for recovery. | — |
 
 ### VOICE-007 — Spoken Review and Feedback
 
@@ -204,15 +215,17 @@ Spoken interaction shall not bypass the explicit confirmation rules in [DRAFT-00
 
 **Acceptance Criteria**
 
-- **Given** a draft with customer and financial information, **when** the user requests spoken review, **then** Sajelly reads back the current details without requiring the user to read the screen.
-- **Given** Sajelly displays a proposed note in the first voice-entry slice, **when** the note becomes available for review, **then** the customer and sale details are visible and spoken playback does not start automatically.
-- **Given** the proposed note is available, **when** the user selects Play or Replay, **then** Sajelly plays the short spoken summary on request without modifying the note.
-- **Given** the user has corrected a proposed note, **when** they next select Play or Replay, **then** the spoken summary reflects the corrected note, not an earlier version.
-- **Given** a recording that does not state a detail of the proposed note, **when** the note is displayed in the first voice-entry slice, **then** that detail is shown as «غير محدد» and no value is invented.
-- **Given** a reviewed note in the first voice-entry slice, **when** the user taps Confirm, **then** «تمت مراجعة البيانات بنجاح. خاصية حفظ البيانات هتكون متاحة في الإصدار القادم.» is shown, nothing is saved, and the user returns to the ready-to-record state.
-- **Given** a draft with a missing last name, **when** Sajelly identifies the issue, **then** it asks for the missing information through speech.
-- **Given** a user supplies the missing name through speech, **when** the response is understood, **then** Sajelly updates the draft and makes the revised information available for spoken review.
-- **Given** the user requests repetition, **when** Sajelly responds, **then** it repeats the relevant information without changing the draft.
-- **Given** a recording or processing failure, **when** Sajelly communicates the failure, **then** spoken feedback is available without requiring the user to read an error message.
-- **Given** a user completes review and corrections through speech, **when** the draft is valid, **then** it remains subject to explicit confirmation under DRAFT-005.
-- **Given** spoken feedback cannot be delivered, **when** the failure occurs, **then** Sajelly does not falsely indicate that the spoken interaction succeeded.
+| Scenario | Given / When / Then | Verification |
+| --- | --- | --- |
+| Spoken review | **Given** a draft with customer and financial information<br>**When** the user requests spoken review<br>**Then** Sajelly reads back the current details without requiring the user to read the screen. | — |
+| Note shown, no autoplay | **Given** Sajelly displays a proposed note in the first voice-entry slice<br>**When** the note becomes available for review<br>**Then** the customer and sale details are visible and spoken playback does not start automatically. | — |
+| Play and Replay | **Given** the proposed note is available<br>**When** the user selects Play or Replay<br>**Then** Sajelly plays the short spoken summary on request without modifying the note. | — |
+| Summary after a correction | **Given** the user has corrected a proposed note<br>**When** they next select Play or Replay<br>**Then** the spoken summary reflects the corrected note, not an earlier version. | — |
+| Detail not given | **Given** a recording that does not state a detail of the proposed note<br>**When** the note is displayed in the first voice-entry slice<br>**Then** that detail is shown as «غير محدد» and no value is invented. | — |
+| Confirm acknowledged, nothing saved | **Given** a reviewed note in the first voice-entry slice<br>**When** the user taps Confirm<br>**Then** «تمت مراجعة البيانات بنجاح. خاصية حفظ البيانات هتكون متاحة في الإصدار القادم.» is shown, nothing is saved, and the user returns to the ready-to-record state. | — |
+| Missing last name asked by voice | **Given** a draft with a missing last name<br>**When** Sajelly identifies the issue<br>**Then** it asks for the missing information through speech. | — |
+| Missing name supplied by voice | **Given** a user supplies the missing name through speech<br>**When** the response is understood<br>**Then** Sajelly updates the draft and makes the revised information available for spoken review. | — |
+| Repetition | **Given** the user requests repetition<br>**When** Sajelly responds<br>**Then** it repeats the relevant information without changing the draft. | — |
+| Failure spoken | **Given** a recording or processing failure<br>**When** Sajelly communicates the failure<br>**Then** spoken feedback is available without requiring the user to read an error message. | — |
+| Explicit confirmation still needed | **Given** a user completes review and corrections through speech<br>**When** the draft is valid<br>**Then** it remains subject to explicit confirmation under DRAFT-005. | — |
+| Speech cannot be delivered | **Given** spoken feedback cannot be delivered<br>**When** the failure occurs<br>**Then** Sajelly does not falsely indicate that the spoken interaction succeeded. | — |

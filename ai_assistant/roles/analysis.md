@@ -58,7 +58,7 @@ Each requirement contains:
 - **Requirement ID:** Stable, unique identifier.
 - **Product reference:** Link to the product need.
 - **Required behavior:** What Sajelly must do.
-- **Acceptance conditions:** Given / When / Then scenarios demonstrating expected behavior. A covered condition ends with `Tests: TC-…`; the Tester maintains these links and the System Analyst reviews them.
+- **Acceptance conditions:** a table per requirement with the columns **Scenario** (a short name), **Given / When / Then** and **Verification**. Verification links each test case to its test file, with its level, or shows — while no test covers the condition. The Tester maintains the Verification column; the System Analyst owns the rest and reviews the links.
 
 Include constraints and open questions when relevant. Identify which unanswered questions block further work.
 
