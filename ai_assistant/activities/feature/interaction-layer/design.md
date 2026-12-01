@@ -37,7 +37,7 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 | --- | --- |
 | How is the API shaped? | Three endpoints on a proposal resource: create, correct, speak. The audio model mirrors them. |
 | Is speech produced with every response? | No. Speech is a separate action the user triggers, so no audio is produced that the user may not need. `/speak` returns the audio itself. |
-| What does a clarification return? | The reply asks about the unclear detail and can accompany a whole updated note. A changed note advances the revision. The user can answer with a new correction. |
+| What does a clarification return? | The note unchanged, with the question as its summary. The user answers with a new correction. |
 | What does an unknown proposal return? | 404. 409 means only a stale revision. |
 | What happens when the real model has no API key? | The server refuses to start and logs why. A misconfigured deployment is an operational failure to investigate, not a per-request 503 (2026-12-01, review of #115). |
 | How are failures explained? | A human message in Egyptian Arabic, filled in with context, written by the backend without a model call. Malformed requests (400) say plainly that the problem is ours. |
@@ -69,7 +69,7 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 | #57 | `repo.py` | Dropped: nothing is stored durably |
 | #57 | طارق حسين example | The design's example |
 | #57 | `Customer` and `Sale`; `TextCorrection`; `issues`; Confirm saves | Dropped or deferred: nothing is saved, correction is by voice only, and there is no `issues` list ([analysis](analysis.md#changes-and-exclusions)) |
-| #62 | TC-VOICE-003-01, -03, -04 and -06 | TASK-016, reworded to the flat note. A clarification returns 200. If only the reply changes, it keeps the current revision. |
+| #62 | TC-VOICE-003-01, -03, -04 and -06 | TASK-016, reworded to the flat note. A clarification is a 200 with the revision unchanged. |
 | #62 | TC-VOICE-003-02 (resume) and -05 (typed correction) | Dropped: out of the slice; the verification report lists them as unverified |
 | #68 | Colocated test layout, pytest configuration, test locality | The design's verification section; the guide and configuration change in TASK-016 |
 | #69 | Experiment facts: WAV/MP3 input, pipeline accuracy | The provider decision |
