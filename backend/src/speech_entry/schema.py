@@ -5,8 +5,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-# The languages and currencies Sajelly supports. The first release supports
-# Egyptian Arabic and Egyptian pounds; another one is added here.
+# The languages and currencies Sajelly supports. To support another, add it here.
 Language = Literal["ar-EG"]
 Currency = Literal["EGP"]
 
@@ -14,12 +13,13 @@ Currency = Literal["EGP"]
 DEFAULT_LANGUAGE: Language = "ar-EG"
 
 
-class CreateProposalRequest(BaseModel):
-    """The form fields that come with a new recording.
+class StartDraftRequest(BaseModel):
+    """The form fields that come with a draft's first recording.
 
     Attributes:
         language: The language the recording is spoken in, as a BCP 47 tag.
-        currency: The currency of the amounts in it, as an ISO 4217 code.
+        currency: The currency of the draft's amounts, as an ISO 4217 code; it
+            stays the same for the whole draft.
         request_id: An id the client generates, to cancel the request by.
     """
 
@@ -28,31 +28,35 @@ class CreateProposalRequest(BaseModel):
     request_id: UUID
 
 
-class CorrectProposalRequest(BaseModel):
+class CorrectDraftRequest(BaseModel):
     """The form fields that come with a spoken correction.
 
     Attributes:
-        base_revision: The revision the user is looking at.
+        revision: The draft's revision the user is looking at; it must be the
+            draft's latest revision.
+        language: The language the correction is spoken in; it can differ from
+            the draft's earlier recordings.
         request_id: An id the client generates, to cancel the request by.
     """
 
-    base_revision: int = Field(ge=1)
+    revision: int = Field(ge=1)
+    language: Language
     request_id: UUID
 
 
-class ProposalView(BaseModel):
-    """A proposal revision as the client sees it, in whole currency units.
+class DraftView(BaseModel):
+    """A draft revision as the client sees it, in whole currency units.
 
     Attributes:
-        id: The proposal's identity.
+        id: The draft's identity.
         revision: The revision shown.
         customer_name: The customer's name, or None if not given.
         products: The products as spoken; empty if none were given.
         total: The sale's total, or None if not given.
         paid: The amount paid so far, or None if not given.
         remaining: The balance still owed, calculated by the backend, or None.
-        language: The language the note is spoken in, given when it was created.
-        currency: The currency of its amounts, given when it was created.
+        language: The language of the draft's latest recording.
+        currency: The currency of its amounts, given when the draft started.
     """
 
     id: str
@@ -66,20 +70,20 @@ class ProposalView(BaseModel):
     currency: Currency
 
 
-class ProposalResponse(BaseModel):
-    """The answer to creating or correcting a proposal.
+class DraftResponse(BaseModel):
+    """The answer to starting or correcting a draft.
 
     Attributes:
-        proposal: The proposal's current revision.
-        summary: The model's reply about the note, including any question.
+        draft: The draft's latest revision.
+        summary: The model's reply about the draft, including any question.
     """
 
-    proposal: ProposalView
+    draft: DraftView
     summary: str
 
 
 class SpeakRequest(BaseModel):
-    """Which revision of a proposal to speak.
+    """Which revision of a draft to speak.
 
     Attributes:
         revision: The revision the user is looking at.

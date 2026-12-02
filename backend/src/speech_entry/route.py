@@ -1,4 +1,4 @@
-"""HTTP endpoints for creating, correcting and speaking proposals, and cancelling."""
+"""HTTP endpoints for starting, correcting and speaking sale drafts by voice."""
 
 from typing import Annotated, ClassVar, Protocol
 from uuid import UUID
@@ -20,14 +20,14 @@ from src.speech_entry.proposal_store import (
     StaleRevision,
 )
 from src.speech_entry.schema import (
-    CorrectProposalRequest,
-    CreateProposalRequest,
-    ProposalResponse,
+    CorrectDraftRequest,
+    DraftResponse,
     SpeakRequest,
+    StartDraftRequest,
 )
 from src.speech_entry.service import ProposalService
 
-router = APIRouter(prefix="/api/speech-entry", tags=["speech-entry"])
+router = APIRouter(prefix="/api/sales/speech-entry", tags=["speech-entry"])
 
 
 class DescribedFailure(Protocol):
@@ -112,62 +112,62 @@ def proposal_service(model: Model) -> ProposalService:
 
 Service = Annotated[ProposalService, Depends(proposal_service)]
 Recording = Annotated[UploadFile, File(description="A WebM recording.")]
-CreateForm = Annotated[CreateProposalRequest, Form()]
-CorrectForm = Annotated[CorrectProposalRequest, Form()]
+StartForm = Annotated[StartDraftRequest, Form()]
+CorrectForm = Annotated[CorrectDraftRequest, Form()]
 
 
-@router.post("/proposals")
-async def create_proposal(
-    audio: Recording, form: CreateForm, service: Service
-) -> ProposalResponse:
-    """Create a proposal from a recording.
+@router.post("/drafts")
+async def start_draft(
+    audio: Recording, form: StartForm, service: Service
+) -> DraftResponse:
+    """Start a voice interaction session with its first recording.
 
     Args:
         audio: The WebM recording.
-        form: The recording's language and currency, which the proposal keeps,
-            and the id to cancel this request by.
+        form: The recording's language, the draft's currency, and the id to
+            cancel this request by.
         service: The proposal service.
 
     Returns:
-        The new proposal and its summary.
+        The new draft and the model's reply.
     """
     raise NotImplementedError
 
 
-@router.post("/proposals/{proposal_id}/corrections")
-async def correct_proposal(
-    proposal_id: str,
+@router.post("/drafts/{draft_id}/correct")
+async def correct_draft(
+    draft_id: str,
     audio: Recording,
     form: CorrectForm,
     service: Service,
-) -> ProposalResponse:
-    """Correct a proposal with a spoken correction.
+) -> DraftResponse:
+    """Correct a draft with a spoken correction.
 
     Args:
-        proposal_id: The proposal to correct.
+        draft_id: The draft to correct.
         audio: The WebM recording of the correction.
-        form: The revision the user is looking at, and the id to cancel this
-            request by.
+        form: The draft's latest revision, the correction's language, and the
+            id to cancel this request by.
         service: The proposal service.
 
     Returns:
-        The proposal's current revision and its summary.
+        The draft's latest revision and the model's reply.
     """
     raise NotImplementedError
 
 
 @router.post(
-    "/proposals/{proposal_id}/speak",
+    "/drafts/{draft_id}/speak",
     response_class=Response,
     responses={200: {"content": {"audio/mpeg": {}}}},
 )
-async def speak_proposal(
-    proposal_id: str, body: SpeakRequest, service: Service
+async def speak_draft(
+    draft_id: str, body: SpeakRequest, service: Service
 ) -> Response:
-    """Speak a proposal's summary.
+    """Speak the model's reply about a draft.
 
     Args:
-        proposal_id: The proposal whose summary to speak.
+        draft_id: The draft whose reply to speak.
         body: The revision the user is looking at.
         service: The proposal service.
 
@@ -179,7 +179,7 @@ async def speak_proposal(
 
 @router.delete("/requests/{request_id}", status_code=204)
 async def cancel_request(request_id: UUID, service: Service) -> None:
-    """Cancel a request to create or correct a proposal.
+    """Cancel a request to start or correct a draft.
 
     The request leaves no change, whether it is still running or already
     saved. The answer is 204 for a running, finished or unknown request, so

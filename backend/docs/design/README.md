@@ -27,12 +27,12 @@ The component does not:
 
 Confirm sends no request. Cancel sends the ID of the request it cancels, so a cancelled request leaves no change ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)).
 
-**Language and currency:** a new note names the language it is spoken in and the currency of its amounts; the proposal keeps both for its corrections and its speech. The first release supports Egyptian Arabic (`ar-EG`) and Egyptian pounds (`EGP`), listed in [`schema.py`](../../src/speech_entry/schema.py); the rest of the component takes them as values.
+**Language and currency:** each recording names the language it is spoken in, so the user can switch languages mid-conversation. The currency is given with the first recording and stays the same for the whole draft. The first release supports Egyptian Arabic (`ar-EG`) and Egyptian pounds (`EGP`), listed in [`schema.py`](../../src/speech_entry/schema.py); the rest of the component takes them as values.
 
 **Example:** طارق حسين bought an عجانة حلة صغيرة for 15,000 EGP and paid 3,000 EGP.
-1. The recording goes to `POST /proposals` with `language` `ar-EG` and `currency` `EGP`. The model returns the whole note and a summary, and the backend calculates remaining 12,000 and stores revision 1.
+1. The recording goes to `POST /drafts` with `language` `ar-EG` and `currency` `EGP`. The model returns the whole note and a summary, and the backend calculates remaining 12,000 and stores revision 1.
 2. The user taps Play; the client calls `/speak` for revision 1.
-3. The user says «هو دفع ٤ آلاف مش ٣». The recording goes to `POST /proposals/{id}/corrections` with `base_revision` 1. The model returns the whole corrected note, and the backend recalculates remaining 11,000 and returns revision 2.
+3. The user says «هو دفع ٤ آلاف مش ٣». The recording goes to `POST /drafts/{id}/correct` with `revision` 1 and `language` `ar-EG`. The model returns the whole corrected note, and the backend recalculates remaining 11,000 and returns revision 2.
 
 ## 2. Physical structure
 
@@ -79,26 +79,31 @@ The Contributor renders the images.
 ## 4. HTTP contract
 
 ```
-/api/speech-entry
-├── proposals
-│   └── {proposal_id}
-│       ├── corrections
-│       ├── speak
-│       └── confirmation   (future, not designed here)
-└── requests
-    └── {request_id}
+/api/sales
+├── speech-entry
+│   ├── drafts
+│   │   └── {draft_id}
+│   │       ├── correct
+│   │       ├── speak
+│   │       └── confirm        (ledger slice, not designed here)
+│   └── requests
+│       └── {request_id}
+└── form
+    └── submit                 (form slice, not designed here)
 ```
 
 | Endpoint | Request | 200 response |
 | --- | --- | --- |
-| `POST /proposals` | `multipart/form-data`: `audio` (WebM), `language` (`ar-EG`), `currency` (`EGP`), `request_id` (UUID) | `ProposalResponse` |
-| `POST /proposals/{id}/corrections` | `multipart/form-data`: `audio` (WebM), `base_revision` (integer ≥ 1), `request_id` (UUID) | `ProposalResponse` |
-| `POST /proposals/{id}/speak` | JSON `{"revision": int}` | `audio/mpeg` body: the proposal's summary, spoken |
-| `DELETE /requests/{request_id}` | none | 204, no body |
+| `POST /speech-entry/drafts` | `multipart/form-data`: `audio` (WebM), `language` (`ar-EG`), `currency` (`EGP`), `request_id` (UUID) | `DraftResponse` |
+| `POST /speech-entry/drafts/{id}/correct` | `multipart/form-data`: `audio` (WebM), `revision` (integer ≥ 1, the latest), `language` (`ar-EG`), `request_id` (UUID) | `DraftResponse` |
+| `POST /speech-entry/drafts/{id}/speak` | JSON `{"revision": int}` | `audio/mpeg` body: the model's reply, spoken |
+| `DELETE /speech-entry/requests/{request_id}` | none | 204, no body |
+| `POST /speech-entry/drafts/{id}/confirm` | the reviewed `revision` | ledger slice |
+| `POST /form/submit` | manually entered or edited details; for an agent draft, its id and revision | form slice |
 
 ```
-ProposalResponse
-{ "proposal": { "id": string, "revision": int,
+DraftResponse
+{ "draft": { "id": string, "revision": int,
                 "customer_name": string|null, "products": string[],
                 "total": int|null, "paid": int|null, "remaining": int|null,
                 "language": string, "currency": string },
@@ -111,18 +116,18 @@ errors  { "error": string,       a stable code the client maps to its own words
 
 - **`summary`** carries the model's reply in the note's language. It can summarize an updated note and ask about a detail that is still unclear.
 - **`null`** means the user did not give that detail; the client shows «غير محدد». `products` is `[]` when none were given.
-- **Revision:** a new proposal starts at 1. A correction advances the revision when the note changes, including when a question accompanies the update. A reply that changes only the summary keeps the current revision.
-- **Speak** reads the summary stored with the proposal's current revision; `revision` must be that revision.
-- **Cancel:** the client generates a `request_id` for each create or correction and sends it to `DELETE /requests/{request_id}` on Cancel. If the request is still running, its save is refused and it is answered 499. If it already saved, its change is undone while it is still the proposal's last change: a created proposal is removed, and a correction's note and summary are restored. Cancel answers 204 for a running, finished or unknown request, so repeating it is safe. Speaking saves nothing and needs no ID.
+- **Revision:** a new draft starts at 1, and a correction must name the draft's latest revision. A correction advances the revision when the note changes, including when a question accompanies the update. A reply that changes only the summary keeps the current revision.
+- **Speak** reads the model's latest reply about the draft; `revision` must be the draft's latest revision.
+- **Cancel:** the client generates a `request_id` for each start or correction and sends it to `DELETE /requests/{request_id}` on Cancel. If the request is still running, its save is refused and it is answered 499. If it already saved, its change is undone while it is still the proposal's last change: a created proposal is removed, and a correction's note and summary are restored. Cancel answers 204 for a running, finished or unknown request, so repeating it is safe. Speaking saves nothing and needs no ID.
 
 | Status | `error` | When | `context` |
 | --- | --- | --- | --- |
-| 400 | `malformed_request` | A malformed request: no `audio`; `base_revision` or `revision` is not an integer ≥ 1; `language` or `currency` is missing or not supported; `request_id` is missing or not a UUID | none |
+| 400 | `malformed_request` | A malformed request: no `audio`; `revision` is not an integer ≥ 1; `language` or `currency` is missing or not supported; `request_id` is missing or not a UUID | none |
 | 413 | `recording_too_large` | `audio` is larger than 25,000,000 bytes | `size_bytes`, `limit_bytes` |
 | 415 | `unsupported_recording` | `audio` is not a decodable WebM recording, including an empty file | none |
 | 422 | `recording_too_long` | The decoded audio is longer than 240 s | `duration_seconds`, `limit_seconds` |
 | 404 | `proposal_not_found` | The proposal is not in the store: never created, pushed out by newer proposals, or lost in a restart | none |
-| 409 | `stale_revision` | `base_revision` or `revision` is not the current revision | none |
+| 409 | `stale_revision` | `revision` is not the draft's latest revision | none |
 | 502 | `audio_model_failed` | The provider is unreachable, returns an error, or replies in an unusable shape | none |
 | 499 | `request_cancelled` | The request was cancelled while it was running; nothing was saved | none |
 
