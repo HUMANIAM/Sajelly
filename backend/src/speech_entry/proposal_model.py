@@ -50,6 +50,12 @@ class RevisionRecord(SQLModel, table=True):
         paid: The amount paid so far in whole currency units, or None.
         stated_remaining: The remaining amount the user stated, or None.
         summary: The model's reply about this revision; never empty.
+        request_id: The request that made this revision; a request makes at
+            most one.
+        reply_request_id: The request whose reply replaced the summary without
+            a new revision, or None.
+        replaced_summary: The summary that reply replaced; set exactly when
+            reply_request_id is.
     """
 
     __tablename__ = "proposal_revision"
@@ -66,6 +72,9 @@ class RevisionRecord(SQLModel, table=True):
     paid: int | None = None
     stated_remaining: int | None = None
     summary: str
+    request_id: str = Field(unique=True)
+    reply_request_id: str | None = None
+    replaced_summary: str | None = None
 
     __table_args__ = (
         CheckConstraint("revision >= 1", name="ck_revision_from_one"),
@@ -76,7 +85,26 @@ class RevisionRecord(SQLModel, table=True):
             name="ck_revision_stated_remaining",
         ),
         CheckConstraint("length(summary) > 0", name="ck_revision_summary"),
+        CheckConstraint(
+            "(reply_request_id IS NULL) = (replaced_summary IS NULL)",
+            name="ck_revision_reply_undo",
+        ),
     )
+
+
+class CancelledRequestRecord(SQLModel, table=True):
+    """A request the user cancelled, so it can save nothing later.
+
+    Attributes:
+        request_id: The cancelled request.
+        cancelled: The store's change counter when it was cancelled; the
+            request cancelled longest ago is forgotten first.
+    """
+
+    __tablename__ = "cancelled_request"
+
+    request_id: str = Field(primary_key=True)
+    cancelled: int = Field(unique=True, index=True)
 
 
 def open_database() -> Engine:

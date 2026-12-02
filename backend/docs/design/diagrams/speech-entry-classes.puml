@@ -71,6 +71,12 @@ package "proposal_model.py" {
     revision: int  (>= 1, unique per proposal)
     note fields  (amounts >= 0)
     summary: str  (not empty)
+    request_id: str  (unique)
+    reply_request_id, replaced_summary  (both or neither)
+  }
+  class CancelledRequestRecord <<table cancelled_request>> {
+    request_id: str
+    cancelled: int  (unique)
   }
 }
 
