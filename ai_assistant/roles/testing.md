@@ -18,7 +18,7 @@ implementation being tested.
 ## Writing test cases
 
 1. Identify the behavior being verified and the approved system requirement, when one applies.
-2. Structure executable tests using **Given / When / Then** comments beside the setup, action, and assertions.
+2. Structure executable tests using **Given / When / Then** comments beside the setup, action, and assertions. Comments and docstrings must stay true as the code changes ([documenting code as a contract](../guides/documentation.md#document-code-as-a-contract)): never restate the code's current values or state.
 3. Cover expected behavior, failures, and important boundary conditions.
 4. Test through public interfaces at the simplest level that provides convincing evidence. Their [documented contracts](../guides/documentation.md#document-code-as-a-contract) state what each one guarantees. Assert only what the entity under test promises; a collaborator's responsibility is verified in the collaborator's own tests, not through this one.
 5. Give each test case a unique ID and link it to any relevant requirement IDs.
