@@ -1,78 +1,116 @@
-"""State and evidence of an agent-assisted voice interaction."""
+"""The voice interaction session: the exchanges between the user and the audio model.
+
+A session lives in memory only (see voice_interaction_store). Each turn keeps
+the user's recording and the audio model's answer; the draft the user reviews
+is the latest answer's draft. On confirmation it is copied to the ledger.
+"""
 
 from datetime import datetime, timezone
 from typing import Any
 from uuid import uuid4
 
-from sqlalchemy import JSON, DateTime, LargeBinary
+from sqlalchemy import JSON, CheckConstraint, DateTime, LargeBinary, UniqueConstraint
 from sqlmodel import Field, SQLModel
 
-from .sale_model import CustomerDraft, SaleOrderDraft
-
-
-# A VoiceInteraction owns the latest unconfirmed Note, not a confirmed sale.
-# Each VoiceTurn preserves its audio, language, and original model response.
-# User edits change only the working Note; model replies remain evidence.
-# Confirmation/form submission validates the Note and commits Customer and
-# SaleOrder elsewhere. The interaction is retained for analysis and recovery.
-# There is intentionally no ORM Relationship: interaction_id is the FK,
-# and turns can be queried explicitly in their database-assigned ID order.
+from src.speech_entry.sale_model import CustomerDraft, SaleOrderDraft
 
 
 def utc_now() -> datetime:
+    """Return the current time, in UTC."""
     return datetime.now(timezone.utc)
 
 
-class Note(SQLModel):
-    """Unconfirmed customer and sale information being reviewed."""
+class SaleNoteDraft(SQLModel):
+    """The customer and sale the user described, not yet confirmed.
+
+    Attributes:
+        customer: The customer as understood so far, or None.
+        sale_order: The sale as understood so far, or None.
+    """
 
     customer: CustomerDraft | None = None
     sale_order: SaleOrderDraft | None = None
 
 
+class TurnAnswer(SQLModel):
+    """The audio model's answer to one recording.
+
+    Attributes:
+        draft: The whole draft as the model understands it after the recording,
+            or None when it has none to propose.
+        reply: What the model said, in the recording's language; it can ask
+            about a detail that is still unclear.
+    """
+
+    draft: SaleNoteDraft | None = None
+    reply: str
+
+
 class VoiceInteraction(SQLModel, table=True):
-    """Ongoing voice exchange with a revisable working note."""
+    """A voice interaction session; its exchanges are its turns.
+
+    Attributes:
+        id: A random UUID in hex.
+        currency: The ISO 4217 code of the sale's amounts, given when the
+            session starts and kept for all its turns.
+        updated_at: When the session last gained a turn; the session updated
+            longest ago leaves first when the store is full.
+        completed_at: When the user confirmed the draft, or None.
+    """
 
     __tablename__ = "voice_interaction"
 
     id: str = Field(default_factory=lambda: uuid4().hex, primary_key=True)
-    note_data: dict[str, Any] | None = Field(default=None, sa_type=JSON)
-    revision: int = Field(default=0)
+    currency: str
     updated_at: datetime = Field(
-        default_factory=utc_now,
-        sa_type=DateTime(timezone=True),
-        index=True,
+        default_factory=utc_now, sa_type=DateTime(timezone=True), index=True
     )
-    completed_at: datetime | None = Field(
-        default=None,
-        sa_type=DateTime(timezone=True),
+    completed_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
+
+    __table_args__ = (
+        CheckConstraint("length(currency) = 3", name="ck_voice_interaction_currency"),
     )
-
-    @property
-    def current_note(self) -> Note | None:
-        """Return the unconfirmed working note as a typed model."""
-        if self.note_data is None:
-            return None
-        return Note.model_validate(self.note_data)
-
-    def update_note(self, note: Note) -> None:
-        """Replace the working note; never change the recorded model reply."""
-        self.note_data = note.model_dump(mode="json")
-        self.revision += 1
-        self.updated_at = utc_now()
 
 
 class VoiceTurn(SQLModel, table=True):
-    """One client recording and its original model response, if available."""
+    """One exchange: a recording from the user and the audio model's answer.
+
+    Every turn is its session's next revision, counted from 1.
+
+    Attributes:
+        id: The id the client gave the request; the request is cancelled by it.
+        interaction_id: The session the turn belongs to.
+        revision: The session's revision this turn makes.
+        language: The BCP 47 tag the recording is spoken in; it can differ
+            from the session's earlier turns.
+        client_audio: The recording as the client sent it.
+        model_reply: The audio model's answer, a TurnAnswer as JSON.
+        created_at: When the turn was recorded.
+    """
 
     __tablename__ = "voice_turn"
 
-    id: int | None = Field(default=None, primary_key=True)
-    interaction_id: str = Field(foreign_key="voice_interaction.id", index=True)
-    language: str  # BCP 47, e.g. "ar-EG"; each turn may use a different language.
-    client_audio: bytes = Field(sa_type=LargeBinary)
-    model_reply: dict[str, Any] | None = Field(default=None, sa_type=JSON)
-    created_at: datetime = Field(
-        default_factory=utc_now,
-        sa_type=DateTime(timezone=True),
+    id: str = Field(primary_key=True)
+    interaction_id: str = Field(
+        foreign_key="voice_interaction.id", index=True, ondelete="CASCADE"
     )
+    revision: int
+    language: str
+    client_audio: bytes = Field(sa_type=LargeBinary)
+    model_reply: dict[str, Any] = Field(sa_type=JSON)
+    created_at: datetime = Field(
+        default_factory=utc_now, sa_type=DateTime(timezone=True)
+    )
+
+    __table_args__ = (
+        UniqueConstraint("interaction_id", "revision", name="uq_voice_turn_revision"),
+        CheckConstraint("revision >= 1", name="ck_voice_turn_revision"),
+        CheckConstraint(
+            "length(language) BETWEEN 2 AND 35", name="ck_voice_turn_language"
+        ),
+    )
+
+    @property
+    def answer(self) -> TurnAnswer:
+        """The audio model's answer, as a typed model."""
+        return TurnAnswer.model_validate(self.model_reply)

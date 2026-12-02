@@ -1,26 +1,28 @@
 """A scripted audio model, for tests and for runs without a provider."""
 
 from collections.abc import Iterable
-from dataclasses import replace
 from typing import Self
 
 from src.speech_entry.audio_model import (
     AudioInput,
     AudioModelError,
-    Interpretation,
     Locale,
-    Note,
     SpokenAudio,
 )
+from src.speech_entry.sale_model import CustomerDraft, SaleOrderDraft
+from src.speech_entry.voice_interaction_model import SaleNoteDraft, TurnAnswer
 
-_SAMPLE_NOTE = Note(
-    customer_name="طارق حسين",
-    products=("عجانة حلة صغيرة",),
-    total=15_000,
-    paid=3_000,
-)
+_SAMPLE_CUSTOMER = CustomerDraft(first_name="طارق", last_name="حسين")
+_SAMPLE_PRODUCTS = ["عجانة حلة صغيرة"]
 _SAMPLE_SUMMARY = "طارق حسين: عجانة حلة صغيرة بخمستاشر ألف، دفع ٣ آلاف."
 _SAMPLE_CORRECTION = "طارق حسين دفع ٤ آلاف من خمستاشر ألف، والباقي حداشر ألف."
+
+
+def _sample_draft(paid: int) -> SaleNoteDraft:
+    return SaleNoteDraft(
+        customer=_SAMPLE_CUSTOMER,
+        sale_order=SaleOrderDraft(products=_SAMPLE_PRODUCTS, total=15_000, paid=paid),
+    )
 
 
 class FakeAudioModel:
@@ -35,13 +37,13 @@ class FakeAudioModel:
         locales: The locale of each call, in the order of the calls.
     """
 
-    requests: list[tuple[AudioInput, Note | None]]
+    requests: list[tuple[AudioInput, SaleNoteDraft | None]]
     spoken_texts: list[str]
     locales: list[Locale]
 
     def __init__(
         self,
-        interpretations: Iterable[Interpretation | AudioModelError],
+        interpretations: Iterable[TurnAnswer | AudioModelError],
         speech: SpokenAudio | AudioModelError | None = None,
     ) -> None:
         """Script the model's answers.
@@ -68,12 +70,12 @@ class FakeAudioModel:
         """
         return cls(
             [
-                Interpretation(_SAMPLE_NOTE, _SAMPLE_SUMMARY),
-                Interpretation(replace(_SAMPLE_NOTE, paid=4_000), _SAMPLE_CORRECTION),
+                TurnAnswer(draft=_sample_draft(paid=3_000), reply=_SAMPLE_SUMMARY),
+                TurnAnswer(draft=_sample_draft(paid=4_000), reply=_SAMPLE_CORRECTION),
             ]
         )
 
-    async def propose(self, audio: AudioInput, locale: Locale) -> Interpretation:
+    async def propose(self, audio: AudioInput, locale: Locale) -> TurnAnswer:
         """Return the next scripted answer, as AudioModel.propose does.
 
         Args:
@@ -92,8 +94,8 @@ class FakeAudioModel:
         return self._next_answer()
 
     async def correct(
-        self, audio: AudioInput, current: Note, locale: Locale
-    ) -> Interpretation:
+        self, audio: AudioInput, current: SaleNoteDraft | None, locale: Locale
+    ) -> TurnAnswer:
         """Return the next scripted answer, as AudioModel.correct does.
 
         Args:
@@ -131,7 +133,7 @@ class FakeAudioModel:
             raise self._speech
         return self._speech
 
-    def _next_answer(self) -> Interpretation:
+    def _next_answer(self) -> TurnAnswer:
         answer = next(self._script, None)
         if answer is None:
             raise RuntimeError("The scripted answers are used up.")

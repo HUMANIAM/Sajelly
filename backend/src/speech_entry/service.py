@@ -1,105 +1,112 @@
-"""Turns recordings into proposal revisions and speaks their summaries."""
+"""Connects the user with the audio model through a voice interaction session."""
 
 from src.speech_entry.audio_model import AudioModel, Locale, SpokenAudio
-from src.speech_entry.proposal_store import Proposal, ProposalStore
+from src.speech_entry.voice_interaction_model import VoiceTurn
+from src.speech_entry.voice_interaction_store import VoiceInteractionStore
 
 
-class ProposalService:
-    """Creates, corrects and speaks proposals, and cancels a request to change one.
+class VoiceInteractionService:
+    """Starts, corrects and speaks sale drafts, and cancels a request to change one.
 
-    It saves nothing durably: proposals live in the store it is given.
+    Each recording and the audio model's answer become a turn of the session.
+    Nothing is saved durably: sessions live in the store it is given.
     """
 
-    def __init__(self, model: AudioModel, store: ProposalStore) -> None:
+    def __init__(self, model: AudioModel, store: VoiceInteractionStore) -> None:
         """Use a model and a store.
 
         Args:
             model: The audio model that understands recordings and speaks.
-            store: Where proposals live.
+            store: Where voice interaction sessions live.
         """
         raise NotImplementedError
 
-    async def create(
+    async def start(
         self, recording: bytes, locale: Locale, request_id: str
-    ) -> Proposal:
-        """Create a proposal from a recording.
+    ) -> VoiceTurn:
+        """Start a session with its first recording.
+
+        The recording is checked before the model is asked.
 
         Args:
             recording: The submitted WebM recording.
-            locale: The language it is spoken in and the currency of its amounts.
-                The model hears it in that locale, and the proposal keeps it.
+            locale: The recording's language, and the currency the session keeps.
             request_id: The id the client gave this request, to cancel it by.
 
         Returns:
-            A proposal at revision 1 with the interpreted note and the model's
-            reply, including any clarification question. If the model supplied
-            no note, the proposal starts with an empty note.
+            The session's first turn, at revision 1, with the model's answer.
 
         Raises:
             RecordingTooLarge: If the recording is larger than MAX_RECORDING_BYTES.
             UnsupportedRecording: If it is not decodable WebM audio.
             RecordingTooLong: If it is longer than MAX_RECORDING_SECONDS.
             AudioModelError: If the model cannot interpret it.
-            RequestCancelled: If the request was cancelled; nothing is stored.
+            RequestCancelled: If the request was cancelled; nothing is kept.
         """
         raise NotImplementedError
 
     async def correct(
-        self, proposal_id: str, base_revision: int, recording: bytes, request_id: str
-    ) -> Proposal:
-        """Correct a proposal with a spoken correction.
+        self,
+        interaction_id: str,
+        revision: int,
+        recording: bytes,
+        language: str,
+        request_id: str,
+    ) -> VoiceTurn:
+        """Correct the draft under review with a spoken correction.
 
-        The recording, then the proposal and its revision, are checked before
+        The recording, then the session and its revision, are checked before
         the model is asked, so a refused correction costs no model call. The
-        model hears the correction in the proposal's locale.
+        model hears the correction in its own language, with the session's
+        currency and the latest draft.
 
         Args:
-            proposal_id: The proposal to correct.
-            base_revision: The revision the user is looking at.
+            interaction_id: The session.
+            revision: The session's latest revision, as the user last saw it.
             recording: The submitted WebM recording of the correction.
+            language: The language the correction is spoken in.
             request_id: The id the client gave this request, to cancel it by.
 
         Returns:
-            The proposal with the model's latest reply. A change to the note
-            advances its revision even when the reply asks a question.
+            The session's new turn, at the next revision, with the model's answer.
 
         Raises:
             RecordingTooLarge: If the recording is larger than MAX_RECORDING_BYTES.
             UnsupportedRecording: If it is not decodable WebM audio.
             RecordingTooLong: If it is longer than MAX_RECORDING_SECONDS.
-            ProposalNotFound: If the proposal is not in the store.
-            StaleRevision: If base_revision is not the current revision.
+            VoiceInteractionNotFound: If the session is not in the store.
+            StaleRevision: If revision is not the session's latest revision.
             AudioModelError: If the model cannot interpret the correction.
-            RequestCancelled: If the request was cancelled; nothing changes.
+            RequestCancelled: If the request was cancelled; nothing is kept.
         """
         raise NotImplementedError
 
-    async def speak(self, proposal_id: str, revision: int) -> SpokenAudio:
-        """Speak a proposal's summary.
+    async def speak(self, interaction_id: str, revision: int) -> SpokenAudio:
+        """Speak the model's latest reply about the draft.
 
-        The proposal and its revision are checked before the model is asked,
-        which speaks in the proposal's language.
+        The session and its revision are checked before the model is asked,
+        which speaks in the latest turn's language.
 
         Args:
-            proposal_id: The proposal whose summary to speak.
-            revision: The revision the user is looking at.
+            interaction_id: The session.
+            revision: The session's latest revision, as the user last saw it.
 
         Returns:
-            The summary, spoken.
+            The reply, spoken.
 
         Raises:
-            ProposalNotFound: If the proposal is not in the store.
-            StaleRevision: If revision is not the current revision.
+            VoiceInteractionNotFound: If the session is not in the store.
+            StaleRevision: If revision is not the session's latest revision.
             AudioModelError: If the model cannot produce the audio.
         """
         raise NotImplementedError
 
     def cancel(self, request_id: str) -> None:
-        """Cancel a request to create or correct a proposal.
+        """Cancel a request to start or correct a draft.
 
-        The request leaves no change, whether it is still running or already
-        saved, as ProposalStore.cancel guarantees. A request that is still
-        running raises RequestCancelled when its work ends.
+        The request leaves no turn, whether it is still running or already
+        kept, as VoiceInteractionStore.cancel guarantees. A request that is
+        still running raises RequestCancelled when its work ends.
 
         Args:
             request_id: The id the client gave the request.

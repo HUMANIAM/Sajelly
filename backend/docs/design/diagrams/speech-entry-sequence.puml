@@ -1,63 +1,62 @@
 @startuml speech-entry-sequence
-' Create, correct and speak a proposal. Design: ../README.md.
+' Start, correct and speak a sale draft by voice. Design: ../README.md.
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
 skinparam sequenceMessageAlign center
 hide footbox
-title Proposal — create, correct, speak
+title Sale draft by voice — start, correct, speak
 
 participant Client
 participant "route" as Route
-participant "ProposalService" as Service
+participant "VoiceInteractionService" as Service
 participant "media" as Media
-participant "ProposalStore" as Store
+participant "VoiceInteractionStore" as Store
 participant "AudioModel" as Model
 
 == Start: POST /drafts  |  Correct: POST /drafts/{id}/correct ==
-Client -> Route : audio, language [+ currency to start | revision to correct]
+Client -> Route : audio, language, request_id [+ currency to start | revision to correct]
 alt malformed request
-  Route --> Client : 400 + message
+  Route --> Client : 400
 end
-Route -> Service : create(recording) or correct(id, base_revision, recording)
+Route -> Service : start(recording, locale, request_id)\nor correct(id, revision, recording, language, request_id)
 Service -> Media : validate_recording(bytes)
 alt too large / not WebM / longer than 240 s
-  Service --> Client : 413 / 415 / 422 + message (model not called)
+  Service --> Client : 413 / 415 / 422 (model not called)
 end
 opt correct
-  Service -> Store : get(id)
+  Service -> Store : get(id, revision)
   alt not in the store
-    Service --> Client : 404 + message
-  else base_revision not current
-    Service --> Client : 409 + message
+    Service --> Client : 404
+  else revision not the latest
+    Service --> Client : 409
   end
 end
-Service -> Model : propose(audio) or correct(audio, note)
+Service -> Model : propose(audio, locale)\nor correct(audio, latest draft, locale)
 alt unusable reply or provider failure
-  Service --> Client : 502 + message (nothing stored)
-else whole note + reply (may include a question)
-  Service -> Service : calculate remaining;\nnext revision if the note changed
-else question only (clarification)
-  Service -> Service : keep revision, question becomes the summary\n(create: empty revision 1)
+  Service --> Client : 502 (nothing kept)
 end
-Service -> Store : create / replace / set_summary
-alt base changed during the request
-  Service --> Client : 409 + message
+Service -> Store : open(currency, turn) or add_turn(id, revision, turn)
+note right of Store : every turn is the next revision
+alt revision changed during the request
+  Service --> Client : 409
+else request cancelled
+  Service --> Client : 499 (nothing kept)
 end
-Service --> Client : 200 proposal + summary
+Service --> Client : 200 draft + reply
 
 == Speak: POST /drafts/{id}/speak {revision} ==
 Client -> Route : revision
 Route -> Service : speak(id, revision)
-Service -> Store : get(id)
+Service -> Store : get(id, revision)
 alt not in the store
-  Service --> Client : 404 + message
-else revision not current
-  Service --> Client : 409 + message
+  Service --> Client : 404
+else revision not the latest
+  Service --> Client : 409
 end
-Service -> Model : speak(summary)
+Service -> Model : speak(latest reply, latest language)
 alt provider failure
-  Service --> Client : 502 + message
+  Service --> Client : 502
 else
   Service --> Client : 200 audio/mpeg
 end

@@ -9,10 +9,12 @@
 
 ## 1. Component
 
-The `speech_entry` package realizes the [Interaction Layer](../../../docs/architecture/interaction-layer.md)'s **Speech Workflow**, **Provider Adapters**, **Active proposal** and the balance part of **Customer and Sale Rules**. It offers three operations on a proposal:
-- **create** a proposal from a recording
-- **correct** it with another recording
-- **speak** its summary on request
+The `speech_entry` package realizes the [Interaction Layer](../../../docs/architecture/interaction-layer.md)'s **Speech Workflow**, **Provider Adapters**, **Active proposal** and the balance part of **Customer and Sale Rules**. It runs a voice interaction session that drafts a sale, through three operations:
+- **start** the session with a recording
+- **correct** the draft with another recording
+- **speak** the model's reply on request
+
+The session is a list of turns: each keeps the user's recording, its language and the audio model's answer, and every turn is the session's next revision. The draft under review is the latest answer's draft; on confirmation it is copied to the ledger (its own slice).
 
 Requirements realized:
 - [VOICE-001](../../../docs/requirements/voice_interaction.md#voice-001--describe-one-customer): one customer
@@ -46,12 +48,13 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The endpoints of the [HTTP contract](#4-http-contract), the wiring of configuration, model and service, and the status for each failure. No rules. |
 | [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send, and the supported languages and currencies. |
 | [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Checks a recording against the limits and decodes it, and defines the error for each refused recording. |
-| [`src/speech_entry/proposal_model.py`](../../src/speech_entry/proposal_model.py) | The proposal tables and the integrity rules the database enforces on them, in an in-memory SQLite database. |
-| [`src/speech_entry/proposal_store.py`](../../src/speech_entry/proposal_store.py) | Wraps an interpreted note in a revisioned proposal, calculates the remaining balance, and defines the bounded in-memory store with its errors for a missing proposal or an outdated revision. |
+| [`src/speech_entry/sale_model.py`](../../src/speech_entry/sale_model.py) | The customer and sale drafts, with the balance rule, and the confirmed ledger records. |
+| [`src/speech_entry/voice_interaction_model.py`](../../src/speech_entry/voice_interaction_model.py) | The voice interaction session and its turns, the audio model's answer (`TurnAnswer`) and the draft it carries (`SaleNoteDraft`), with the constraints the database enforces. |
+| [`src/speech_entry/voice_interaction_store.py`](../../src/speech_entry/voice_interaction_store.py) | Keeps the sessions in a bounded in-memory SQLite database: open, add a turn, get the latest, cancel a request; with its errors. |
 | [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the provider-neutral settings an audio model is constructed with, and the `Note` it returns in an `Interpretation` or receives as context for a correction. |
 | [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by OpenAI. |
 | [`src/speech_entry/fake_audio_model.py`](../../src/speech_entry/fake_audio_model.py) | A scripted audio model for tests and for runs without a key. |
-| [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Creates, corrects and speaks proposals. |
+| [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Starts, corrects and speaks sale drafts through a voice interaction session. |
 
 ### Dependencies
 
@@ -61,7 +64,7 @@ The [architecture](../../../docs/architecture/README.md#external-dependencies) l
 | --- | --- | --- |
 | OpenAI API (`gpt-audio-1.5`) | `openai_audio_model.py` | One model understands recordings and speaks summaries ([decision](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)). |
 | FastAPI and Uvicorn | `app.py`, `route.py` | The backend's HTTP framework and server. |
-| SQLModel (SQLite, in memory) | `proposal_model.py`, `proposal_store.py` | Proposal tables whose constraints guard every change, without persistence ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)). |
+| SQLModel (SQLite, in memory) | `sale_model.py`, `voice_interaction_model.py`, `voice_interaction_store.py` | Tables whose constraints guard every change, without persistence ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)). |
 | pydantic-settings | `config.py` | Reads and checks the configuration from the environment once, when the server starts. |
 | python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
 | PyAV (`av`) | `media.py` | Decodes WebM for the model and measures the duration ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
@@ -118,7 +121,7 @@ errors  { "error": string,       a stable code the client maps to its own words
 - **`null`** means the user did not give that detail; the client shows «غير محدد». `products` is `[]` when none were given.
 - **Revision:** a new draft starts at 1, and a correction must name the draft's latest revision. A correction advances the revision when the note changes, including when a question accompanies the update. A reply that changes only the summary keeps the current revision.
 - **Speak** reads the model's latest reply about the draft; `revision` must be the draft's latest revision.
-- **Cancel:** the client generates a `request_id` for each start or correction and sends it to `DELETE /requests/{request_id}` on Cancel. If the request is still running, its save is refused and it is answered 499. If it already saved, its change is undone while it is still the proposal's last change: a created proposal is removed, and a correction's note and summary are restored. Cancel answers 204 for a running, finished or unknown request, so repeating it is safe. Speaking saves nothing and needs no ID.
+- **Cancel:** the client generates a `request_id` for each start or correction and sends it to `DELETE /requests/{request_id}` on Cancel. If the request is still running, its save is refused and it is answered 499. If its turn was already kept, the turn is removed while it is still the session's latest, and a session left without turns leaves too. Cancel answers 204 for a running, finished or unknown request, so repeating it is safe. Speaking saves nothing and needs no ID.
 
 | Status | `error` | When | `context` |
 | --- | --- | --- | --- |
@@ -126,12 +129,12 @@ errors  { "error": string,       a stable code the client maps to its own words
 | 413 | `recording_too_large` | `audio` is larger than 25,000,000 bytes | `size_bytes`, `limit_bytes` |
 | 415 | `unsupported_recording` | `audio` is not a decodable WebM recording, including an empty file | none |
 | 422 | `recording_too_long` | The decoded audio is longer than 240 s | `duration_seconds`, `limit_seconds` |
-| 404 | `proposal_not_found` | The proposal is not in the store: never created, pushed out by newer proposals, or lost in a restart | none |
+| 404 | `draft_not_found` | The session is not in the store: never started, pushed out by newer sessions, or lost in a restart | none |
 | 409 | `stale_revision` | `revision` is not the draft's latest revision | none |
 | 502 | `audio_model_failed` | The provider is unreachable, returns an error, or replies in an unusable shape | none |
 | 499 | `request_cancelled` | The request was cancelled while it was running; nothing was saved | none |
 
-**Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the proposal is looked up. A cancel is noticed when the request saves, so 499 comes last.
+**Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the session is looked up. A cancel is noticed when the request saves, so 499 comes last.
 
 **Startup:** the server reads its configuration when it starts. If the real model is selected without a `SAJELLY_AUDIO_MODEL_API_KEY`, or the model choice is unknown, it refuses to start and logs why. A misconfigured deployment is an operational failure to investigate, never an answer to a request. With `SAJELLY_AUDIO_MODEL=fake` it starts without a key.
 
@@ -149,7 +152,7 @@ In Egyptian Arabic, the first release's language:
 | `recording_too_large` | «حجم التسجيل {size} ميجا، والحد ٢٥ ميجا. سجّل تاني وخليه أقصر.» |
 | `unsupported_recording` | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
 | `recording_too_long` | «التسجيل طوله {minutes} دقايق و{seconds} ثانية، والحد ٤ دقايق. سجّل تاني وخليه أقصر.» |
-| `proposal_not_found` | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
+| `draft_not_found` | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
 | `stale_revision` | «في نسخة أحدث من الملاحظة دي. ابدأ تسجيل جديد.» |
 | `audio_model_failed` | «حصلت مشكلة واحنا بنفهم التسجيل، ومفيش حاجة اتغيرت في الملاحظة. جرّب تاني بعد شوية.» |
 | `request_cancelled` | «تم إلغاء الطلب وحذف التسجيل» |
@@ -159,6 +162,6 @@ In Egyptian Arabic, the first release's language:
 | Level | Location | Verifies | Model |
 | --- | --- | --- | --- |
 | **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, store revisions and eviction, size and duration limits, each failure's code and explanation | none |
-| **Component** | `src/speech_entry/test/component/` | `ProposalService` through its public methods: create, correct, unchanged note, clarification, unusable reply, speak and its failure, stale base | `FakeAudioModel` |
+| **Component** | `src/speech_entry/test/component/` | `VoiceInteractionService` through its public methods: start, correct, clarification, unusable reply, speak and its failure, stale revision | `FakeAudioModel` |
 | **Integration** | `test/integration/` | The OpenAI model against the real provider with the four [voice-entry fixtures](../../../product-backlog/data/voice_entry/audio_transcript.json), including a correction that must keep every other detail; skipped without `SAJELLY_AUDIO_MODEL_API_KEY` | real |
-| **System** | `test/system/` | The assembled app over HTTP: the endpoints, every status with its code and explanation, the language and currency a proposal keeps, and the health endpoint | `FakeAudioModel` |
+| **System** | `test/system/` | The assembled app over HTTP: the endpoints, every status with its code and explanation, the language of each turn and the currency a session keeps, and the health endpoint | `FakeAudioModel` |

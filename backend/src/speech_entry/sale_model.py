@@ -30,6 +30,16 @@ class SaleOrderDraft(SQLModel):
     stated_remaining: int | None = None  # What the user said, not the calculated value.
     currency: str | None = None
 
+    @property
+    def remaining(self) -> int | None:
+        """The balance still owed, calculated from the draft.
+
+        Returns:
+            Total minus paid when both are known and paid does not exceed total;
+            None when paid exceeds total; otherwise the remaining the user stated.
+        """
+        raise NotImplementedError
+
 
 class Customer(SQLModel, table=True):
     """Confirmed customer; first and last names are mandatory."""
