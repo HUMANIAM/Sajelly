@@ -8,6 +8,45 @@ from sqlalchemy import JSON, CheckConstraint, Column, Engine
 from sqlmodel import Field, SQLModel
 
 
+from datetime import datetime, timezone
+
+from sqlalchemy import CheckConstraint
+from sqlmodel import Field, SQLModel
+
+
+class CustomerAccountDraft(SQLModel, table=True):
+    """A customer's financial account awaiting review and confirmation.
+
+    Attributes:
+        id: Unique identifier (32-character UUID hex string).
+        language: BCP 47 language tag of the recorded account.
+        currency: ISO 4217 currency code (e.g., EGP).
+        updated_at: UTC timestamp of the most recent change.
+            Used to identify the least recently modified draft.
+    """
+
+    __tablename__ = "customer_account_draft"
+
+    id: str = Field(primary_key=True)
+    language: str
+    currency: str
+    updated_at: datetime = Field(
+        default_factory=lambda: datetime.now(timezone.utc),
+        index=True,
+    )
+
+    __table_args__ = (
+        CheckConstraint("length(id) = 32", name="ck_account_draft_id_hex"),
+        CheckConstraint(
+            "length(language) BETWEEN 2 AND 35",
+            name="ck_account_draft_language_tag",
+        ),
+        CheckConstraint(
+            "length(currency) = 3",
+            name="ck_account_draft_currency_code",
+        ),
+    )
+
 class ProposalRecord(SQLModel, table=True):
     """A proposal under review: its identity, its locale and when it last changed.
 
