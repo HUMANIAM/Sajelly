@@ -14,12 +14,12 @@ participant "media" as Media
 participant "VoiceInteractionStore" as Store
 participant "AudioModel" as Model
 
-== Start: POST /drafts  |  Correct: POST /drafts/{id}/correct ==
-Client -> Route : audio, language, request_id [+ currency to start | revision to correct]
+== Start: POST /draft  |  Correct: POST /draft/correction ==
+Client -> Route : audio, language [+ currency to start | voice_interaction_id, revision to correct]
 alt malformed request
   Route --> Client : 400
 end
-Route -> Service : start(recording, locale, request_id)\nor correct(id, revision, recording, language, request_id)
+Route -> Service : start(recording, locale)\nor correct(id, revision, recording, language)
 Service -> Media : validate_recording(bytes)
 alt too large / not WebM / longer than 240 s
   Service --> Client : 413 / 415 / 422 (model not called)
@@ -40,13 +40,20 @@ Service -> Store : open(currency, turn) or add_turn(id, revision, turn)
 note right of Store : every turn is the next revision
 alt revision changed during the request
   Service --> Client : 409
-else request cancelled
+else correction cancelled
   Service --> Client : 499 (nothing kept)
 end
 Service --> Client : 200 draft + reply
 
-== Speak: POST /drafts/{id}/speak {revision} ==
-Client -> Route : revision
+== Cancel: POST /draft/correction/cancel {voice_interaction_id, revision} ==
+Client -> Route : voice_interaction_id, revision
+Route -> Service : cancel_correction(id, revision)
+Service -> Store : cancel_correction(id, revision)
+note right of Store : refuse its turn later, or remove it if it is the latest
+Service --> Client : 204
+
+== Speak: POST /draft/speak {voice_interaction_id, revision} ==
+Client -> Route : voice_interaction_id, revision
 Route -> Service : speak(id, revision)
 Service -> Store : get(id, revision)
 alt not in the store

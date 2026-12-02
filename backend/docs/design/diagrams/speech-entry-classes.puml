@@ -9,16 +9,16 @@ set separator none
 title speech_entry — planned classes
 
 package "route.py" {
-  class "sale-draft routes" as Route <<POST /drafts, /drafts/{id}/correct, /drafts/{id}/speak; DELETE /requests/{id}>>
+  class "voice-interaction routes" as Route <<POST /draft, /draft/correction, /draft/correction/cancel, /draft/speak>>
 }
 
 package "service.py" {
   class VoiceInteractionService {
     +VoiceInteractionService(model: AudioModel, store: VoiceInteractionStore)
-    +start(recording: bytes, locale: Locale, request_id: str): VoiceTurn
-    +correct(interaction_id: str, revision: int, recording: bytes, language: str, request_id: str): VoiceTurn
+    +start(recording: bytes, locale: Locale): VoiceTurn
+    +correct(interaction_id: str, revision: int, recording: bytes, language: str): VoiceTurn
     +speak(interaction_id: str, revision: int): SpokenAudio
-    +cancel(request_id: str)
+    +cancel_correction(interaction_id: str, revision: int)
   }
 }
 
@@ -34,10 +34,10 @@ package "media.py" {
 package "voice_interaction_store.py" {
   class VoiceInteractionStore {
     in-memory SQLite, bounded
-    +open(currency, turn_id, language, client_audio, answer): VoiceTurn
-    +add_turn(interaction_id, revision, turn_id, language, client_audio, answer): VoiceTurn
+    +open(currency, language, client_audio, answer): VoiceTurn
+    +add_turn(interaction_id, revision, language, client_audio, answer): VoiceTurn
     +get(interaction_id, revision): VoiceTurn
-    +cancel(turn_id)
+    +cancel_correction(interaction_id, revision)
   }
 }
 
@@ -49,7 +49,7 @@ package "voice_interaction_model.py" {
     completed_at
   }
   class VoiceTurn <<table voice_turn>> {
-    id: str  (the request id)
+    id: str
     revision: int  (>= 1, unique per session)
     language: str
     client_audio: bytes

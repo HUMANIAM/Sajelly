@@ -27,14 +27,14 @@ The component does not:
 - recover from failures
 - validate amounts or report inconsistencies
 
-Confirm sends no request. Cancel sends the ID of the request it cancels, so a cancelled request leaves no change ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)).
+Confirm, in this slice, sends no request. Cancel names the correction by its session and revision, so a cancelled correction leaves no turn ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)).
 
 **Language and currency:** each recording names the language it is spoken in, so the user can switch languages mid-conversation. The currency is given with the first recording and stays the same for the whole draft. The first release supports Egyptian Arabic (`ar-EG`) and Egyptian pounds (`EGP`), listed in [`schema.py`](../../src/speech_entry/schema.py); the rest of the component takes them as values.
 
 **Example:** طارق حسين bought an عجانة حلة صغيرة for 15,000 EGP and paid 3,000 EGP.
-1. The recording goes to `POST /drafts` with `language` `ar-EG` and `currency` `EGP`. The model returns the whole note and a summary, and the backend calculates remaining 12,000 and stores revision 1.
+1. The recording goes to `POST /voice-interaction/draft` with `language` `ar-EG` and `currency` `EGP`. The model returns the whole note and a summary, and the backend calculates remaining 12,000 and stores revision 1.
 2. The user taps Play; the client calls `/speak` for revision 1.
-3. The user says «هو دفع ٤ آلاف مش ٣». The recording goes to `POST /drafts/{id}/correct` with `revision` 1 and `language` `ar-EG`. The model returns the whole corrected note, and the backend recalculates remaining 11,000 and returns revision 2.
+3. The user says «هو دفع ٤ آلاف مش ٣». The recording goes to `POST /voice-interaction/draft/correction` with the session's id, `revision` 1 and `language` `ar-EG`. The model returns the whole corrected note, and the backend recalculates remaining 11,000 and returns revision 2.
 
 ## 2. Physical structure
 
@@ -50,7 +50,7 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Checks a recording against the limits and decodes it, and defines the error for each refused recording. |
 | [`src/speech_entry/sale_model.py`](../../src/speech_entry/sale_model.py) | The customer and sale drafts, with the balance rule, and the confirmed ledger records. |
 | [`src/speech_entry/voice_interaction_model.py`](../../src/speech_entry/voice_interaction_model.py) | The voice interaction session and its turns, the audio model's answer (`TurnAnswer`) and the draft it carries (`SaleNoteDraft`), with the constraints the database enforces. |
-| [`src/speech_entry/voice_interaction_store.py`](../../src/speech_entry/voice_interaction_store.py) | Keeps the sessions in a bounded in-memory SQLite database: open, add a turn, get the latest, cancel a request; with its errors. |
+| [`src/speech_entry/voice_interaction_store.py`](../../src/speech_entry/voice_interaction_store.py) | Keeps the sessions in a bounded in-memory SQLite database: open, add a turn, get the latest, cancel a correction; with its errors. |
 | [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the provider-neutral settings an audio model is constructed with, and the `Note` it returns in an `Interpretation` or receives as context for a correction. |
 | [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by OpenAI. |
 | [`src/speech_entry/fake_audio_model.py`](../../src/speech_entry/fake_audio_model.py) | A scripted audio model for tests and for runs without a key. |
@@ -83,56 +83,58 @@ The Contributor renders the images.
 
 ```
 /api/sales
-├── speech-entry
-│   ├── drafts
-│   │   └── {draft_id}
-│   │       ├── correct
-│   │       ├── speak
-│   │       └── confirm        (ledger slice, not designed here)
-│   └── requests
-│       └── {request_id}
+├── voice-interaction
+│   └── draft
+│       ├── correction
+│       │   ├── cancel
+│       │   └── confirm        (ledger slice, not designed here)
+│       └── speak
 └── form
     └── submit                 (form slice, not designed here)
 ```
 
-| Endpoint | Request | 200 response |
+| Endpoint | Request | Response |
 | --- | --- | --- |
-| `POST /speech-entry/drafts` | `multipart/form-data`: `audio` (WebM), `language` (`ar-EG`), `currency` (`EGP`), `request_id` (UUID) | `DraftResponse` |
-| `POST /speech-entry/drafts/{id}/correct` | `multipart/form-data`: `audio` (WebM), `revision` (integer ≥ 1, the latest), `language` (`ar-EG`), `request_id` (UUID) | `DraftResponse` |
-| `POST /speech-entry/drafts/{id}/speak` | JSON `{"revision": int}` | `audio/mpeg` body: the model's reply, spoken |
-| `DELETE /speech-entry/requests/{request_id}` | none | 204, no body |
-| `POST /speech-entry/drafts/{id}/confirm` | the reviewed `revision` | ledger slice |
-| `POST /form/submit` | manually entered or edited details; for an agent draft, its id and revision | form slice |
+| `POST /voice-interaction/draft` | `multipart/form-data`: `audio` (WebM), `language` (`ar-EG`), `currency` (`EGP`) | 200 `DraftResponse` |
+| `POST /voice-interaction/draft/correction` | `multipart/form-data`: `audio` (WebM), `voice_interaction_id`, `revision` (integer ≥ 1, the latest), `language` (`ar-EG`) | 200 `DraftResponse` |
+| `POST /voice-interaction/draft/correction/cancel` | JSON `{"voice_interaction_id": string, "revision": int}`: the revision the correction was made against | 204, no body |
+| `POST /voice-interaction/draft/speak` | JSON `{"voice_interaction_id": string, "revision": int}` | 200 `audio/mpeg`: the model's latest reply, spoken |
+| `POST /voice-interaction/draft/correction/confirm` | JSON `{"voice_interaction_id": string, "revision": int}` | ledger slice |
+| `POST /form/submit` | manually entered or edited details; for an agent draft, its `voice_interaction_id` and `revision` | form slice |
 
 ```
-DraftResponse
-{ "draft": { "id": string, "revision": int,
-                "customer_name": string|null, "products": string[],
-                "total": int|null, "paid": int|null, "remaining": int|null,
-                "language": string, "currency": string },
-  "summary": string }
+DraftResponse                       the session's latest turn
+{ "voice_interaction_id": string, "revision": int,
+  "language": string,               this turn's language
+  "currency": string,               the session's currency
+  "draft": null | {                 the draft the model understands
+     "customer":   null | { "customer_id", "first_name", "middle_name",
+                            "last_name", "identifying_note": string|null },
+     "sale_order": null | { "products": string[], "total": int|null,
+                            "paid": int|null, "remaining": int|null } },
+  "reply": string }                 what the model said; it can ask a question
 
 errors  { "error": string,       a stable code the client maps to its own words
           "detail": string,      the failure explained to the user
           "context": { string: number } }   the values the explanation uses
 ```
 
-- **`summary`** carries the model's reply in the note's language. It can summarize an updated note and ask about a detail that is still unclear.
+- **Requests are validated** by Pydantic models in [`schema.py`](../../src/speech_entry/schema.py); responses carry the voice interaction's meaning, following the storage model.
 - **`null`** means the user did not give that detail; the client shows «غير محدد». `products` is `[]` when none were given.
-- **Revision:** a new draft starts at 1, and a correction must name the draft's latest revision. A correction advances the revision when the note changes, including when a question accompanies the update. A reply that changes only the summary keeps the current revision.
-- **Speak** reads the model's latest reply about the draft; `revision` must be the draft's latest revision.
-- **Cancel:** the client generates a `request_id` for each start or correction and sends it to `DELETE /requests/{request_id}` on Cancel. If the request is still running, its save is refused and it is answered 499. If its turn was already kept, the turn is removed while it is still the session's latest, and a session left without turns leaves too. Cancel answers 204 for a running, finished or unknown request, so repeating it is safe. Speaking saves nothing and needs no ID.
+- **Revision:** every turn is the session's next revision, from 1, with no special case for a reply that only asks. A correction must name the latest revision.
+- **Speak** reads the model's latest reply; `revision` must be the latest.
+- **Cancel:** a correction is named by its session and the revision it was made against. If it is still in flight, its turn is refused when its work ends and it is answered 499. If its turn was already kept and is still the latest, the turn is removed. Cancel answers 204 either way, so repeating it is safe.
 
 | Status | `error` | When | `context` |
 | --- | --- | --- | --- |
-| 400 | `malformed_request` | A malformed request: no `audio`; `revision` is not an integer ≥ 1; `language` or `currency` is missing or not supported; `request_id` is missing or not a UUID | none |
+| 400 | `malformed_request` | A malformed request: no `audio`; `voice_interaction_id` is missing; `revision` is not an integer ≥ 1; `language` or `currency` is missing or not supported | none |
 | 413 | `recording_too_large` | `audio` is larger than 25,000,000 bytes | `size_bytes`, `limit_bytes` |
 | 415 | `unsupported_recording` | `audio` is not a decodable WebM recording, including an empty file | none |
 | 422 | `recording_too_long` | The decoded audio is longer than 240 s | `duration_seconds`, `limit_seconds` |
-| 404 | `draft_not_found` | The session is not in the store: never started, pushed out by newer sessions, or lost in a restart | none |
+| 404 | `voice_interaction_not_found` | The session is not in the store: never started, pushed out by newer sessions, or lost in a restart | none |
 | 409 | `stale_revision` | `revision` is not the draft's latest revision | none |
 | 502 | `audio_model_failed` | The provider is unreachable, returns an error, or replies in an unusable shape | none |
-| 499 | `request_cancelled` | The request was cancelled while it was running; nothing was saved | none |
+| 499 | `correction_cancelled` | The correction was cancelled while it was in flight; nothing was kept | none |
 
 **Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the session is looked up. A cancel is noticed when the request saves, so 499 comes last.
 
@@ -152,10 +154,10 @@ In Egyptian Arabic, the first release's language:
 | `recording_too_large` | «حجم التسجيل {size} ميجا، والحد ٢٥ ميجا. سجّل تاني وخليه أقصر.» |
 | `unsupported_recording` | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
 | `recording_too_long` | «التسجيل طوله {minutes} دقايق و{seconds} ثانية، والحد ٤ دقايق. سجّل تاني وخليه أقصر.» |
-| `draft_not_found` | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
+| `voice_interaction_not_found` | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
 | `stale_revision` | «في نسخة أحدث من الملاحظة دي. ابدأ تسجيل جديد.» |
 | `audio_model_failed` | «حصلت مشكلة واحنا بنفهم التسجيل، ومفيش حاجة اتغيرت في الملاحظة. جرّب تاني بعد شوية.» |
-| `request_cancelled` | «تم إلغاء الطلب وحذف التسجيل» |
+| `correction_cancelled` | «تم إلغاء الطلب وحذف التسجيل» |
 
 ## 5. Verification
 

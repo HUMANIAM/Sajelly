@@ -78,7 +78,7 @@ class VoiceTurn(SQLModel, table=True):
     Every turn is its session's next revision, counted from 1.
 
     Attributes:
-        id: The id the client gave the request; the request is cancelled by it.
+        id: A random UUID in hex.
         interaction_id: The session the turn belongs to.
         revision: The session's revision this turn makes.
         language: The BCP 47 tag the recording is spoken in; it can differ
@@ -90,7 +90,7 @@ class VoiceTurn(SQLModel, table=True):
 
     __tablename__ = "voice_turn"
 
-    id: str = Field(primary_key=True)
+    id: str = Field(default_factory=lambda: uuid4().hex, primary_key=True)
     interaction_id: str = Field(
         foreign_key="voice_interaction.id", index=True, ondelete="CASCADE"
     )

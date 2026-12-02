@@ -23,7 +23,7 @@ from src.speech_entry.voice_interaction_model import (
 class VoiceInteractionNotFound(Exception):
     """No session with that id is in the store."""
 
-    code: ClassVar[str] = "draft_not_found"
+    code: ClassVar[str] = "voice_interaction_not_found"
 
     @property
     def context(self) -> dict[str, int | float]:
@@ -65,10 +65,10 @@ class StaleRevision(Exception):
         raise NotImplementedError
 
 
-class RequestCancelled(Exception):
-    """The request was cancelled, so its turn is not kept."""
+class CorrectionCancelled(Exception):
+    """The correction was cancelled, so its turn is not kept."""
 
-    code: ClassVar[str] = "request_cancelled"
+    code: ClassVar[str] = "correction_cancelled"
 
     @property
     def context(self) -> dict[str, int | float]:
@@ -82,7 +82,7 @@ class RequestCancelled(Exception):
             language: A supported language, such as "ar-EG".
 
         Returns:
-            That the request was cancelled and its recording deleted.
+            That the correction was cancelled and its recording deleted.
         """
         raise NotImplementedError
 
@@ -95,20 +95,20 @@ class VoiceInteractionStore:
     """Keeps a bounded number of voice interaction sessions in memory.
 
     Every turn is its session's next revision. When a session beyond the
-    capacity starts, the one updated longest ago leaves. A cancelled request
-    leaves no turn: its turn is removed while it is the latest, and a turn it
-    adds later is refused. No method awaits, so each check and the write that
-    follows it are atomic within one event loop.
+    capacity starts, the one updated longest ago leaves. A correction is named
+    by its session and the revision it was made against; a cancelled one
+    leaves no turn. No method awaits, so each check and the write that follows
+    it are atomic within one event loop.
     """
 
     def __init__(self, capacity: int = 100) -> None:
         """Create an empty store, in a new in-memory database.
 
         Args:
-            capacity: The most sessions, and cancelled requests, kept at once.
+            capacity: The most sessions, and cancelled corrections, kept at once.
         """
         self._capacity = capacity
-        self._cancelled: OrderedDict[str, None] = OrderedDict()
+        self._cancelled: OrderedDict[tuple[str, int], None] = OrderedDict()
         self._engine = create_engine(
             "sqlite://",
             poolclass=StaticPool,
@@ -121,34 +121,23 @@ class VoiceInteractionStore:
         )
 
     def open(
-        self,
-        currency: str,
-        turn_id: str,
-        language: str,
-        client_audio: bytes,
-        answer: TurnAnswer,
+        self, currency: str, language: str, client_audio: bytes, answer: TurnAnswer
     ) -> VoiceTurn:
         """Start a session with its first turn, at revision 1.
 
         Args:
             currency: The ISO 4217 code of the sale's amounts, for the session.
-            turn_id: The id the client gave the request.
             language: The BCP 47 tag the recording is spoken in.
             client_audio: The recording as the client sent it.
             answer: The audio model's answer to the recording.
 
         Returns:
             The first turn; its interaction_id names the new session.
-
-        Raises:
-            RequestCancelled: If the request was cancelled; nothing is kept.
         """
-        self._refuse_cancelled(turn_id)
         with Session(self._engine, expire_on_commit=False) as session:
             self._make_room(session)
             interaction = VoiceInteraction(currency=currency)
             turn = VoiceTurn(
-                id=turn_id,
                 interaction_id=interaction.id,
                 revision=1,
                 language=language,
@@ -164,7 +153,6 @@ class VoiceInteractionStore:
         self,
         interaction_id: str,
         revision: int,
-        turn_id: str,
         language: str,
         client_audio: bytes,
         answer: TurnAnswer,
@@ -174,7 +162,6 @@ class VoiceInteractionStore:
         Args:
             interaction_id: The session.
             revision: The session's latest revision, as the user last saw it.
-            turn_id: The id the client gave the request.
             language: The BCP 47 tag the recording is spoken in.
             client_audio: The recording as the client sent it.
             answer: The audio model's answer to the recording.
@@ -185,9 +172,10 @@ class VoiceInteractionStore:
         Raises:
             VoiceInteractionNotFound: If the session is not in the store.
             StaleRevision: If revision is not the session's latest revision.
-            RequestCancelled: If the request was cancelled; nothing is kept.
+            CorrectionCancelled: If this correction was cancelled; nothing is kept.
         """
-        self._refuse_cancelled(turn_id)
+        if (interaction_id, revision) in self._cancelled:
+            raise CorrectionCancelled
         with Session(self._engine, expire_on_commit=False) as session:
             latest = self._latest_turn(session, interaction_id, revision)
             interaction = session.get(VoiceInteraction, interaction_id)
@@ -195,7 +183,6 @@ class VoiceInteractionStore:
                 raise VoiceInteractionNotFound
             interaction.updated_at = utc_now()
             turn = VoiceTurn(
-                id=turn_id,
                 interaction_id=interaction_id,
                 revision=latest.revision + 1,
                 language=language,
@@ -224,39 +211,28 @@ class VoiceInteractionStore:
         with Session(self._engine, expire_on_commit=False) as session:
             return self._latest_turn(session, interaction_id, revision)
 
-    def cancel(self, turn_id: str) -> None:
-        """Make sure a request leaves no turn.
+    def cancel_correction(self, interaction_id: str, revision: int) -> None:
+        """Make sure a correction leaves no turn.
 
-        A turn the request adds later is refused. If its turn is its session's
-        latest, it is removed, and a session left without turns leaves too.
-        Cancelling an unknown request, or twice, is safe.
+        The correction is the one made against revision. A turn it adds later
+        is refused; if its turn is already the session's latest, it is removed.
+        Cancelling an unknown correction, or twice, is safe.
 
         Args:
-            turn_id: The id the client gave the request.
+            interaction_id: The session.
+            revision: The revision the correction was made against.
         """
-        self._cancelled[turn_id] = None
-        self._cancelled.move_to_end(turn_id)
+        key = (interaction_id, revision)
+        self._cancelled[key] = None
+        self._cancelled.move_to_end(key)
         while len(self._cancelled) > self._capacity:
             self._cancelled.popitem(last=False)
         with Session(self._engine) as session:
-            turn = session.get(VoiceTurn, turn_id)
-            if turn is None:
+            latest = self._find_latest(session, interaction_id)
+            if latest is None or latest.revision != revision + 1:
                 return
-            latest = self._find_latest(session, turn.interaction_id)
-            if latest is None or latest.id != turn.id:
-                return
-            if turn.revision == 1:
-                interaction = session.get(VoiceInteraction, turn.interaction_id)
-                session.delete(turn)
-                if interaction is not None:
-                    session.delete(interaction)
-            else:
-                session.delete(turn)
+            session.delete(latest)
             session.commit()
-
-    def _refuse_cancelled(self, turn_id: str) -> None:
-        if turn_id in self._cancelled:
-            raise RequestCancelled
 
     def _find_latest(self, session: Session, interaction_id: str) -> VoiceTurn | None:
         statement = (

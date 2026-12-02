@@ -1,7 +1,6 @@
-"""HTTP endpoints for starting, correcting and speaking sale drafts by voice."""
+"""HTTP endpoints for drafting a sale through a voice interaction session."""
 
 from typing import Annotated, ClassVar, Protocol
-from uuid import UUID
 
 from fastapi import APIRouter, Depends, FastAPI, File, Form, Response, UploadFile
 
@@ -15,19 +14,19 @@ from src.speech_entry.media import (
 )
 from src.speech_entry.openai_audio_model import OpenAIAudioModel
 from src.speech_entry.schema import (
-    CorrectDraftRequest,
+    CorrectionRequest,
     DraftResponse,
-    SpeakRequest,
+    DraftRevisionRequest,
     StartDraftRequest,
 )
 from src.speech_entry.service import VoiceInteractionService
 from src.speech_entry.voice_interaction_store import (
-    RequestCancelled,
+    CorrectionCancelled,
     StaleRevision,
     VoiceInteractionNotFound,
 )
 
-router = APIRouter(prefix="/api/sales/speech-entry", tags=["speech-entry"])
+router = APIRouter(prefix="/api/sales/voice-interaction", tags=["voice-interaction"])
 
 
 class DescribedFailure(Protocol):
@@ -68,7 +67,7 @@ class MalformedRequest(Exception):
         raise NotImplementedError
 
 
-# The HTTP status that answers each speech-entry failure.
+# The HTTP status that answers each voice-interaction failure.
 FAILURE_STATUSES: dict[type[Exception], int] = {
     RecordingTooLarge: 413,
     UnsupportedRecording: 415,
@@ -76,7 +75,7 @@ FAILURE_STATUSES: dict[type[Exception], int] = {
     VoiceInteractionNotFound: 404,
     StaleRevision: 409,
     AudioModelError: 502,
-    RequestCancelled: 499,  # Client Closed Request, as for a cancelled call.
+    CorrectionCancelled: 499,  # Client Closed Request, as for a cancelled call.
 }
 
 Config = Annotated[Settings, Depends(get_settings)]
@@ -113,10 +112,10 @@ def voice_interaction_service(model: Model) -> VoiceInteractionService:
 Service = Annotated[VoiceInteractionService, Depends(voice_interaction_service)]
 Recording = Annotated[UploadFile, File(description="A WebM recording.")]
 StartForm = Annotated[StartDraftRequest, Form()]
-CorrectForm = Annotated[CorrectDraftRequest, Form()]
+CorrectionForm = Annotated[CorrectionRequest, Form()]
 
 
-@router.post("/drafts")
+@router.post("/draft")
 async def start_draft(
     audio: Recording, form: StartForm, service: Service
 ) -> DraftResponse:
@@ -124,74 +123,67 @@ async def start_draft(
 
     Args:
         audio: The WebM recording.
-        form: The recording's language, the draft's currency, and the id to
-            cancel this request by.
+        form: The recording's language, and the currency the session keeps.
         service: The voice interaction service.
 
     Returns:
-        The new draft and the model's reply.
+        The session's first turn: the draft and the model's reply.
     """
     raise NotImplementedError
 
 
-@router.post("/drafts/{draft_id}/correct")
+@router.post("/draft/correction")
 async def correct_draft(
-    draft_id: str,
-    audio: Recording,
-    form: CorrectForm,
-    service: Service,
+    audio: Recording, form: CorrectionForm, service: Service
 ) -> DraftResponse:
-    """Correct a draft with a spoken correction.
+    """Correct the draft under review with a spoken correction.
 
     Args:
-        draft_id: The draft to correct.
         audio: The WebM recording of the correction.
-        form: The draft's latest revision, the correction's language, and the
-            id to cancel this request by.
+        form: The session, its latest revision as the user saw it, and the
+            correction's language.
         service: The voice interaction service.
 
     Returns:
-        The draft's latest revision and the model's reply.
+        The session's new turn: the corrected draft and the model's reply.
+    """
+    raise NotImplementedError
+
+
+@router.post("/draft/correction/cancel", status_code=204)
+async def cancel_correction(body: DraftRevisionRequest, service: Service) -> None:
+    """Cancel the correction made against a revision, in flight or already kept.
+
+    The correction leaves no turn. The answer is 204 for an in-flight, kept or
+    unknown correction, so repeating a cancel is safe.
+
+    Args:
+        body: The session, and the revision the correction was made against.
+        service: The voice interaction service.
     """
     raise NotImplementedError
 
 
 @router.post(
-    "/drafts/{draft_id}/speak",
+    "/draft/speak",
     response_class=Response,
     responses={200: {"content": {"audio/mpeg": {}}}},
 )
-async def speak_draft(draft_id: str, body: SpeakRequest, service: Service) -> Response:
-    """Speak the model's reply about a draft.
+async def speak_draft(body: DraftRevisionRequest, service: Service) -> Response:
+    """Speak the model's latest reply about the draft.
 
     Args:
-        draft_id: The draft whose reply to speak.
-        body: The revision the user is looking at.
+        body: The session, and its latest revision as the user saw it.
         service: The voice interaction service.
 
     Returns:
-        The spoken summary as audio/mpeg.
-    """
-    raise NotImplementedError
-
-
-@router.delete("/requests/{request_id}", status_code=204)
-async def cancel_request(request_id: UUID, service: Service) -> None:
-    """Cancel a request to start or correct a draft.
-
-    The request leaves no change, whether it is still running or already
-    saved. The answer is 204 for a running, finished or unknown request, so
-    repeating a cancel is safe.
-
-    Args:
-        request_id: The id the client gave the request.
-        service: The voice interaction service.
+        The spoken reply as audio/mpeg.
     """
     raise NotImplementedError
 
 
 def add_failure_responses(app: FastAPI) -> None:
-    """Answer each speech-entry failure with its status and a FailureResponse.
+    """Answer each voice-interaction failure with its status and a FailureResponse.
 
     Each failure gets its status from FAILURE_STATUSES; a request that fails
     validation is a MalformedRequest and gets 400. The body carries the

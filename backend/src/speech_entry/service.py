@@ -6,7 +6,7 @@ from src.speech_entry.voice_interaction_store import VoiceInteractionStore
 
 
 class VoiceInteractionService:
-    """Starts, corrects and speaks sale drafts, and cancels a request to change one.
+    """Starts, corrects and speaks sale drafts, and cancels an in-flight correction.
 
     Each recording and the audio model's answer become a turn of the session.
     Nothing is saved durably: sessions live in the store it is given.
@@ -21,9 +21,7 @@ class VoiceInteractionService:
         """
         raise NotImplementedError
 
-    async def start(
-        self, recording: bytes, locale: Locale, request_id: str
-    ) -> VoiceTurn:
+    async def start(self, recording: bytes, locale: Locale) -> VoiceTurn:
         """Start a session with its first recording.
 
         The recording is checked before the model is asked.
@@ -31,7 +29,6 @@ class VoiceInteractionService:
         Args:
             recording: The submitted WebM recording.
             locale: The recording's language, and the currency the session keeps.
-            request_id: The id the client gave this request, to cancel it by.
 
         Returns:
             The session's first turn, at revision 1, with the model's answer.
@@ -41,7 +38,6 @@ class VoiceInteractionService:
             UnsupportedRecording: If it is not decodable WebM audio.
             RecordingTooLong: If it is longer than MAX_RECORDING_SECONDS.
             AudioModelError: If the model cannot interpret it.
-            RequestCancelled: If the request was cancelled; nothing is kept.
         """
         raise NotImplementedError
 
@@ -51,7 +47,6 @@ class VoiceInteractionService:
         revision: int,
         recording: bytes,
         language: str,
-        request_id: str,
     ) -> VoiceTurn:
         """Correct the draft under review with a spoken correction.
 
@@ -65,7 +60,6 @@ class VoiceInteractionService:
             revision: The session's latest revision, as the user last saw it.
             recording: The submitted WebM recording of the correction.
             language: The language the correction is spoken in.
-            request_id: The id the client gave this request, to cancel it by.
 
         Returns:
             The session's new turn, at the next revision, with the model's answer.
@@ -77,7 +71,7 @@ class VoiceInteractionService:
             VoiceInteractionNotFound: If the session is not in the store.
             StaleRevision: If revision is not the session's latest revision.
             AudioModelError: If the model cannot interpret the correction.
-            RequestCancelled: If the request was cancelled; nothing is kept.
+            CorrectionCancelled: If the correction was cancelled; nothing is kept.
         """
         raise NotImplementedError
 
@@ -101,14 +95,16 @@ class VoiceInteractionService:
         """
         raise NotImplementedError
 
-    def cancel(self, request_id: str) -> None:
-        """Cancel a request to start or correct a draft.
+    def cancel_correction(self, interaction_id: str, revision: int) -> None:
+        """Cancel the correction made against a revision.
 
-        The request leaves no turn, whether it is still running or already
-        kept, as VoiceInteractionStore.cancel guarantees. A request that is
-        still running raises RequestCancelled when its work ends.
+        The correction leaves no turn, whether it is still in flight or already
+        kept, as VoiceInteractionStore.cancel_correction guarantees. A
+        correction that is still in flight raises CorrectionCancelled when its
+        work ends.
 
         Args:
-            request_id: The id the client gave the request.
+            interaction_id: The session.
+            revision: The revision the correction was made against.
         """
         raise NotImplementedError

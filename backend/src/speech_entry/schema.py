@@ -1,7 +1,10 @@
-"""What the speech-entry endpoints receive and send."""
+"""What the voice-interaction endpoints receive and send.
+
+Requests are validated here. Responses carry the voice interaction's meaning:
+the session, its latest turn, and the sale draft that turn's answer holds.
+"""
 
 from typing import Literal
-from uuid import UUID
 
 from pydantic import BaseModel, Field
 
@@ -14,82 +17,109 @@ DEFAULT_LANGUAGE: Language = "ar-EG"
 
 
 class StartDraftRequest(BaseModel):
-    """The form fields that come with a draft's first recording.
+    """The form fields that come with the session's first recording.
 
     Attributes:
         language: The language the recording is spoken in, as a BCP 47 tag.
-        currency: The currency of the draft's amounts, as an ISO 4217 code; it
-            stays the same for the whole draft.
-        request_id: An id the client generates, to cancel the request by.
+        currency: The currency of the sale's amounts, as an ISO 4217 code; the
+            session keeps it.
     """
 
     language: Language
     currency: Currency
-    request_id: UUID
 
 
-class CorrectDraftRequest(BaseModel):
+class CorrectionRequest(BaseModel):
     """The form fields that come with a spoken correction.
 
     Attributes:
-        revision: The draft's revision the user is looking at; it must be the
-            draft's latest revision.
+        voice_interaction_id: The session the draft belongs to.
+        revision: The session's latest revision, as the user last saw it.
         language: The language the correction is spoken in; it can differ from
-            the draft's earlier recordings.
-        request_id: An id the client generates, to cancel the request by.
+            the session's earlier recordings.
     """
 
+    voice_interaction_id: str = Field(min_length=1)
     revision: int = Field(ge=1)
     language: Language
-    request_id: UUID
 
 
-class DraftView(BaseModel):
-    """A draft revision as the client sees it, in whole currency units.
+class DraftRevisionRequest(BaseModel):
+    """A draft revision the user acts on: to cancel its correction, or speak it.
 
     Attributes:
-        id: The draft's identity.
-        revision: The revision shown.
-        customer_name: The customer's name, or None if not given.
+        voice_interaction_id: The session the draft belongs to.
+        revision: The revision the user acts on.
+    """
+
+    voice_interaction_id: str = Field(min_length=1)
+    revision: int = Field(ge=1)
+
+
+class CustomerView(BaseModel):
+    """The customer as understood so far; a missing detail is None.
+
+    Attributes:
+        customer_id: An existing customer, when it is unambiguously resolved.
+        first_name: The customer's first name.
+        middle_name: The customer's middle name.
+        last_name: The customer's last name.
+        identifying_note: A note that tells customers with the same name apart.
+    """
+
+    customer_id: str | None
+    first_name: str | None
+    middle_name: str | None
+    last_name: str | None
+    identifying_note: str | None
+
+
+class SaleOrderView(BaseModel):
+    """The sale as understood so far, in whole currency units.
+
+    Attributes:
         products: The products as spoken; empty if none were given.
         total: The sale's total, or None if not given.
         paid: The amount paid so far, or None if not given.
         remaining: The balance still owed, calculated by the backend, or None.
-        language: The language of the draft's latest recording.
-        currency: The currency of its amounts, given when the draft started.
     """
 
-    id: str
-    revision: int
-    customer_name: str | None
     products: list[str]
     total: int | None
     paid: int | None
     remaining: int | None
-    language: Language
-    currency: Currency
+
+
+class SaleNoteView(BaseModel):
+    """The customer and sale the user described, not yet confirmed.
+
+    Attributes:
+        customer: The customer, or None if none was described yet.
+        sale_order: The sale, or None if none was described yet.
+    """
+
+    customer: CustomerView | None
+    sale_order: SaleOrderView | None
 
 
 class DraftResponse(BaseModel):
-    """The answer to starting or correcting a draft.
+    """The session's latest turn: the draft under review and the model's reply.
 
     Attributes:
-        draft: The draft's latest revision.
-        summary: The model's reply about the draft, including any question.
+        voice_interaction_id: The session.
+        revision: The session's latest revision, which this turn made.
+        language: The language of this turn's recording.
+        currency: The session's currency.
+        draft: The draft the model understands, or None if it has none yet.
+        reply: What the model said; it can ask about a detail still unclear.
     """
 
-    draft: DraftView
-    summary: str
-
-
-class SpeakRequest(BaseModel):
-    """Which revision of a draft to speak.
-
-    Attributes:
-        revision: The revision the user is looking at.
-    """
-
-    revision: int = Field(ge=1)
+    voice_interaction_id: str
+    revision: int
+    language: Language
+    currency: Currency
+    draft: SaleNoteView | None
+    reply: str
 
 
 class FailureResponse(BaseModel):

@@ -1,6 +1,6 @@
 # Temporary proposals in a bounded store
 
-**Status:** Accepted on 2026-11-30. Amended on 2026-12-01: Cancel names the request. Amended on 2026-12-02: the database guards integrity, and a draft is a voice interaction session whose every turn is a revision.
+**Status:** Accepted on 2026-11-30. Amended on 2026-12-01: Cancel names what it cancels. Amended on 2026-12-02: the database guards integrity, and a draft is a voice interaction session whose every turn is a revision.
 
 **Requirements:** [VOICE-005](../../../requirements/voice_interaction.md#voice-005--record-customer-information), [DRAFT-002](../../../requirements/drafts.md#draft-002--review-proposed-details), [DRAFT-003](../../../requirements/drafts.md#draft-003--apply-corrections-to-a-draft).
 
@@ -20,9 +20,9 @@ A cancelled request, though, keeps running on the backend. Unless the backend le
   - A session that has left, or any session after a restart, is unknown (404).
 - **The database guards integrity.** SQLModel tables hold each session and its turns, and their constraints refuse a revision below 1 or repeated for a session, a turn without its session, and a currency or language that is not a code. The store offers only what the service needs.
 - **Revisions guard corrections.** A correction names the latest revision the user saw. If that is no longer the latest, nothing changes (409).
-- **Cancel names the request.** Each request that adds a turn, starting or correcting, carries an ID the client generates, and the turn keeps it. Cancel sends that ID, and the store makes sure the request leaves no turn:
-  - **Still running:** its turn is refused when its work ends.
-  - **Already kept:** its turn is removed while it is still the session's latest; a session left without turns leaves too.
+- **Cancel names the correction.** A correction is named by its session and the revision it was made against, so no request ID is needed. The store makes sure a cancelled correction leaves no turn:
+  - **Still in flight:** its turn is refused when its work ends.
+  - **Already kept:** its turn is removed while it is still the session's latest.
   - The store keeps the cancel and the save atomic, because none of its methods awaits.
   - Speaking saves nothing, so it needs no ID; the client stops playback.
 
