@@ -81,15 +81,18 @@ class StaleRevision(Exception):
 
 
 class ProposalStore:
-    """Keeps the latest revision of a bounded number of proposals in memory.
+    """Keeps a bounded number of proposals under review, for the service.
 
-    When a proposal beyond the capacity arrives, the one changed longest ago
-    leaves. Nothing survives a restart. No method awaits, so each check and the
-    write that follows it are atomic within one event loop.
+    It offers only what the service needs: create, get, replace and set_summary.
+    The proposals live in an in-memory database of the store's own, in the
+    tables of proposal_model, whose constraints guard every change. When a
+    proposal beyond the capacity arrives, the one changed longest ago leaves.
+    Nothing survives a restart. No method awaits, so each check and the write
+    that follows it are atomic within one event loop.
     """
 
     def __init__(self, capacity: int = 100) -> None:
-        """Create an empty store.
+        """Create an empty store, in a new in-memory database.
 
         Args:
             capacity: The most proposals kept at once.

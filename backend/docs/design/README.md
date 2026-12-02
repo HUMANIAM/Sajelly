@@ -46,6 +46,7 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The three endpoints of the [HTTP contract](#4-http-contract), the wiring of configuration, model and service, and the status for each failure. No rules. |
 | [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send, and the supported languages and currencies. |
 | [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Checks a recording against the limits and decodes it, and defines the error for each refused recording. |
+| [`src/speech_entry/proposal_model.py`](../../src/speech_entry/proposal_model.py) | The proposal tables and the integrity rules the database enforces on them, in an in-memory SQLite database. |
 | [`src/speech_entry/proposal_store.py`](../../src/speech_entry/proposal_store.py) | Wraps an interpreted note in a revisioned proposal, calculates the remaining balance, and defines the bounded in-memory store with its errors for a missing proposal or an outdated revision. |
 | [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the provider-neutral settings an audio model is constructed with, and the `Note` it returns in an `Interpretation` or receives as context for a correction. |
 | [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by OpenAI. |
@@ -60,6 +61,7 @@ The [architecture](../../../docs/architecture/README.md#external-dependencies) l
 | --- | --- | --- |
 | OpenAI API (`gpt-audio-1.5`) | `openai_audio_model.py` | One model understands recordings and speaks summaries ([decision](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)). |
 | FastAPI and Uvicorn | `app.py`, `route.py` | The backend's HTTP framework and server. |
+| SQLModel (SQLite, in memory) | `proposal_model.py`, `proposal_store.py` | Proposal tables whose constraints guard every change, without persistence ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)). |
 | pydantic-settings | `config.py` | Reads and checks the configuration from the environment once, when the server starts. |
 | python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
 | PyAV (`av`) | `media.py` | Decodes WebM for the model and measures the duration ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |

@@ -17,6 +17,7 @@ dependencies = [
     "uvicorn>=0.54,<1",  # ASGI server used to start the installed backend.
     "pydantic-settings>=2.10,<3",  # Reads the configuration from the environment.
     "python-multipart>=0.0.20,<1",  # Reads recordings sent as form uploads.
+    "sqlmodel>=0.0.22,<0.1",  # Proposal tables and their constraints, in SQLite.
 ]
 
 # Install only the extras needed, for example: pip install ".[test]".

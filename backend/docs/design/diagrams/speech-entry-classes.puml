@@ -57,6 +57,21 @@ package "proposal_store.py" {
   }
 }
 
+package "proposal_model.py" {
+  class ProposalRecord <<table proposal>> {
+    id: str  (32 hex)
+    language: str
+    currency: str  (3 letters)
+    last_change: int  (unique)
+  }
+  class RevisionRecord <<table proposal_revision>> {
+    proposal_id: str  (FK, cascade)
+    revision: int  (>= 1, unique per proposal)
+    note fields  (amounts >= 0)
+    summary: str  (not empty)
+  }
+}
+
 package "audio_model.py" {
   class Locale {
     language: str
@@ -95,6 +110,8 @@ ProposalService --> Media : 1. validate
 ProposalService --> ProposalStore : get, then store
 ProposalService --> AudioModel : propose / correct / speak
 ProposalStore "1" o-- "0..100" Proposal
+ProposalStore --> ProposalRecord : keeps, in memory
+ProposalRecord "1" *-- "1..*" RevisionRecord
 Proposal *-- "1" Note
 Proposal *-- "1" Locale
 Interpretation --> "0..1" Note
