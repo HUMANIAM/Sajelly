@@ -41,7 +41,7 @@ report unless requested. Record review decisions in the relevant artifacts.
 
 Keep reusable guidance here, with one authoritative guide per subject. Activity
 artifacts, decisions, progress, and delivery evidence belong in the relevant
-activity workspace. [Sajelly's engineering workflow](../../AGENTS.md) defines the
+activity workspace. [Sajelly's engineering workflow](../../ZORBA.md) defines the
 project boundaries and points to these guides.
 
 ![Feature-based development with the V-model: connect requirements and design to unit, component, integration, and system verification](wow.png)
@@ -61,7 +61,7 @@ project boundaries and points to these guides.
 
 Use the written commit guide's activity names and `Task:` footer. The image's
 commit and PR examples illustrate traceability; they do not introduce a second
-naming convention. Follow [Sajelly's engineering workflow](../../AGENTS.md)
+naming convention. Follow [Sajelly's engineering workflow](../../ZORBA.md)
 and its locally owned commit and review guides.
 
 ## Plan verification alongside the work
