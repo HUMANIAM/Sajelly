@@ -33,6 +33,18 @@ Documentation is a contract, not commentary. Code tells the story of its runtime
 - **Guarantees:** the guarantees and constraints that hold for every caller, never how one particular caller uses it.
 - **Module docstrings:** a module docstring explains the module's responsibility. Mention transport, framework or other implementation details only when they are essential to that responsibility.
 
+**Documentation stays true as the code changes.** This rule is strict: the Implementer and the Tester must follow it. A comment or docstring states what the code means, what it guarantees and how to change it, never the current values or state the code already shows. Restated values go stale with the next change, and documentation that disagrees with the code surprises its reader.
+
+```python
+# Yes: stays true when a language is added.
+# The languages and currencies Sajelly supports. To support another, add it here.
+Language = Literal["ar-EG"]
+
+# No: wrong as soon as a language is added.
+# The first release supports Egyptian Arabic and Egyptian pounds.
+Language = Literal["ar-EG"]
+```
+
 ```python
 async def correct(self, audio: AudioInput, current: Note) -> Interpretation:
     """Interpret a spoken correction to an existing note.
@@ -53,14 +65,14 @@ Each principle is a question the author asks before review and the reviewer asks
 
 | Principle | Review question |
 | --- | --- |
-| **Domain language** | Does the name communicate its meaning without additional context? |
+| **Domain language** | Does the name communicate its meaning without additional context, in the terms of the business the software serves? |
 | **Semantic documentation** | Does the documentation describe meaning, guarantees and constraints? |
 | **Abstraction independence** | Does this component unnecessarily know about its consumers? |
 | **Knowledge ownership** | Is knowledge maintained and controlled by its rightful owner? |
 | **Intent-oriented interfaces** | Can the caller express what it wants without knowing how it is achieved? |
 | **Simplicity** | Can we remove words or dependencies without losing meaning? |
 
-For example, a field called `name` leaves the reader asking "whose name?"; `customer_name` does not. A comment saying a type "is used by the upload route" describes a consumer; "WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz" describes the type itself. A comment that repeats the values or steps of the code beside it adds nothing and goes stale when the code changes; it should say what the code cannot, such as why, or which guarantee the code keeps.
+For example, a field called `name` leaves the reader asking "whose name?"; `customer_name` does not. Models carry the same domain knowledge, in the [product definition](../../docs/product_definition.md)'s terms: a table called `proposal` leaves the reader asking "a proposal of what?", while `sale` names the customer's purchase the business owner records. A comment saying a type "is used by the upload route" describes a consumer; "WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz" describes the type itself. A comment that repeats the values or steps of the code beside it adds nothing and goes stale when the code changes; it should say what the code cannot, such as why, or which guarantee the code keeps.
 
 ## Keep agent knowledge in the workspace
 
