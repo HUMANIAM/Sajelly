@@ -5,7 +5,6 @@ from uuid import uuid4
 from sqlalchemy import JSON, CheckConstraint, Index, func
 from sqlmodel import Field, SQLModel
 
-
 # Confirmed Customer and SaleOrder are database records.
 # CustomerDraft and SaleOrderDraft are incomplete, non-table input models.
 # A draft must not weaken the requirements of a confirmed business record.

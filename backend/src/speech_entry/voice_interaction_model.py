@@ -5,7 +5,7 @@ the user's recording and the audio model's answer; the draft the user reviews
 is the latest answer's draft. On confirmation it is copied to the ledger.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
@@ -17,7 +17,7 @@ from src.speech_entry.sale_model import CustomerDraft, SaleOrderDraft
 
 def utc_now() -> datetime:
     """Return the current time, in UTC."""
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class SaleNoteDraft(SQLModel):
