@@ -7,7 +7,7 @@ Use this guide when something needed for the current work is **unclear, missing,
 1. Check the relevant sources first: the activity handover, product definition, requirements, architecture, design, code, tests, and existing decisions as applicable.
 2. If a source already answers the question, reference it and continue. Do not ask again.
 3. If the answer is still uncertain, ask **one clear question** of the role that owns the decision. Do not make a decision on another role's behalf. When sources disagree, put a table above the question with one row per difference: what each source says and the proposed resolution. Do not ask someone to choose between sources they have not seen.
-4. When several decisions are open, take them one at a time, in conversation. First give the context the decision needs, such as the contract or the constraints involved. Then ask one question with your recommendation, and wait for the answer before raising the next.
+4. When several decisions are open, take them one at a time, in conversation. First give the context the decision needs, such as the contract or the constraints involved. Then ask one question with your recommendation, and wait for the answer before raising the next. Ask in the conversation itself, not through a choice dialog, even for a single question.
 
 ## Questions
 

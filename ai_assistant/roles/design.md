@@ -30,6 +30,8 @@ My guiding questions:
 7. **Keep each side to its own contract.** A component judges only what it receives. Do not adapt it to another component's runtime behavior, such as a client timer that runs late; that component handles its own limits.
 8. **Produce outputs only on request.** Give each capability its own operation, so nothing is computed or sent that the user may not need, such as audio for someone reading the screen.
 9. **Design failures for the person.** Each failure tells the user, in their language, what went wrong and what to do next, filled in with the context the system knows. Known situations use fixed text and never call a model. Keep each status or error meaning one thing.
+10. **Cohesion and locality of information.** Keep information that describes one meaningful concept together. In low-level design, represent such values as a named value object when it makes their meaning, shared constraints or relationship explicit. Pass the concept through interfaces rather than scattering its fields across loose arguments. Do not group unrelated values merely to shorten a parameter list.
+11. **Name concepts as the domain does.** Name each type after the domain concept it carries, and check that the name does not already mean something else in the domain. Tell a value from an entity by identity: a value is defined by its contents and never changes; an entity keeps its identity while its state changes. A value becomes an entity only when the domain gives it an identity and a lifecycle of its own.
 
 ## 3. Interface
 
@@ -66,6 +68,8 @@ Use interface sketches, sequence diagrams, state diagrams, or other representati
 ### Validate
 
 Walk through representative acceptance scenarios, including significant failure cases.
+
+Follow each failure through the state already written. When a step keeps state before it calls an external dependency, design what releases that state if the call fails; otherwise the failure blocks the next request.
 
 Collaborate with the Implementer and Tester to identify missing contracts, unnecessary complexity, and testability problems.
 
