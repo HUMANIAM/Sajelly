@@ -20,7 +20,7 @@ The engineering activity is the persistent communication channel between contrib
 
 ## Document code as a contract
 
-Documentation is a contract, not commentary. Code tells the story of its runtime behavior: every abstraction speaks its own language, knowledge belongs to its owner, and simplicity does not mean less meaning.
+Documentation is a contract, not commentary. Code tells the story of the business system's behavior: names say what each thing means where it is used, boundaries keep every abstraction in its own language, knowledge belongs to its owner, and simplicity does not mean less meaning.
 
 **Contracts live once, in the code.** A component's modules, classes and public APIs carry its contracts in their documentation. The component's low-level design in `<component>/docs/design/` gives the higher view (responsibilities, collaboration and diagrams) and links down to that code instead of repeating it.
 - **Designer:** writes the physical structure in the design phase: the modules and classes with their documented contracts and no behavior.
@@ -29,7 +29,7 @@ Documentation is a contract, not commentary. Code tells the story of its runtime
 
 **Document every public API, even one with a one-line body:**
 - **What it does:** one sentence, in domain language.
-- **`Args`, `Returns` and `Raises`:** every parameter, every result and every error it can produce.
+- **`Args`, `Returns` and `Raises`:** every parameter, every result and every error it can produce. A failure belongs under `Raises`, never in the description of what it returns.
 - **Guarantees:** the guarantees and constraints that hold for every caller, never how one particular caller uses it.
 - **Module docstrings:** a module docstring explains the module's responsibility. Mention transport, framework or other implementation details only when they are essential to that responsibility.
 
@@ -65,14 +65,15 @@ Each principle is a question the author asks before review and the reviewer asks
 
 | Principle | Review question |
 | --- | --- |
-| **Domain language** | Does the name communicate its meaning without additional context, in the terms of the business the software serves? |
+| **Domain language** | Does the name communicate its meaning at the point of use, without additional context, in the terms of the business the software serves? |
+| **Consistent naming** | Does a name follow the convention for its kind, so the reader recognizes the kind at a glance? |
 | **Semantic documentation** | Does the documentation describe meaning, guarantees and constraints? |
-| **Abstraction independence** | Does this component unnecessarily know about its consumers? |
+| **Abstraction independence** | Does this component unnecessarily know about its consumers, or expose implementations where its callers need only an interface? |
 | **Knowledge ownership** | Is knowledge maintained and controlled by its rightful owner? |
 | **Intent-oriented interfaces** | Can the caller express what it wants without knowing how it is achieved? |
 | **Simplicity** | Can we remove words or dependencies without losing meaning? |
 
-For example, a field called `name` leaves the reader asking "whose name?"; `customer_name` does not. Models carry the same domain knowledge, in the [product definition](../../docs/product_definition.md)'s terms: a table called `proposal` leaves the reader asking "a proposal of what?", while `sale` names the customer's purchase the business owner records. A comment saying a type "is used by the upload route" describes a consumer; "WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz" describes the type itself. A comment that repeats the values or steps of the code beside it adds nothing and goes stale when the code changes; it should say what the code cannot, such as why, or which guarantee the code keeps.
+For example, a field called `name` leaves the reader asking "whose name?"; `customer_name` does not. Models carry the same domain knowledge, in the [product definition](../../docs/product_definition.md)'s terms: a table called `proposal` leaves the reader asking "a proposal of what?", while `sale` names the customer's purchase the business owner records. An injected dependency called `Model` leaves the reader asking "which model, and where does it come from?"; `AudioModelDep` says both, following the project's convention for injected dependencies. A provider that returns `FakeAudioModel | OpenAIAudioModel` tells its callers which implementations exist; returning the `AudioModel` interface keeps that knowledge behind the boundary. A comment saying a type "is used by the upload route" describes a consumer; "WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz" describes the type itself. A comment that repeats the values or steps of the code beside it adds nothing and goes stale when the code changes; it should say what the code cannot, such as why, or which guarantee the code keeps.
 
 ## Keep agent knowledge in the workspace
 
