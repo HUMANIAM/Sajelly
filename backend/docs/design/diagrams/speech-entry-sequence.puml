@@ -1,63 +1,72 @@
 @startuml speech-entry-sequence
-' Create, correct and speak a proposal. Design: ../README.md.
+' Start, correct and speak a sale draft by voice. Design: ../README.md.
 skinparam backgroundColor white
 skinparam monochrome true
 skinparam shadowing false
 skinparam sequenceMessageAlign center
 hide footbox
-title Proposal — create, correct, speak
+title Sale draft by voice — start, correct, speak
 
 participant Client
 participant "route" as Route
-participant "ProposalService" as Service
+participant "VoiceInteractionService" as Service
 participant "media" as Media
-participant "ProposalStore" as Store
+participant "VoiceInteractionStore" as Store
 participant "AudioModel" as Model
 
-== Create: POST /proposals  |  Correct: POST /proposals/{id}/corrections ==
-Client -> Route : audio [+ base_revision]
+== Start: POST /draft  |  Correct: POST /draft/correction ==
+Client -> Route : audio, language, currency [+ voice_interaction_id to correct]
 alt malformed request
-  Route --> Client : 400 + message
+  Route --> Client : 400
 end
-Route -> Service : create(recording) or correct(id, base_revision, recording)
-Service -> Media : validate_recording(bytes)
-alt too large / not WebM / longer than 240 s
-  Service --> Client : 413 / 415 / 422 + message (model not called)
+Route -> Service : start(recording)\nor correct(id, recording)
+Service -> Media : validate_recording(recording.webm)
+alt too large / not WebM
+  Service --> Client : 413 / 415 (model not called)
 end
 opt correct
-  Service -> Store : get(id)
+  Service -> Store : get_draft(id)
   alt not in the store
-    Service --> Client : 404 + message
-  else base_revision not current
-    Service --> Client : 409 + message
+    Service --> Client : 404
+  end
+  Service -> Store : begin_correction(id, ...)
+  note right of Store : ongoing, at the next revision
+  alt a correction is already ongoing
+    Service --> Client : 409
   end
 end
-Service -> Model : propose(audio) or correct(audio, note)
+Service -> Model : propose(audio, locale)\nor correct(audio, draft, locale)
 alt unusable reply or provider failure
-  Service --> Client : 502 + message (nothing stored)
-else whole note + summary
-  Service -> Service : calculate remaining;\nnext revision if the note changed
-else question only (clarification)
-  Service -> Service : keep revision, question becomes the summary\n(create: empty revision 1)
+  opt correct
+    Service -> Store : fail_correction(id, revision)
+    note right of Store : failed; the draft stays,\nready for the next correction
+  end
+  Service --> Client : 502 (start: nothing kept)
 end
-Service -> Store : create / replace / set_summary
-alt base changed during the request
-  Service --> Client : 409 + message
+Service -> Store : open(turn) or complete_correction(id, revision, answer)
+note right of Store : the correction becomes the draft;\nthe draft it replaces becomes corrected
+alt correction cancelled meanwhile
+  Service --> Client : 499 (answer kept, draft unchanged)
 end
-Service --> Client : 200 proposal + summary
+Service --> Client : 200 draft + reply\n(no sale understood: draft null; the reply says what is missing)
 
-== Speak: POST /proposals/{id}/speak {revision} ==
-Client -> Route : revision
-Route -> Service : speak(id, revision)
-Service -> Store : get(id)
-alt not in the store
-  Service --> Client : 404 + message
-else revision not current
-  Service --> Client : 409 + message
+== Cancel: POST /draft/correction/cancel {voice_interaction_id} ==
+Client -> Route : voice_interaction_id
+Route -> Service : cancel_correction(id)
+Service -> Store : cancel_correction(id)
+alt an ongoing correction
+  note right of Store : it becomes cancelled; the draft stays
+  Service --> Client : 204
+else none ongoing
+  Service --> Client : 409
 end
-Service -> Model : speak(summary)
+
+== Speak: POST /api/sales/speak {report} ==
+Client -> Route : report
+Route -> Service : speak(report)
+Service -> Model : speak(report)
 alt provider failure
-  Service --> Client : 502 + message
+  Service --> Client : 502
 else
   Service --> Client : 200 audio/mpeg
 end
