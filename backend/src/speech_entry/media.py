@@ -11,6 +11,7 @@ from av.audio.stream import AudioStream
 from av.error import FFmpegError
 
 from src.speech_entry.errors import SajellyError
+from src.speech_entry.voice_interaction_model import Locale
 
 MAX_RECORDING_BYTES = 2_000_000
 BYTES_PER_MB = 1_000_000
@@ -33,6 +34,22 @@ class SpokenAudio:
     """Speech encoded as MP3."""
 
     mp3: bytes
+
+
+@dataclass(frozen=True)
+class VoiceRecording:
+    """A recording as the user submitted it, with the locale it is spoken in.
+
+    A value: it has no identity of its own and never changes. The voice turn
+    that keeps it is the entity.
+
+    Attributes:
+        webm: The recording as the client sent it, expected to be WebM audio.
+        locale: The language it is spoken in and the currency of its amounts.
+    """
+
+    webm: bytes
+    locale: Locale
 
 
 @dataclass(eq=False)

@@ -18,7 +18,9 @@ dependencies = [
     # get_logger() with arguments 1.46 no longer accepts.
     "opentelemetry-api<1.46",
     "uvicorn>=0.54,<1",  # ASGI server used to start the installed backend.
+    "pydantic-settings>=2.10,<3",  # Reads the configuration from the environment.
     "python-multipart>=0.0.20,<1",  # Reads recordings sent as form uploads.
+    "sqlmodel>=0.0.22,<0.1",  # Tables and their constraints, in SQLite.
     "av>=18.1,<19",  # Decodes WebM recordings; the tests also generate theirs with it.
 ]
 

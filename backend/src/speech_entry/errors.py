@@ -72,20 +72,3 @@ def _written(value: ContextValue, language: str) -> str:
     return str(value).translate(
         str.maketrans("0123456789.", digits + decimal_separator)
     )
-
-
-# The earlier design's failures; each leaves with the capability that replaces it.
-class ProposalNotFound(Exception):
-    """No proposal with that id is in the store."""
-
-
-class StaleRevision(Exception):
-    """The revision given is not the proposal's current revision."""
-
-
-class AudioModelNotConfigured(Exception):
-    """The real audio model is selected, but no API key is set.
-
-    The server refuses to start: a misconfigured deployment is an operational
-    failure, never an answer to a request.
-    """

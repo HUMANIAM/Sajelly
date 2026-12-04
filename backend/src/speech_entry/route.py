@@ -1,125 +1,195 @@
-"""HTTP endpoints for creating, correcting and speaking proposals."""
+"""HTTP endpoints for drafting a sale through a voice interaction session."""
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, FastAPI, File, Form, Response, UploadFile
+from fastapi import APIRouter, Depends, FastAPI, Form, Request, Response
 
 from src.speech_entry.audio_model import AudioModel, AudioModelError
-from src.speech_entry.errors import ProposalNotFound, StaleRevision
-from src.speech_entry.fake_audio_model import FakeAudioModel
-from src.speech_entry.media import RecordingTooLarge, UnsupportedRecording
-from src.speech_entry.openai_audio_model import OpenAIAudioModel
-from src.speech_entry.schema import ProposalResponse, SpeakRequest
-from src.speech_entry.service import ProposalService
-from src.speech_entry.settings import AudioModelSettings
+from src.speech_entry.errors import SajellyError
+from src.speech_entry.media import (
+    RecordingTooLarge,
+    UnsupportedRecording,
+)
+from src.speech_entry.schema import (
+    SajellyRequestValidationError,
+    SaleDraftCorrectionCancelRequest,
+    SaleDraftCorrectionRequest,
+    SaleDraftCorrectionResponse,
+    SaleDraftRequest,
+    SaleDraftResponse,
+    SaleSpeakRequest,
+)
+from src.speech_entry.service import VoiceInteractionService
+from src.speech_entry.voice_interaction_store import (
+    CorrectionCancelled,
+    NoOngoingCorrection,
+    OngoingCorrection,
+    VoiceInteractionNotFound,
+    VoiceInteractionStore,
+)
 
-router = APIRouter(prefix="/api/speech-entry/proposals", tags=["speech-entry"])
+router = APIRouter(prefix="/api/sales/voice-interaction", tags=["voice-interaction"])
+speak_router = APIRouter(prefix="/api/sales", tags=["speak"])
 
-# The HTTP status that answers each speech-entry failure.
-FAILURE_STATUSES: dict[type[Exception], int] = {
+# The HTTP status that answers each voice-interaction failure.
+FAILURE_STATUSES: dict[type[SajellyError], int] = {
+    SajellyRequestValidationError: 400,
     RecordingTooLarge: 413,
     UnsupportedRecording: 415,
-    ProposalNotFound: 404,
-    StaleRevision: 409,
+    VoiceInteractionNotFound: 404,
+    OngoingCorrection: 409,
+    NoOngoingCorrection: 409,
     AudioModelError: 502,
+    CorrectionCancelled: 499,  # Client Closed Request.
 }
 
-Settings = Annotated[AudioModelSettings, Depends(AudioModelSettings.from_environment)]
 
-
-def audio_model(settings: Settings) -> FakeAudioModel | OpenAIAudioModel:
-    """Choose the audio model the settings name.
+def get_audio_model(request: Request) -> AudioModel:
+    """Provide the audio model the application built when it started.
 
     Args:
-        settings: The audio model settings read from the environment.
+        request: The request, whose application holds the audio model.
 
     Returns:
-        The scripted sample model for "fake"; the OpenAI model otherwise.
+        The application's audio model.
     """
     raise NotImplementedError
 
 
-Model = Annotated[AudioModel, Depends(audio_model)]
+AudioModelDep = Annotated[
+    AudioModel,
+    Depends(get_audio_model),
+]
 
 
-def proposal_service(model: Model) -> ProposalService:
-    """Provide the proposal service for a request.
+def get_voice_interaction_store(request: Request) -> VoiceInteractionStore:
+    """Provide the store the application built when it started.
 
     Args:
-        model: The audio model to use.
+        request: The request, whose application holds the store.
 
     Returns:
-        The service, sharing one proposal store across requests.
+        The application's one store, shared by every request.
     """
     raise NotImplementedError
 
 
-Service = Annotated[ProposalService, Depends(proposal_service)]
-Recording = Annotated[UploadFile, File(description="A WebM recording.")]
+VoiceInteractionStoreDep = Annotated[
+    VoiceInteractionStore,
+    Depends(get_voice_interaction_store),
+]
 
 
-@router.post("")
-async def create_proposal(audio: Recording, service: Service) -> ProposalResponse:
-    """Create a proposal from a recording.
+def get_voice_interaction_service(
+    audio_model: AudioModelDep,
+    voice_interaction_store: VoiceInteractionStoreDep,
+) -> VoiceInteractionService:
+    """Provide the voice interaction service for a request.
 
     Args:
-        audio: The WebM recording.
-        service: The proposal service.
+        audio_model: The application's audio model.
+        voice_interaction_store: The application's store.
 
     Returns:
-        The new proposal and its summary.
+        The service over both.
     """
     raise NotImplementedError
 
 
-@router.post("/{proposal_id}/corrections")
-async def correct_proposal(
-    proposal_id: str,
-    audio: Recording,
-    base_revision: Annotated[int, Form(ge=1)],
-    service: Service,
-) -> ProposalResponse:
-    """Correct a proposal with a spoken correction.
+VoiceInteractionServiceDep = Annotated[
+    VoiceInteractionService,
+    Depends(get_voice_interaction_service),
+]
+
+
+SaleDraftForm = Annotated[SaleDraftRequest, Form()]
+
+SaleDraftCorrectionForm = Annotated[SaleDraftCorrectionRequest, Form()]
+
+
+@router.post("/draft")
+async def start_draft(
+    form: SaleDraftForm,
+    service: VoiceInteractionServiceDep,
+) -> SaleDraftResponse:
+    """Start a voice interaction session with its first recording.
 
     Args:
-        proposal_id: The proposal to correct.
-        audio: The WebM recording of the correction.
-        base_revision: The revision the user is looking at.
-        service: The proposal service.
+        form: The recording, and its language and currency.
+        service: The voice interaction service.
 
     Returns:
-        The proposal's current revision and its summary.
+        The session's first turn: the draft and the model's reply.
     """
     raise NotImplementedError
 
 
-@router.post(
-    "/{proposal_id}/speak",
+@router.post("/draft/correction")
+async def correct_draft(
+    form: SaleDraftCorrectionForm,
+    service: VoiceInteractionServiceDep,
+) -> SaleDraftCorrectionResponse:
+    """Correct the session's latest draft with a spoken correction.
+
+    Args:
+        form: The session, the recording, and its language and currency.
+        service: The voice interaction service.
+
+    Returns:
+        The session's new turn: the corrected draft and the model's reply.
+    """
+    raise NotImplementedError
+
+
+@router.post("/draft/correction/cancel", status_code=204)
+async def cancel_correction(
+    body: SaleDraftCorrectionCancelRequest,
+    service: VoiceInteractionServiceDep,
+) -> None:
+    """Cancel the session's ongoing correction without changing its draft.
+
+    Args:
+        body: The session whose correction is cancelled.
+        service: The voice interaction service.
+
+    Raises:
+        NoOngoingCorrection: When the session has no ongoing correction.
+    """
+    raise NotImplementedError
+
+
+@speak_router.post(
+    "/speak",
     response_class=Response,
     responses={200: {"content": {"audio/mpeg": {}}}},
 )
-async def speak_proposal(
-    proposal_id: str, body: SpeakRequest, service: Service
+async def speak(
+    body: SaleSpeakRequest,
+    service: VoiceInteractionServiceDep,
 ) -> Response:
-    """Speak a proposal's summary.
+    """Speak a report aloud.
 
     Args:
-        proposal_id: The proposal whose summary to speak.
-        body: The revision the user is looking at.
-        service: The proposal service.
+        body: The report to speak.
+        service: The voice interaction service.
 
     Returns:
-        The spoken summary as audio/mpeg.
+        The spoken report as audio/mpeg.
     """
     raise NotImplementedError
 
 
 def add_failure_responses(app: FastAPI) -> None:
-    """Answer each speech-entry failure with its status and a message for the user.
+    """Register HTTP responses for voice-interaction failures.
 
-    Each failure gets its status from FAILURE_STATUSES, and a malformed request
-    gets 400. Each body is a FailureResponse whose detail comes from
-    failure_message.
+    Each SajellyError is mapped to its HTTP status and FailureResponse.
+
+    Request validation failures occurring before model validation are
+    translated into SajellyRequestValidationError.
+
+    Failure responses contain the failure's code, context and description
+    in the first supported language requested through Accept-Language,
+    falling back to DEFAULT_LANGUAGE.
 
     Args:
         app: The application to configure.
