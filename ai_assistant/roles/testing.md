@@ -170,8 +170,9 @@ table, each linked to its test file with its level. Change only that column,
 never the scenario or the criterion; the System Analyst reviews the change.
 
 Record which tests ran, their results, and any failures or unverified behavior.
-During [Realization](../workflow/realization/README.md#pr-3--realization-green-with-verification-report-implementer-and-tester),
-the Tester writes this record as the verification report in the realization PR.
+During [Realization](../workflow/realization/README.md#4-verification-report-tester),
+the Tester writes this record as each capability's verification report, the
+last commit of its realization PR.
 
 **Done:** Tests follow the test case format and provide reproducible evidence for
 the intended behavior and any linked requirements, or clearly identify what

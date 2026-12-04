@@ -4,7 +4,7 @@ skinparam shadowing false
 skinparam sequenceMessageAlign center
 skinparam monochrome true
 hide footbox
-title Realization — per path: design, RED, GREEN with verification; then integrate
+title Realization — per path: design documents, then one capability per PR
 actor Contributor
 participant "Zorba\nCoordinator" as Zorba
 participant Designer
@@ -18,50 +18,48 @@ independent path against the agreed contract.
 end note
 Contributor -> Zorba: Authorize Realization
 
-group PR 1 — Low-level design (when no approved design exists)
+group PR 1 — Low-level design, documents only (when no approved design exists)
   Zorba -> Designer: Approved requirements + architecture
-  Designer -> Designer: Diagrams, physical structure, contracts
+  Designer -> Designer: Diagrams, physical structure, contracts, ADRs
   Designer --> Zorba: Publish design PR
   Zorba -> Contributor: Present design PR
-  Contributor --> Zorba: Approve or return findings
+  Contributor --> Zorba: Approve and merge, or return findings
 end
 
-group PR 2 — RED tests linked to requirements
-  Zorba -> Tester: Approved design + scenarios
-  opt Missing contract or unclear expected behavior
-    Tester --> Zorba: Raise blocker
-    Zorba -> Designer: Route to responsible owner
-    Designer --> Zorba: Reviewed contract / decision
+loop Each capability, in the order they build on each other: one PR
+  group Commit 1 — Production API (when the capability needs one)
+    Zorba -> Designer: The capability and its design
+    Designer -> Designer: Modules and documented contracts, no behavior
   end
-  Tester -> Tester: Executable tests; link test <-> requirement
-  Tester -> Tester: Execute; demonstrate meaningful RED
-  Tester --> Zorba: Publish RED PR + failing evidence
-  Zorba -> Contributor: Present RED PR
-  Contributor --> Zorba: Review; authorize implementation
-end
-
-group PR 3 — GREEN with verification report
-  loop Each coherent slice (a single PR when it is one outcome)
-    Zorba -> Implementer: Approved design + RED tests
+  group Commit 2 — RED tests linked to requirements
+    Zorba -> Tester: The capability's API + scenarios
+    opt Missing contract or unclear expected behavior
+      Tester --> Zorba: Raise blocker
+      Zorba -> Designer: Route to responsible owner
+      Designer --> Zorba: Reviewed contract / decision
+    end
+    Tester -> Tester: Executable tests; link test <-> requirement
+    Tester -> Tester: Push alone; CI records meaningful RED
+  end
+  group Commit 3 — GREEN, the minimal implementation
+    Zorba -> Implementer: RED tests
     opt Missing contract or conflict
       Implementer --> Zorba: Raise question
       Zorba -> Designer: Route to responsible owner
       Designer --> Zorba: Reviewed correction
-      Zorba -> Implementer: Approved correction
     end
-    Implementer -> Implementer: Implement behavior; tests GREEN
-    Implementer --> Zorba: Publish GREEN PR
-    Zorba -> Tester: GREEN revision
-    Tester -> Tester: Run relevant suite;\nupdate verification report in the PR
-    Tester --> Zorba: Passed / failed / unverified
-    Zorba -> Contributor: Present PR with verification report
-    Contributor --> Zorba: Accept or return findings
+    Implementer -> Implementer: Minimal behavior; tests GREEN
   end
+  group Commit 4 — Verification report
+    Tester -> Tester: Report: RED column -> RED commit,\nGREEN column -> GREEN commit
+  end
+  Zorba -> Contributor: Present the capability PR
+  Contributor --> Zorba: Accept and merge, or return findings
 end
 
 note over Contributor,Implementer
 When both paths are GREEN, an integration PR follows the
-same gates: end-to-end tests RED against the real backend,
-the mock replaced, GREEN, and the report updated.
+same four commits: end-to-end tests RED against the real
+backend, the mock replaced, GREEN, and its report.
 end note
 @enduml
