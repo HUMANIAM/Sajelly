@@ -13,7 +13,10 @@ version = "0.1.0"
 description = "Sajelly backend application."
 requires-python = ">=3.11"
 dependencies = [
-    "fastapi>=0.164,<1",  # Typed HTTP application and routing.
+    "fastapi>=0.165.1,<1",  # Typed HTTP application and routing; ships its agent skill.
+    # TODO: remove once FastAPI supports opentelemetry-api 1.46; its telemetry calls
+    # get_logger() with arguments 1.46 no longer accepts.
+    "opentelemetry-api<1.46",
     "uvicorn>=0.54,<1",  # ASGI server used to start the installed backend.
     "python-multipart>=0.0.20,<1",  # Reads recordings sent as form uploads.
 ]
