@@ -27,6 +27,12 @@ def webm_recording(seconds: float) -> bytes:
 
 
 @cache
+def matroska_recording(seconds: float) -> bytes:
+    """The same Opus audio as webm_recording, in a Matroska container instead."""
+    return _opus_recording("matroska", _samples(seconds))
+
+
+@cache
 def ogg_recording(seconds: float) -> bytes:
     """The same Opus audio as webm_recording, in an Ogg container instead."""
     return _opus_recording("ogg", _samples(seconds))

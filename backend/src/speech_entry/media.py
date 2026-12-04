@@ -20,6 +20,13 @@ MODEL_CODEC = "pcm_s16le"
 MODEL_LAYOUT = "mono"
 MODEL_SAMPLE_RATE = 24_000
 
+# WebM is the EBML file whose header declares the DocType "webm". FFmpeg reads
+# WebM and Matroska with one demuxer, so only the DocType tells them apart.
+EBML_MAGIC = b"\x1a\x45\xdf\xa3"
+EBML_DOC_TYPE_ID = b"\x42\x82"
+EBML_HEADER_BYTES = 64  # The EBML header comes first and is shorter than this.
+WEBM_DOC_TYPE = b"webm"
+
 
 @dataclass(frozen=True)
 class AudioInput:
@@ -81,17 +88,29 @@ def validate_recording(recording: bytes) -> AudioInput:
     if len(recording) > MAX_RECORDING_BYTES:
         size_mb = math.ceil(len(recording) * 10 / BYTES_PER_MB) / 10
         raise RecordingTooLarge(size_mb=size_mb)
+    if _doc_type(recording) != WEBM_DOC_TYPE:
+        raise UnsupportedRecording()
     try:
         return AudioInput(wav=_wav_for_the_model(recording))
     except FFmpegError as error:
         raise UnsupportedRecording() from error
 
 
+def _doc_type(recording: bytes) -> bytes | None:
+    """The DocType an EBML file's header declares, or None for any other file."""
+    header = recording[:EBML_HEADER_BYTES]
+    if not header.startswith(EBML_MAGIC) or EBML_DOC_TYPE_ID not in header:
+        return None
+    at = header.index(EBML_DOC_TYPE_ID) + len(EBML_DOC_TYPE_ID)
+    length = int.from_bytes(header[at : at + 1], "big") & 0x7F
+    return header[at + 1 : at + 1 + length]
+
+
 def _wav_for_the_model(recording: bytes) -> bytes:
     """Decode a WebM recording and re-encode its audio as the model's WAV."""
     output = io.BytesIO()
     with av.open(io.BytesIO(recording), mode="r") as source:
-        if "webm" not in source.format.name or not source.streams.audio:
+        if not source.streams.audio:
             raise UnsupportedRecording()
         with av.open(output, mode="w", format="wav") as target:
             # The PCM codec makes this an audio stream; PyAV's stubs cannot tell.
