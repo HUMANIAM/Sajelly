@@ -1,16 +1,14 @@
-"""Verify the tests exercise the installed application, not the checkout.
+"""Verify the installed application and its shipped files.
 
-These tests are marked installed. They run only in the installed run, from
-outside the checkout, as pyproject.toml describes; from the checkout the first
-would fail by design.
+These tests run with the existing health tests in the isolated installed
+smoke suite documented in pyproject.toml.
 """
 
-import pkgutil
-import sysconfig
+from importlib.metadata import distribution, files
 from pathlib import Path
 
 import pytest
-import src
+import src.app as app_module
 
 pytestmark = pytest.mark.installed
 
@@ -18,24 +16,35 @@ pytestmark = pytest.mark.installed
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-PACKAGE-001")
 def test_the_application_comes_from_its_installed_package() -> None:
-    """Infrastructure smoke test: the tests import the installed application."""
-    # Given the tests run from outside the checkout
-    site_packages = Path(sysconfig.get_path("purelib")).resolve()
+    """The health tests exercise the application from the installed distribution."""
+    # Given the installed Sajelly distribution
+    installed_app = distribution("sajelly").locate_file("src/app.py")
 
-    # When the application's package is located
-    location = Path(src.__path__[0]).resolve()
+    # When the application module's loaded location is inspected
+    assert app_module.__file__ is not None
+    loaded_app = Path(app_module.__file__).resolve()
 
-    # Then it is the installed package, not the checkout's source
-    assert location.is_relative_to(site_packages), location
+    # Then the loaded module belongs to the installed distribution
+    assert loaded_app == Path(str(installed_app)).resolve(), loaded_app
 
 
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-PACKAGE-002")
 def test_the_installed_application_leaves_its_tests_out() -> None:
-    """Infrastructure smoke test: no test package is installed with the app."""
-    # Given the installed application
-    # When its packages are listed
-    packages = [module.name for module in pkgutil.walk_packages(src.__path__, "src.")]
+    """No test code is shipped with the installed application."""
+    # Given the installed Sajelly distribution
+    # When its installed files are listed
+    installed_files = files("sajelly")
+    assert installed_files, "Sajelly's installed file manifest is missing"
 
-    # Then none of them is a test package
-    assert [name for name in packages if name.rsplit(".", 1)[-1] == "test"] == []
+    # Then no test directories, test modules or test fixtures are shipped
+    test_files = [
+        file
+        for file in installed_files
+        if "test" in file.parts
+        or "tests" in file.parts
+        or file.name.startswith("test_")
+        or file.name.endswith("_test.py")
+        or file.name == "conftest.py"
+    ]
+    assert not test_files, test_files

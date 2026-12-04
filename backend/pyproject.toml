@@ -39,15 +39,18 @@ quality = [  # Optional tools for local checks and the separate CI slice.
 [tool.setuptools.packages.find]
 include = ["src", "src.*"]
 
-# Discover tests throughout test/.
-# Tests import the installed application rather than adding src/ to sys.path.
-# Tests marked installed verify that: they are left out of an ordinary run and
-# run from outside the checkout, after a non-editable install, so only the
-# installed package can be imported. From any empty folder:
-#   <venv>/bin/python -I -m pytest <backend>/test -c <backend>/pyproject.toml #     --rootdir <backend> -o pythonpath= --noconftest -p no:cacheprovider #     --no-cov -m ""
-# -I keeps the current folder and PYTHON* variables off sys.path, -o pythonpath=
-# and --noconftest keep the checkout's paths and test plugins out, and -m ""
-# runs every test, the health tests included, against the installed package.
+# Discover ordinary backend tests throughout test/.
+# The installed smoke suite reuses the health tests and checks package contents.
+# After a non-editable install of ".[test]", set BACKEND to the absolute path
+# of Sajelly/backend and run from an empty directory outside the checkout:
+#   "$BACKEND/.venv/bin/python" -I -m pytest \
+#     "$BACKEND/test/test_integration_health.py" \
+#     "$BACKEND/test/test_installed_package.py" \
+#     -c "$BACKEND/pyproject.toml" --rootdir "$BACKEND" \
+#     --import-mode=importlib -o pythonpath= --noconftest \
+#     -p no:cacheprovider --no-cov -m ""
+# Isolation and importlib mode keep checkout paths out of the import search.
+# --noconftest avoids source-only fixtures; -m "" includes the installed tests.
 [tool.pytest.ini_options]
 testpaths = ["test"]
 markers = [
