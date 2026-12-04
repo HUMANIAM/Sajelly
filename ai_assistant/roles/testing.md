@@ -15,6 +15,30 @@ public interfaces, and assert the observable behavioral contract. Expected resul
 must come from the scenario or independently controlled input, not from the
 implementation being tested.
 
+## Testing principles — Executable promises
+
+- **Testing is the first client of the application.** Exercise the system through
+  well-defined interfaces. Make its inputs, dependencies and observable outcomes
+  controllable and inspectable at the appropriate test level.
+- **Verify the promise, not the implementation.** Derive expected behavior from
+  the product definition, approved system requirements and interface contracts.
+  Test cases are executable expressions of those promises, not descriptions of
+  how the current implementation happens to work.
+- **Testing infrastructure enables verification.** Keep application launch,
+  dependency configuration, test data setup, observation and cleanup in reusable
+  test infrastructure. Use controlled dependencies and inspectable test-owned
+  stores when appropriate. Do not introduce production APIs solely for testing.
+- **Test code is communication.** Treat test code as a first-class engineering
+  artifact. A current or future maintainer should be able to read a test and
+  understand what the system promises today without navigating unnecessary
+  implementation or test infrastructure details.
+- **Passing tests are evidence, not proof of correctness.** Report what was
+  verified, under which conditions, and what remains unverified.
+
+The testing infrastructure handles the mechanics of verification; the test case
+expresses the meaning of verification. Keep the infrastructure as simple as
+possible while supporting clear, reliable and repeatable tests.
+
 ## Writing test cases
 
 1. Identify the behavior being verified and the approved system requirement, when one applies.
