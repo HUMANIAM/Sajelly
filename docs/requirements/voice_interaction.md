@@ -122,10 +122,9 @@ Sajelly shall allow users to record customer information and corrections directl
 The following MVP constraints shall apply to both initial and correction recordings:
 
 - Supported format: WebM only.
-- Maximum duration: 240 seconds (4 minutes) of captured audio, excluding paused time.
-- Maximum size: 25,000,000 bytes (25 MB).
+- Maximum size: 2,000,000 bytes (2 MB). A recording may last as long as it stays within that size.
 
-Users shall be able to pause recording without discarding captured audio, then resume or send it. Reaching the 240-second limit shall pause capture, preserve the audio, and offer Send or Restart; the limit shall never trigger automatic submission.
+Users shall be able to pause recording without discarding captured audio, then resume or send it. Reaching the size limit shall pause capture, preserve the audio, and offer Send or Restart; the limit shall never trigger automatic submission.
 
 Before Restart discards an existing recording, Sajelly shall clearly explain that the captured audio will be lost and require an explicit choice to **Confirm Restart** or **Cancel**. Cancel shall retain the recording; Confirm Restart shall discard the previous audio and begin a new recording.
 
@@ -139,18 +138,18 @@ If the user cancels during processing, Sajelly shall abandon the current request
 
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
-| Valid recording accepted | **Given** a valid WebM recording within the duration and size limits<br>**When** submitted<br>**Then** Sajelly accepts it for processing. | — |
-| Unsupported format | **Given** an unsupported recording format<br>**When** submitted<br>**Then** Sajelly rejects it and explains the issue. | — |
-| Longer than 240 seconds | **Given** a submitted recording longer than 240 seconds<br>**When** submitted<br>**Then** Sajelly rejects it and explains the duration limit. | — |
-| Larger than 25,000,000 bytes | **Given** a recording larger than 25,000,000 bytes<br>**When** submitted<br>**Then** Sajelly rejects it and explains the size limit. | — |
-| Exactly at a limit | **Given** a recording exactly at either limit, with the other limit satisfied<br>**When** submitted<br>**Then** it is accepted if otherwise valid. | — |
-| Pause and resume | **Given** the user pauses an in-progress recording<br>**When** they choose Resume<br>**Then** recording continues with the previously captured audio intact and paused time does not consume the duration allowance. | — |
-| 240-second limit reached | **Given** a recording reaches 240 seconds of captured audio<br>**When** the limit is reached<br>**Then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything. | — |
+| Valid recording accepted | **Given** a valid WebM recording within the size limit<br>**When** submitted<br>**Then** Sajelly accepts it for processing. | [TC-VOICE-005-01](../../backend/src/speech_entry/test/unit/test_media.py) · unit (validation and decoding) |
+| Unsupported format | **Given** an unsupported recording format<br>**When** submitted<br>**Then** Sajelly rejects it and explains the issue. | [TC-VOICE-005-07](../../backend/src/speech_entry/test/unit/test_media.py) · unit (WAV)<br>[TC-VOICE-005-08](../../backend/src/speech_entry/test/unit/test_media.py) · unit (Ogg)<br>[TC-VOICE-005-11](../../backend/src/speech_entry/test/unit/test_media.py) · unit (the explanation) |
+| Empty or corrupt recording | **Given** an empty or undecodable recording<br>**When** submitted<br>**Then** Sajelly rejects it before speech processing and explains that the user should record again. | [TC-VOICE-005-05](../../backend/src/speech_entry/test/unit/test_media.py) · unit (empty)<br>[TC-VOICE-005-06](../../backend/src/speech_entry/test/unit/test_media.py) · unit (corrupt)<br>[TC-VOICE-005-11](../../backend/src/speech_entry/test/unit/test_media.py) · unit (the explanation) |
+| Larger than 2,000,000 bytes | **Given** a recording larger than 2,000,000 bytes<br>**When** submitted<br>**Then** Sajelly rejects it and explains the size limit. | [TC-VOICE-005-04](../../backend/src/speech_entry/test/unit/test_media.py) · unit (one byte over)<br>[TC-VOICE-005-10](../../backend/src/speech_entry/test/unit/test_media.py) · unit (the explanation) |
+| Exactly at the size limit | **Given** a recording of exactly 2,000,000 bytes<br>**When** submitted<br>**Then** it is accepted if otherwise valid. | [TC-VOICE-005-03](../../backend/src/speech_entry/test/unit/test_media.py) · unit (exactly 2,000,000 bytes) |
+| Pause and resume | **Given** the user pauses an in-progress recording<br>**When** they choose Resume<br>**Then** recording continues with the previously captured audio intact. | — |
+| Size limit reached | **Given** a recording reaches the size limit<br>**When** the limit is reached<br>**Then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything. | — |
 | Send while paused | **Given** the recording is paused<br>**When** the user chooses Send<br>**Then** the captured audio is submitted without requiring Resume. | — |
 | Restart warning | **Given** the user selects Restart while captured audio exists<br>**When** the warning is displayed<br>**Then** the user is informed that restarting will discard that audio and must explicitly choose Confirm Restart or Cancel. | — |
 | Restart cancelled | **Given** the Restart warning is displayed<br>**When** the user chooses Cancel<br>**Then** the existing recording remains intact and is not restarted or submitted. | — |
 | Restart confirmed | **Given** the Restart warning is displayed<br>**When** the user chooses Confirm Restart<br>**Then** the existing recording is discarded and a new recording can begin. | — |
-| Correction recording | **Given** a correction recording<br>**When** submitted<br>**Then** the same format, duration, and size rules apply. | — |
+| Correction recording | **Given** a correction recording<br>**When** submitted<br>**Then** the same format and size rules apply. | — |
 | Processing state | **Given** a valid recording is sent<br>**When** Sajelly starts processing<br>**Then** a loading indicator and Cancel action are visible and other interactions are blocked. | — |
 | Processing succeeds | **Given** processing succeeds without cancellation<br>**When** the proposed note is ready<br>**Then** Sajelly exits Processing and presents the note for review without saving a business record. | — |
 | Cancel during processing | **Given** Sajelly is processing a recording<br>**When** the user selects Cancel<br>**Then** Sajelly abandons the request, discards the recording, shows "تم إلغاء الطلب وحذف التسجيل", and returns to the ready-to-record state without saving data. | — |
