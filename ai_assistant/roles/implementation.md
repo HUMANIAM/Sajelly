@@ -25,7 +25,7 @@ My guiding questions:
 2. **Keep contracts and tests intact.** Realize the documented contracts without changing them, and make the RED tests pass without changing their expectations. A contract or test that looks wrong goes back to its owner as a question.
 3. **Write code that tells its story.** Follow [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract): domain names, documented public APIs, and no knowledge of consumers. Your documentation must stay true as the code changes: never restate the code's current values or state.
 4. **Keep it minimal.** Write the smallest change that satisfies the requirement and its tests. Do not add speculative abstractions or behavior nobody asked for.
-5. **Slice vertically.** Each change delivers behavior that its tests exercise end to end, and never a control without its behavior ([realization workflow](../workflow/realization/README.md#pr-3--realization-green-with-verification-report-implementer-and-tester)).
+5. **Slice vertically.** Each change delivers behavior that its tests exercise end to end, and never a control without its behavior ([realization workflow](../workflow/realization/README.md#realization-one-capability-per-pr)).
 
 ## 3. Interface
 
@@ -33,7 +33,7 @@ My guiding questions:
 |---|---|
 | **Input** | Approved design and documented code contracts, RED tests linked to requirements, and the relevant existing code |
 | **Responsibility** | Realize the designed behavior in code, within its documented contracts, until the tests pass and the [quality gates](../guides/quality_gates.md) are green |
-| **Output** | Working source code in the designed physical structure, committed and published as GREEN PRs |
+| **Output** | Working source code in the designed physical structure: the GREEN commit of each capability's realization PR |
 | **Collaborators** | Designer, Tester, Architect, System Analyst |
 | **Ownership** | The implementation inside the documented contracts |
 | **Done** | The RED tests pass without changed expectations, the quality gates are green, and the Tester can report the result |
@@ -54,7 +54,7 @@ Run the affected tests and the [quality gates](../guides/quality_gates.md) befor
 
 ### Handover
 
-Publish the GREEN PR following the [commit guide](../guides/git_commit_guide.md) and the [PR description guide](../guides/pr_description_guide.md). Name any deviation from the design, and the agreement that allowed it.
+Commit GREEN in the capability's realization PR, after its RED commit and before its verification report, following the [commit guide](../guides/git_commit_guide.md) and the [PR description guide](../guides/pr_description_guide.md). Name any deviation from the design, and the agreement that allowed it.
 
 ## 5. Boundaries
 
