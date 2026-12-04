@@ -4,7 +4,7 @@ The Tester's record of what the recording-rule tests verify, and what they
 found. Each capability of the speech-entry backend has its own report in this
 folder.
 
-**Requirement:** [VOICE-005](../../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information), the recording rules: WebM only, and no larger than 2,000,000 bytes, however long the recording lasts.
+**Requirement:** [VOICE-005](../../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information), the recording rules: decodable WebM or Matroska audio, at most 2,000,000 bytes, however long the recording lasts. Until review, the rules said WebM only; the RED and GREEN evidence below verifies that original contract, and [Verification after review](#verification-after-review) verifies the current one.
 
 **Tests:** [`test_media.py`](../../../../../backend/src/speech_entry/test/unit/test_media.py), unit level, against `validate_recording` and the failures it raises.
 
@@ -55,3 +55,24 @@ At RED every one of these tests failed on `NotImplementedError` from `validate_r
 
 - [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/47403132727)
 - [Download test and coverage reports](https://github.com/HUMANIAM/WebAcademy/actions/runs/47403132727/artifacts/15877507244)
+
+## Verification after review
+
+Review of #131 changed the contract and added regression tests. The RED and GREEN evidence above is kept as it was recorded.
+
+| Change | Commit | What it verifies |
+| --- | --- | --- |
+| Matroska accepted; the format is FFmpeg's to read | `37df3e9` | TC-VOICE-005-33 and -34: Matroska audio, and Matroska with a WebM DocType in a Void, are decoded to the model's WAV. VOICE-005 now accepts WebM and Matroska. An interim EBML DocType parser (`9439788`, `e53afdb`) that refused Matroska was removed rather than owned |
+| A WebM with an audio track but no samples is refused | `b7f208e`, `da2a842` | TC-VOICE-005-35. Validation already refused it: a guard for it never ran in CI, so it was removed and the test kept |
+
+**Commit:** `da2a842`
+
+| Check | Result |
+|---|---|
+| Tests | Passed: 17 of 17, the 12 recording-rule tests and the 5 health tests |
+| Coverage | 97.78% (gate 90%); `media.py` fully covered |
+| Lint / Format | Passed |
+| Static analysis | Passed |
+| Security checks | Passed |
+
+- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/47413752949)

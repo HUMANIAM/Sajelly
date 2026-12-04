@@ -21,7 +21,7 @@ alt malformed request
 end
 Route -> Service : start(recording)\nor correct(id, recording)
 Service -> Media : validate_recording(recording.webm)
-alt too large / not WebM
+alt too large / not decodable WebM or Matroska
   Service --> Client : 413 / 415 (model not called)
 end
 opt correct
