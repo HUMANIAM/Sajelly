@@ -1,6 +1,7 @@
 """The audio model, backed by OpenAI's gpt-audio-1.5."""
 
-from src.speech_entry.audio_model import AudioInput, Interpretation, SpokenAudio
+from src.speech_entry.audio_model import Interpretation
+from src.speech_entry.media import AudioInput, SpokenAudio
 from src.speech_entry.proposal import Note
 from src.speech_entry.settings import AudioModelSettings
 

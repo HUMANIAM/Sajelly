@@ -1,6 +1,7 @@
 """Turns recordings into proposal revisions and speaks their summaries."""
 
-from src.speech_entry.audio_model import AudioModel, SpokenAudio
+from src.speech_entry.audio_model import AudioModel
+from src.speech_entry.media import SpokenAudio
 from src.speech_entry.proposal import Proposal, ProposalStore
 
 
@@ -32,7 +33,6 @@ class ProposalService:
         Raises:
             RecordingTooLarge: If the recording is larger than 25,000,000 bytes.
             UnsupportedRecording: If it is not decodable WebM audio.
-            RecordingTooLong: If it is longer than 240 seconds.
             AudioModelError: If the model cannot interpret it.
         """
         raise NotImplementedError
@@ -54,7 +54,6 @@ class ProposalService:
         Raises:
             RecordingTooLarge: If the recording is larger than 25,000,000 bytes.
             UnsupportedRecording: If it is not decodable WebM audio.
-            RecordingTooLong: If it is longer than 240 seconds.
             ProposalNotFound: If the proposal is not in the store.
             StaleRevision: If base_revision is not the current revision.
             AudioModelError: If the model cannot interpret the correction.

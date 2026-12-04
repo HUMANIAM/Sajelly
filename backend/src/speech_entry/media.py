@@ -1,13 +1,66 @@
-"""Checks a submitted recording against the limits and decodes it."""
+"""Audio in and out: a submitted recording, checked and decoded, and spoken audio."""
 
-from src.speech_entry.audio_model import AudioInput
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import ClassVar
 
-MAX_RECORDING_BYTES = 25_000_000
-MAX_RECORDING_SECONDS = 240
+from src.speech_entry.errors import SajellyError
+
+MAX_RECORDING_BYTES = 2_000_000
+BYTES_PER_MB = 1_000_000
+
+# The WAV the audio model takes: its PCM codec, channel layout and sample rate.
+MODEL_CODEC = "pcm_s16le"
+MODEL_LAYOUT = "mono"
+MODEL_SAMPLE_RATE = 24_000
+
+
+@dataclass(frozen=True)
+class AudioInput:
+    """WAV audio as the model takes it: MODEL_CODEC, MODEL_LAYOUT, MODEL_SAMPLE_RATE."""
+
+    wav: bytes
+
+
+@dataclass(frozen=True)
+class SpokenAudio:
+    """Speech encoded as MP3."""
+
+    mp3: bytes
+
+
+@dataclass(eq=False)
+class RecordingTooLarge(SajellyError):
+    """The recording is larger than MAX_RECORDING_BYTES.
+
+    Attributes:
+        size_mb: The recording's size in megabytes, rounded up to one decimal,
+            so it always shows more than the limit.
+        limit_mb: The limit, MAX_RECORDING_BYTES, in megabytes.
+    """
+
+    code: ClassVar[str] = "recording_too_large"
+    messages: ClassVar[Mapping[str, str]] = {
+        "ar-EG": (
+            "حجم التسجيل {size_mb} ميجا، والحد {limit_mb} ميجا. سجّل تاني وخليه أقصر."
+        ),
+    }
+    size_mb: float
+    limit_mb: float = MAX_RECORDING_BYTES / BYTES_PER_MB
+
+
+@dataclass(eq=False)
+class UnsupportedRecording(SajellyError):
+    """The recording is not decodable WebM audio, or it is empty."""
+
+    code: ClassVar[str] = "unsupported_recording"
+    messages: ClassVar[Mapping[str, str]] = {
+        "ar-EG": "مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.",
+    }
 
 
 def validate_recording(recording: bytes) -> AudioInput:
-    """Check a recording against the limits and decode it to WAV.
+    """Check a recording against the size limit and decode it to WAV.
 
     Args:
         recording: The submitted bytes, expected to be WebM audio.
@@ -16,8 +69,7 @@ def validate_recording(recording: bytes) -> AudioInput:
         The decoded audio.
 
     Raises:
-        RecordingTooLarge: If it is larger than 25,000,000 bytes.
+        RecordingTooLarge: If it is larger than MAX_RECORDING_BYTES.
         UnsupportedRecording: If it is not decodable WebM audio, or it is empty.
-        RecordingTooLong: If the decoded audio is longer than 240 seconds.
     """
     raise NotImplementedError

@@ -3,14 +3,8 @@
 from dataclasses import dataclass
 from typing import Protocol
 
+from src.speech_entry.media import AudioInput, SpokenAudio
 from src.speech_entry.proposal import Note
-
-
-@dataclass(frozen=True)
-class AudioInput:
-    """WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz."""
-
-    wav: bytes
 
 
 @dataclass(frozen=True)
@@ -24,13 +18,6 @@ class Interpretation:
 
     note: Note | None
     summary: str
-
-
-@dataclass(frozen=True)
-class SpokenAudio:
-    """Speech encoded as MP3."""
-
-    mp3: bytes
 
 
 class AudioModelError(Exception):
