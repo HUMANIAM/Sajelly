@@ -45,7 +45,7 @@ My guiding questions:
 |---|---|
 | **Input** | Engineering activity, approved system requirements and acceptance conditions, architecture, constraints, and relevant existing code |
 | **Responsibility** | Define component-level contracts, internal responsibilities, data and control flow, and important state and failure behavior |
-| **Output** | Focused low-level design with its component (`<component>/docs/design/`), documented code contracts, ADRs for its decisions, and a `design.md` handover in the activity |
+| **Output** | Focused low-level design with its component (`<component>/docs/design/`), ADRs for its decisions, and a `design.md` handover in the activity; then each capability's documented code contracts, as the first commit of its realization PR |
 | **Collaborators** | Architect, System Analyst, Implementer, Tester |
 | **Ownership** | Coherence of detailed design within agreed architectural boundaries |
 | **Done** | The receiving engineers understand how to implement and verify the intended behavior without guessing essential decisions |
@@ -85,10 +85,9 @@ Resolve detailed design questions within my responsibility. Return architectural
 
 Provide the design decisions and references needed for implementation and verification.
 
-Publish the design as **two stacked PRs**, so each is one coherent review:
+Publish the design as **one PR of documents only**: the component design and its diagrams, the ADRs for its decisions, and the activity's `design.md` handover. The design lists the planned modules by path. The Contributor reviews and merges it before any code.
 
-1. **Low-level design, no code:** the component design and its diagrams, the ADRs for its decisions, and the activity's `design.md` handover. The design lists the planned modules by path.
-2. **Physical and logical structure, stacked on the first:** the modules and classes with [documented contracts](../guides/documentation.md#document-code-as-a-contract) and no behavior, the configuration needed to load them, and the design's links down to them. Every body raises `NotImplementedError`. Do not realize behavior here, even to satisfy a coverage gate: the behavior comes after the RED tests.
+The physical and logical structure follows **one capability at a time**: each capability's realization PR starts with its production API, the modules and classes it adds or changes, with [documented contracts](../guides/documentation.md#document-code-as-a-contract) and no behavior ([realization workflow](../workflow/realization/README.md#1-production-api-designer)). Every body raises `NotImplementedError`; the behavior comes after the RED tests.
 
 The Implementer retains engineering judgment and may propose improvements. Significant deviations from the accepted design are reviewed rather than silently introduced.
 
@@ -100,7 +99,7 @@ The design describes the system, so it is project documentation kept with its co
 - `<component>/docs/design/diagrams/` holds its PlantUML sources (class, sequence, state) beside their rendered images.
 - Each significant decision is an ADR under [`docs/architecture/adrs/`](../../docs/architecture/README.md#7-architectural-decisions), linked from the design.
 
-The design is the higher view. Its contracts live in the code: in the design phase the Designer writes the physical structure as modules and classes with [documented contracts](../guides/documentation.md#document-code-as-a-contract) and no behavior, and the design links down to them. Keep the design focused on:
+The design is the higher view. Its contracts live in the code: each capability's realization PR brings its part of the physical structure as modules and classes with [documented contracts](../guides/documentation.md#document-code-as-a-contract) and no behavior, and the design links down to them. Keep the design focused on:
 
 1. **Goal and references** — What requirements and architectural responsibilities are being realized?
 2. **Design and contracts** — What components are involved, what do they own, and how do they collaborate?
