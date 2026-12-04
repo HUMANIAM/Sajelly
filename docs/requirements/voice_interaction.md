@@ -121,8 +121,8 @@ Sajelly shall allow users to record customer information and corrections directl
 
 The following MVP constraints shall apply to both initial and correction recordings:
 
-- Supported format: WebM only.
-- Maximum size: 2,000,000 bytes (2 MB). A recording may last as long as it stays within that size.
+- Supported formats: WebM, and Matroska, which WebM is a subset of, when the server can decode the audio.
+- Maximum size: 2,000,000 bytes (2 MB), inclusive. A recording may last as long as it stays within that size.
 
 Users shall be able to pause recording without discarding captured audio, then resume or send it. Reaching the size limit shall pause capture, preserve the audio, and offer Send or Restart; the limit shall never trigger automatic submission.
 
@@ -138,8 +138,8 @@ If the user cancels during processing, Sajelly shall abandon the current request
 
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
-| Valid recording accepted | **Given** a valid WebM recording within the size limit<br>**When** submitted<br>**Then** Sajelly accepts it for processing. | [TC-VOICE-005-01](../../backend/src/speech_entry/test/unit/test_media.py) · unit (validation and decoding) |
-| Unsupported format | **Given** an unsupported recording format<br>**When** submitted<br>**Then** Sajelly rejects it and explains the issue. | [TC-VOICE-005-07](../../backend/src/speech_entry/test/unit/test_media.py) · unit (WAV)<br>[TC-VOICE-005-08](../../backend/src/speech_entry/test/unit/test_media.py) · unit (Ogg)<br>[TC-VOICE-005-33](../../backend/src/speech_entry/test/unit/test_media.py) · unit (Matroska, read by the same demuxer as WebM)<br>[TC-VOICE-005-34](../../backend/src/speech_entry/test/unit/test_media.py) · unit (Matroska with a WebM DocType hidden in a Void)<br>[TC-VOICE-005-11](../../backend/src/speech_entry/test/unit/test_media.py) · unit (the explanation) |
+| Valid recording accepted | **Given** a WebM or Matroska recording the server can decode, within the size limit<br>**When** submitted<br>**Then** Sajelly accepts it for processing. | [TC-VOICE-005-01](../../backend/src/speech_entry/test/unit/test_media.py) · unit (WebM, validation and decoding)<br>[TC-VOICE-005-33](../../backend/src/speech_entry/test/unit/test_media.py) · unit (Matroska)<br>[TC-VOICE-005-34](../../backend/src/speech_entry/test/unit/test_media.py) · unit (Matroska with a WebM DocType in a Void) |
+| Unsupported format | **Given** an unsupported recording format<br>**When** submitted<br>**Then** Sajelly rejects it and explains the issue. | [TC-VOICE-005-07](../../backend/src/speech_entry/test/unit/test_media.py) · unit (WAV)<br>[TC-VOICE-005-08](../../backend/src/speech_entry/test/unit/test_media.py) · unit (Ogg)<br>[TC-VOICE-005-11](../../backend/src/speech_entry/test/unit/test_media.py) · unit (the explanation) |
 | Empty or corrupt recording | **Given** an empty or undecodable recording<br>**When** submitted<br>**Then** Sajelly rejects it before speech processing and explains that the user should record again. | [TC-VOICE-005-05](../../backend/src/speech_entry/test/unit/test_media.py) · unit (empty)<br>[TC-VOICE-005-06](../../backend/src/speech_entry/test/unit/test_media.py) · unit (corrupt)<br>[TC-VOICE-005-11](../../backend/src/speech_entry/test/unit/test_media.py) · unit (the explanation) |
 | Larger than 2,000,000 bytes | **Given** a recording larger than 2,000,000 bytes<br>**When** submitted<br>**Then** Sajelly rejects it and explains the size limit. | [TC-VOICE-005-04](../../backend/src/speech_entry/test/unit/test_media.py) · unit (one byte over)<br>[TC-VOICE-005-10](../../backend/src/speech_entry/test/unit/test_media.py) · unit (the explanation) |
 | Exactly at the size limit | **Given** a recording of exactly 2,000,000 bytes<br>**When** submitted<br>**Then** it is accepted if otherwise valid. | [TC-VOICE-005-03](../../backend/src/speech_entry/test/unit/test_media.py) · unit (exactly 2,000,000 bytes) |

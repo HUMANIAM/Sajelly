@@ -34,10 +34,9 @@ def matroska_recording(seconds: float) -> bytes:
 
 @cache
 def matroska_recording_with_webm_in_void(seconds: float) -> bytes:
-    """A Matroska recording whose header hides a WebM DocType inside a Void.
+    """A Matroska recording whose header holds a Void with a WebM DocType in it.
 
-    FFmpeg still decodes it. Only a reader that walks the header's elements sees
-    its real DocType, Matroska.
+    A Void is padding a reader skips. FFmpeg decodes the recording all the same.
     """
     recording = matroska_recording(seconds)
     header_size = recording[4]  # After the 4-byte EBML header ID.

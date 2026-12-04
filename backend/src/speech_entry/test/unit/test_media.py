@@ -1,4 +1,4 @@
-"""Verify the recording rules: WebM only, and no larger than 2,000,000 bytes."""
+"""Verify the recording rules: decodable WebM or Matroska, at most 2,000,000 bytes."""
 
 import io
 import wave
@@ -47,6 +47,38 @@ def test_accepts_a_webm_recording_as_wav_for_the_model() -> None:
     channels, sample_width, rate, seconds = _wav_shape(audio.wav)
     assert (channels, sample_width, rate) == (1, 2, 24_000)
     assert seconds == pytest.approx(5.0, abs=0.05)
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.parametrize(
+    "make_recording",
+    [
+        pytest.param(
+            lambda: matroska_recording(1.0),
+            marks=pytest.mark.id("TC-VOICE-005-33"),
+            id="TC-VOICE-005-33",
+        ),
+        pytest.param(
+            lambda: matroska_recording_with_webm_in_void(1.0),
+            marks=pytest.mark.id("TC-VOICE-005-34"),
+            id="TC-VOICE-005-34",
+        ),
+    ],
+)
+def test_accepts_a_matroska_recording_as_wav_for_the_model(
+    make_recording: Callable[[], bytes],
+) -> None:
+    """Matroska, which WebM is a subset of, is decoded like WebM."""
+    # Given a 1-second Matroska recording
+    recording = make_recording()
+
+    # When it is validated
+    audio = validate_recording(recording)
+
+    # Then it becomes 16-bit mono WAV at 24 kHz of the same length
+    channels, sample_width, rate, seconds = _wav_shape(audio.wav)
+    assert (channels, sample_width, rate) == (1, 2, 24_000)
+    assert seconds == pytest.approx(1.0, abs=0.05)
 
 
 @pytest.mark.requirement("VOICE-005")
@@ -102,23 +134,13 @@ def test_rejects_a_recording_over_the_size_limit() -> None:
             marks=pytest.mark.id("TC-VOICE-005-08"),
             id="TC-VOICE-005-08",
         ),
-        pytest.param(
-            lambda: matroska_recording(1.0),
-            marks=pytest.mark.id("TC-VOICE-005-33"),
-            id="TC-VOICE-005-33",
-        ),
-        pytest.param(
-            lambda: matroska_recording_with_webm_in_void(1.0),
-            marks=pytest.mark.id("TC-VOICE-005-34"),
-            id="TC-VOICE-005-34",
-        ),
     ],
 )
 def test_rejects_a_recording_that_is_not_webm(
     make_recording: Callable[[], bytes],
 ) -> None:
-    """Empty, corrupt, WAV, Ogg and Matroska recordings are not supported."""
-    # Given a recording that is not decodable WebM audio
+    """Empty, corrupt, WAV and Ogg recordings are not supported."""
+    # Given a recording that is not decodable WebM or Matroska audio
     recording = make_recording()
 
     # When it is validated
