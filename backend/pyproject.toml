@@ -41,16 +41,26 @@ include = ["src", "src.*"]
 
 # Discover tests throughout test/.
 # Tests import the installed application rather than adding src/ to sys.path.
+# Tests marked installed verify that: they are left out of an ordinary run and
+# run from outside the checkout, after a non-editable install, so only the
+# installed package can be imported. From any empty folder:
+#   <venv>/bin/python -I -m pytest <backend>/test -c <backend>/pyproject.toml #     --rootdir <backend> -o pythonpath= --noconftest -p no:cacheprovider #     --no-cov -m ""
+# -I keeps the current folder and PYTHON* variables off sys.path, -o pythonpath=
+# and --noconftest keep the checkout's paths and test plugins out, and -m ""
+# runs every test, the health tests included, against the installed package.
 [tool.pytest.ini_options]
 testpaths = ["test"]
 markers = [
     "requirement(id): associate a test with a system requirement ID, such as IMG-007",
     "id(value): assign a unique test case ID, such as TC-HEALTH-001",
+    "installed: verifies the installed package; runs only in the installed run",
 ]
 addopts = [
     "-ra",  # Summarize skipped and failed tests.
     "--strict-config",  # Treat invalid pytest configuration as an error.
     "--strict-markers",  # Catch misspelled or undeclared test markers.
+    "-m",
+    "not installed",  # The installed run, described above, lifts this with -m "".
     "--cov",  # Enable coverage using the source selection below.
     "--cov-report=term-missing",  # Show uncovered application lines.
 ]
