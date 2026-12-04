@@ -65,7 +65,7 @@ The [architecture](../../../docs/architecture/README.md#external-dependencies) l
 | Dependency | Relied on by | Why |
 | --- | --- | --- |
 | OpenAI API (`gpt-audio-1.5`) | `openai_audio_model.py` | One model understands recordings and speaks summaries ([decision](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)). |
-| FastAPI and Uvicorn | `app.py`, `route.py` | The backend's HTTP framework and server. |
+| FastAPI and Uvicorn | `app.py`, `route.py` | The backend's HTTP framework and server. Code that uses FastAPI follows the agent skill bundled with the installed version, at `fastapi/.agents/skills/fastapi/SKILL.md` in the environment's `site-packages`, for example `.venv/lib/python3.11/site-packages/fastapi/.agents/skills/fastapi/SKILL.md`. |
 | SQLModel (SQLite, in memory) | `sale_model.py`, `voice_interaction_model.py`, `sqlite_voice_interaction_store.py` | Tables whose constraints guard every change, without persistence ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)). |
 | pydantic-settings | `config.py` | Reads and checks the configuration from the environment once, when the server starts. |
 | python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
