@@ -36,7 +36,7 @@ package "media.py" {
   }
   class "validate_recording()" as Media {
     max MAX_RECORDING_BYTES → 413
-    WebM, decodable → 415
+    WebM or Matroska, decodable → 415
     returns AudioInput (WAV)
   }
 }

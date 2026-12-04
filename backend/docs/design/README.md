@@ -69,7 +69,7 @@ The [architecture](../../../docs/architecture/README.md#external-dependencies) l
 | SQLModel (SQLite, in memory) | `sale_model.py`, `voice_interaction_model.py`, `sqlite_voice_interaction_store.py` | Tables whose constraints guard every change, without persistence ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)). |
 | pydantic-settings | `config.py` | Reads and checks the configuration from the environment once, when the server starts. |
 | python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
-| PyAV (`av`) | `media.py` | Decodes WebM for the model ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
+| PyAV (`av`) | `media.py` | Decodes WebM and Matroska for the model ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
 | httpx2 | `openai_audio_model.py` | An async HTTP client for the provider, so no provider SDK is added. |
 
 ## 3. Logical structure
@@ -97,8 +97,8 @@ The Contributor renders the images.
 
 | Endpoint | Request | Response |
 | --- | --- | --- |
-| `POST /voice-interaction/draft` | `multipart/form-data`: `audio` (WebM), `language` (`ar-EG`), `currency` (`EGP`) | 200 `SaleDraftResponse` |
-| `POST /voice-interaction/draft/correction` | `multipart/form-data`: `audio` (WebM), `voice_interaction_id`, `language` (`ar-EG`), `currency` (`EGP`) | 200 `SaleDraftCorrectionResponse` (the shape of `SaleDraftResponse`) |
+| `POST /voice-interaction/draft` | `multipart/form-data`: `audio` (WebM or Matroska), `language` (`ar-EG`), `currency` (`EGP`) | 200 `SaleDraftResponse` |
+| `POST /voice-interaction/draft/correction` | `multipart/form-data`: `audio` (WebM or Matroska), `voice_interaction_id`, `language` (`ar-EG`), `currency` (`EGP`) | 200 `SaleDraftCorrectionResponse` (the shape of `SaleDraftResponse`) |
 | `POST /voice-interaction/draft/correction/cancel` | JSON `{"voice_interaction_id": string}` | 204, no body |
 | `POST /speak` | JSON `{"report": string}` | 200 `audio/mpeg`: the report, spoken |
 | `POST /voice-interaction/draft/correction/confirm` | JSON `{"voice_interaction_id": string, "revision": int}` | ledger slice |
@@ -132,7 +132,7 @@ errors  { "error": string,       a stable code the client maps to its own words
 | --- | --- | --- | --- |
 | 400 | `malformed_request` | The request does not match its model in `schema.py`: for example, no `audio`, no `voice_interaction_id`, or a `language` or `currency` that is missing or not supported. A rule beyond the model is its owner's failure, below | `field`, `expected`: the first field that failed |
 | 413 | `recording_too_large` | `audio` is larger than `MAX_RECORDING_BYTES` | `size_mb`, `limit_mb` |
-| 415 | `unsupported_recording` | `audio` is not a decodable WebM recording, including an empty file | none |
+| 415 | `unsupported_recording` | `audio` is not decodable WebM or Matroska audio, including an empty file and one with no samples | none |
 | 404 | `voice_interaction_not_found` | The session is not in the store: never started, pushed out by newer sessions, or lost in a restart | none |
 | 409 | `ongoing_correction` | A correction arrives while the session has one ongoing | none |
 | 409 | `no_ongoing_correction` | A cancel arrives while the session has no ongoing correction | none |

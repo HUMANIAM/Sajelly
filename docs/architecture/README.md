@@ -33,7 +33,7 @@ One backend deployment is sufficient. These responsibilities are modules within 
 | OpenAI API (`gpt-audio-1.5`) | External speech model: understands recordings and speaks summaries |
 | FastAPI and Uvicorn | HTTP application and its server |
 | python-multipart | Receiving recordings as form uploads |
-| PyAV (bundles FFmpeg's libraries) | Decoding WebM recordings for the audio model |
+| PyAV (bundles FFmpeg's libraries) | Decoding WebM and Matroska recordings for the audio model |
 | httpx2 | HTTP client for calling external providers |
 
 ## 3. System structure
