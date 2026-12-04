@@ -14,6 +14,7 @@ from src.speech_entry.media import (
 )
 from src.speech_entry.test.recordings import (
     matroska_recording,
+    matroska_recording_with_webm_in_void,
     ogg_recording,
     wav_recording,
     webm_recording,
@@ -105,6 +106,11 @@ def test_rejects_a_recording_over_the_size_limit() -> None:
             lambda: matroska_recording(1.0),
             marks=pytest.mark.id("TC-VOICE-005-33"),
             id="TC-VOICE-005-33",
+        ),
+        pytest.param(
+            lambda: matroska_recording_with_webm_in_void(1.0),
+            marks=pytest.mark.id("TC-VOICE-005-34"),
+            id="TC-VOICE-005-34",
         ),
     ],
 )
