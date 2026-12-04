@@ -1,8 +1,14 @@
 """Audio in and out: a submitted recording, checked and decoded, and spoken audio."""
 
+import io
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import ClassVar
+from typing import ClassVar, cast
+
+import av
+from av.audio.stream import AudioStream
+from av.error import FFmpegError
 
 from src.speech_entry.errors import SajellyError
 
@@ -72,4 +78,34 @@ def validate_recording(recording: bytes) -> AudioInput:
         RecordingTooLarge: If it is larger than MAX_RECORDING_BYTES.
         UnsupportedRecording: If it is not decodable WebM audio, or it is empty.
     """
-    raise NotImplementedError
+    if len(recording) > MAX_RECORDING_BYTES:
+        size_mb = math.ceil(len(recording) * 10 / BYTES_PER_MB) / 10
+        raise RecordingTooLarge(size_mb=size_mb)
+    try:
+        return AudioInput(wav=_wav_for_the_model(recording))
+    except FFmpegError as error:
+        raise UnsupportedRecording() from error
+
+
+def _wav_for_the_model(recording: bytes) -> bytes:
+    """Decode a WebM recording and re-encode its audio as the model's WAV."""
+    output = io.BytesIO()
+    with av.open(io.BytesIO(recording), mode="r") as source:
+        if "webm" not in source.format.name or not source.streams.audio:
+            raise UnsupportedRecording()
+        with av.open(output, mode="w", format="wav") as target:
+            # The PCM codec makes this an audio stream; PyAV's stubs cannot tell.
+            stream = cast(
+                AudioStream, target.add_stream(MODEL_CODEC, rate=MODEL_SAMPLE_RATE)
+            )
+            stream.layout = MODEL_LAYOUT
+            resampler = av.AudioResampler(
+                format=stream.format.name, layout=MODEL_LAYOUT, rate=MODEL_SAMPLE_RATE
+            )
+            for frame in source.decode(audio=0):
+                for resampled in resampler.resample(frame):
+                    target.mux(stream.encode(resampled))
+            for resampled in resampler.resample(None):
+                target.mux(stream.encode(resampled))
+            target.mux(stream.encode(None))
+    return output.getvalue()
