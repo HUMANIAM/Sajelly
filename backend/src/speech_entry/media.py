@@ -110,13 +110,9 @@ def _wav_for_the_model(recording: bytes) -> bytes:
             resampler = av.AudioResampler(
                 format=stream.format.name, layout=MODEL_LAYOUT, rate=MODEL_SAMPLE_RATE
             )
-            decoded = False
             for frame in source.decode(audio=0):
-                decoded = True
                 for resampled in resampler.resample(frame):
                     target.mux(stream.encode(resampled))
-            if not decoded:  # An audio track alone carries no speech.
-                raise UnsupportedRecording()
             for resampled in resampler.resample(None):
                 target.mux(stream.encode(resampled))
             target.mux(stream.encode(None))
