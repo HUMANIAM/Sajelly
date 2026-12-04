@@ -43,6 +43,29 @@ The testing infrastructure handles the mechanics of verification; the test case
 expresses the meaning of verification. Keep the infrastructure as simple as
 possible while supporting clear, reliable and repeatable tests.
 
+## Evidence before production changes
+
+A review may reveal missing evidence rather than missing behavior. First add
+and run the smallest requirement-linked regression against the existing
+implementation. If it already passes, retain the test and avoid adding
+production logic merely to satisfy the finding. If it fails for the intended
+behavior, make the smallest correction and rerun. A failing setup is not RED;
+an uncovered defensive branch is not, on its own, proof that the branch is
+unreachable. Report exactly which inputs and conditions the evidence covers.
+
+Verify the observable information and behavior promised by a contract, not just
+its shape or successful execution. For example, a conversion test may need to
+verify preserved content as well as output format. Use meaningful boundaries
+and controlled inputs; retain regression tests for still-relevant promises
+when simplifying implementation.
+
+Keep test code and test-owned helpers outside the shipped production namespace.
+Organize them by the component and test level they verify, and keep production
+imports independent of test infrastructure. Exercise the installed artifact
+where packaging is part of delivery; follow the
+[quality gates](../guides/quality_gates.md#verify-the-artifact-that-will-ship)
+for environment and CI responsibilities.
+
 ## Writing test cases
 
 1. Identify the behavior being verified and the approved system requirement, when one applies.
