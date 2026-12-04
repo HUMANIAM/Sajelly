@@ -26,7 +26,7 @@ dependencies = [
 [project.optional-dependencies]
 test = [
     "httpx2>=2.16.2,<3",  # HTTP client used by FastAPI/Starlette's TestClient.
-    "pytest>=9,<10",  # Discovers and runs the health integration tests.
+    "pytest>=9,<10",  # Discovers and runs the tests at every level.
     "pytest-cov>=7.1,<8",  # Collects application coverage during pytest runs.
 ]
 quality = [  # Optional tools for local checks and the separate CI slice.
@@ -36,9 +36,10 @@ quality = [  # Optional tools for local checks and the separate CI slice.
     "ruff>=0.16,<0.17",  # Lints and formats Python source and tests.
 ]
 
-# Package the application in src/ and its feature packages.
+# Package the application in src/ and its feature packages, without their tests.
 [tool.setuptools.packages.find]
 include = ["src", "src.*"]
+exclude = ["src.*.test", "src.*.test.*"]
 
 # Install with python -m pip install -r requirements-dev.txt for development.
 # CI uses a regular install of ".[test]" to test the built package.
@@ -99,7 +100,8 @@ quote-style = "double"
 indent-style = "space"
 line-ending = "auto"
 
-# Scan shipped code, excluding tests; run: bandit -c pyproject.toml -r src.
+# Scan shipped code, excluding the tests in src/**/test/;
+# run: bandit -c pyproject.toml -r src.
 # No [toml] extra is needed on the project's Python >=3.11 runtime.
 [tool.bandit]
 exclude_dirs = ["test"]
