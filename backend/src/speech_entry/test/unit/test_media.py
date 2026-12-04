@@ -134,12 +134,18 @@ def test_rejects_a_recording_over_the_size_limit() -> None:
             marks=pytest.mark.id("TC-VOICE-005-08"),
             id="TC-VOICE-005-08",
         ),
+        pytest.param(
+            # A WebM with an audio track, but no samples in it.
+            lambda: webm_recording(0.0),
+            marks=pytest.mark.id("TC-VOICE-005-35"),
+            id="TC-VOICE-005-35",
+        ),
     ],
 )
-def test_rejects_a_recording_that_is_not_webm(
+def test_rejects_an_unsupported_recording(
     make_recording: Callable[[], bytes],
 ) -> None:
-    """Empty, corrupt, WAV and Ogg recordings are not supported."""
+    """Empty, corrupt, WAV, Ogg and sample-less WebM recordings are refused."""
     # Given a recording that is not decodable WebM or Matroska audio
     recording = make_recording()
 
