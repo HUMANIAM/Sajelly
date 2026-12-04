@@ -64,15 +64,18 @@ Review of #131 changed the contract and added regression tests. The RED and GREE
 | --- | --- | --- |
 | Matroska accepted; the format is FFmpeg's to read | `37df3e9` | TC-VOICE-005-33 and -34: Matroska audio, and Matroska with a WebM DocType in a Void, are decoded to the model's WAV. VOICE-005 now accepts WebM and Matroska. An interim EBML DocType parser (`9439788`, `e53afdb`) that refused Matroska was removed rather than owned |
 | A WebM with an audio track but no samples is refused | `b7f208e`, `da2a842` | TC-VOICE-005-35. Validation already refused it: a guard for it never ran in CI, so it was removed and the test kept |
+| Any length within the size limit | `58f8ce7` | TC-VOICE-005-36: a 241-second WebM, past the retired 240-second limit and within 2,000,000 bytes, is accepted and decoded to WAV of the same length |
+| The installed application, not the checkout, is verified | `4cdcb85` | A CI step before the tests imports the installed application in an isolated interpreter outside the checkout, checks it comes from site-packages without the tests beside each package, and asks it for its health |
 
-**Commit:** `da2a842`
+**Commit:** `4cdcb85`
 
 | Check | Result |
 |---|---|
-| Tests | Passed: 17 of 17, the 12 recording-rule tests and the 5 health tests |
+| Installed application | Healthy, imported from site-packages, tests not installed |
+| Tests | Passed: 18 of 18, the 13 recording-rule tests and the 5 health tests |
 | Coverage | 97.78% (gate 90%); `media.py` fully covered |
 | Lint / Format | Passed |
 | Static analysis | Passed |
 | Security checks | Passed |
 
-- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/47413752949)
+- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/47415096429)
