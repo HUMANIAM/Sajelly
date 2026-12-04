@@ -97,6 +97,22 @@ def test_accepts_a_recording_exactly_at_the_size_limit() -> None:
 
 
 @pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-36")
+def test_accepts_a_recording_longer_than_the_retired_length_limit() -> None:
+    """Only the size limits a recording: 241 seconds within it is accepted whole."""
+    # Given a 241-second WebM recording, past the retired 240-second limit
+    recording = webm_recording(241.0)
+    assert len(recording) <= 2_000_000
+
+    # When it is validated
+    audio = validate_recording(recording)
+
+    # Then it is decoded to WAV of the same length
+    _, _, _, seconds = _wav_shape(audio.wav)
+    assert seconds == pytest.approx(241.0, abs=0.05)
+
+
+@pytest.mark.requirement("VOICE-005")
 @pytest.mark.id("TC-VOICE-005-04")
 def test_rejects_a_recording_over_the_size_limit() -> None:
     """One byte over 2,000,000 is too large, and its size shows more than the limit."""
