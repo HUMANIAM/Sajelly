@@ -1,22 +1,17 @@
-"""Verify the installed application and its shipped files.
-
-These tests run with the existing health tests in the isolated installed
-smoke suite documented in pyproject.toml.
-"""
+"""Verify the installed application and its shipped files."""
 
 from importlib.metadata import distribution, files
 from pathlib import Path
 
 import pytest
-import src.app as app_module
 
-pytestmark = pytest.mark.installed
+import src.app as app_module
 
 
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-PACKAGE-001")
 def test_the_application_comes_from_its_installed_package() -> None:
-    """The health tests exercise the application from the installed distribution."""
+    """The tests exercise the application from the installed distribution."""
     # Given the installed Sajelly distribution
     installed_app = distribution("sajelly").locate_file("src/app.py")
 

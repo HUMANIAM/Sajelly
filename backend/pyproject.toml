@@ -39,39 +39,29 @@ quality = [  # Optional tools for local checks and the separate CI slice.
 [tool.setuptools.packages.find]
 include = ["src", "src.*"]
 
-# Discover ordinary backend tests throughout test/.
-# The installed smoke suite reuses the health tests and checks package contents.
-# After a non-editable install of ".[test]", set BACKEND to the absolute path
-# of Sajelly/backend and run from an empty directory outside the checkout:
-#   "$BACKEND/.venv/bin/python" -I -m pytest \
-#     "$BACKEND/test/test_integration_health.py" \
-#     "$BACKEND/test/test_installed_package.py" \
-#     -c "$BACKEND/pyproject.toml" --rootdir "$BACKEND" \
-#     --import-mode=importlib -o pythonpath= --noconftest \
-#     -p no:cacheprovider --no-cov -m ""
-# Isolation and importlib mode keep checkout paths out of the import search.
-# --noconftest avoids source-only fixtures; -m "" includes the installed tests.
+# Install with python -m pip install ".[test]" before running tests.
+# From backend/, use python -I -m pytest to exercise the installed application.
+# Only test/ is added to the import path, for test-owned helpers.
 [tool.pytest.ini_options]
-testpaths = ["test"]
+testpaths = ["test"]  # Discover tests outside the production package.
+pythonpath = ["test"]  # Import test helpers without adding the checkout root.
 markers = [
     "requirement(id): associate a test with a system requirement ID, such as IMG-007",
     "id(value): assign a unique test case ID, such as TC-HEALTH-001",
-    "installed: verifies the installed package; runs only in the installed run",
 ]
 addopts = [
-    "-ra",  # Summarize skipped and failed tests.
+    "-ra",  # Summarize non-passing test outcomes.
+    "--import-mode=importlib",  # Import test files without adding their folders to sys.path.
     "--strict-config",  # Treat invalid pytest configuration as an error.
     "--strict-markers",  # Catch misspelled or undeclared test markers.
-    "-m",
-    "not installed",  # The installed run, described above, lifts this with -m "".
-    "--cov",  # Enable coverage using the source selection below.
+    "--cov",  # Measure coverage of the installed package selected below.
     "--cov-report=term-missing",  # Show uncovered application lines.
 ]
 
-# Measure all production code in src/, including both sides of branches.
+# Measure the imported production package, including both sides of branches.
 [tool.coverage.run]
 branch = true
-source = ["src"]
+source_pkgs = ["src"]  # Resolve src as an imported package, not a checkout directory.
 
 [tool.coverage.report]
 fail_under = 90  # A test run fails if application coverage falls below 90%.
