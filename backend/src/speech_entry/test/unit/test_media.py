@@ -13,6 +13,7 @@ from src.speech_entry.media import (
     validate_recording,
 )
 from src.speech_entry.test.recordings import (
+    matroska_recording,
     ogg_recording,
     wav_recording,
     webm_recording,
@@ -100,12 +101,17 @@ def test_rejects_a_recording_over_the_size_limit() -> None:
             marks=pytest.mark.id("TC-VOICE-005-08"),
             id="TC-VOICE-005-08",
         ),
+        pytest.param(
+            lambda: matroska_recording(1.0),
+            marks=pytest.mark.id("TC-VOICE-005-33"),
+            id="TC-VOICE-005-33",
+        ),
     ],
 )
 def test_rejects_a_recording_that_is_not_webm(
     make_recording: Callable[[], bytes],
 ) -> None:
-    """Empty, corrupt, WAV and Ogg recordings are not supported."""
+    """Empty, corrupt, WAV, Ogg and Matroska recordings are not supported."""
     # Given a recording that is not decodable WebM audio
     recording = make_recording()
 
