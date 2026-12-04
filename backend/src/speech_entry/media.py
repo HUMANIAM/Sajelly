@@ -22,9 +22,8 @@ MODEL_SAMPLE_RATE = 24_000
 
 # WebM is the EBML file whose header declares the DocType "webm". FFmpeg reads
 # WebM and Matroska with one demuxer, so only the DocType tells them apart.
-EBML_MAGIC = b"\x1a\x45\xdf\xa3"
-EBML_DOC_TYPE_ID = b"\x42\x82"
-EBML_HEADER_BYTES = 64  # The EBML header comes first and is shorter than this.
+EBML_HEADER_ID = 0x1A45DFA3
+EBML_DOC_TYPE_ID = 0x4282
 WEBM_DOC_TYPE = b"webm"
 
 
@@ -97,13 +96,53 @@ def validate_recording(recording: bytes) -> AudioInput:
 
 
 def _doc_type(recording: bytes) -> bytes | None:
-    """The DocType an EBML file's header declares, or None for any other file."""
-    header = recording[:EBML_HEADER_BYTES]
-    if not header.startswith(EBML_MAGIC) or EBML_DOC_TYPE_ID not in header:
+    """The DocType an EBML file's header declares, or None for any other file.
+
+    The header's elements are read one by one, by their sizes, so an element
+    that holds other bytes, such as a Void, is skipped rather than searched.
+    """
+    header = _ebml_element(recording, 0)
+    if header is None or header[0] != EBML_HEADER_ID:
         return None
-    at = header.index(EBML_DOC_TYPE_ID) + len(EBML_DOC_TYPE_ID)
-    length = int.from_bytes(header[at : at + 1], "big") & 0x7F
-    return header[at + 1 : at + 1 + length]
+    _, at, end = header
+    while at < end:
+        element = _ebml_element(recording, at)
+        if element is None:
+            return None
+        element_id, data_start, data_end = element
+        if element_id == EBML_DOC_TYPE_ID:
+            return recording[data_start:data_end]
+        at = data_end
+    return None
+
+
+def _ebml_element(data: bytes, at: int) -> tuple[int, int, int] | None:
+    """The EBML element at `at`: its ID, and where its data starts and ends."""
+    element_id = _ebml_vint(data, at, keep_marker=True)
+    if element_id is None:
+        return None
+    size = _ebml_vint(data, at + element_id[1], keep_marker=False)
+    if size is None:
+        return None
+    start = at + element_id[1] + size[1]
+    return element_id[0], start, start + size[0]
+
+
+def _ebml_vint(data: bytes, at: int, keep_marker: bool) -> tuple[int, int] | None:
+    """The EBML variable-size integer at `at`: its value and its length.
+
+    Its first byte's leading zeros give its length. An ID keeps the marker bit
+    that ends them; a size drops it.
+    """
+    if at >= len(data) or data[at] == 0:
+        return None
+    length = 9 - data[at].bit_length()
+    if at + length > len(data):
+        return None
+    value = int.from_bytes(data[at : at + length], "big")
+    if not keep_marker:
+        value &= (1 << (7 * length)) - 1
+    return value, length
 
 
 def _wav_for_the_model(recording: bytes) -> bytes:

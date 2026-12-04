@@ -33,6 +33,22 @@ def matroska_recording(seconds: float) -> bytes:
 
 
 @cache
+def matroska_recording_with_webm_in_void(seconds: float) -> bytes:
+    """A Matroska recording whose header hides a WebM DocType inside a Void.
+
+    FFmpeg still decodes it. Only a reader that walks the header's elements sees
+    its real DocType, Matroska.
+    """
+    recording = matroska_recording(seconds)
+    header_size = recording[4]  # After the 4-byte EBML header ID.
+    assert header_size & 0x80, "the EBML header's size is expected in one byte"
+    webm_doc_type = b"\x42\x82\x84webm"  # DocType ID, a 4-byte size, "webm".
+    void = b"\xec" + bytes([0x80 | len(webm_doc_type)]) + webm_doc_type
+    resized = bytes([0x80 | ((header_size & 0x7F) + len(void))])
+    return recording[:4] + resized + void + recording[5:]
+
+
+@cache
 def ogg_recording(seconds: float) -> bytes:
     """The same Opus audio as webm_recording, in an Ogg container instead."""
     return _opus_recording("ogg", _samples(seconds))
