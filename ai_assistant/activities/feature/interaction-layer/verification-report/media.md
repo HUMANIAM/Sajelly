@@ -6,7 +6,7 @@ folder.
 
 **Requirement:** [VOICE-005](../../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information), the recording rules: decodable WebM or Matroska audio, at most 2,000,000 bytes, however long the recording lasts. Until review, the rules said WebM only; the RED and GREEN evidence below verifies that original contract, and [Verification after review](#verification-after-review) verifies the current one.
 
-**Tests:** [`test_media.py`](../../../../../backend/src/speech_entry/test/unit/test_media.py), unit level, against `validate_recording` and the failures it raises.
+**Tests:** [`test_media.py`](../../../../../backend/test/speech_entry/unit/test_media.py), unit level, against `validate_recording` and the failures it raises.
 
 | Acceptance criterion | Test case | Level | What it verifies | RED (`20ae098`) | GREEN (`68ed8c9`) |
 | --- | --- | --- | --- | --- | --- |
@@ -77,3 +77,11 @@ Review of #131 changed the contract and added regression tests. The RED and GREE
 | Security checks | Passed |
 
 - [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/47414878568)
+
+## Test layout after review
+
+The contributor chose a separate test tree and one execution against the
+installed application (PR #142). The recording tests retain their IDs and
+assertions; only their location and helper import change. The historical RED
+and GREEN results above remain evidence for those revisions, not for the
+new installed-package execution. Current CI must verify the combined change.

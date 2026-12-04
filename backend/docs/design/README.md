@@ -166,7 +166,7 @@ In Egyptian Arabic, the first release's language:
 
 | Level | Location | Verifies | Model |
 | --- | --- | --- | --- |
-| **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, the turn lifecycle and eviction, the size limit, each failure's code and explanation. `VoiceInteractionService` with both collaborators injected: the order of its calls, each failure it passes on, a failed and a cancelled correction, and speak | none, or test doubles of both collaborators |
-| **Component** | `src/speech_entry/test/component/` | `VoiceInteractionService` with the real `SqliteVoiceInteractionStore`: start, correct, clarification, unusable reply, an ongoing correction and its cancel, speak and its failure | `StubAudioModel` |
+| **Unit** | `test/speech_entry/unit/` | One rule each: balance, the turn lifecycle and eviction, the size limit, each failure's code and explanation. `VoiceInteractionService` with both collaborators injected: the order of its calls, each failure it passes on, a failed and a cancelled correction, and speak | none, or test doubles of both collaborators |
+| **Component** | `test/speech_entry/component/` | `VoiceInteractionService` with the real `SqliteVoiceInteractionStore`: start, correct, clarification, unusable reply, an ongoing correction and its cancel, speak and its failure | `StubAudioModel` |
 | **Integration** | `test/integration/` | The OpenAI model against the real provider with the four [voice-entry fixtures](../../../product-backlog/data/voice_entry/audio_transcript.json), including a correction that must keep every other detail; skipped without `SAJELLY_AUDIO_MODEL_API_KEY` | real |
 | **System** | `test/system/` | The assembled app over HTTP: the endpoints, every status with its code and explanation, the language and currency of each turn, and the health endpoint | `StubAudioModel`, as the app runs with `SAJELLY_AUDIO_MODEL=stub` |

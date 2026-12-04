@@ -12,7 +12,7 @@ from src.speech_entry.media import (
     UnsupportedRecording,
     validate_recording,
 )
-from src.speech_entry.test.recordings import (
+from test_support.recordings import (
     matroska_recording,
     matroska_recording_with_webm_in_void,
     ogg_recording,
