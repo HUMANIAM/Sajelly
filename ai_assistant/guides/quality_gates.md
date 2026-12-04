@@ -13,6 +13,35 @@ A quality gate is an automated check that every proposed revision must pass befo
 
 When a gate changes, change its configuration. Update this guide only when the way engineers use the gates changes.
 
+## Verify the artifact that will ship
+
+Keep the two verification concerns separate:
+
+- **Package contents:** declare the shipped packages and exclusions in the build
+  configuration. Let the build tool enforce that policy and verify the actual
+  artifact or installed distribution's file manifest. Do not infer the contents
+  from the checkout or from a successful import.
+- **Application behavior:** install the deliverable non-editably in a clean
+  environment and configure the test runner to exercise that installed copy.
+  Keep test discovery and test-helper imports separate from production imports.
+  Confirm the actual loaded module belongs to the installed distribution, and
+  measure coverage of the imported production package.
+
+Prefer one ordinary test suite against the installed application, with existing
+test cases, fixtures, metadata and reporting. Add a separate execution mode only
+when a distinct verification need justifies it. Do not use a second smoke suite
+or configuration overrides merely to compensate for mixing test helpers with
+production packages.
+
+**CI executes engineering capabilities; it does not implement them.** CI prepares
+the environment, builds or installs, invokes the established tools and publishes
+results. Test assertions and lifecycle logic belong in independently executable
+test code and infrastructure, subject to the same lint, type and reporting
+checks. Build-artifact inspection belongs to build verification; it need not
+start the application. Prefer a simple locally reproducible command and keep
+tool configuration in its owning artifact. Give non-obvious options a short
+comment explaining their purpose, not a restatement of the option name.
+
 ## Before approving a contribution
 
 - **The latest revision only:** review every gate for the latest proposed revision.

@@ -8,6 +8,15 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
 ## How we work
 
 - **Clarify the activity.** Establish the need, scope, expected outcome, and completion conditions using the [Engineering Activity contract](../roles/engineering_activity.md).
+- **Problem before solution.** State the concrete problem, the promise that must
+  hold, and what would demonstrate it. Separate independent concerns and solve
+  one at a time. If the solution starts growing, return to the original need
+  rather than adding another workaround.
+- **Reuse before implementation.** Keep domain policy under project ownership
+  and delegate generic mechanisms to established tools or libraries. Check what
+  existing dependencies can already do before adding a dependency or writing a
+  parser, protocol, algorithm or framework. Own new generic code only when a
+  required capability cannot reasonably be reused; explain the tradeoff.
 - **Agree on the next step.** Identify the responsible contributor and the decisions or prerequisites needed to begin. Choose the depth of analysis and design that fits the activity.
 - **Deliver small changes.** Keep each PR focused on a clear outcome, with understandable commits and visible dependencies when several PRs are needed.
 - **Verify and review.** Follow the shared [review loop](reviewing.md): publish focused changes, work through feedback together, reply to findings, and resolve addressed threads. Make evidence and gaps clear. Publish and merge within the agreed authorization.
