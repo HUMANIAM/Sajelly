@@ -7,13 +7,18 @@ way, so no failure needs to know about HTTP.
 """
 
 from collections.abc import Mapping
-from typing import ClassVar
+from dataclasses import fields
+from typing import Any, ClassVar, cast
 
 # A value a failure's explanation uses; JSON scalars, so a client can read it.
 ContextValue = int | float | str
 
 # The language failures are explained in when a request names no supported one.
 DEFAULT_LANGUAGE = "ar-EG"
+
+# How a language writes numbers: its digits from zero to nine, and its decimal
+# separator. Every supported language has an entry.
+NUMERALS: Mapping[str, tuple[str, str]] = {"ar-EG": ("٠١٢٣٤٥٦٧٨٩", "٫")}  # noqa: RUF001
 
 
 class SajellyError(Exception):
@@ -34,7 +39,9 @@ class SajellyError(Exception):
     @property
     def context(self) -> dict[str, ContextValue]:
         """The values that explain the failure: the subclass's fields."""
-        raise NotImplementedError
+        return {
+            field.name: getattr(self, field.name) for field in fields(cast(Any, self))
+        }
 
     def describe(self, language: str) -> str:
         """Explain the failure to the user.
@@ -47,7 +54,24 @@ class SajellyError(Exception):
             The message for that language, filled in with the context, its
             numbers written as the language writes them.
         """
-        raise NotImplementedError
+        if language not in self.messages:
+            language = DEFAULT_LANGUAGE
+        values = {
+            name: _written(value, language) for name, value in self.context.items()
+        }
+        return self.messages[language].format(**values)
+
+
+def _written(value: ContextValue, language: str) -> str:
+    """Write a value as the language writes it; a whole number has no decimals."""
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    if isinstance(value, str):
+        return str(value)
+    digits, decimal_separator = NUMERALS[language]
+    return str(value).translate(
+        str.maketrans("0123456789.", digits + decimal_separator)
+    )
 
 
 # The earlier design's failures; each leaves with the capability that replaces it.
