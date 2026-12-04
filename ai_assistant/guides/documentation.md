@@ -70,10 +70,13 @@ Each principle is a question the author asks before review and the reviewer asks
 | **Semantic documentation** | Does the documentation describe meaning, guarantees and constraints? |
 | **Abstraction independence** | Does this component unnecessarily know about its consumers, or expose implementations where its callers need only an interface? |
 | **Knowledge ownership** | Is knowledge maintained and controlled by its rightful owner? |
+| **Single source of truth** | Is each fact stated once, with every other use derived from it rather than repeated as a literal? |
 | **Intent-oriented interfaces** | Can the caller express what it wants without knowing how it is achieved? |
 | **Simplicity** | Can we remove words or dependencies without losing meaning? |
 
 For example, a field called `name` leaves the reader asking "whose name?"; `customer_name` does not. Models carry the same domain knowledge, in the [product definition](../../docs/product_definition.md)'s terms: a table called `proposal` leaves the reader asking "a proposal of what?", while `sale` names the customer's purchase the business owner records. An injected dependency called `Model` leaves the reader asking "which model, and where does it come from?"; `AudioModelDep` says both, following the project's convention for injected dependencies. A provider that returns `FakeAudioModel | OpenAIAudioModel` tells its callers which implementations exist; returning the `AudioModel` interface keeps that knowledge behind the boundary. A comment saying a type "is used by the upload route" describes a consumer; "WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz" describes the type itself. A comment that repeats the values or steps of the code beside it adds nothing and goes stale when the code changes; it should say what the code cannot, such as why, or which guarantee the code keeps.
+
+A fact repeated as a literal breaks silently when its source changes. An audio frame built with `layout="mono"` beside a stream set to `"mono"`, or `bytes(2 * count)` beside the sample format `"s16"`, states each fact twice. Name the fact once and derive every other use from it: the frame takes `stream.layout`, and the byte size comes from the format.
 
 ## Keep agent knowledge in the workspace
 
