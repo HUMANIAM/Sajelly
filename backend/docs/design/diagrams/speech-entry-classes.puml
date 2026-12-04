@@ -9,87 +9,114 @@ set separator none
 title speech_entry — planned classes
 
 package "route.py" {
-  class "proposal routes" as Route <<POST /proposals, /corrections, /speak>>
+  class "voice-interaction routes" as Route <<POST /draft, /draft/correction, /draft/correction/cancel; POST /api/sales/speak>>
 }
 
 package "service.py" {
-  class ProposalService {
-    +ProposalService(model: AudioModel, store: ProposalStore)
-    +create(recording: bytes): Proposal
-    +correct(proposal_id: str, base_revision: int, recording: bytes): Proposal
-    +speak(proposal_id: str, revision: int): SpokenAudio
+  class VoiceInteractionService {
+    +VoiceInteractionService(audio_model: AudioModel, voice_interaction_store: VoiceInteractionStore)
+    both injected through their interfaces
+    +start(recording: VoiceRecording): VoiceTurn
+    +correct(voice_interaction_id: str, recording: VoiceRecording): VoiceTurn
+    +speak(report: str): SpokenAudio
+    +cancel_correction(voice_interaction_id: str)
   }
 }
 
 package "media.py" {
+  class AudioInput <<value>> {
+    wav: bytes  (WAV, for the model)
+  }
+  class SpokenAudio <<value>> {
+    mp3: bytes  (MP3, from the model)
+  }
+  class VoiceRecording <<value>> {
+    webm: bytes
+    locale: Locale
+  }
   class "validate_recording()" as Media {
-    max 25,000,000 bytes → 413
+    max MAX_RECORDING_BYTES → 413
     WebM, decodable → 415
-    max 240 s decoded → 422
     returns AudioInput (WAV)
   }
 }
 
-package "messages.py" {
-  class "human messages" as Messages {
-    one Egyptian-Arabic message per status,
-    filled in with its context
+package "voice_interaction_store.py" {
+  interface VoiceInteractionStore {
+    transient, at most MAX_VOICE_INTERACTIONS
+    +open(recording, answer): VoiceTurn
+    +begin_correction(voice_interaction_id, recording): VoiceTurn
+    +complete_correction(voice_interaction_id, revision, answer): VoiceTurn
+    +fail_correction(voice_interaction_id, revision)
+    +cancel_correction(voice_interaction_id)
+    +get_draft(voice_interaction_id): VoiceTurn
+    one draft, at most one ongoing
   }
 }
 
-package "proposal.py" {
-  class Note {
-    customer_name: str | None
-    products: tuple[str, ...]
-    total: int | None
-    paid: int | None
-    stated_remaining: int | None
+package "voice_interaction_model.py" {
+  class Locale <<value>> {
+    language: str
+    currency: str
   }
-  class Proposal {
+  class VoiceInteraction <<table voice_interaction>> {
     id: str
-    revision: int
-    note: Note
-    summary: str
+    updated_at
+    completed_at
+  }
+  class VoiceTurn <<table voice_turn>> {
+    id: str
+    revision: int  (>= 1, unique per session)
+    language: str
+    currency: str  (3 letters)
+    state: ongoing | draft | corrected | cancelled | failed
+    client_audio: bytes
+    model_reply: TurnAnswer as JSON
+  }
+  class TurnAnswer {
+    draft: SaleNoteDraft | None
+    reply: str
+  }
+  class SaleNoteDraft {
+    customer: CustomerDraft | None
+    sale_order: SaleOrderDraft | None
+  }
+}
+
+package "sale_model.py" {
+  class CustomerDraft
+  class SaleOrderDraft {
     +remaining: int | None
   }
-  class ProposalStore {
-    bounded queue of 100
-    +create(note: Note, summary: str): Proposal
-    +get(id: str): Proposal  (ProposalNotFound)
-    +replace(id: str, base_revision: int, note: Note, summary: str): Proposal  (StaleRevision)
-    +set_summary(id: str, revision: int, summary: str): Proposal
-  }
+  class "Customer, SaleOrder" as Ledger <<tables, ledger slice>>
 }
 
 package "audio_model.py" {
   interface AudioModel {
-    +propose(audio: AudioInput): Interpretation
-    +correct(audio: AudioInput, current: Note): Interpretation
+    +propose(audio: AudioInput, locale: Locale): TurnAnswer
+    +correct(audio: AudioInput, current: SaleNoteDraft | None, locale: Locale): TurnAnswer
     +speak(text: str): SpokenAudio
-  }
-  class AudioInput {
-    wav: bytes
-  }
-  class Interpretation {
-    note: Note | None
-    summary: str
-  }
-  class SpokenAudio {
-    mp3: bytes
   }
 }
 
 class OpenAIAudioModel <<openai_audio_model.py>>
-class FakeAudioModel <<fake_audio_model.py>>
+class SqliteVoiceInteractionStore <<sqlite_voice_interaction_store.py>>
+class StubAudioModel <<stub_audio_model.py>>
 
-Route --> ProposalService : calls
-Route --> Messages : error → status + message
-ProposalService --> Media : 1. validate
-ProposalService --> ProposalStore : get, then store
-ProposalService --> AudioModel : propose / correct / speak
-ProposalStore "1" o-- "0..100" Proposal
-Proposal *-- "1" Note
-Interpretation --> "0..1" Note
+Route --> VoiceInteractionService : calls
+VoiceInteractionService --> Media : 1. validate
+VoiceRecording --> Locale
+VoiceTurn ..> VoiceRecording : keeps as columns
+VoiceInteractionService --> VoiceInteractionStore : open / get draft / begin, complete, fail, cancel a correction
+VoiceInteractionService --> AudioModel : propose / correct / speak
+VoiceInteractionStore --> VoiceInteraction : keeps
+VoiceInteraction "1" *-- "1..*" VoiceTurn
+VoiceTurn --> TurnAnswer
+TurnAnswer --> "0..1" SaleNoteDraft
+SaleNoteDraft --> CustomerDraft
+SaleNoteDraft --> SaleOrderDraft
+AudioModel ..> TurnAnswer : answers in
 AudioModel <|.. OpenAIAudioModel
-AudioModel <|.. FakeAudioModel
+AudioModel <|.. StubAudioModel
+VoiceInteractionStore <|.. SqliteVoiceInteractionStore
 @enduml

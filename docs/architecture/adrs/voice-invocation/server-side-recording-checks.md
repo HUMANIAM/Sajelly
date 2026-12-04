@@ -1,26 +1,27 @@
 # The backend checks every recording before the model hears it
 
-**Status:** Accepted on 2026-11-30.
+**Status:** Accepted on 2026-11-30. Amended on 2026-12-04: the size is the only limit.
 
 **Requirements:** [VOICE-005](../../../requirements/voice_interaction.md#voice-005--record-customer-information).
 
 ## Context
 
-Recordings must be WebM, at most 25,000,000 bytes and at most 240 seconds of captured audio. A recording exactly at a limit is accepted. The audio model accepts WAV or MP3, not WebM. Browsers often write WebM without a reliable duration, and a client's timer can run late.
+Recordings must be WebM and no larger than the supported size; how long they last is not limited. A recording exactly at the size limit is accepted. The audio model accepts WAV or MP3, not WebM.
 
 ## Decision
 
-- **Before the model.** The backend checks size, format and duration before invoking the audio model.
-- **Duration from the decoded audio.** It decodes the WebM audio with PyAV and measures the duration from the decoded samples, before resampling to the WAV the model needs.
-- **No tolerance.** More than 240 seconds is rejected; exactly 240 seconds is accepted. The backend judges only what it receives. Keeping a recording within the limit is the client's concern.
-- **Nothing kept.** Recordings are not stored. A large upload may be spooled to a temporary file for the duration of the request.
+- **Before the model.** The backend checks size and format before invoking the audio model.
+- **Size first.** The size is checked before anything is decoded, so an oversized upload is refused without being processed.
+- **Decoded for the model.** It decodes the WebM audio with PyAV and resamples it to the WAV the model needs. A recording that does not decode is unsupported.
+- **No tolerance.** A recording larger than the limit is refused; one exactly at it is accepted. The backend judges only what it receives. Keeping a recording within the limit is the client's concern.
+- **Kept with its turn.** The voice interaction store keeps each recording on the turn it starts ([decision](../drafts/temporary-proposals.md)). A large upload may be spooled to a temporary file for the duration of the request.
 
 ## Alternatives and consequences
 
+- **Rejected, limiting the length as well:** size alone bounds what the server receives and checks it before any decoding. A length limit would need the whole recording decoded before refusing it, and a client may record at any bitrate.
 - **Rejected, running a system `ffmpeg` in a subprocess:** it needs `ffmpeg` on every host and in CI, plus security-scanner exemptions for the subprocess calls. PyAV installs as a wheel that bundles FFmpeg's libraries.
-- **Rejected, trusting the container's stated duration or the client's timer:** neither is reliable.
-- **Rejected, accepting WAV or MP3 from the client instead of WebM:** WAV would remove the conversion and give an exact duration from its header, but a 4-minute recording grows from about 1–2 MB to about 11.5 MB. That means a long, costly upload on a weak mobile connection for every recording and correction, plus capture code the browser's recorder provides for free with WebM. MP3 needs an encoder on the phone. Both would change VOICE-005.
+- **Rejected, accepting WAV or MP3 from the client instead of WebM:** WAV would remove the conversion, but the same speech takes several times the bytes, so a recording reaches the size limit after a much shorter time, with a long, costly upload on a weak mobile connection. MP3 needs an encoder on the phone. Both would change VOICE-005.
 
 **Consequences:**
-- A client must stop slightly before the limit if its own timing can overshoot.
+- How long the model listens is bounded only through the size: a recording at a low bitrate can be long, and the model's time and cost grow with its length.
 - Decoding every recording costs some CPU per request.
