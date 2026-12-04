@@ -4,7 +4,6 @@ from importlib.metadata import distribution, files
 from pathlib import Path
 
 import pytest
-
 import src.app as app_module
 
 
