@@ -28,6 +28,10 @@ implementation being tested.
   dependency configuration, test data setup, observation and cleanup in reusable
   test infrastructure. Use controlled dependencies and inspectable test-owned
   stores when appropriate. Do not introduce production APIs solely for testing.
+- **Speak the domain, hide the mechanics.** Test infrastructure shall expose
+  capabilities in the language of the domain, encapsulating the mechanics of
+  interacting with the system. Test cases shall express what is being verified
+  rather than how communication takes place.
 - **Test code is communication.** Treat test code as a first-class engineering
   artifact. A current or future maintainer should be able to read a test and
   understand what the system promises today without navigating unnecessary
