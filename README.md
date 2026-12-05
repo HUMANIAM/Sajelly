@@ -21,26 +21,50 @@ architecture drafts, delivery epics, engineering workflow, and an early UI
 reference. The backend currently reports process liveness only; customer,
 financial, authentication, and AI features are not implemented.
 
-## Run the health foundation
+## Run the backend
 
-Use Python 3.11. From `Sajelly/backend`:
+The backend is a Python 3.11 application built on FastAPI and served by
+Uvicorn. The [architecture](docs/architecture/README.md#external-dependencies)
+lists its dependencies and what each one is for.
+
+### 1. Install
+
+From `Sajelly/backend`:
 
 ```bash
 python3.11 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip setuptools wheel
 .venv/bin/python -m pip install ".[test]"
+```
+
+This installs the application with its test tools, as CI does. It is a regular
+install, not an editable one, so reinstall after changing `src`.
+
+### 2. Run the tests
+
+```bash
 .venv/bin/python -I -m pytest
+```
+
+`-I` runs Python isolated: the backend folder stays off the import path, so the
+tests exercise the installed application as it ships, not the source beside it.
+
+### 3. Start the server
+
+```bash
 .venv/bin/python -m uvicorn src.app:app --host 127.0.0.1 --port 8000
 ```
 
-Request `http://127.0.0.1:8000/api/health` to receive HTTP `200` and
-`{"status":"ok"}`. Tests are in `backend/test/test_integration_health.py` and exercise the complete
-HTTP application. `-I` keeps the checkout off the import path, so the tests run
-against the installed application; reinstall it after changing `src`. This health response does not establish database or product
-readiness.
+### 4. Check that it is up
 
-Follow the [quality-gate guide](ai_assistant/guides/quality_gates.md)
-to install the backend, run it, and check a contribution before merging.
+In a second terminal:
+
+```bash
+curl http://127.0.0.1:8000/api/health
+```
+
+The server answers `{"status":"ok"}`. That confirms the process is running,
+not that a database or product feature is ready.
 
 ## Documentation map
 
