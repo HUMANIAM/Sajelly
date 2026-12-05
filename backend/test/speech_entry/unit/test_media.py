@@ -5,14 +5,14 @@ import wave
 from collections.abc import Callable
 
 import pytest
-
 from src.speech_entry.errors import ContextValue, SajellyError
 from src.speech_entry.media import (
     RecordingTooLarge,
     UnsupportedRecording,
     validate_recording,
 )
-from test_support.recordings import (
+
+from sajelly_testing_helpers.recordings import (
     matroska_recording,
     matroska_recording_with_webm_in_void,
     ogg_recording,

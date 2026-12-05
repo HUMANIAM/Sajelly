@@ -28,7 +28,7 @@ The backend's design and its documented code contracts are merged ([design](../.
   - **system:** `test/system/`
 - **Test configuration:**
   - tests and their helpers stay in `test/`, outside the shipped package; pytest runs them against the installed package, and TC-PACKAGE-001 and -002 check that ([#142](https://github.com/HUMANIAM/WebAcademy/pull/142))
-  - test helpers go in the `test_support` package (`test/test_support/`), as the media tests' recordings do, not in top-level modules
+  - common test helpers live in `test/sajelly_testing_helpers/`, such as the media tests' recordings
   - the health test moves to `test/system/`
   - the [quality gates guide](../../../../ai_assistant/guides/quality_gates.md) links to where the workflow, the configuration and the design define the gates and the test layout, without copying them
 - **The test double:** `FakeAudioModel` is realized to its [documented contract](../../../../backend/src/speech_entry/fake_audio_model.py), because the component and system tests depend on it. Nothing else in `src/` gains behavior.
