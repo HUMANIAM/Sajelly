@@ -39,7 +39,8 @@ quality = [  # Optional tools for local checks and the separate CI slice.
 [tool.setuptools.packages.find]
 include = ["src", "src.*"]
 
-# Install with python -m pip install ".[test]" before running tests.
+# Install with python -m pip install -r requirements-dev.txt for development.
+# CI uses a regular install of ".[test]" to test the built package.
 # From backend/, use python -I -m pytest to exercise the installed application.
 # Only test/ is added to the import path, for test-owned helpers.
 [tool.pytest.ini_options]

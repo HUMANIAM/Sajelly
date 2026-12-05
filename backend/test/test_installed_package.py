@@ -1,6 +1,5 @@
-"""Verify the installed application and its shipped files."""
+"""Verify the installed application and its package contents."""
 
-from importlib.metadata import distribution, files
 from pathlib import Path
 
 import pytest
@@ -10,35 +9,39 @@ import src.app as app_module
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-PACKAGE-001")
 def test_the_application_comes_from_its_installed_package() -> None:
-    """The tests exercise the application from the installed distribution."""
-    # Given the installed Sajelly distribution
-    installed_app = distribution("sajelly").locate_file("src/app.py")
+    """The tests exercise the installed application, not the checkout."""
+    # Given the checkout's production directory
+    checkout_src = Path(__file__).resolve().parents[1] / "src"
 
-    # When the application module's loaded location is inspected
+    # When the loaded application's location is inspected
     assert app_module.__file__ is not None
-    loaded_app = Path(app_module.__file__).resolve()
+    # Resolve the directory, not the file: strict editable files can be links.
+    package_dir = Path(app_module.__file__).parent.resolve()
 
-    # Then the loaded module belongs to the installed distribution
-    assert loaded_app == Path(str(installed_app)).resolve(), loaded_app
+    # Then Python did not import the application directly from the checkout
+    assert not package_dir.is_relative_to(checkout_src), package_dir
 
 
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-PACKAGE-002")
 def test_the_installed_application_leaves_its_tests_out() -> None:
-    """No test code is shipped with the installed application."""
-    # Given the installed Sajelly distribution
-    # When its installed files are listed
-    installed_files = files("sajelly")
-    assert installed_files, "Sajelly's installed file manifest is missing"
+    """No test code is exposed by the installed application package."""
+    # Given the installed production package
+    assert app_module.__file__ is not None
+    package_dir = Path(app_module.__file__).parent
 
-    # Then no test directories, test modules or test fixtures are shipped
-    test_files = [
-        file
-        for file in installed_files
-        if "test" in file.parts
-        or "tests" in file.parts
-        or file.name.startswith("test_")
-        or file.name.endswith("_test.py")
-        or file.name == "conftest.py"
+    # When its actual contents are inspected
+    assert package_dir.is_dir(), package_dir
+    package_paths = [path.relative_to(package_dir) for path in package_dir.rglob("*")]
+
+    # Then no test directories, modules or conftest files are present
+    test_paths = [
+        path
+        for path in package_paths
+        if "test" in path.parts
+        or "tests" in path.parts
+        or path.name.startswith("test_")
+        or path.name.endswith("_test.py")
+        or path.name == "conftest.py"
     ]
-    assert not test_files, test_files
+    assert not test_paths, test_paths

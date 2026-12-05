@@ -34,11 +34,13 @@ From `Sajelly/backend`:
 ```bash
 python3.11 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip setuptools wheel
-.venv/bin/python -m pip install ".[test]"
+.venv/bin/python -m pip install -r requirements-dev.txt
 ```
 
-This installs the application with its test tools, as CI does. It is a regular
-install, not an editable one, so reinstall after changing `src`.
+The [development installation](backend/requirements-dev.txt) uses setuptools'
+strict editable mode: existing source files are linked into the installed
+package. Reinstall after adding, removing or renaming files, changing packaging
+configuration, or replacing a linked file. CI uses a regular installation.
 
 ### 2. Run the tests
 
@@ -47,12 +49,12 @@ install, not an editable one, so reinstall after changing `src`.
 ```
 
 `-I` runs Python isolated: the backend folder stays off the import path, so the
-tests exercise the installed application as it ships, not the source beside it.
+tests exercise the installed package rather than importing the checkout directly.
 
 ### 3. Start the server
 
 ```bash
-.venv/bin/python -m uvicorn src.app:app --host 127.0.0.1 --port 8000
+.venv/bin/python -I -m uvicorn src.app:app --host 127.0.0.1 --port 8000
 ```
 
 ### 4. Check that it is up
