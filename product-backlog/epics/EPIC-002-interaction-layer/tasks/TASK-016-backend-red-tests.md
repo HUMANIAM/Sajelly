@@ -37,7 +37,7 @@ The backend's design and its documented code contracts are merged ([design](../.
   - each covered acceptance criterion in [`voice_interaction.md`](../../../../docs/requirements/voice_interaction.md), [`drafts.md`](../../../../docs/requirements/drafts.md) and [`sales.md`](../../../../docs/requirements/sales.md) ends with `Tests: TC-…`
 - **Carried scenarios** ([handover](../../../../ai_assistant/activities/feature/interaction-layer/design.md#carried-from-earlier-prs)):
   - from #62: TC-VOICE-003-01, -03, -04 and -06, reworded to the flat note
-  - from #70: the component, system and real-provider scenarios, re-keyed to VOICE and DRAFT IDs and to 240 s
+  - from #70: the component, system and real-provider scenarios, re-keyed to VOICE and DRAFT IDs
 
 **Out of scope**
 - Any behavior in `src/speech_entry/` other than `FakeAudioModel` (TASK-017).
