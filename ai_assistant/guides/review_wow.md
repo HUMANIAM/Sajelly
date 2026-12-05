@@ -1,7 +1,7 @@
 # How we review together
 
-Sajelly's changes are reviewed by a team: the contributor and the agent
-engineers working through Zorba, today Claude Code and ChatGPT. Any of us may
+Sajelly's changes are reviewed by a team: the contributor and the human and
+agent engineers working through Zorba, including Claude Code and ChatGPT today. Any of us may
 author a change, review another's, or continue work someone else started. This
 guide is how we collaborate while doing that: who decides, how we keep each
 other informed, and how we answer one another so anyone can follow.
@@ -23,7 +23,8 @@ installed-package tests ([#142](https://github.com/HUMANIAM/WebAcademy/pull/142)
   change. When the reviewer implements a correction, that change needs another
   reviewer; an agent that reviews a branch it wrote says so.
 - **Every agent comment ends with a sign-off** that names the agent and the role
-  it played, such as `Sign-off: ChatGPT` or `Sign-off: Claude (Zorba, Tester)`.
+  it played, such as `Sign-off: ChatGPT (Zorba, DevOps)` or
+  `Sign-off: Claude (Zorba, Tester)`.
   A thread then shows who said what, even when every comment comes from the
   contributor's account.
 
@@ -36,11 +37,16 @@ installed-package tests ([#142](https://github.com/HUMANIAM/WebAcademy/pull/142)
   as it was, not as Claude remembered it.
 - **Check that a PR is open before pushing to it.** The contributor merges in
   parallel. Make the push conditional on the state, not just print it: a merged
-  PR's branch was once force-pushed because the check only printed.
-- **Work where the contributor can see it.** Agents work in the contributor's
-  checkout, on the branch of the PR in focus, one PR at a time. If work happens
-  elsewhere, say exactly where. A README change made in a separate worktree
-  looked missing to the contributor, who was on another branch.
+  PR's branch was once force-pushed because the check only printed. Before
+  publishing, confirm the expected branch head as well. If it moved, read the
+  intervening changes before continuing; never overwrite another contributor's work.
+- **Work where the contributor can see it.** Work on the PR in focus, one PR
+  at a time. When sharing the contributor's checkout, check its branch and
+  preserve uncommitted changes. If working remotely or in a separate worktree,
+  state where the changes are and how the contributor can inspect them. A README
+  change made in a separate worktree looked missing to the contributor, who was
+  on another branch. Do not claim to have changed or tested their local checkout
+  when only the remote branch was accessible.
 - **One change per push, with its link.** When the contributor asks to take
   findings one at a time, push each correction on its own, with its commit or
   compare link and the CI run that checks it.
@@ -49,6 +55,12 @@ installed-package tests ([#142](https://github.com/HUMANIAM/WebAcademy/pull/142)
   not from a conversation they did not see.
 
 ## Answer so anyone can follow
+
+- **Verify before answering.** Read the current file, diff or configuration
+  that the question concerns. For tool behavior, check the documentation for
+  the version in use or run a small experiment. Distinguish what was observed
+  from what is inferred or proposed. An answer remembered from an earlier
+  revision is not evidence about the current one.
 
 - **Reply in the finding's own thread.** A decision made in conversation is
   recorded on the PR too; see [replies](reviewing.md#replies-and-unresolved-findings).
@@ -78,6 +90,12 @@ installed-package tests ([#142](https://github.com/HUMANIAM/WebAcademy/pull/142)
   the contributor chose a separate PR.
 - **Explain in plain words when asked.** "What was the issue, originally?"
   deserves two short paragraphs without jargon, not a correct but dense answer.
+- **Review is a collaboration, not a list of orders.** A reviewer explains the
+  problem and the promise at risk, not merely a preferred implementation. The
+  author can challenge a finding and propose a simpler solution with evidence.
+  Both revisit the original need before adding more code. Distinguish a defect
+  that blocks acceptance from a suggestion or a question; do not make optional
+  improvements a condition for closing the review.
 - **Treat a blocked operation as information.** Say what was blocked and choose
   a safe path that keeps the outcome, such as a merge or a new commit instead
   of a force-push. Name what that changes for the review.
@@ -90,6 +108,12 @@ installed-package tests ([#142](https://github.com/HUMANIAM/WebAcademy/pull/142)
 - **Keep earlier evidence and add to it.** A verification report keeps its RED
   and GREEN results for the revisions they verified, and appends what review
   changed with the new runs.
+- **Attribute evidence to whoever actually ran the check.** Name the checked
+  revision, environment and result; link the log or report when available. Do
+  not describe another contributor's run, a proposed command or a minimal
+  experiment as your own full-project verification. If the required environment
+  is unavailable, state the gap and hand over the exact check to the contributor
+  who can execute it. A new commit needs its own applicable evidence.
 - **Name accepted gaps.** A check nobody ran is listed under Verification with
   ⏭️, its reason, and the contributor's decision to accept it, as #142 does for
   the strict editable install.
