@@ -19,6 +19,7 @@ from sajelly_testing_helpers.recordings import (
     wav_recording,
     webm_recording,
     webm_recording_of_size,
+    webm_video_only,
 )
 
 
@@ -156,12 +157,18 @@ def test_rejects_a_recording_over_the_size_limit() -> None:
             marks=pytest.mark.id("TC-VOICE-005-35"),
             id="TC-VOICE-005-35",
         ),
+        pytest.param(
+            # A WebM with a video track and no audio track.
+            lambda: webm_video_only(1.0),
+            marks=pytest.mark.id("TC-VOICE-005-37"),
+            id="TC-VOICE-005-37",
+        ),
     ],
 )
 def test_rejects_an_unsupported_recording(
     make_recording: Callable[[], bytes],
 ) -> None:
-    """Empty, corrupt, WAV, Ogg and sample-less WebM recordings are refused."""
+    """Empty, corrupt, WAV, Ogg, sample-less and video-only recordings are refused."""
     # Given a recording that is not decodable WebM or Matroska audio
     recording = make_recording()
 

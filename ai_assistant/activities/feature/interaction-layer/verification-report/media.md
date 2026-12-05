@@ -112,7 +112,8 @@ FFmpeg's `aevalsrc` source instead of samples built by the tests.
 | --- | --- | --- |
 | TC-MEDIA-001 | unit | a tone, a silent gap and the tone again keep their levels through decoding, within Opus's loss: the content survives, not only the format |
 | TC-MEDIA-002, -003, -004 | unit | WebM, Ogg and WAV are decoded, each named by the demuxer FFmpeg used |
-| TC-MEDIA-005, -006 | unit | empty and corrupt bytes are undecodable |
+| TC-MEDIA-005, -006, -007 | unit | empty and corrupt bytes, and a WebM with video but no audio, are undecodable |
+| TC-VOICE-005-37 | unit | the same video-only WebM is refused as unsupported: VOICE-005's undecodable recording |
 
 The CI run that verifies this revision is linked from the PR's verification
 section.

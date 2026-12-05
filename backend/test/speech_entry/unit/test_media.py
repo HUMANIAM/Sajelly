@@ -15,6 +15,7 @@ from sajelly_testing_helpers.recordings import (
     wav_recording,
     webm_recording,
     webm_tone_with_a_gap,
+    webm_video_only,
 )
 
 FULL_SCALE = 32_768  # The largest magnitude of a 16-bit sample.
@@ -89,19 +90,28 @@ def test_names_the_container_it_read(
 
 @pytest.mark.requirement(None)
 @pytest.mark.parametrize(
-    "recording",
+    "make_recording",
     [
-        pytest.param(b"", marks=pytest.mark.id("TC-MEDIA-005"), id="TC-MEDIA-005"),
         pytest.param(
-            b"not a recording" * 100,
+            lambda: b"", marks=pytest.mark.id("TC-MEDIA-005"), id="TC-MEDIA-005"
+        ),
+        pytest.param(
+            lambda: b"not a recording" * 100,
             marks=pytest.mark.id("TC-MEDIA-006"),
             id="TC-MEDIA-006",
         ),
+        pytest.param(
+            lambda: webm_video_only(1.0),
+            marks=pytest.mark.id("TC-MEDIA-007"),
+            id="TC-MEDIA-007",
+        ),
     ],
 )
-def test_refuses_what_it_cannot_decode(recording: bytes) -> None:
-    """Empty or corrupt bytes cannot be decoded."""
+def test_refuses_what_it_cannot_decode(make_recording: Callable[[], bytes]) -> None:
+    """Empty or corrupt bytes, and a recording without audio, cannot be decoded."""
     # Given bytes FFmpeg cannot decode audio from
+    recording = make_recording()
+
     # When they are decoded
     # Then decoding fails as undecodable
     with pytest.raises(UndecodableRecording):
