@@ -68,6 +68,7 @@ project boundaries and points to these guides.
 | Plan, record, and verify commits | [Commit guide](git_commit_guide.md) |
 | Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
 | Review a changeset, work through feedback, and resolve findings | [Reviewing Sajelly changes](reviewing.md) |
+| Collaborate on a review as a team of contributor and agents | [How we review together](review_wow.md) |
 | Structure and review low-level design | [Low-level design and review](design_review_guide.md) |
 | Route unclear or conflicting decisions | [Engineering questions](engineering_questions.md) |
 
