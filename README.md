@@ -29,13 +29,14 @@ Use Python 3.11. From `Sajelly/backend`:
 python3.11 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip setuptools wheel
 .venv/bin/python -m pip install ".[test]"
-.venv/bin/python -m pytest
+.venv/bin/python -I -m pytest
 .venv/bin/python -m uvicorn src.app:app --host 127.0.0.1 --port 8000
 ```
 
 Request `http://127.0.0.1:8000/api/health` to receive HTTP `200` and
 `{"status":"ok"}`. Tests are in `backend/test/test_integration_health.py` and exercise the complete
-HTTP application. This health response does not establish database or product
+HTTP application. `-I` keeps the checkout off the import path, so the tests run
+against the installed application; reinstall it after changing `src`. This health response does not establish database or product
 readiness.
 
 Follow the [quality-gate guide](ai_assistant/guides/quality_gates.md)
