@@ -7,10 +7,13 @@ from fastapi import APIRouter, Depends, FastAPI, File, Form, Response, UploadFil
 from src.speech_entry.audio_model import AudioModel, AudioModelError
 from src.speech_entry.errors import ProposalNotFound, StaleRevision
 from src.speech_entry.fake_audio_model import FakeAudioModel
-from src.speech_entry.media import RecordingTooLarge, UnsupportedRecording
 from src.speech_entry.openai_audio_model import OpenAIAudioModel
 from src.speech_entry.schema import ProposalResponse, SpeakRequest
-from src.speech_entry.service import ProposalService
+from src.speech_entry.service import (
+    ProposalService,
+    RecordingTooLarge,
+    UnsupportedRecording,
+)
 from src.speech_entry.settings import AudioModelSettings
 
 router = APIRouter(prefix="/api/speech-entry/proposals", tags=["speech-entry"])

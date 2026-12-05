@@ -21,6 +21,12 @@ package "service.py" {
     +speak(report: str): SpokenAudio
     +cancel_correction(voice_interaction_id: str)
   }
+  class "validate_recording()" as Policy {
+    Sajelly's recording rules
+    max MAX_RECORDING_BYTES → 413
+    WebM or Matroska, decodable → 415
+    returns AudioInput (WAV)
+  }
 }
 
 package "media.py" {
@@ -34,10 +40,10 @@ package "media.py" {
     webm: bytes
     locale: Locale
   }
-  class "validate_recording()" as Media {
-    max MAX_RECORDING_BYTES → 413
-    WebM or Matroska, decodable → 415
-    returns AudioInput (WAV)
+  class "decode_to_wav()" as Media {
+    PyAV wrapper, no Sajelly rules
+    returns the container read and AudioInput (WAV)
+    UndecodableRecording if no audio decodes
   }
 }
 
@@ -104,7 +110,8 @@ class SqliteVoiceInteractionStore <<sqlite_voice_interaction_store.py>>
 class StubAudioModel <<stub_audio_model.py>>
 
 Route --> VoiceInteractionService : calls
-VoiceInteractionService --> Media : 1. validate
+VoiceInteractionService --> Policy : 1. validate
+Policy --> Media : decode
 VoiceRecording --> Locale
 VoiceTurn ..> VoiceRecording : keeps as columns
 VoiceInteractionService --> VoiceInteractionStore : open / get draft / begin, complete, fail, cancel a correction
