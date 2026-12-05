@@ -12,7 +12,7 @@ that all Zorba contributors can use, rather than remain in a conversation.
 
 ## Scope
 
-**In:** Reusable engineering guidance derived from [PR #131](https://github.com/HUMANIAM/WebAcademy/pull/131) and [PR #142](https://github.com/HUMANIAM/WebAcademy/pull/142), in a separate documentation PR.
+**In:** Reusable engineering guidance derived from [PR #131](https://github.com/HUMANIAM/WebAcademy/pull/131) and [PR #142](https://github.com/HUMANIAM/WebAcademy/pull/142), in a separate documentation PR. The contributor also requested a DevOps role and guide, carrying the merged #142's development/test environment lessons forward; deployment work is deferred.
 
 **Out:** Changes to the implementation PRs, runtime behavior, requirements,
 packaging configuration or CI execution.
@@ -23,6 +23,7 @@ packaging configuration or CI execution.
 - The guidance explains how to return to the problem, challenge complexity,
   reuse existing capabilities, verify before changing code, and separate
   build-artifact verification from behavioral verification.
+- Zorba can route infrastructure activities to the DevOps Engineer, and future contributors can reproduce the agreed way of working using the DevOps guide.
 - The separate PR is available for contributor and independent review.
 
 ## Clarification questions

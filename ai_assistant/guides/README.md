@@ -15,8 +15,10 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
 - **Reuse before implementation.** Keep domain policy under project ownership
   and delegate generic mechanisms to established tools or libraries. Check what
   existing dependencies can already do before adding a dependency or writing a
-  parser, protocol, algorithm or framework. Own new generic code only when a
-  required capability cannot reasonably be reused; explain the tradeoff.
+  parser, protocol, algorithm or framework. Prefer the language and standard
+  library when they solve the problem clearly. Code is a maintenance liability;
+  dependencies also carry costs. Own new generic code or add a dependency only
+  when the need justifies it, and explain the tradeoff.
 - **Agree on the next step.** Identify the responsible contributor and the decisions or prerequisites needed to begin. Choose the depth of analysis and design that fits the activity.
 - **Deliver small changes.** Keep each PR focused on a clear outcome, with understandable commits and visible dependencies when several PRs are needed.
 - **Verify and review.** Follow the shared [review loop](reviewing.md): publish focused changes, work through feedback together, reply to findings, and resolve addressed threads. Make evidence and gaps clear. Publish and merge within the agreed authorization.
@@ -60,6 +62,7 @@ project boundaries and points to these guides.
 | Work | Guide |
 | --- | --- |
 | Explain a change clearly | [Writing guide](writing_guide.md) |
+| Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
 | Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
 | Inspect branches, diffs, and staged scope | [Git commands](git_tool_guide.md) |
 | Plan, record, and verify commits | [Commit guide](git_commit_guide.md) |
