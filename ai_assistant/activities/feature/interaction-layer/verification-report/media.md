@@ -84,4 +84,16 @@ The contributor chose a separate test tree and one execution against the
 installed application (PR #142). The recording tests retain their IDs and
 assertions; only their location and helper import change. The historical RED
 and GREEN results above remain evidence for those revisions, not for the
-new installed-package execution. Current CI must verify the combined change.
+new installed-package execution.
+
+**Commit:** `569f715`, the media slice merged with `main` after #142
+
+| Check | Result |
+|---|---|
+| Tests | Passed: 20 of 20 against the installed package, the 13 recording-rule tests, the 5 health tests and the 2 package tests |
+| Coverage | 97.78% (gate 90%) |
+| Lint / Format | Passed |
+| Static analysis | Passed |
+| Security checks | Passed |
+
+- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/47494973229)
