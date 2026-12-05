@@ -38,7 +38,7 @@ Old-PR content that no task carries is superseded by `main`, or goes to its owne
 | --- | --- | --- |
 | How is the spoken summary produced, and what does the user hear when the model returns a malformed function call? | Designer (TASK-015) | The model writes the summary with each note or question. The same audio model speaks it only when the user taps Play (`/speak`). A malformed call is a provider failure: 502, nothing stored, with a plain-language message ([design](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md), #105). |
 | Does the response carry an `issues` list (DRAFT-002)? | System Analyst (TASK-014) | No. A detail the user did not provide is shown as «غير محدد»; resolving incomplete details stays deferred with SPEECH-004 ([VOICE-007](../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback), [analysis](../../../ai_assistant/activities/feature/interaction-layer/analysis.md#changes-and-exclusions), #102). |
-| Which folders hold each test level? | Tester with Designer (TASK-015) | Unit and component tests beside the package in `src/speech_entry/test/`; integration and system tests in `test/integration/` and `test/system/` ([design](../../../backend/docs/design/README.md#5-verification), #105). |
+| Which folders hold each test level? | Tester with Designer (TASK-015) | Every test lives in `test/`, outside the shipped package: unit and component tests in `test/speech_entry/unit/` and `test/speech_entry/component/`, integration and system tests in `test/integration/` and `test/system/` ([design](../../../backend/docs/design/README.md#5-verification), #105, #142). |
 
 ## Done
 

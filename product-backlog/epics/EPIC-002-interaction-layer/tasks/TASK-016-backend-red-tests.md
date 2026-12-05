@@ -22,14 +22,13 @@ The backend's design and its documented code contracts are merged ([design](../.
 
 **In scope**
 - **Test cases at four levels,** in the locations from the [design's verification table](../../../../backend/docs/design/README.md#5-verification). Each test exercises a public contract of `speech_entry` or the HTTP contract, never internals:
-  - **unit:** `src/speech_entry/test/unit/`
-  - **component:** `src/speech_entry/test/component/`
+  - **unit:** `test/speech_entry/unit/`
+  - **component:** `test/speech_entry/component/`
   - **integration:** `test/integration/`
   - **system:** `test/system/`
 - **Test configuration:**
-  - pytest discovers `src` and `test` with `--import-mode=importlib`
-  - coverage and Bandit skip `src/**/test`
-  - packaging leaves out the test packages
+  - tests and their helpers stay in `test/`, outside the shipped package; pytest runs them against the installed package, and TC-PACKAGE-001 and -002 check that ([#142](https://github.com/HUMANIAM/WebAcademy/pull/142))
+  - test helpers go in the `test_support` package (`test/test_support/`), as the media tests' recordings do, not in top-level modules
   - the health test moves to `test/system/`
   - the [quality gates guide](../../../../ai_assistant/guides/quality_gates.md) links to where the workflow, the configuration and the design define the gates and the test layout, without copying them
 - **The test double:** `FakeAudioModel` is realized to its [documented contract](../../../../backend/src/speech_entry/fake_audio_model.py), because the component and system tests depend on it. Nothing else in `src/` gains behavior.
