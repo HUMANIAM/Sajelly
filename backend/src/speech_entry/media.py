@@ -1,27 +1,22 @@
-"""Audio in and out: a submitted recording, checked and decoded, and spoken audio."""
+"""Audio in and out: decoding a recording to the model's WAV, and spoken audio.
+
+This module is infrastructure around PyAV and the FFmpeg it bundles. It says
+whether a recording can be decoded and converts it; whether Sajelly accepts a
+recording is the service's decision (see validate_recording in service.py).
+"""
 
 import io
-import math
-from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import ClassVar, cast
+from typing import cast
 
 import av
 from av.audio.stream import AudioStream
 from av.error import FFmpegError
 
-from src.speech_entry.errors import SajellyError
-
-MAX_RECORDING_BYTES = 2_000_000
-BYTES_PER_MB = 1_000_000
-
 # The WAV the audio model takes: its PCM codec, channel layout and sample rate.
 MODEL_CODEC = "pcm_s16le"
 MODEL_LAYOUT = "mono"
 MODEL_SAMPLE_RATE = 24_000
-
-# FFmpeg reads WebM, and Matroska which WebM is a subset of, with this demuxer.
-WEBM_DEMUXER = "matroska,webm"
 
 
 @dataclass(frozen=True)
@@ -38,69 +33,50 @@ class SpokenAudio:
     mp3: bytes
 
 
-@dataclass(eq=False)
-class RecordingTooLarge(SajellyError):
-    """The recording is larger than MAX_RECORDING_BYTES.
+@dataclass(frozen=True)
+class DecodedRecording:
+    """A recording FFmpeg decoded.
 
     Attributes:
-        size_mb: The recording's size in megabytes, rounded up to one decimal,
-            so it always shows more than the limit.
-        limit_mb: The limit, MAX_RECORDING_BYTES, in megabytes.
+        container: The name of the FFmpeg demuxer that read it, such as
+            "matroska,webm" for WebM and Matroska.
+        audio: Its first audio stream, as the WAV the model takes.
     """
 
-    code: ClassVar[str] = "recording_too_large"
-    messages: ClassVar[Mapping[str, str]] = {
-        "ar-EG": (
-            "حجم التسجيل {size_mb} ميجا، والحد {limit_mb} ميجا. سجّل تاني وخليه أقصر."
-        ),
-    }
-    size_mb: float
-    limit_mb: float = MAX_RECORDING_BYTES / BYTES_PER_MB
+    container: str
+    audio: AudioInput
 
 
-@dataclass(eq=False)
-class UnsupportedRecording(SajellyError):
-    """The recording is not decodable WebM or Matroska audio, or it is empty."""
+class UndecodableRecording(Exception):
+    """FFmpeg cannot decode audio from the recording.
 
-    code: ClassVar[str] = "unsupported_recording"
-    messages: ClassVar[Mapping[str, str]] = {
-        "ar-EG": "مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.",
-    }
+    The recording is empty or corrupt, or it holds no audio stream.
+    """
 
 
-def validate_recording(recording: bytes) -> AudioInput:
-    """Check a recording against the size limit and decode it to WAV.
-
-    The limit is inclusive: a recording of exactly MAX_RECORDING_BYTES passes.
-    WebM and Matroska audio pass if FFmpeg decodes them; the format is FFmpeg's
-    to read, not ours.
+def decode_to_wav(recording: bytes) -> DecodedRecording:
+    """Decode a recording's first audio stream to the WAV the model takes.
 
     Args:
-        recording: The submitted bytes, expected to be WebM audio.
+        recording: The bytes of a recording in any container FFmpeg reads.
 
     Returns:
-        The decoded audio.
+        The container FFmpeg read, and the audio as WAV.
 
     Raises:
-        RecordingTooLarge: If it is larger than MAX_RECORDING_BYTES.
-        UnsupportedRecording: If it is not decodable WebM or Matroska audio,
-            or it is empty.
+        UndecodableRecording: If FFmpeg cannot decode audio from it.
     """
-    if len(recording) > MAX_RECORDING_BYTES:
-        size_mb = math.ceil(len(recording) * 10 / BYTES_PER_MB) / 10
-        raise RecordingTooLarge(size_mb=size_mb)
     try:
-        return AudioInput(wav=_wav_for_the_model(recording))
+        return _decode_to_wav(recording)
     except FFmpegError as error:
-        raise UnsupportedRecording() from error
+        raise UndecodableRecording() from error
 
 
-def _wav_for_the_model(recording: bytes) -> bytes:
-    """Decode a WebM or Matroska recording and re-encode its audio as WAV."""
+def _decode_to_wav(recording: bytes) -> DecodedRecording:
     output = io.BytesIO()
     with av.open(io.BytesIO(recording), mode="r") as source:
-        if source.format.name != WEBM_DEMUXER or not source.streams.audio:
-            raise UnsupportedRecording()
+        if not source.streams.audio:
+            raise UndecodableRecording()
         with av.open(output, mode="w", format="wav") as target:
             # The PCM codec makes this an audio stream; PyAV's stubs cannot tell.
             stream = cast(
@@ -116,4 +92,6 @@ def _wav_for_the_model(recording: bytes) -> bytes:
             for resampled in resampler.resample(None):
                 target.mux(stream.encode(resampled))
             target.mux(stream.encode(None))
-    return output.getvalue()
+        container = source.format.name
+    audio = AudioInput(wav=output.getvalue())
+    return DecodedRecording(container=container, audio=audio)

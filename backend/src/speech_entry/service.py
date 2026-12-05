@@ -1,8 +1,91 @@
-"""Turns recordings into proposal revisions and speaks their summaries."""
+"""Turns recordings into proposal revisions and speaks their summaries.
+
+The service holds Sajelly's rules for a recording (VOICE-005): how large it may
+be and which formats are accepted. The media module only decodes.
+"""
+
+import math
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import ClassVar
 
 from src.speech_entry.audio_model import AudioModel
-from src.speech_entry.media import SpokenAudio
+from src.speech_entry.errors import SajellyError
+from src.speech_entry.media import (
+    AudioInput,
+    SpokenAudio,
+    UndecodableRecording,
+    decode_to_wav,
+)
 from src.speech_entry.proposal import Proposal, ProposalStore
+
+MAX_RECORDING_BYTES = 2_000_000
+BYTES_PER_MB = 1_000_000
+
+# WebM, and Matroska which WebM is a subset of: FFmpeg reads both with one
+# demuxer, so its name is what Sajelly accepts.
+SUPPORTED_CONTAINERS = frozenset({"matroska,webm"})
+
+
+@dataclass(eq=False)
+class RecordingTooLarge(SajellyError):
+    """The recording is larger than MAX_RECORDING_BYTES.
+
+    Attributes:
+        size_mb: The recording's size in megabytes, rounded up to one decimal,
+            so it always shows more than the limit.
+        limit_mb: The limit, MAX_RECORDING_BYTES, in megabytes.
+    """
+
+    code: ClassVar[str] = "recording_too_large"
+    messages: ClassVar[Mapping[str, str]] = {
+        "ar-EG": (
+            "حجم التسجيل {size_mb} ميجا، والحد {limit_mb} ميجا. سجّل تاني وخليه أقصر."
+        ),
+    }
+    size_mb: float
+    limit_mb: float = MAX_RECORDING_BYTES / BYTES_PER_MB
+
+
+@dataclass(eq=False)
+class UnsupportedRecording(SajellyError):
+    """The recording is not decodable WebM or Matroska audio, or it is empty."""
+
+    code: ClassVar[str] = "unsupported_recording"
+    messages: ClassVar[Mapping[str, str]] = {
+        "ar-EG": "مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.",
+    }
+
+
+def validate_recording(recording: bytes) -> AudioInput:
+    """Check a recording against Sajelly's rules and return its audio for the model.
+
+    The size is checked first, so an oversized upload is never decoded. The
+    limit is inclusive: a recording of exactly MAX_RECORDING_BYTES passes. Then
+    the media module decodes it, and its container must be one of
+    SUPPORTED_CONTAINERS.
+
+    Args:
+        recording: The submitted bytes, expected to be WebM audio.
+
+    Returns:
+        The recording's audio, as the WAV the model takes.
+
+    Raises:
+        RecordingTooLarge: If it is larger than MAX_RECORDING_BYTES.
+        UnsupportedRecording: If it is not decodable WebM or Matroska audio,
+            or it is empty.
+    """
+    if len(recording) > MAX_RECORDING_BYTES:
+        size_mb = math.ceil(len(recording) * 10 / BYTES_PER_MB) / 10
+        raise RecordingTooLarge(size_mb=size_mb)
+    try:
+        decoded = decode_to_wav(recording)
+    except UndecodableRecording as error:
+        raise UnsupportedRecording() from error
+    if decoded.container not in SUPPORTED_CONTAINERS:
+        raise UnsupportedRecording()
+    return decoded.audio
 
 
 class ProposalService:
@@ -31,8 +114,8 @@ class ProposalService:
             empty note whose summary is the model's question.
 
         Raises:
-            RecordingTooLarge: If the recording is larger than 25,000,000 bytes.
-            UnsupportedRecording: If it is not decodable WebM audio.
+            RecordingTooLarge: If the recording is larger than MAX_RECORDING_BYTES.
+            UnsupportedRecording: If it is not decodable WebM or Matroska audio.
             AudioModelError: If the model cannot interpret it.
         """
         raise NotImplementedError
@@ -52,8 +135,8 @@ class ProposalService:
             revision, whose summary is the model's latest summary or question.
 
         Raises:
-            RecordingTooLarge: If the recording is larger than 25,000,000 bytes.
-            UnsupportedRecording: If it is not decodable WebM audio.
+            RecordingTooLarge: If the recording is larger than MAX_RECORDING_BYTES.
+            UnsupportedRecording: If it is not decodable WebM or Matroska audio.
             ProposalNotFound: If the proposal is not in the store.
             StaleRevision: If base_revision is not the current revision.
             AudioModelError: If the model cannot interpret the correction.

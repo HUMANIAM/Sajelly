@@ -48,7 +48,7 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The endpoints of the [HTTP contract](#4-http-contract), the wiring of configuration, model and service, and the status for each failure. No rules. |
 | [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send, the supported languages and currencies, and `SajellyRequestValidationError` for a request that does not match its model. |
 | [`src/speech_entry/errors.py`](../../src/speech_entry/errors.py) | `SajellyError`, the shape every failure shares: a stable code, the values that explain it, and a message per language. Each layer defines its failures beside the rule that raises them. |
-| [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | `VoiceRecording`, a submitted recording with its locale, as a value the voice turn keeps, and the audio the model hears (`AudioInput`, WAV) and speaks (`SpokenAudio`, MP3). Checks a recording against the limits, decodes it, and defines the error for each refused recording. |
+| [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | `VoiceRecording`, a submitted recording with its locale, as a value the voice turn keeps, and the audio the model hears (`AudioInput`, WAV) and speaks (`SpokenAudio`, MP3). Decodes a recording with PyAV to the model's WAV and names the container FFmpeg read (`decode_to_wav`); it decides nothing about which recordings Sajelly accepts. |
 | [`src/speech_entry/sale_model.py`](../../src/speech_entry/sale_model.py) | The customer and sale drafts, with the balance rule, and the confirmed ledger records. |
 | [`src/speech_entry/voice_interaction_model.py`](../../src/speech_entry/voice_interaction_model.py) | The voice interaction session and its turns, the `Locale` each turn is spoken in, the audio model's answer (`TurnAnswer`) and the draft it carries (`SaleNoteDraft`), with the constraints the database enforces. |
 | [`src/speech_entry/voice_interaction_store.py`](../../src/speech_entry/voice_interaction_store.py) | The store's interface, `VoiceInteractionStore`: only what the service needs (open, begin, complete, fail or cancel a correction, get the draft), its errors, and its bound, `MAX_VOICE_INTERACTIONS`. |
@@ -56,7 +56,7 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the provider-neutral settings an audio model is constructed with, and its error. It answers in the `TurnAnswer` a turn keeps. |
 | [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by OpenAI. |
 | [`src/speech_entry/stub_audio_model.py`](../../src/speech_entry/stub_audio_model.py) | A scripted audio model, for running the backend without a provider. It starts with no answers; whoever runs it, such as a test, scripts them and reads what it was asked. |
-| [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Coordinates each request: checks the business rules, delegates to the audio model and the voice interaction store, and returns the outcome. Both collaborators are injected, so tests can replace them. |
+| [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Coordinates each request: checks the business rules, delegates to the audio model and the voice interaction store, and returns the outcome. Both collaborators are injected, so tests can replace them. Holds Sajelly's recording rules (`validate_recording`): the size limit first, then decoding through `media.py` and the accepted containers, with the error for each refused recording. |
 
 ### Dependencies
 
@@ -69,7 +69,7 @@ The [architecture](../../../docs/architecture/README.md#external-dependencies) l
 | SQLModel (SQLite, in memory) | `sale_model.py`, `voice_interaction_model.py`, `sqlite_voice_interaction_store.py` | Tables whose constraints guard every change, without persistence ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)). |
 | pydantic-settings | `config.py` | Reads and checks the configuration from the environment once, when the server starts. |
 | python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
-| PyAV (`av`) | `media.py` | Decodes WebM and Matroska for the model ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
+| PyAV (`av`) | `media.py` | Decodes recordings to the WAV the model takes ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
 | httpx2 | `openai_audio_model.py` | An async HTTP client for the provider, so no provider SDK is added. |
 
 ## 3. Logical structure

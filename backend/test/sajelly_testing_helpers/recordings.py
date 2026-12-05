@@ -1,35 +1,55 @@
 """Recordings the speech-entry tests submit, generated so each test controls them.
 
-Every recording is silence in LAYOUT, at SAMPLE_RATE, the rate Opus works at,
-so lengths are exact to one sample.
+FFmpeg makes them, through PyAV: its aevalsrc source generates the sound, and
+its encoders and muxers write the container. A test chooses only the sound,
+its length and the container. Lengths are whole Opus frames at SAMPLE_RATE,
+the rate Opus works at, so they are exact to one sample.
 """
 
 import io
-import wave
-from fractions import Fraction
+from collections.abc import Iterator
 from functools import cache
+from typing import cast
 
 import av
+from av.audio.frame import AudioFrame
+from av.audio.stream import AudioStream
+from av.filter import Graph
 
 SAMPLE_RATE = 48_000
-FRAME_SECONDS = 0.020  # The Opus encoder's frame.
-FRAME_SAMPLES = round(FRAME_SECONDS * SAMPLE_RATE)
 LAYOUT = "mono"
-CHANNELS = len(av.AudioLayout(LAYOUT).channels)
-SAMPLE_FORMAT = "s16"  # Signed 16-bit samples.
-SAMPLE_BYTES = av.AudioFormat(SAMPLE_FORMAT).bytes
+FRAME_SAMPLES = 960  # 20 ms: one Opus frame, and the frame aevalsrc makes.
+FRAME_SECONDS = FRAME_SAMPLES / SAMPLE_RATE
+
+# The sounds, as aevalsrc expressions of the time t in seconds.
+SILENCE = "0"
+TONE_HZ = 440
+TONE_AMPLITUDE = 0.5  # Of full scale.
 
 
 @cache
 def webm_recording(seconds: float) -> bytes:
-    """A WebM recording whose decoded audio lasts exactly the given seconds."""
-    return _opus_recording("webm", _samples(seconds))
+    """A WebM recording of silence whose decoded audio lasts exactly `seconds`."""
+    return _recording("webm", "libopus", SILENCE, seconds)
+
+
+@cache
+def webm_tone_with_a_gap(tone_seconds: float, gap_seconds: float) -> bytes:
+    """A WebM recording of a tone, a silent gap, then the tone again.
+
+    The tone, TONE_HZ at TONE_AMPLITUDE, lasts tone_seconds each time; the gap
+    between lasts gap_seconds.
+    """
+    gap_ends = tone_seconds + gap_seconds
+    tone = f"{TONE_AMPLITUDE}*sin(2*PI*{TONE_HZ}*t)"
+    sound = f"if(between(t,{tone_seconds},{gap_ends}),0,{tone})"
+    return _recording("webm", "libopus", sound, gap_ends + tone_seconds)
 
 
 @cache
 def matroska_recording(seconds: float) -> bytes:
     """The same Opus audio as webm_recording, in a Matroska container instead."""
-    return _opus_recording("matroska", _samples(seconds))
+    return _recording("matroska", "libopus", SILENCE, seconds)
 
 
 @cache
@@ -50,19 +70,13 @@ def matroska_recording_with_webm_in_void(seconds: float) -> bytes:
 @cache
 def ogg_recording(seconds: float) -> bytes:
     """The same Opus audio as webm_recording, in an Ogg container instead."""
-    return _opus_recording("ogg", _samples(seconds))
+    return _recording("ogg", "libopus", SILENCE, seconds)
 
 
 @cache
 def wav_recording(seconds: float) -> bytes:
-    """Uncompressed audio in a WAV container instead of WebM."""
-    output = io.BytesIO()
-    with wave.open(output, "wb") as recording:
-        recording.setnchannels(CHANNELS)
-        recording.setsampwidth(SAMPLE_BYTES)
-        recording.setframerate(SAMPLE_RATE)
-        recording.writeframes(_silence(_samples(seconds)))
-    return output.getvalue()
+    """Uncompressed 16-bit silence in a WAV container instead of WebM."""
+    return _recording("wav", "pcm_s16le", SILENCE, seconds)
 
 
 @cache
@@ -73,39 +87,50 @@ def webm_recording_of_size(size_bytes: int) -> bytes:
     recording stays valid WebM. Reserving it moves the index into that space,
     so a first try falls short by the index's size; a second adds it.
     """
-    reserved = size_bytes - len(_opus_recording("webm", FRAME_SAMPLES))
-    first_try = _opus_recording("webm", FRAME_SAMPLES, reserved)
+    reserved = size_bytes - len(_one_frame_webm())
+    first_try = _one_frame_webm(reserved)
     reserved += size_bytes - len(first_try)
-    return _opus_recording("webm", FRAME_SAMPLES, reserved)
+    return _one_frame_webm(reserved)
 
 
-def _samples(seconds: float) -> int:
-    return round(seconds * SAMPLE_RATE)
+def _one_frame_webm(reserved: int = 0) -> bytes:
+    return _recording("webm", "libopus", SILENCE, FRAME_SECONDS, reserved)
 
 
-def _silence(samples: int) -> bytes:
-    return bytes(SAMPLE_BYTES * CHANNELS * samples)
-
-
-def _opus_recording(container_format: str, samples: int, reserved: int = 0) -> bytes:
+def _recording(
+    container_format: str, codec: str, sound: str, seconds: float, reserved: int = 0
+) -> bytes:
+    """Encode the sound with the codec, and write it in the container format."""
     output = io.BytesIO()
     options = {"reserve_index_space": str(reserved)} if reserved else {}
     with av.open(
         output, mode="w", format=container_format, container_options=options
     ) as container:
-        stream = container.add_stream("libopus", rate=SAMPLE_RATE)
+        # An audio codec makes this an audio stream; PyAV's stubs cannot tell.
+        stream = cast(AudioStream, container.add_stream(codec, rate=SAMPLE_RATE))
         stream.layout = LAYOUT
-        written = 0
-        while written < samples:
-            count = min(FRAME_SAMPLES, samples - written)
-            frame = av.AudioFrame(
-                format=SAMPLE_FORMAT, layout=stream.layout.name, samples=count
-            )
-            frame.planes[0].update(_silence(count))
-            frame.sample_rate = SAMPLE_RATE
-            frame.pts = written
-            frame.time_base = Fraction(1, SAMPLE_RATE)
+        for frame in _sound(sound, seconds):
             container.mux(stream.encode(frame))
-            written += count
         container.mux(stream.encode(None))
     return output.getvalue()
+
+
+def _sound(sound: str, seconds: float) -> Iterator[AudioFrame]:
+    """The frames FFmpeg's aevalsrc generates from an expression of the time t."""
+    graph = Graph()
+    source = graph.add(
+        "aevalsrc",
+        exprs=sound,
+        channel_layout=LAYOUT,
+        sample_rate=str(SAMPLE_RATE),
+        nb_samples=str(FRAME_SAMPLES),
+        duration=str(seconds),
+    )
+    source.link_to(graph.add("abuffersink"))
+    graph.configure()
+    while True:
+        try:
+            frame = graph.pull()
+        except EOFError:  # PyAV's end of the sound is an EOFError.
+            return
+        yield cast(AudioFrame, frame)

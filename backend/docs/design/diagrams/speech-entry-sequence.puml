@@ -20,7 +20,9 @@ alt malformed request
   Route --> Client : 400
 end
 Route -> Service : start(recording)\nor correct(id, recording)
-Service -> Media : validate_recording(recording.webm)
+Service -> Service : validate_recording: size first
+Service -> Media : decode_to_wav(recording.webm)
+Media --> Service : container read, WAV
 alt too large / not decodable WebM or Matroska
   Service --> Client : 413 / 415 (model not called)
 end
