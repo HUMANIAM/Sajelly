@@ -12,7 +12,7 @@ that all Zorba contributors can use, rather than remain in a conversation.
 
 ## Scope
 
-**In:** Reusable engineering guidance derived from [PR #131](https://github.com/HUMANIAM/WebAcademy/pull/131) and [PR #142](https://github.com/HUMANIAM/WebAcademy/pull/142), in a separate documentation PR. The contributor also requested a DevOps role and guide, carrying the merged #142's development/test environment lessons forward; deployment work is deferred.
+**In:** Reusable engineering guidance derived from [PR #131](https://github.com/HUMANIAM/WebAcademy/pull/131) and [PR #142](https://github.com/HUMANIAM/WebAcademy/pull/142), in a separate documentation PR. The contributor also requested a DevOps role and guide, carrying the merged #142's development/test environment lessons forward; deployment work is deferred. The contributor also asked for a team review way of working, [How we review together](../../../guides/review_wow.md), with Claude's lessons from the same reviews.
 
 **Out:** Changes to the implementation PRs, runtime behavior, requirements,
 packaging configuration or CI execution.

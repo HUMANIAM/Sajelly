@@ -3,7 +3,8 @@
 This guide defines the shared review process for the contributor and agents
 to Sajelly. Contributors may author changes or review another contributor's
 work. At least one contributor other than the author reviews the change;
-an author's explanation is not independent approval.
+an author's explanation is not independent approval. How the contributor and
+agents collaborate during a review is in [How we review together](review_wow.md).
 
 ## The review loop
 
