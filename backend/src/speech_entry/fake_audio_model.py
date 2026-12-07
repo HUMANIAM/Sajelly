@@ -3,8 +3,12 @@
 from collections.abc import Iterable
 from typing import Self
 
-from src.speech_entry.audio_model import AudioModelError, Interpretation
-from src.speech_entry.media import AudioInput, SpokenAudio
+from src.speech_entry.audio_model import (
+    AudioInput,
+    AudioModelError,
+    Interpretation,
+    SpokenAudio,
+)
 from src.speech_entry.proposal import Note
 
 

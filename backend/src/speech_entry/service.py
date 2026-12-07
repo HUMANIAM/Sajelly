@@ -9,22 +9,16 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import ClassVar
 
-from src.speech_entry.audio_model import AudioModel
+from src.speech_entry.audio_model import MODEL_WAV, AudioInput, AudioModel, SpokenAudio
 from src.speech_entry.errors import SajellyError
-from src.speech_entry.media import (
-    AudioInput,
-    SpokenAudio,
-    UndecodableRecording,
-    decode_to_wav,
-)
+from src.speech_entry.media import Container, UndecodableRecording, decode_to_wav
 from src.speech_entry.proposal import Proposal, ProposalStore
 
 MAX_RECORDING_BYTES = 2_000_000
 BYTES_PER_MB = 1_000_000
 
-# WebM, and Matroska which WebM is a subset of: FFmpeg reads both with one
-# demuxer, so its name is what Sajelly accepts.
-SUPPORTED_CONTAINERS = frozenset({"matroska,webm"})
+# WebM and Matroska; media names both MATROSKA, since WebM is a subset of it.
+SUPPORTED_CONTAINERS = frozenset({Container.MATROSKA})
 
 
 @dataclass(eq=False)
@@ -92,12 +86,12 @@ def validate_recording(recording: bytes) -> AudioInput:
         size_mb = math.ceil(len(recording) * 10 / BYTES_PER_MB) / 10
         raise RecordingTooLarge(size_mb=size_mb)
     try:
-        decoded = decode_to_wav(recording)
+        decoded = decode_to_wav(recording, MODEL_WAV)
     except UndecodableRecording as error:
         raise UnsupportedRecording() from error
     if decoded.container not in SUPPORTED_CONTAINERS:
         raise UnsupportedRecording()
-    return decoded.audio
+    return AudioInput(wav=decoded.wav)
 
 
 class ProposalService:

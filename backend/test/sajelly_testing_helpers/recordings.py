@@ -46,9 +46,10 @@ def a_recording(
         size: The exact size in bytes, or None for the recording's own size.
             0 is an empty recording; other sizes pad WebM or Matroska with
             space they reserve for their index.
-        audio: "sound", SOUND_SECONDS of the sound; "cut off", the recording
-            cut off within its header, before any audio; "no samples", an
-            audio track that holds none; "no audio track", a video track only.
+        audio: "sound", a tone, a silent gap, then the tone again (SOUND);
+            "cut off", the recording cut off within its header, before any
+            audio; "no samples", an audio track that holds none; "no audio
+            track", a video track only.
     """
     if size == 0:
         return b""
