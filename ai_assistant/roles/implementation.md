@@ -31,9 +31,9 @@ My guiding questions:
 8. **Know neither your callers nor your technology.** A module offers its capability in its own terms: its callers pass what they need, and it decides nothing on their behalf. Its contract never names the library behind it, so replacing the library changes that module alone ([clear boundaries](../../ZORBA.md#shared-engineering-principles)).
 9. **Keep each value near its use.** Create a value just before the code that uses it, so a reader does not trace it through the function.
 
-### Example: the media decoder (#131)
+### Example: a media decoder
 
-Review reshaped the decoder in [`media.py`](../../backend/src/speech_entry/media.py) one principle at a time:
+Review reshaped a media decoder one principle at a time:
 
 | Before | After | Principle |
 | --- | --- | --- |

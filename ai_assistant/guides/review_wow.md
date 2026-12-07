@@ -1,6 +1,6 @@
 # How we review together
 
-Sajelly's changes are reviewed by a team: the contributor and the human and
+Changes are reviewed by a team: the contributor and the human and
 agent engineers working through Zorba, including Claude Code and ChatGPT today. Any of us may
 author a change, review another's, or continue work someone else started. This
 guide is how we collaborate while doing that: who decides, how we keep each
@@ -8,9 +8,7 @@ other informed, and how we answer one another so anyone can follow.
 
 The [review guide](reviewing.md) owns the review loop and its rules, and the
 [shared principles](README.md#how-we-work) say how to challenge a solution.
-This guide doesn't repeat them. Its examples come from the media slice
-([#131](https://github.com/HUMANIAM/WebAcademy/pull/131)) and the
-installed-package tests ([#142](https://github.com/HUMANIAM/WebAcademy/pull/142)).
+This guide doesn't repeat them.
 
 ## Who does what
 
@@ -32,9 +30,9 @@ installed-package tests ([#142](https://github.com/HUMANIAM/WebAcademy/pull/142)
 
 - **Fetch before you start, and read what changed.** Another collaborator may
   have pushed to the branch since you last looked. Read the new commits, say
-  briefly what they changed, and build on them. In #142, the contributor and
-  ChatGPT replaced Claude's first design with a simpler one; the review had to judge the branch
-  as it was, not as Claude remembered it.
+  briefly what they changed, and build on them. A collaborator may even have
+  replaced the design you remember with a simpler one: review the branch as it
+  is, not as you remember it.
 - **Check that a PR is open before pushing to it.** The contributor merges in
   parallel. Make the push conditional on the state, not just print it: a merged
   PR's branch was once force-pushed because the check only printed. Before
@@ -68,16 +66,14 @@ A change is reviewed from its promise down to its foundations, then back up:
    point.
 
 A reviewed leaf can be trusted when reading what uses it, so each level is read
-once. In #131 that was VOICE-005's rows, then `test_recording_policy.py`, then
-`a_recording`, then `media.py`, before `validate_recording`, which is built on
-it.
+once. For a feature that validates recordings, that means the acceptance rows,
+then the tests beside them, then the helper that builds test recordings, then
+the decoder, and only then the validation built on it.
 
 **Pausing a review.** When a reviewer has to stop, leave a resume note on the
 PR. It gives the state (head and CI), what is reviewed, any approval given in
 conversation (quoted), what remains in depth-first order, and the open
-decisions. The description's "Waiting for" line points to it, as
-[#131's note](https://github.com/HUMANIAM/WebAcademy/pull/131#issuecomment-7477994251)
-does.
+decisions. The description's "Waiting for" line points to it.
 
 ## Answer so anyone can follow
 
@@ -92,14 +88,13 @@ does.
 - **Lead with the outcome,** then the evidence: *Applied*, *Not applied*,
   *Moved* or *Deferred*, the commit link, and the CI run. Add the reason only
   when the outcome needs one.
-- **Say when evidence changed the plan.** In #131, a guard added for an empty
-  WebM never ran in CI; the reply named both commits and why the test stayed
-  and the guard went. Keep the claim to what the evidence shows: an uncovered
-  line shows the input took another path, not that no input reaches it.
+- **Say when evidence changed the plan.** When a guard added for an edge case
+  never runs in CI, the reply names both commits and why the test stays and the
+  guard goes. Keep the claim to what the evidence shows: an uncovered line shows
+  the input took another path, not that no input reaches it.
 - **Follow a finding when it moves.** When a concern leaves one PR for another,
   link the new PR in the original thread, and reply there again once it is
-  resolved. The installed-package finding went from #131 to #142, and its last
-  open point came back to #131.
+  resolved.
 - **Make a finding easy to act on.** Give its severity (`[P1]`, `[P2]`,
   `[nit]`), the reviewed revision, an anchor, the evidence, and what a fix must
   achieve. Green CI shows the checks ran; it does not approve the design.
@@ -110,9 +105,8 @@ does.
   recommendation from whoever asks. A multi-question form hides the reasoning.
 - **Show a conflict before asking about it:** a short table with one row per
   difference, then the question.
-- **When a reviewer asks to agree something with the contributor, ask.** In
-  #131, the reviewer asked to agree the scope of the installed-package check;
-  the contributor chose a separate PR.
+- **When a reviewer asks to agree something with the contributor, ask.** Moving
+  a concern to its own PR, for example, is the contributor's call.
 - **Explain in plain words when asked.** "What was the issue, originally?"
   deserves two short paragraphs without jargon, not a correct but dense answer.
 - **Review is a collaboration, not a list of orders.** A reviewer explains the
@@ -140,5 +134,4 @@ does.
   is unavailable, state the gap and hand over the exact check to the contributor
   who can execute it. A new commit needs its own applicable evidence.
 - **Name accepted gaps.** A check nobody ran is listed under Verification with
-  ⏭️, its reason, and the contributor's decision to accept it, as #142 does for
-  the strict editable install.
+  ⏭️, its reason, and the contributor's decision to accept it.

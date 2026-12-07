@@ -69,12 +69,12 @@ into executable tests, and a reader goes from a row to its tests and back, so
 the rows must be easy to verify one by one. Write them with two established
 techniques, equivalence partitioning and boundary value analysis:
 
-1. **Name the properties the outcome depends on.** A recording in [VOICE-005](../../docs/requirements/voice_interaction.md#voice-005--record-customer-information) has three: its format, its size and its audio.
+1. **Name the properties the outcome depends on.** A recording, for example, has three: its format, its size and its audio.
 2. **Partition each property** into the values the requirement accepts and the values it rejects. Give the property a symmetric pair of scenarios, named in the same words, such as **Supported format accepted** and **Unsupported format rejected**.
 3. **Vary one property per scenario.** The others hold valid values, so a rejection has exactly one cause.
 4. **Place every input with the property it violates.** An empty recording violates the size, not the format.
-5. **Name the boundaries.** Where a partition has edges, the scenario states them, and the Tester tests both sides: exactly 2,000,000 bytes is accepted; 0 and 2,000,001 bytes are rejected.
-6. **State the Then as the user observes it.** Each rejection says what Sajelly tells the user, so its explanation is part of the contract.
+5. **Name the boundaries.** Where a partition has edges, the scenario states them, and the Tester tests both sides: under a limit of N bytes, exactly N is accepted, and 0 and N + 1 are rejected.
+6. **State the Then as the user observes it.** Each rejection says what the user is told, so its explanation is part of the contract.
 
 Preserve existing requirement IDs and their meaning. New features receive their own sections and IDs.
 
