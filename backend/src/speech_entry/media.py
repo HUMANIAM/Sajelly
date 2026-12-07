@@ -88,26 +88,26 @@ _PCM_16_BIT = "pcm_s16le"
 
 
 def _decode_to_wav(recording: bytes, wav_format: WavFormat) -> DecodedRecording:
-    layout = _LAYOUTS[wav_format.channels]
-    output = io.BytesIO()
     with av.open(io.BytesIO(recording), mode="r") as source:
         if not source.streams.audio:
             raise UndecodableRecording()
+        output = io.BytesIO()
         with av.open(output, mode="w", format="wav") as target:
-            # A PCM codec makes this an audio stream; PyAV's stubs cannot tell.
+            # The encoder resamples each frame to the stream's format, layout and
+            # rate, and encoding None flushes it. PyAV's stubs cannot tell a PCM
+            # codec makes an audio stream.
             stream = cast(
                 AudioStream,
-                target.add_stream(_PCM_16_BIT, rate=wav_format.sample_rate),
-            )
-            stream.layout = layout
-            resampler = av.AudioResampler(
-                format=stream.format.name, layout=layout, rate=wav_format.sample_rate
+                target.add_stream(
+                    _PCM_16_BIT,
+                    rate=wav_format.sample_rate,
+                    layout=_LAYOUTS[wav_format.channels],
+                ),
             )
             for frame in source.decode(audio=0):
-                for resampled in resampler.resample(frame):
-                    target.mux(stream.encode(resampled))
-            for resampled in resampler.resample(None):
-                target.mux(stream.encode(resampled))
+                target.mux(stream.encode(frame))
             target.mux(stream.encode(None))
-        container = _CONTAINERS.get(source.format.name, Container.OTHER)
-    return DecodedRecording(container=container, wav=output.getvalue())
+        return DecodedRecording(
+            container=_CONTAINERS.get(source.format.name, Container.OTHER),
+            wav=output.getvalue(),
+        )
