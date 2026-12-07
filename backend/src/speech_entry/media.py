@@ -86,9 +86,13 @@ def _decode_to_wav(recording: bytes) -> DecodedRecording:
             resampler = av.AudioResampler(
                 format=stream.format.name, layout=MODEL_LAYOUT, rate=MODEL_SAMPLE_RATE
             )
+            decoded = False
             for frame in source.decode(audio=0):
+                decoded = True
                 for resampled in resampler.resample(frame):
                     target.mux(stream.encode(resampled))
+            if not decoded:  # An audio track with no samples holds no speech.
+                raise UndecodableRecording()
             for resampled in resampler.resample(None):
                 target.mux(stream.encode(resampled))
             target.mux(stream.encode(None))

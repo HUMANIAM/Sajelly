@@ -115,6 +115,15 @@ FFmpeg's `aevalsrc` source instead of samples built by the tests.
 | TC-MEDIA-005, -006, -007 | unit | empty and corrupt bytes, and a WebM with video but no audio, are undecodable |
 | TC-VOICE-005-37 | unit | the same video-only WebM is refused as unsupported: VOICE-005's undecodable recording |
 
+**A correction to the record above.** The earlier "WebM without samples"
+(TC-VOICE-005-35) was in fact 0 bytes. PyAV writes a container's header only
+with its first packet, so a recording with no samples came out empty. The
+decoded-frame guard removed in `da2a842` "because it never ran" never ran
+because its input was empty, not because the case cannot happen. The helper
+now writes the header first, so the recording holds an audio track without
+samples, and the guard is back in `media.py`, driven by TC-VOICE-005-013 and
+TC-MEDIA-009. Splitting empty from undecodable is what exposed it.
+
 The CI run that verifies this revision is linked from the PR's verification
 section.
 
@@ -154,6 +163,7 @@ tables above keep the IDs their runs used; this is how they map:
 | TC-MEDIA-001 | TC-MEDIA-001 | the sound survives decoding |
 | — | TC-MEDIA-002 | new: the model's 16-bit mono 24 kHz WAV, as long as the input |
 | TC-MEDIA-002 to -007 | TC-MEDIA-003 to -008 | the container read, and what cannot be decoded |
+| — | TC-MEDIA-009 | new: an audio track without samples cannot be decoded |
 
 The CI run that verifies this revision is linked from the PR's verification
 section.
