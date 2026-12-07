@@ -13,7 +13,6 @@ from typing import Literal, cast
 
 import av
 from av.audio.frame import AudioFrame
-from av.audio.stream import AudioStream
 from av.filter import Graph
 from av.video.frame import VideoFrame
 
@@ -72,14 +71,15 @@ def a_recording(
 
 def _encoded(format: Format, seconds: float, reserved: int = 0) -> bytes:
     """The sound, encoded and written in the format's container."""
-    codec = "pcm_s16le" if format == "WAV" else "libopus"
+    codec: Literal["pcm_s16le", "libopus"] = (
+        "pcm_s16le" if format == "WAV" else "libopus"
+    )
     options = {"reserve_index_space": str(reserved)} if reserved else {}
     output = io.BytesIO()
     with av.open(
         output, mode="w", format=CONTAINERS[format], container_options=options
     ) as container:
-        # An audio codec makes this an audio stream; PyAV's stubs cannot tell.
-        stream = cast(AudioStream, container.add_stream(codec, rate=SAMPLE_RATE))
+        stream = container.add_stream(codec, rate=SAMPLE_RATE)
         stream.layout = "mono"
         container.start_encoding()  # Writes the header, even with no samples.
         sound = _frames(

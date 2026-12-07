@@ -8,10 +8,9 @@ names neither: replacing them changes this module alone.
 import io
 from dataclasses import dataclass
 from enum import Enum
-from typing import cast
+from typing import Final
 
 import av
-from av.audio.stream import AudioStream
 from av.error import FFmpegError
 
 
@@ -84,7 +83,9 @@ _CONTAINERS = {
     "wav": Container.WAV,
 }
 _LAYOUTS = {1: "mono", 2: "stereo"}
-_PCM_16_BIT = "pcm_s16le"
+# Final keeps the exact codec name as its type, so the type checker knows
+# add_stream returns an audio stream.
+_PCM_16_BIT: Final = "pcm_s16le"
 
 
 def _decode_to_wav(recording: bytes, wav_format: WavFormat) -> DecodedRecording:
@@ -94,15 +95,11 @@ def _decode_to_wav(recording: bytes, wav_format: WavFormat) -> DecodedRecording:
         output = io.BytesIO()
         with av.open(output, mode="w", format="wav") as target:
             # The encoder resamples each frame to the stream's format, layout and
-            # rate, and encoding None flushes it. PyAV's stubs cannot tell a PCM
-            # codec makes an audio stream.
-            stream = cast(
-                AudioStream,
-                target.add_stream(
-                    _PCM_16_BIT,
-                    rate=wav_format.sample_rate,
-                    layout=_LAYOUTS[wav_format.channels],
-                ),
+            # rate, and encoding None flushes it.
+            stream = target.add_stream(
+                _PCM_16_BIT,
+                rate=wav_format.sample_rate,
+                layout=_LAYOUTS[wav_format.channels],
             )
             for frame in source.decode(audio=0):
                 target.mux(stream.encode(frame))
