@@ -74,21 +74,3 @@ install is not evidence that local editable installation works. If one
 contributor cannot execute a check, hand it to another with the environment;
 record the gap rather than claim a result. Follow the
 [review guide](reviewing.md) for independent review and contributor authority.
-
-## Reference — Sajelly's first infrastructure slice
-
-[PR #142](https://github.com/HUMANIAM/WebAcademy/pull/142) replaced duplicate
-test runs and configuration overrides with one isolated pytest invocation.
-It introduced strict editable installation through a project requirements file,
-kept regular installation in CI, and reused two ordinary package checks for both
-modes. See the [merged README](../../README.md#run-the-backend),
-[development configuration](../../backend/requirements-dev.txt),
-[build and test configuration](../../backend/pyproject.toml) and
-[package checks](../../backend/test/test_installed_package.py).
-
-The import check rejects direct checkout imports; it does not prove arbitrary
-distribution identity. The package check inspects the exposed package tree.
-The [regular-install CI](https://github.com/HUMANIAM/WebAcademy/actions/runs/47492714735)
-passed all five gates. The PR records the full Sajelly strict-editable run as
-an accepted verification gap, not as a passing result. This example is not a
-mandate to use Python or setuptools for every project.
