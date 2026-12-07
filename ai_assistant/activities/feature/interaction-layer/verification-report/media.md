@@ -117,3 +117,43 @@ FFmpeg's `aevalsrc` source instead of samples built by the tests.
 
 The CI run that verifies this revision is linked from the PR's verification
 section.
+
+## Acceptance criteria per property, tests in their language
+
+Review reshaped VOICE-005 with equivalence partitioning and boundary value
+analysis. A recording has three properties: its format, its size and its
+audio. Each one gets a pair of criteria, one accepted and one rejected, and
+only that property varies while the others stay valid. Each input sits with
+the property it violates: an empty recording violates the size, so Sajelly now
+rejects it as `empty_recording` (422) before decoding, with its own
+explanation.
+
+The tests tell the same story:
+- **The helper:** `a_recording(format, size, audio)` describes a recording the way VOICE-005 does. Its defaults are a valid recording, so each test names only what it varies.
+- **The tests:** `test_format`, `test_size` and `test_audio` follow the acceptance rows, and `test_explains_a_rejection` covers what each rejection says.
+- **Media's checks:** the WAV format and length checks belong to `test_media.py`, whose contract is decoding over time.
+- **Removed:** the length row, since size is the contract however long a recording plays, and the Matroska decoy, which guarded a parser that no longer exists.
+
+The test IDs run in three digits, in the order of the acceptance rows. The
+tables above keep the IDs their runs used; this is how they map:
+
+| Before | Now | What changed |
+| --- | --- | --- |
+| TC-VOICE-005-01, -33 | TC-VOICE-005-001, -002 | WebM and Matroska are accepted; the WAV format and length are TC-MEDIA-002 |
+| TC-VOICE-005-07, -08 | TC-VOICE-005-003, -004 | WAV and Ogg are rejected as unsupported |
+| TC-VOICE-005-11 | TC-VOICE-005-005 | the unsupported recording's explanation |
+| TC-VOICE-005-03 | TC-VOICE-005-006 | exactly 2,000,000 bytes is accepted |
+| TC-VOICE-005-05 | TC-VOICE-005-007 | 0 bytes is now rejected as `empty_recording`, not as unsupported |
+| TC-VOICE-005-04 | TC-VOICE-005-008 | 2,000,001 bytes, now a real WebM, is rejected as 2.1 of 2.0 MB |
+| — | TC-VOICE-005-009 | new: the empty recording's explanation |
+| TC-VOICE-005-10 | TC-VOICE-005-010 | the size limit's explanation |
+| — | TC-VOICE-005-011 | new: a WebM with sound is accepted |
+| TC-VOICE-005-06 | TC-VOICE-005-012 | a WebM cut off before its audio; bytes in no known format are TC-MEDIA-007 |
+| TC-VOICE-005-35, -37 | TC-VOICE-005-013, -014 | an audio track without samples, and no audio track |
+| TC-VOICE-005-34, -36 | — | removed: the Matroska decoy, and the length row |
+| TC-MEDIA-001 | TC-MEDIA-001 | the sound survives decoding |
+| — | TC-MEDIA-002 | new: the model's 16-bit mono 24 kHz WAV, as long as the input |
+| TC-MEDIA-002 to -007 | TC-MEDIA-003 to -008 | the container read, and what cannot be decoded |
+
+The CI run that verifies this revision is linked from the PR's verification
+section.

@@ -132,7 +132,8 @@ errors  { "error": string,       a stable code the client maps to its own words
 | --- | --- | --- | --- |
 | 400 | `malformed_request` | The request does not match its model in `schema.py`: for example, no `audio`, no `voice_interaction_id`, or a `language` or `currency` that is missing or not supported. A rule beyond the model is its owner's failure, below | `field`, `expected`: the first field that failed |
 | 413 | `recording_too_large` | `audio` is larger than `MAX_RECORDING_BYTES` | `size_mb`, `limit_mb` |
-| 415 | `unsupported_recording` | `audio` is not decodable WebM or Matroska audio, including an empty file and one with no samples | none |
+| 415 | `unsupported_recording` | `audio` is not decodable WebM or Matroska audio, including one with no samples | none |
+| 422 | `empty_recording` | `audio` is empty | none |
 | 404 | `voice_interaction_not_found` | The session is not in the store: never started, pushed out by newer sessions, or lost in a restart | none |
 | 409 | `ongoing_correction` | A correction arrives while the session has one ongoing | none |
 | 409 | `no_ongoing_correction` | A cancel arrives while the session has no ongoing correction | none |
@@ -156,6 +157,7 @@ In Egyptian Arabic, the first release's language:
 | `malformed_request` | «الطلب فيه مشكلة في {field}: المتوقع {expected}. صحّح الطلب وابعته تاني.» |
 | `recording_too_large` | «حجم التسجيل {size_mb} ميجا، والحد {limit_mb} ميجا. سجّل تاني وخليه أقصر.» |
 | `unsupported_recording` | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
+| `empty_recording` | «التسجيل فاضي. سجّل تاني من التطبيق.» |
 | `voice_interaction_not_found` | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
 | `ongoing_correction` | «لسه بنفهم التصحيح اللي فات. استنى شوية أو ألغيه.» |
 | `no_ongoing_correction` | «مفيش تصحيح شغال دلوقتي، والملاحظة زي ما هي.» |

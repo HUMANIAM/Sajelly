@@ -1,202 +1,134 @@
-"""Verify Sajelly's recording rules (VOICE-005): which recordings it accepts."""
+"""Verify VOICE-005's recording rules: which recordings Sajelly accepts.
 
-import io
-import wave
-from collections.abc import Callable
+Each test varies one property of a recording, its format, its size or its
+audio, and keeps the others valid, as VOICE-005's acceptance criteria do.
+"""
 
 import pytest
-from src.speech_entry.errors import ContextValue, SajellyError
+from src.speech_entry.errors import SajellyError
 from src.speech_entry.service import (
+    EmptyRecording,
     RecordingTooLarge,
     UnsupportedRecording,
     validate_recording,
 )
 
-from sajelly_testing_helpers.recordings import (
-    matroska_recording,
-    matroska_recording_with_webm_in_void,
-    ogg_recording,
-    wav_recording,
-    webm_recording,
-    webm_recording_of_size,
-    webm_video_only,
-)
+from sajelly_testing_helpers.recordings import Audio, Format, a_recording
 
-
-def _wav_shape(wav: bytes) -> tuple[int, int, int, float]:
-    with wave.open(io.BytesIO(wav), "rb") as audio:
-        seconds = audio.getnframes() / audio.getframerate()
-        return (
-            audio.getnchannels(),
-            audio.getsampwidth(),
-            audio.getframerate(),
-            seconds,
-        )
-
-
-def _accepted(seconds: float) -> str:
-    """The outcome of an accepted recording: the model's WAV, of its length."""
-    return f"accepted: WAV, 1 channel, 16-bit, 24000 Hz, {seconds:.1f} s"
-
-
-REFUSED_AS_UNSUPPORTED = "refused: unsupported_recording"
+# The outcomes VOICE-005 gives, as _outcome writes them.
+ACCEPTED = "accepted"
+UNSUPPORTED = "rejected: unsupported_recording"
+EMPTY = "rejected: empty_recording"
+TOO_LARGE = "rejected: recording_too_large (size_mb=2.1, limit_mb=2.0)"
 
 
 def _outcome(recording: bytes) -> str:
-    """What validation makes of a recording, in the form _accepted gives."""
+    """What Sajelly makes of a recording: accepted, or rejected with its reason."""
     try:
-        audio = validate_recording(recording)
-    except SajellyError as refusal:
-        return f"refused: {refusal.code}"
-    channels, sample_width, rate, seconds = _wav_shape(audio.wav)
-    return (
-        f"accepted: WAV, {channels} channel, {8 * sample_width}-bit, {rate} Hz, "
-        f"{seconds:.1f} s"
-    )
+        validate_recording(recording)
+    except SajellyError as rejection:
+        context = rejection.context.items()
+        values = ", ".join(f"{name}={value}" for name, value in context)
+        return f"rejected: {rejection.code}" + (f" ({values})" if values else "")
+    return ACCEPTED
+
+
+def _case(test_id: str, value: object, expected: object) -> object:
+    """One row of a table: a test ID, the value it varies and what to expect."""
+    return pytest.param(value, expected, marks=pytest.mark.id(test_id), id=test_id)
 
 
 @pytest.mark.requirement("VOICE-005")
 @pytest.mark.parametrize(
-    ("make_recording", "expected"),
+    ("format", "expected"),
     [
-        pytest.param(
-            lambda: webm_recording(5.0),
-            _accepted(5.0),
-            marks=pytest.mark.id("TC-VOICE-005-01"),
-            id="TC-VOICE-005-01",
-        ),
-        pytest.param(
-            lambda: matroska_recording(1.0),
-            _accepted(1.0),
-            marks=pytest.mark.id("TC-VOICE-005-33"),
-            id="TC-VOICE-005-33",
-        ),
-        pytest.param(
-            lambda: matroska_recording_with_webm_in_void(1.0),
-            _accepted(1.0),
-            marks=pytest.mark.id("TC-VOICE-005-34"),
-            id="TC-VOICE-005-34",
-        ),
-        pytest.param(
-            # Past the retired 240-second limit, within 2,000,000 bytes.
-            lambda: webm_recording(241.0),
-            _accepted(241.0),
-            marks=pytest.mark.id("TC-VOICE-005-36"),
-            id="TC-VOICE-005-36",
-        ),
-        pytest.param(
-            lambda: b"",
-            REFUSED_AS_UNSUPPORTED,
-            marks=pytest.mark.id("TC-VOICE-005-05"),
-            id="TC-VOICE-005-05",
-        ),
-        pytest.param(
-            lambda: b"not a recording" * 100,
-            REFUSED_AS_UNSUPPORTED,
-            marks=pytest.mark.id("TC-VOICE-005-06"),
-            id="TC-VOICE-005-06",
-        ),
-        pytest.param(
-            lambda: wav_recording(1.0),
-            REFUSED_AS_UNSUPPORTED,
-            marks=pytest.mark.id("TC-VOICE-005-07"),
-            id="TC-VOICE-005-07",
-        ),
-        pytest.param(
-            lambda: ogg_recording(1.0),
-            REFUSED_AS_UNSUPPORTED,
-            marks=pytest.mark.id("TC-VOICE-005-08"),
-            id="TC-VOICE-005-08",
-        ),
-        pytest.param(
-            # A WebM with an audio track, but no samples in it.
-            lambda: webm_recording(0.0),
-            REFUSED_AS_UNSUPPORTED,
-            marks=pytest.mark.id("TC-VOICE-005-35"),
-            id="TC-VOICE-005-35",
-        ),
-        pytest.param(
-            # A WebM with a video track and no audio track.
-            lambda: webm_video_only(1.0),
-            REFUSED_AS_UNSUPPORTED,
-            marks=pytest.mark.id("TC-VOICE-005-37"),
-            id="TC-VOICE-005-37",
-        ),
+        _case("TC-VOICE-005-001", "WebM", ACCEPTED),
+        _case("TC-VOICE-005-002", "Matroska", ACCEPTED),
+        _case("TC-VOICE-005-003", "WAV", UNSUPPORTED),
+        _case("TC-VOICE-005-004", "Ogg", UNSUPPORTED),
     ],
 )
-def test_validates_a_recording(
-    make_recording: Callable[[], bytes], expected: str
-) -> None:
-    """Decodable WebM or Matroska audio is accepted whole; the rest is refused."""
-    # Given a recording within the size limit
-    recording = make_recording()
+def test_format(format: Format, expected: str) -> None:
+    """A supported format is accepted; an unsupported one is rejected."""
+    # Given a decodable recording within the size limit, in the format
+    recording = a_recording(format=format)
 
-    # When it is validated
+    # When Sajelly validates it
     outcome = _outcome(recording)
 
-    # Then it becomes the model's 16-bit mono 24 kHz WAV of the same length, or it
-    # is refused as unsupported
+    # Then it is accepted, or rejected as unsupported
     assert outcome == expected
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-03")
-def test_accepts_a_recording_exactly_at_the_size_limit() -> None:
-    """Exactly 2,000,000 bytes is accepted."""
-    # Given a WebM recording of exactly 2,000,000 bytes
-    recording = webm_recording_of_size(2_000_000)
-    assert len(recording) == 2_000_000
+@pytest.mark.parametrize(
+    ("size", "expected"),
+    [
+        _case("TC-VOICE-005-006", 2_000_000, ACCEPTED),
+        _case("TC-VOICE-005-007", 0, EMPTY),
+        _case("TC-VOICE-005-008", 2_000_001, TOO_LARGE),
+    ],
+)
+def test_size(size: int, expected: str) -> None:
+    """A size up to 2,000,000 bytes is accepted; none, or more, is rejected."""
+    # Given a decodable WebM recording of the size in bytes
+    recording = a_recording(size=size)
 
-    # When it is validated
-    audio = validate_recording(recording)
+    # When Sajelly validates it
+    outcome = _outcome(recording)
 
-    # Then it is accepted and decoded
-    assert audio.wav[:4] == b"RIFF"
-
-
-@pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-04")
-def test_rejects_a_recording_over_the_size_limit() -> None:
-    """One byte over 2,000,000 is too large, and its size shows more than the limit."""
-    # Given a recording of 2,000,001 bytes
-    recording = bytes(2_000_001)
-
-    # When it is validated
-    # Then it is rejected as too large, its size rounded up past the limit
-    with pytest.raises(RecordingTooLarge) as rejected:
-        validate_recording(recording)
-    assert (rejected.value.size_mb, rejected.value.limit_mb) == (2.1, 2.0)
+    # Then it is accepted, or rejected for its size
+    assert outcome == expected
 
 
 @pytest.mark.requirement("VOICE-005")
 @pytest.mark.parametrize(
-    ("error", "code", "context", "message"),
+    ("audio", "expected"),
     [
-        pytest.param(
-            RecordingTooLarge(size_mb=2.5),
-            "recording_too_large",
-            {"size_mb": 2.5, "limit_mb": 2.0},
-            "حجم التسجيل ٢٫٥ ميجا، والحد ٢ ميجا. سجّل تاني وخليه أقصر.",  # noqa: RUF001
-            marks=pytest.mark.id("TC-VOICE-005-10"),
-            id="TC-VOICE-005-10",
-        ),
-        pytest.param(
+        _case("TC-VOICE-005-011", "sound", ACCEPTED),
+        _case("TC-VOICE-005-012", "cut off", UNSUPPORTED),
+        _case("TC-VOICE-005-013", "no samples", UNSUPPORTED),
+        _case("TC-VOICE-005-014", "no audio track", UNSUPPORTED),
+    ],
+)
+def test_audio(audio: Audio, expected: str) -> None:
+    """Audio that decodes is accepted; audio that does not is rejected."""
+    # Given a WebM recording within the size limit, with the audio
+    recording = a_recording(audio=audio)
+
+    # When Sajelly validates it
+    outcome = _outcome(recording)
+
+    # Then it is accepted, or rejected as unsupported
+    assert outcome == expected
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.parametrize(
+    ("rejection", "explanation"),
+    [
+        _case(
+            "TC-VOICE-005-005",
             UnsupportedRecording(),
-            "unsupported_recording",
-            {},
             "مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.",
-            marks=pytest.mark.id("TC-VOICE-005-11"),
-            id="TC-VOICE-005-11",
+        ),
+        _case(
+            "TC-VOICE-005-009",
+            EmptyRecording(),
+            "التسجيل فاضي. سجّل تاني من التطبيق.",
+        ),
+        _case(
+            "TC-VOICE-005-010",
+            RecordingTooLarge(size_mb=2.5),
+            "حجم التسجيل ٢٫٥ ميجا، والحد ٢ ميجا. سجّل تاني وخليه أقصر.",  # noqa: RUF001
         ),
     ],
 )
-def test_explains_a_refused_recording(
-    error: SajellyError, code: str, context: dict[str, ContextValue], message: str
-) -> None:
-    """A refused recording names its problem, its values and what to do next."""
-    # Given a recording refused for its size or format
-    # When the refusal is explained in Egyptian Arabic
-    explained = (error.code, error.context, error.describe("ar-EG"))
+def test_explains_a_rejection(rejection: SajellyError, explanation: str) -> None:
+    """A rejected recording is explained, with what to do next."""
+    # Given a rejected recording
+    # When the rejection is explained in Egyptian Arabic
+    explained = rejection.describe("ar-EG")
 
-    # Then it has its code, the values it uses, and a message with what to do next
-    assert explained == (code, context, message)
+    # Then it says what went wrong and what to do next
+    assert explained == explanation

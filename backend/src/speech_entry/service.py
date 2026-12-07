@@ -1,7 +1,7 @@
 """Turns recordings into proposal revisions and speaks their summaries.
 
-The service holds Sajelly's rules for a recording (VOICE-005): how large it may
-be and which formats are accepted. The media module only decodes.
+The service holds Sajelly's rules for a recording (VOICE-005): its size, its
+format and its audio. The media module only decodes.
 """
 
 import math
@@ -28,6 +28,16 @@ SUPPORTED_CONTAINERS = frozenset({"matroska,webm"})
 
 
 @dataclass(eq=False)
+class EmptyRecording(SajellyError):
+    """The recording is empty: it holds no bytes."""
+
+    code: ClassVar[str] = "empty_recording"
+    messages: ClassVar[Mapping[str, str]] = {
+        "ar-EG": "التسجيل فاضي. سجّل تاني من التطبيق.",
+    }
+
+
+@dataclass(eq=False)
 class RecordingTooLarge(SajellyError):
     """The recording is larger than MAX_RECORDING_BYTES.
 
@@ -49,7 +59,7 @@ class RecordingTooLarge(SajellyError):
 
 @dataclass(eq=False)
 class UnsupportedRecording(SajellyError):
-    """The recording is not decodable WebM or Matroska audio, or it is empty."""
+    """The recording is not decodable WebM or Matroska audio."""
 
     code: ClassVar[str] = "unsupported_recording"
     messages: ClassVar[Mapping[str, str]] = {
@@ -60,8 +70,8 @@ class UnsupportedRecording(SajellyError):
 def validate_recording(recording: bytes) -> AudioInput:
     """Check a recording against Sajelly's rules and return its audio for the model.
 
-    The size is checked first, so an oversized upload is never decoded. The
-    limit is inclusive: a recording of exactly MAX_RECORDING_BYTES passes. Then
+    The size is checked first, so an empty or oversized upload is never
+    decoded: a recording holds 1 to MAX_RECORDING_BYTES bytes, inclusive. Then
     the media module decodes it, and its container must be one of
     SUPPORTED_CONTAINERS.
 
@@ -72,10 +82,12 @@ def validate_recording(recording: bytes) -> AudioInput:
         The recording's audio, as the WAV the model takes.
 
     Raises:
+        EmptyRecording: If it is empty.
         RecordingTooLarge: If it is larger than MAX_RECORDING_BYTES.
-        UnsupportedRecording: If it is not decodable WebM or Matroska audio,
-            or it is empty.
+        UnsupportedRecording: If it is not decodable WebM or Matroska audio.
     """
+    if not recording:
+        raise EmptyRecording()
     if len(recording) > MAX_RECORDING_BYTES:
         size_mb = math.ceil(len(recording) * 10 / BYTES_PER_MB) / 10
         raise RecordingTooLarge(size_mb=size_mb)
@@ -114,6 +126,7 @@ class ProposalService:
             empty note whose summary is the model's question.
 
         Raises:
+            EmptyRecording: If the recording is empty.
             RecordingTooLarge: If the recording is larger than MAX_RECORDING_BYTES.
             UnsupportedRecording: If it is not decodable WebM or Matroska audio.
             AudioModelError: If the model cannot interpret it.
@@ -135,6 +148,7 @@ class ProposalService:
             revision, whose summary is the model's latest summary or question.
 
         Raises:
+            EmptyRecording: If the recording is empty.
             RecordingTooLarge: If the recording is larger than MAX_RECORDING_BYTES.
             UnsupportedRecording: If it is not decodable WebM or Matroska audio.
             ProposalNotFound: If the proposal is not in the store.
