@@ -23,8 +23,8 @@ Route -> Service : start(recording)\nor correct(id, recording)
 Service -> Service : validate_recording: size first
 Service -> Media : decode_to_wav(recording.webm)
 Media --> Service : container read, WAV
-alt too large / not decodable WebM or Matroska
-  Service --> Client : 413 / 415 (model not called)
+alt empty / too large / not decodable WebM or Matroska
+  Service --> Client : 422 / 413 / 415 (model not called)
 end
 opt correct
   Service -> Store : get_draft(id)

@@ -23,6 +23,7 @@ package "service.py" {
   }
   class "validate_recording()" as Policy {
     Sajelly's recording rules
+    empty → 422
     max MAX_RECORDING_BYTES → 413
     WebM or Matroska, decodable → 415
     returns AudioInput (WAV)

@@ -10,6 +10,7 @@ from src.speech_entry.fake_audio_model import FakeAudioModel
 from src.speech_entry.openai_audio_model import OpenAIAudioModel
 from src.speech_entry.schema import ProposalResponse, SpeakRequest
 from src.speech_entry.service import (
+    EmptyRecording,
     ProposalService,
     RecordingTooLarge,
     UnsupportedRecording,
@@ -22,6 +23,7 @@ router = APIRouter(prefix="/api/speech-entry/proposals", tags=["speech-entry"])
 FAILURE_STATUSES: dict[type[Exception], int] = {
     RecordingTooLarge: 413,
     UnsupportedRecording: 415,
+    EmptyRecording: 422,
     ProposalNotFound: 404,
     StaleRevision: 409,
     AudioModelError: 502,

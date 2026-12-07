@@ -1,4 +1,8 @@
-"""Verify the media capability: decoding a recording to the model's WAV."""
+"""Verify the media capability: decoding a recording to the model's WAV.
+
+The tests speak media's language: decoding, the model's audio format, and the
+sound over time.
+"""
 
 import io
 import math
@@ -9,23 +13,16 @@ from collections.abc import Callable
 import pytest
 from src.speech_entry.media import UndecodableRecording, decode_to_wav
 
-from sajelly_testing_helpers.recordings import (
-    TONE_AMPLITUDE,
-    ogg_recording,
-    wav_recording,
-    webm_recording,
-    webm_tone_with_a_gap,
-    webm_video_only,
-)
+from sajelly_testing_helpers.recordings import TONE_AMPLITUDE, a_recording
 
 FULL_SCALE = 32_768  # The largest magnitude of a 16-bit sample.
 TONE_LEVEL = TONE_AMPLITUDE / math.sqrt(2)  # A sine's RMS level.
 SILENCE_LEVEL = 0.01  # -40 dBFS: quiet enough to be the gap.
 
 
-def _level(wav: bytes, start: float, end: float) -> float:
+def _level(model_wav: bytes, start: float, end: float) -> float:
     """The RMS level of a mono 16-bit WAV between two times, of full scale."""
-    with wave.open(io.BytesIO(wav), "rb") as audio:
+    with wave.open(io.BytesIO(model_wav), "rb") as audio:
         rate = audio.getframerate()
         audio.setpos(round(start * rate))
         samples = array("h", audio.readframes(round((end - start) * rate)))
@@ -33,21 +30,49 @@ def _level(wav: bytes, start: float, end: float) -> float:
     return math.sqrt(mean_square) / FULL_SCALE
 
 
+def _wav_shape(model_wav: bytes) -> tuple[int, int, int, float]:
+    """A WAV's channels, sample width in bytes, sample rate and seconds."""
+    with wave.open(io.BytesIO(model_wav), "rb") as audio:
+        seconds = audio.getnframes() / audio.getframerate()
+        return (
+            audio.getnchannels(),
+            audio.getsampwidth(),
+            audio.getframerate(),
+            seconds,
+        )
+
+
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-001")
 def test_keeps_the_sound_of_a_recording() -> None:
     """Decoding keeps what was said: sound where there was sound, silence between."""
     # Given a WebM recording: a tone for 0.5 s, a 0.5 s silent gap, the tone again
-    recording = webm_tone_with_a_gap(tone_seconds=0.5, gap_seconds=0.5)
+    recording = a_recording()
 
     # When it is decoded to WAV
-    wav = decode_to_wav(recording).audio.wav
+    model_wav = decode_to_wav(recording).audio.wav
 
     # Then the tone keeps its level, within Opus's loss, and the gap stays quiet;
     # each window keeps 0.1 s from the edges, which a lossy codec blurs
-    assert _level(wav, 0.1, 0.4) == pytest.approx(TONE_LEVEL, rel=0.2)
-    assert _level(wav, 0.6, 0.9) < SILENCE_LEVEL
-    assert _level(wav, 1.1, 1.4) == pytest.approx(TONE_LEVEL, rel=0.2)
+    assert _level(model_wav, 0.1, 0.4) == pytest.approx(TONE_LEVEL, rel=0.2)
+    assert _level(model_wav, 0.6, 0.9) < SILENCE_LEVEL
+    assert _level(model_wav, 1.1, 1.4) == pytest.approx(TONE_LEVEL, rel=0.2)
+
+
+@pytest.mark.requirement(None)
+@pytest.mark.id("TC-MEDIA-002")
+def test_converts_to_the_models_wav_of_the_same_length() -> None:
+    """Decoding gives the model's 16-bit mono WAV at 24 kHz, as long as the input."""
+    # Given a 1.5-second WebM recording
+    recording = a_recording()
+
+    # When it is decoded to WAV
+    model_wav = decode_to_wav(recording).audio.wav
+
+    # Then it is 16-bit mono at 24 kHz, and lasts 1.5 seconds
+    channels, sample_width, rate, seconds = _wav_shape(model_wav)
+    assert (channels, sample_width, rate) == (1, 2, 24_000)
+    assert seconds == pytest.approx(1.5, abs=0.05)
 
 
 @pytest.mark.requirement(None)
@@ -55,22 +80,22 @@ def test_keeps_the_sound_of_a_recording() -> None:
     ("make_recording", "container"),
     [
         pytest.param(
-            lambda: webm_recording(1.0),
+            lambda: a_recording(format="WebM"),
             "matroska,webm",
-            marks=pytest.mark.id("TC-MEDIA-002"),
-            id="TC-MEDIA-002",
-        ),
-        pytest.param(
-            lambda: ogg_recording(1.0),
-            "ogg",
             marks=pytest.mark.id("TC-MEDIA-003"),
             id="TC-MEDIA-003",
         ),
         pytest.param(
-            lambda: wav_recording(1.0),
-            "wav",
+            lambda: a_recording(format="Ogg"),
+            "ogg",
             marks=pytest.mark.id("TC-MEDIA-004"),
             id="TC-MEDIA-004",
+        ),
+        pytest.param(
+            lambda: a_recording(format="WAV"),
+            "wav",
+            marks=pytest.mark.id("TC-MEDIA-005"),
+            id="TC-MEDIA-005",
         ),
     ],
 )
@@ -93,17 +118,17 @@ def test_names_the_container_it_read(
     "make_recording",
     [
         pytest.param(
-            lambda: b"", marks=pytest.mark.id("TC-MEDIA-005"), id="TC-MEDIA-005"
+            lambda: b"", marks=pytest.mark.id("TC-MEDIA-006"), id="TC-MEDIA-006"
         ),
         pytest.param(
             lambda: b"not a recording" * 100,
-            marks=pytest.mark.id("TC-MEDIA-006"),
-            id="TC-MEDIA-006",
-        ),
-        pytest.param(
-            lambda: webm_video_only(1.0),
             marks=pytest.mark.id("TC-MEDIA-007"),
             id="TC-MEDIA-007",
+        ),
+        pytest.param(
+            lambda: a_recording(audio="no audio track"),
+            marks=pytest.mark.id("TC-MEDIA-008"),
+            id="TC-MEDIA-008",
         ),
     ],
 )
