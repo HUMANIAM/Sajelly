@@ -33,7 +33,11 @@ def _outcome(recording: bytes) -> str:
     return ACCEPTED
 
 
-def _case(test_id: str, value: object, expected: object) -> object:
+# What a row varies: a format, a size, an audio, or a rejection to explain.
+Varied = str | int | SajellyError
+
+
+def _case(test_id: str, value: Varied, expected: str) -> object:
     """One row of a table: a test ID, the value it varies and what to expect."""
     return pytest.param(value, expected, marks=pytest.mark.id(test_id), id=test_id)
 
