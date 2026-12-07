@@ -25,25 +25,26 @@ package "service.py" {
     Sajelly's recording rules
     empty → 422
     max MAX_RECORDING_BYTES → 413
-    WebM or Matroska, decodable → 415
-    returns AudioInput (WAV)
+    Container.MATROSKA, decodable → 415
+    decodes to MODEL_WAV, returns AudioInput
   }
 }
 
 package "media.py" {
-  class AudioInput <<value>> {
-    wav: bytes  (WAV, for the model)
+  class WavFormat <<value>> {
+    channels: int
+    sample_rate: int
   }
-  class SpokenAudio <<value>> {
-    mp3: bytes  (MP3, from the model)
+  enum Container {
+    MATROSKA  (WebM included)
+    OGG
+    WAV
+    OTHER
   }
-  class VoiceRecording <<value>> {
-    webm: bytes
-    locale: Locale
-  }
-  class "decode_to_wav()" as Media {
-    PyAV wrapper, no Sajelly rules
-    returns the container read and AudioInput (WAV)
+  class "decode_to_wav(recording, WavFormat)" as Media {
+    16-bit PCM WAV; PyAV stays inside
+    knows none of its callers
+    returns the Container and the WAV
     UndecodableRecording if no audio decodes
   }
 }
@@ -65,6 +66,10 @@ package "voice_interaction_model.py" {
   class Locale <<value>> {
     language: str
     currency: str
+  }
+  class VoiceRecording <<value>> {
+    webm: bytes
+    locale: Locale
   }
   class VoiceInteraction <<table voice_interaction>> {
     id: str
@@ -99,6 +104,12 @@ package "sale_model.py" {
 }
 
 package "audio_model.py" {
+  class AudioInput <<value>> {
+    wav: bytes  (WAV in MODEL_WAV)
+  }
+  class SpokenAudio <<value>> {
+    mp3: bytes  (MP3)
+  }
   interface AudioModel {
     +propose(audio: AudioInput, locale: Locale): TurnAnswer
     +correct(audio: AudioInput, current: SaleNoteDraft | None, locale: Locale): TurnAnswer

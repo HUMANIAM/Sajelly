@@ -123,7 +123,7 @@ because its input was empty. The helper now writes the header first, so the
 recording really holds an audio track without samples. With that input, CI
 showed a restored guard still never ran: FFmpeg refuses the recording before
 decoding yields anything. That is evidence from the right input this time, so
-`media.py` keeps no guard, and TC-VOICE-005-013 and TC-MEDIA-009 keep the
+`media.py` keeps no guard, and TC-VOICE-005-013 and TC-MEDIA-010 keep the
 case covered. Splitting empty from undecodable is what exposed the mistake.
 
 The CI run that verifies this revision is linked from the PR's verification
@@ -143,6 +143,7 @@ The tests tell the same story:
 - **The helper:** `a_recording(format, size, audio)` describes a recording the way VOICE-005 does. Its defaults are a valid recording, so each test names only what it varies.
 - **The tests:** `test_format`, `test_size` and `test_audio` follow the acceptance rows, and `test_explains_a_rejection` covers what each rejection says.
 - **Media's checks:** the WAV format and length checks belong to `test_media.py`, whose contract is decoding over time.
+- **Media knows nothing of its callers.** `decode_to_wav(recording, wav_format)` decodes to whatever WAV format its caller requests, and its contract names no PyAV or FFmpeg terms: a `WavFormat` is channels and a sample rate, and the container is media's own `Container`. Replacing the library would change `media.py` alone. The model's format (`MODEL_WAV`), `AudioInput` and `SpokenAudio` belong to the audio model's contract, and `VoiceRecording` belongs to the voice interaction model.
 - **Removed:** the length row, since size is the contract however long a recording plays, and the Matroska decoy, which guarded a parser that no longer exists.
 
 The test IDs run in three digits, in the order of the acceptance rows. The
@@ -163,9 +164,9 @@ tables above keep the IDs their runs used; this is how they map:
 | TC-VOICE-005-35, -37 | TC-VOICE-005-013, -014 | an audio track without samples, and no audio track |
 | TC-VOICE-005-34, -36 | — | removed: the Matroska decoy, and the length row |
 | TC-MEDIA-001 | TC-MEDIA-001 | the sound survives decoding |
-| — | TC-MEDIA-002 | new: the model's 16-bit mono 24 kHz WAV, as long as the input |
-| TC-MEDIA-002 to -007 | TC-MEDIA-003 to -008 | the container read, and what cannot be decoded |
-| — | TC-MEDIA-009 | new: an audio track without samples cannot be decoded |
+| — | TC-MEDIA-002, -003 | new: the WAV format the caller requests, as long as the input |
+| TC-MEDIA-002 to -007 | TC-MEDIA-004 to -009 | the container read, and what cannot be decoded |
+| — | TC-MEDIA-010 | new: an audio track without samples cannot be decoded |
 
 The CI run that verifies this revision is linked from the PR's verification
 section.

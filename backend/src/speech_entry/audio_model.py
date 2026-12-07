@@ -3,8 +3,25 @@
 from dataclasses import dataclass
 from typing import Protocol
 
-from src.speech_entry.media import AudioInput, SpokenAudio
+from src.speech_entry.media import WavFormat
 from src.speech_entry.proposal import Note
+
+# The WAV the model hears.
+MODEL_WAV = WavFormat(channels=1, sample_rate=24_000)
+
+
+@dataclass(frozen=True)
+class AudioInput:
+    """Speech as the model hears it: WAV in MODEL_WAV."""
+
+    wav: bytes
+
+
+@dataclass(frozen=True)
+class SpokenAudio:
+    """Speech the model speaks, encoded as MP3."""
+
+    mp3: bytes
 
 
 @dataclass(frozen=True)

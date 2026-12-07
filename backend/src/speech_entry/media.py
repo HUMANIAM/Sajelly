@@ -1,90 +1,107 @@
-"""Audio in and out: decoding a recording to the model's WAV, and spoken audio.
+"""Audio decoding: a recording, as 16-bit PCM WAV in a requested format.
 
-This module is infrastructure around PyAV and the FFmpeg it bundles. It says
-whether a recording can be decoded and converts it; whether Sajelly accepts a
-recording is the service's decision (see validate_recording in service.py).
+Its callers say which WAV they need; it knows nothing of who they are or what
+they accept. It is built on PyAV and the FFmpeg it bundles, and its contract
+names neither: replacing them changes this module alone.
 """
 
 import io
 from dataclasses import dataclass
+from enum import Enum
 from typing import cast
 
 import av
 from av.audio.stream import AudioStream
 from av.error import FFmpegError
 
-# The WAV the audio model takes: its PCM codec, channel layout and sample rate.
-MODEL_CODEC = "pcm_s16le"
-MODEL_LAYOUT = "mono"
-MODEL_SAMPLE_RATE = 24_000
+
+class Container(Enum):
+    """The container a recording came in. WebM, a subset of Matroska, is MATROSKA."""
+
+    MATROSKA = "matroska"
+    OGG = "ogg"
+    WAV = "wav"
+    OTHER = "other"
 
 
 @dataclass(frozen=True)
-class AudioInput:
-    """WAV audio as the model takes it: MODEL_CODEC, MODEL_LAYOUT, MODEL_SAMPLE_RATE."""
+class WavFormat:
+    """The format of a 16-bit PCM WAV.
 
-    wav: bytes
+    Attributes:
+        channels: 1 for mono, or 2 for stereo.
+        sample_rate: Samples per second.
+    """
 
-
-@dataclass(frozen=True)
-class SpokenAudio:
-    """Speech encoded as MP3."""
-
-    mp3: bytes
+    channels: int
+    sample_rate: int
 
 
 @dataclass(frozen=True)
 class DecodedRecording:
-    """A recording FFmpeg decoded.
+    """A decoded recording.
 
     Attributes:
-        container: The name of the FFmpeg demuxer that read it, such as
-            "matroska,webm" for WebM and Matroska.
-        audio: Its first audio stream, as the WAV the model takes.
+        container: The container it came in.
+        wav: Its first audio stream, as WAV in the requested format.
     """
 
-    container: str
-    audio: AudioInput
+    container: Container
+    wav: bytes
 
 
 class UndecodableRecording(Exception):
-    """FFmpeg cannot decode audio from the recording.
+    """A recording's audio cannot be decoded.
 
     The recording is empty or corrupt, or it holds no audio stream.
     """
 
 
-def decode_to_wav(recording: bytes) -> DecodedRecording:
-    """Decode a recording's first audio stream to the WAV the model takes.
+def decode_to_wav(recording: bytes, wav_format: WavFormat) -> DecodedRecording:
+    """Decode a recording's first audio stream to WAV in the requested format.
 
     Args:
-        recording: The bytes of a recording in any container FFmpeg reads.
+        recording: The bytes of a recording.
+        wav_format: The format of the WAV to decode it to.
 
     Returns:
-        The container FFmpeg read, and the audio as WAV.
+        The container the recording came in, and its audio as WAV.
 
     Raises:
-        UndecodableRecording: If FFmpeg cannot decode audio from it.
+        UndecodableRecording: If its audio cannot be decoded.
     """
     try:
-        return _decode_to_wav(recording)
+        return _decode_to_wav(recording, wav_format)
     except FFmpegError as error:
         raise UndecodableRecording() from error
 
 
-def _decode_to_wav(recording: bytes) -> DecodedRecording:
+# FFmpeg's names, which stay inside this module: the containers it reads (it
+# reads WebM and Matroska as one), the channel layouts, and 16-bit PCM.
+_CONTAINERS = {
+    "matroska,webm": Container.MATROSKA,
+    "ogg": Container.OGG,
+    "wav": Container.WAV,
+}
+_LAYOUTS = {1: "mono", 2: "stereo"}
+_PCM_16_BIT = "pcm_s16le"
+
+
+def _decode_to_wav(recording: bytes, wav_format: WavFormat) -> DecodedRecording:
+    layout = _LAYOUTS[wav_format.channels]
     output = io.BytesIO()
     with av.open(io.BytesIO(recording), mode="r") as source:
         if not source.streams.audio:
             raise UndecodableRecording()
         with av.open(output, mode="w", format="wav") as target:
-            # The PCM codec makes this an audio stream; PyAV's stubs cannot tell.
+            # A PCM codec makes this an audio stream; PyAV's stubs cannot tell.
             stream = cast(
-                AudioStream, target.add_stream(MODEL_CODEC, rate=MODEL_SAMPLE_RATE)
+                AudioStream,
+                target.add_stream(_PCM_16_BIT, rate=wav_format.sample_rate),
             )
-            stream.layout = MODEL_LAYOUT
+            stream.layout = layout
             resampler = av.AudioResampler(
-                format=stream.format.name, layout=MODEL_LAYOUT, rate=MODEL_SAMPLE_RATE
+                format=stream.format.name, layout=layout, rate=wav_format.sample_rate
             )
             for frame in source.decode(audio=0):
                 for resampled in resampler.resample(frame):
@@ -92,6 +109,5 @@ def _decode_to_wav(recording: bytes) -> DecodedRecording:
             for resampled in resampler.resample(None):
                 target.mux(stream.encode(resampled))
             target.mux(stream.encode(None))
-        container = source.format.name
-    audio = AudioInput(wav=output.getvalue())
-    return DecodedRecording(container=container, audio=audio)
+        container = _CONTAINERS.get(source.format.name, Container.OTHER)
+    return DecodedRecording(container=container, wav=output.getvalue())
