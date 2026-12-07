@@ -34,52 +34,109 @@ def _wav_shape(wav: bytes) -> tuple[int, int, int, float]:
         )
 
 
-@pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-01")
-def test_accepts_a_webm_recording_as_wav_for_the_model() -> None:
-    """A valid recording is decoded to the WAV the audio model takes."""
-    # Given a 5-second WebM recording
-    recording = webm_recording(5.0)
+def _accepted(seconds: float) -> str:
+    """The outcome of an accepted recording: the model's WAV, of its length."""
+    return f"accepted: WAV, 1 channel, 16-bit, 24000 Hz, {seconds:.1f} s"
 
-    # When it is validated
-    audio = validate_recording(recording)
 
-    # Then it becomes 16-bit mono WAV at 24 kHz of the same length
+REFUSED_AS_UNSUPPORTED = "refused: unsupported_recording"
+
+
+def _outcome(recording: bytes) -> str:
+    """What validation makes of a recording, in the form _accepted gives."""
+    try:
+        audio = validate_recording(recording)
+    except SajellyError as refusal:
+        return f"refused: {refusal.code}"
     channels, sample_width, rate, seconds = _wav_shape(audio.wav)
-    assert (channels, sample_width, rate) == (1, 2, 24_000)
-    assert seconds == pytest.approx(5.0, abs=0.05)
+    return (
+        f"accepted: WAV, {channels} channel, {8 * sample_width}-bit, {rate} Hz, "
+        f"{seconds:.1f} s"
+    )
 
 
 @pytest.mark.requirement("VOICE-005")
 @pytest.mark.parametrize(
-    "make_recording",
+    ("make_recording", "expected"),
     [
         pytest.param(
+            lambda: webm_recording(5.0),
+            _accepted(5.0),
+            marks=pytest.mark.id("TC-VOICE-005-01"),
+            id="TC-VOICE-005-01",
+        ),
+        pytest.param(
             lambda: matroska_recording(1.0),
+            _accepted(1.0),
             marks=pytest.mark.id("TC-VOICE-005-33"),
             id="TC-VOICE-005-33",
         ),
         pytest.param(
             lambda: matroska_recording_with_webm_in_void(1.0),
+            _accepted(1.0),
             marks=pytest.mark.id("TC-VOICE-005-34"),
             id="TC-VOICE-005-34",
         ),
+        pytest.param(
+            # Past the retired 240-second limit, within 2,000,000 bytes.
+            lambda: webm_recording(241.0),
+            _accepted(241.0),
+            marks=pytest.mark.id("TC-VOICE-005-36"),
+            id="TC-VOICE-005-36",
+        ),
+        pytest.param(
+            lambda: b"",
+            REFUSED_AS_UNSUPPORTED,
+            marks=pytest.mark.id("TC-VOICE-005-05"),
+            id="TC-VOICE-005-05",
+        ),
+        pytest.param(
+            lambda: b"not a recording" * 100,
+            REFUSED_AS_UNSUPPORTED,
+            marks=pytest.mark.id("TC-VOICE-005-06"),
+            id="TC-VOICE-005-06",
+        ),
+        pytest.param(
+            lambda: wav_recording(1.0),
+            REFUSED_AS_UNSUPPORTED,
+            marks=pytest.mark.id("TC-VOICE-005-07"),
+            id="TC-VOICE-005-07",
+        ),
+        pytest.param(
+            lambda: ogg_recording(1.0),
+            REFUSED_AS_UNSUPPORTED,
+            marks=pytest.mark.id("TC-VOICE-005-08"),
+            id="TC-VOICE-005-08",
+        ),
+        pytest.param(
+            # A WebM with an audio track, but no samples in it.
+            lambda: webm_recording(0.0),
+            REFUSED_AS_UNSUPPORTED,
+            marks=pytest.mark.id("TC-VOICE-005-35"),
+            id="TC-VOICE-005-35",
+        ),
+        pytest.param(
+            # A WebM with a video track and no audio track.
+            lambda: webm_video_only(1.0),
+            REFUSED_AS_UNSUPPORTED,
+            marks=pytest.mark.id("TC-VOICE-005-37"),
+            id="TC-VOICE-005-37",
+        ),
     ],
 )
-def test_accepts_a_matroska_recording_as_wav_for_the_model(
-    make_recording: Callable[[], bytes],
+def test_validates_a_recording(
+    make_recording: Callable[[], bytes], expected: str
 ) -> None:
-    """Matroska, which WebM is a subset of, is decoded like WebM."""
-    # Given a 1-second Matroska recording
+    """Decodable WebM or Matroska audio is accepted whole; the rest is refused."""
+    # Given a recording within the size limit
     recording = make_recording()
 
     # When it is validated
-    audio = validate_recording(recording)
+    outcome = _outcome(recording)
 
-    # Then it becomes 16-bit mono WAV at 24 kHz of the same length
-    channels, sample_width, rate, seconds = _wav_shape(audio.wav)
-    assert (channels, sample_width, rate) == (1, 2, 24_000)
-    assert seconds == pytest.approx(1.0, abs=0.05)
+    # Then it becomes the model's 16-bit mono 24 kHz WAV of the same length, or it
+    # is refused as unsupported
+    assert outcome == expected
 
 
 @pytest.mark.requirement("VOICE-005")
@@ -98,22 +155,6 @@ def test_accepts_a_recording_exactly_at_the_size_limit() -> None:
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-36")
-def test_accepts_a_recording_longer_than_the_retired_length_limit() -> None:
-    """Only the size limits a recording: 241 seconds within it is accepted whole."""
-    # Given a 241-second WebM recording, past the retired 240-second limit
-    recording = webm_recording(241.0)
-    assert len(recording) <= 2_000_000
-
-    # When it is validated
-    audio = validate_recording(recording)
-
-    # Then it is decoded to WAV of the same length
-    _, _, _, seconds = _wav_shape(audio.wav)
-    assert seconds == pytest.approx(241.0, abs=0.05)
-
-
-@pytest.mark.requirement("VOICE-005")
 @pytest.mark.id("TC-VOICE-005-04")
 def test_rejects_a_recording_over_the_size_limit() -> None:
     """One byte over 2,000,000 is too large, and its size shows more than the limit."""
@@ -125,57 +166,6 @@ def test_rejects_a_recording_over_the_size_limit() -> None:
     with pytest.raises(RecordingTooLarge) as rejected:
         validate_recording(recording)
     assert (rejected.value.size_mb, rejected.value.limit_mb) == (2.1, 2.0)
-
-
-@pytest.mark.requirement("VOICE-005")
-@pytest.mark.parametrize(
-    "make_recording",
-    [
-        pytest.param(
-            lambda: b"",
-            marks=pytest.mark.id("TC-VOICE-005-05"),
-            id="TC-VOICE-005-05",
-        ),
-        pytest.param(
-            lambda: b"not a recording" * 100,
-            marks=pytest.mark.id("TC-VOICE-005-06"),
-            id="TC-VOICE-005-06",
-        ),
-        pytest.param(
-            lambda: wav_recording(1.0),
-            marks=pytest.mark.id("TC-VOICE-005-07"),
-            id="TC-VOICE-005-07",
-        ),
-        pytest.param(
-            lambda: ogg_recording(1.0),
-            marks=pytest.mark.id("TC-VOICE-005-08"),
-            id="TC-VOICE-005-08",
-        ),
-        pytest.param(
-            # A WebM with an audio track, but no samples in it.
-            lambda: webm_recording(0.0),
-            marks=pytest.mark.id("TC-VOICE-005-35"),
-            id="TC-VOICE-005-35",
-        ),
-        pytest.param(
-            # A WebM with a video track and no audio track.
-            lambda: webm_video_only(1.0),
-            marks=pytest.mark.id("TC-VOICE-005-37"),
-            id="TC-VOICE-005-37",
-        ),
-    ],
-)
-def test_rejects_an_unsupported_recording(
-    make_recording: Callable[[], bytes],
-) -> None:
-    """Empty, corrupt, WAV, Ogg, sample-less and video-only recordings are refused."""
-    # Given a recording that is not decodable WebM or Matroska audio
-    recording = make_recording()
-
-    # When it is validated
-    # Then it is rejected as unsupported
-    with pytest.raises(UnsupportedRecording):
-        validate_recording(recording)
 
 
 @pytest.mark.requirement("VOICE-005")
