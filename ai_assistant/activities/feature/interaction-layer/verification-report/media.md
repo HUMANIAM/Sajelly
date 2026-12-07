@@ -119,10 +119,12 @@ FFmpeg's `aevalsrc` source instead of samples built by the tests.
 (TC-VOICE-005-35) was in fact 0 bytes. PyAV writes a container's header only
 with its first packet, so a recording with no samples came out empty. The
 decoded-frame guard removed in `da2a842` "because it never ran" never ran
-because its input was empty, not because the case cannot happen. The helper
-now writes the header first, so the recording holds an audio track without
-samples, and the guard is back in `media.py`, driven by TC-VOICE-005-013 and
-TC-MEDIA-009. Splitting empty from undecodable is what exposed it.
+because its input was empty. The helper now writes the header first, so the
+recording really holds an audio track without samples. With that input, CI
+showed a restored guard still never ran: FFmpeg refuses the recording before
+decoding yields anything. That is evidence from the right input this time, so
+`media.py` keeps no guard, and TC-VOICE-005-013 and TC-MEDIA-009 keep the
+case covered. Splitting empty from undecodable is what exposed the mistake.
 
 The CI run that verifies this revision is linked from the PR's verification
 section.
