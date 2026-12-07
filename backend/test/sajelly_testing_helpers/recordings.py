@@ -16,7 +16,6 @@ from av.audio.frame import AudioFrame
 from av.audio.stream import AudioStream
 from av.filter import Graph
 from av.video.frame import VideoFrame
-from av.video.stream import VideoStream
 
 Format = Literal["WebM", "Matroska", "Ogg", "WAV"]
 Audio = Literal["sound", "cut off", "no samples", "no audio track"]
@@ -81,6 +80,7 @@ def _encoded(format: Format, seconds: float, reserved: int = 0) -> bytes:
         # An audio codec makes this an audio stream; PyAV's stubs cannot tell.
         stream = cast(AudioStream, container.add_stream(codec, rate=SAMPLE_RATE))
         stream.layout = "mono"
+        container.start_encoding()  # Writes the header, even with no samples.
         sound = _frames(
             "aevalsrc",
             "abuffersink",
@@ -100,8 +100,7 @@ def _video_only(container_format: str) -> bytes:
     """One second of a small black VP8 picture, with no audio track."""
     output = io.BytesIO()
     with av.open(output, mode="w", format=container_format) as container:
-        # A video codec makes this a video stream; PyAV's stubs cannot tell.
-        stream = cast(VideoStream, container.add_stream("libvpx", rate=25))
+        stream = container.add_stream("libvpx", rate=25)
         stream.width = stream.height = 16
         picture = _frames(
             "color", "buffersink", color="black", size="16x16", rate="25", duration="1"

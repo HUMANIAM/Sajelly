@@ -130,6 +130,11 @@ def test_names_the_container_it_read(
             marks=pytest.mark.id("TC-MEDIA-008"),
             id="TC-MEDIA-008",
         ),
+        pytest.param(
+            lambda: a_recording(audio="no samples"),
+            marks=pytest.mark.id("TC-MEDIA-009"),
+            id="TC-MEDIA-009",
+        ),
     ],
 )
 def test_refuses_what_it_cannot_decode(make_recording: Callable[[], bytes]) -> None:
