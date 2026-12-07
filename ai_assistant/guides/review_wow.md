@@ -54,6 +54,31 @@ installed-package tests ([#142](https://github.com/HUMANIAM/WebAcademy/pull/142)
   what remains and who picks it up. The next collaborator starts from there,
   not from a conversation they did not see.
 
+## Review depth first
+
+A change is reviewed from its promise down to its foundations, then back up:
+
+1. **Requirements:** what the change promises, in its acceptance criteria.
+2. **Test cases:** the promise made executable, read beside the criteria.
+3. **Helpers:** the fixtures and test data that let the tests speak the
+   requirement's language.
+4. **The leaves:** the lowest capabilities, which build on nothing else in the
+   change.
+5. **Up the tree:** each capability built from reviewed ones, up to the entry
+   point.
+
+A reviewed leaf can be trusted when reading what uses it, so each level is read
+once. In #131 that was VOICE-005's rows, then `test_recording_policy.py`, then
+`a_recording`, then `media.py`, before `validate_recording`, which is built on
+it.
+
+**Pausing a review.** When a reviewer has to stop, leave a resume note on the
+PR. It gives the state (head and CI), what is reviewed, any approval given in
+conversation (quoted), what remains in depth-first order, and the open
+decisions. The description's "Waiting for" line points to it, as
+[#131's note](https://github.com/HUMANIAM/WebAcademy/pull/131#issuecomment-7477994251)
+does.
+
 ## Answer so anyone can follow
 
 - **Verify before answering.** Read the current file, diff or configuration
