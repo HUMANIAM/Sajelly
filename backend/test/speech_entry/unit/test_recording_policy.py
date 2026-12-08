@@ -1,6 +1,6 @@
 """Verify VOICE-005's recording rules: which recordings Sajelly accepts.
 
-Each test varies one property of a recording, its format, its size or its
+Each test varies one property of a recording, its format, size, duration or
 audio, and keeps the others valid, as VOICE-005's acceptance criteria do.
 """
 
@@ -9,6 +9,7 @@ from src.speech_entry.errors import SajellyError
 from src.speech_entry.service import (
     EmptyRecording,
     RecordingTooLarge,
+    RecordingTooLong,
     UnsupportedRecording,
     validate_recording,
 )
@@ -20,6 +21,7 @@ ACCEPTED = "accepted"
 UNSUPPORTED = "rejected: unsupported_recording"
 EMPTY = "rejected: empty_recording"
 TOO_LARGE = "rejected: recording_too_large (size_mb=2.1, limit_mb=2.0)"
+TOO_LONG = "rejected: recording_too_long"
 
 
 def _outcome(recording: bytes) -> str:
@@ -87,6 +89,27 @@ def test_size(size: int, expected: str) -> None:
 
 @pytest.mark.requirement("VOICE-005")
 @pytest.mark.parametrize(
+    ("duration", "expected"),
+    [
+        _case("TC-VOICE-005-015", 180, ACCEPTED),
+        _case("TC-VOICE-005-016", 181, TOO_LONG),
+    ],
+)
+def test_duration(duration: int, expected: str) -> None:
+    """A recording at the duration limit is accepted; a longer one is refused."""
+    # Given a decodable WebM recording within the encoded size limit
+    recording = a_recording(duration=duration)
+    assert 0 < len(recording) <= 2_000_000
+
+    # When Sajelly validates it
+    outcome = _outcome(recording)
+
+    # Then it is accepted or rejected for its duration
+    assert outcome == expected
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.parametrize(
     ("audio", "expected"),
     [
         _case("TC-VOICE-005-011", "sound", ACCEPTED),
@@ -120,6 +143,11 @@ def test_audio(audio: Audio, expected: str) -> None:
             "TC-VOICE-005-009",
             EmptyRecording(),
             "التسجيل فاضي. سجّل تاني من التطبيق.",
+        ),
+        _case(
+            "TC-VOICE-005-017",
+            RecordingTooLong(),
+            "التسجيل أطول من ٣ دقايق. سجّل تاني وخليه أقصر.",
         ),
         _case(
             "TC-VOICE-005-010",

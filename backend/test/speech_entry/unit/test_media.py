@@ -13,6 +13,7 @@ from collections.abc import Callable
 import pytest
 from src.speech_entry.media import (
     Container,
+    DecodedSizeExceeded,
     UndecodableRecording,
     WavFormat,
     decode_to_wav,
@@ -23,6 +24,8 @@ from sajelly_testing_helpers.recordings import TONE_AMPLITUDE, a_recording
 # WAV formats a caller may request: mono at 24 kHz, and stereo at 16 kHz.
 MONO_24K = WavFormat(channels=1, sample_rate=24_000)
 STEREO_16K = WavFormat(channels=2, sample_rate=16_000)
+
+TEST_PCM_BUDGET = 1_000_000  # Generous budget for short fixtures.
 
 FULL_SCALE = 32_768  # The largest magnitude of a 16-bit sample.
 TONE_LEVEL = TONE_AMPLITUDE / math.sqrt(2)  # A sine's RMS level.
@@ -59,7 +62,7 @@ def test_keeps_the_sound_of_a_recording() -> None:
     recording = a_recording()
 
     # When it is decoded to mono WAV
-    wav = decode_to_wav(recording, MONO_24K).wav
+    wav = decode_to_wav(recording, MONO_24K, TEST_PCM_BUDGET).wav
 
     # Then the tone keeps its level, within Opus's loss, and the gap stays quiet;
     # each window keeps 0.1 s from the edges, which a lossy codec blurs
@@ -90,7 +93,7 @@ def test_decodes_to_the_requested_format(wav_format: WavFormat) -> None:
     recording = a_recording()
 
     # When it is decoded to the requested format
-    wav = decode_to_wav(recording, wav_format).wav
+    wav = decode_to_wav(recording, wav_format, TEST_PCM_BUDGET).wav
 
     # Then the WAV has the requested channels and rate, in 16-bit samples, and
     # lasts 1.5 seconds
@@ -132,7 +135,7 @@ def test_names_the_container_it_read(
     recording = make_recording()
 
     # When it is decoded
-    decoded = decode_to_wav(recording, MONO_24K)
+    decoded = decode_to_wav(recording, MONO_24K, TEST_PCM_BUDGET)
 
     # Then its container is named, and its audio is WAV
     assert (decoded.container, decoded.wav[:4]) == (container, b"RIFF")
@@ -170,4 +173,33 @@ def test_refuses_what_it_cannot_decode(make_recording: Callable[[], bytes]) -> N
     # When they are decoded
     # Then decoding fails as undecodable
     with pytest.raises(UndecodableRecording):
-        decode_to_wav(recording, MONO_24K)
+        decode_to_wav(recording, MONO_24K, TEST_PCM_BUDGET)
+
+
+@pytest.mark.requirement(None)
+@pytest.mark.id("TC-MEDIA-011")
+def test_accepts_exact_pcm_budget() -> None:
+    """The media contract accepts output exactly at the caller's budget."""
+    # Given 1.5 seconds of sound, decoded as 24 kHz mono 16-bit PCM
+    recording = a_recording(format="WAV")
+    budget = 72_000
+
+    # When decoded within that budget
+    decoded = decode_to_wav(recording, MONO_24K, budget)
+
+    # Then exactly that amount of PCM is returned, excluding the WAV header
+    with wave.open(io.BytesIO(decoded.wav), "rb") as audio:
+        assert len(audio.readframes(audio.getnframes())) == budget
+
+
+@pytest.mark.requirement(None)
+@pytest.mark.id("TC-MEDIA-012")
+def test_refuses_pcm_over_budget() -> None:
+    """The media contract refuses output one normalized sample over budget."""
+    # Given 1.5 seconds of sound and a budget one 16-bit sample smaller
+    recording = a_recording(format="WAV")
+    budget = 71_998
+
+    # When decoded, then exceeding the budget is reported
+    with pytest.raises(DecodedSizeExceeded):
+        decode_to_wav(recording, MONO_24K, budget)

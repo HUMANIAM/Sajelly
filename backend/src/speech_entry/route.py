@@ -13,6 +13,7 @@ from src.speech_entry.service import (
     EmptyRecording,
     ProposalService,
     RecordingTooLarge,
+    RecordingTooLong,
     UnsupportedRecording,
 )
 from src.speech_entry.settings import AudioModelSettings
@@ -24,6 +25,7 @@ FAILURE_STATUSES: dict[type[Exception], int] = {
     RecordingTooLarge: 413,
     UnsupportedRecording: 415,
     EmptyRecording: 422,
+    RecordingTooLong: 422,
     ProposalNotFound: 404,
     StaleRevision: 409,
     AudioModelError: 502,
