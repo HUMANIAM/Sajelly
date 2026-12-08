@@ -76,9 +76,7 @@ the finding in its message.
 Group all artifacts of one coherent engineering role contribution in the same
 commit: its authoritative project changes and its necessary Zorba handover or
 engineering-workspace changes. Do not scatter one role's contribution across
-commits by file type, or combine unrelated role contributions. Separate the
-logical design, production contracts, RED tests, implementation and verification
-when the realization workflow calls for those distinct review steps.
+commits by file type, or combine unrelated role contributions. Separate logical design, joint RED (Designer contracts and Tester tests with requirement links), GREEN implementation and verification as defined by the [realization workflow](../workflow/realization/README.md). A coherent collaborative contribution can include multiple roles; attribute each role and keep the artifacts together.
 Exploration, analysis, and design may exist before a commit; when their results
 enter the repository, classify the committed outcome rather than the
 conversation that produced it.
