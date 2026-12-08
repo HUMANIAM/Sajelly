@@ -88,6 +88,10 @@ The Zorba workspace (`ai_assistant/`) is where human and agent engineers work to
 - **Point agent entry files to the project's Zorba entry.** A project has one entry, `ZORBA.md`, that holds its agent guidance and coordinates Zorba's agents for that project. Each tool's entry file (`AGENTS.md` for Codex and other agents, `CLAUDE.md` for Claude Code) only imports or links it and holds no rules. An entry file can stop a tool from reading other instruction files, as a `CLAUDE.md` does in Claude Code, so `ZORBA.md` links every repository contract that applies.
 - **Link from the home folder into the workspace.** A contributor who wants workspace content available across their machine links it from their home configuration. Shared artifacts stay valid in every environment: never commit a link or a path that points into a home folder. On Windows, link a folder with a directory junction (`mklink /J`), which needs no administrator rights.
 
+## Name review activity folders
+
+Place a review activity under `ai_assistant/activities/review/<contribution-branch-name>/`, using the descriptive part of the branch name after its activity prefix. Record the full reviewed and contribution branch references, and their PR links when available, in the activity's `intent.md` metadata. The folder identifies the contribution carrying the review work, not the original branch being reviewed. Keep related role handovers in that same activity folder.
+
 ## Name frontend activity artifacts
 
 An activity folder can hold work for both the backend and the frontend. Start the name of every artifact produced for the frontend with `frontend-`, for example `frontend-design.md`. Unprefixed artifacts in the activity are shared by the activity or belong to the backend.

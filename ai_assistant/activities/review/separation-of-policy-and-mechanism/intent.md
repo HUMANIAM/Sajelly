@@ -4,6 +4,9 @@
 **Category:** `review`  
 **Date:** 2026-12-08
 
+**Reviewed branch:** `test/speech-entry/audio-red` ([PR #131](https://github.com/HUMANIAM/WebAcademy/pull/131))  
+**Contribution branch:** `doc/separation-of-policy-and-mechanism` ([PR #147](https://github.com/HUMANIAM/WebAcademy/pull/147))
+
 ## Intent
 
 Ibrahim wants to understand Claude's review of PR #131 and carefully examine each finding individually before deciding what needs to change.
