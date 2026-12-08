@@ -3,7 +3,8 @@
 This guide defines the shared review process for the contributor and agents
 to Sajelly. Contributors may author changes or review another contributor's
 work. At least one contributor other than the author reviews the change;
-an author's explanation is not independent approval.
+an author's explanation is not independent approval. How the contributor and
+agents collaborate during a review is in [How we review together](review_wow.md).
 
 ## The review loop
 
@@ -43,6 +44,33 @@ an author's explanation is not independent approval.
 7. **Rereview.** The reviewer examines the corrections and remaining findings
    against the updated revision. Repeat the loop until the current review is
    complete. Keep the PR description's verification and review status current.
+
+## Challenge the solution, not just the code
+
+Treat a review finding as a hypothesis about a broken or unverified promise,
+not an instruction to add code. State the problem, observable consequence and
+expected evidence before prescribing a correction. The reviewer and author
+should:
+
+1. Check the requirement and its owner. Ask whether a constraint has product
+   value; do not silently relax it to avoid implementation effort.
+2. Check the existing implementation and its dependencies. Use the smallest
+   experiment or regression test that can confirm or refute the finding.
+3. Choose the simplest correction that keeps the agreed promise. Prefer removing
+   unnecessary restrictions or duplicated mechanisms over repairing an
+   increasingly elaborate workaround, when the responsible owner agrees.
+4. Keep evidence, decisions and scope distinct. If a concern is project-wide
+   rather than part of the capability, move it to a focused PR, link the
+   dependency, and verify the combined revision before delivery.
+5. Update the owning requirements, design, tests and verification report when a
+   contract changes. Preserve historical evidence against its original revision;
+   record new results separately.
+
+The reviewer owns the quality of the proposed feedback, including its scope and
+assumptions. Retract or refine a finding when evidence contradicts it. A reviewer
+who implements the correction becomes an author of that change; another
+contributor must review it. Do not equate resolving a thread with independent
+approval or permission to merge.
 
 ## Replies and unresolved findings
 

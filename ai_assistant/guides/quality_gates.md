@@ -13,6 +13,9 @@ A quality gate is an automated check that every proposed revision must pass befo
 
 When a gate changes, change its configuration. Update this guide only when the way engineers use the gates changes.
 
+For development and CI environment setup, installed-package verification and
+execution responsibilities, follow the [DevOps guide](devops.md).
+
 ## Before approving a contribution
 
 - **The latest revision only:** review every gate for the latest proposed revision.

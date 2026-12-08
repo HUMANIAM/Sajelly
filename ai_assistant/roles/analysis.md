@@ -58,9 +58,23 @@ Each requirement contains:
 - **Requirement ID:** Stable, unique identifier.
 - **Product reference:** Link to the product need.
 - **Required behavior:** What Sajelly must do.
-- **Acceptance conditions:** a table per requirement with the columns **Scenario** (a short name), **Given / When / Then** and **Verification**. Verification links each test case to its test file, with its level, or shows — while no test covers the condition. The Tester maintains the Verification column; the System Analyst owns the rest and reviews the links.
+- **Acceptance conditions:** a table per requirement with the columns **Scenario** (a short name), **Given / When / Then** and **Verification**, written as [below](#acceptance-conditions-equivalence-partitioning-and-boundary-values). Verification links each test case to its test file, with its level, or shows — while no test covers the condition. The Tester maintains the Verification column; the System Analyst owns the rest and reviews the links.
 
 Include constraints and open questions when relevant. Identify which unanswered questions block further work.
+
+### Acceptance conditions: equivalence partitioning and boundary values
+
+Acceptance conditions are a requirement's contract. The Tester turns each row
+into executable tests, and a reader goes from a row to its tests and back, so
+the rows must be easy to verify one by one. Write them with two established
+techniques, equivalence partitioning and boundary value analysis:
+
+1. **Name the properties the outcome depends on.** A recording, for example, has three: its format, its size and its audio.
+2. **Partition each property** into the values the requirement accepts and the values it rejects. Give the property a symmetric pair of scenarios, named in the same words, such as **Supported format accepted** and **Unsupported format rejected**.
+3. **Vary one property per scenario.** The others hold valid values, so a rejection has exactly one cause.
+4. **Place every input with the property it violates.** An empty recording violates the size, not the format.
+5. **Name the boundaries.** Where a partition has edges, the scenario states them, and the Tester tests both sides: under a limit of N bytes, exactly N is accepted, and 0 and N + 1 are rejected.
+6. **State the Then as the user observes it.** Each rejection says what the user is told, so its explanation is part of the contract.
 
 Preserve existing requirement IDs and their meaning. New features receive their own sections and IDs.
 
