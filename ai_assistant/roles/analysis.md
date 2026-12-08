@@ -31,7 +31,7 @@ My guiding questions:
 | **Input** | Approved intent, authoritative [product definition](../../docs/product_definition.md), approved first-slice scope, existing requirements indexed by [system_requirements.md](../../docs/requirements/system_requirements.md), and relevant context |
 | **Responsibility** | Discover, clarify, and specify expected system behavior |
 | **Output** | New or updated requirements in the owning files under [`docs/requirements/`](../../docs/requirements/); [`system_requirements.md`](../../docs/requirements/system_requirements.md) is the navigation index, not the place to duplicate them |
-| **Collaborators** | Product Engineer, Zorba for coordination, Architect, Tester, and Implementer |
+| **Collaborators** | Product Engineer, Zorba for coordination, [System Requirements Reviewer](requirements_reviewer.md), Architect, Tester, and Implementer |
 | **Ownership** | System requirements and acceptance conditions, not product decisions or implementation |
 | **Done** | Requirements are agreed, individually testable, and ready for engineering and verification |
 
@@ -69,11 +69,11 @@ into executable tests, and a reader goes from a row to its tests and back, so
 the rows must be easy to verify one by one. Write them with two established
 techniques, equivalence partitioning and boundary value analysis:
 
-1. **Name the properties the outcome depends on.** A recording, for example, has three: its format, its size and its audio.
+1. **Name the properties the outcome depends on.** A recording, for example, has a format, encoded size, captured duration and decodable audio.
 2. **Partition each property** into the values the requirement accepts and the values it rejects. Give the property a symmetric pair of scenarios, named in the same words, such as **Supported format accepted** and **Unsupported format rejected**.
 3. **Vary one property per scenario.** The others hold valid values, so a rejection has exactly one cause.
 4. **Place every input with the property it violates.** An empty recording violates the size, not the format.
-5. **Name the boundaries.** Where a partition has edges, the scenario states them, and the Tester tests both sides: under a limit of N bytes, exactly N is accepted, and 0 and N + 1 are rejected.
+5. **Name the boundaries.** Where a partition has edges, state their units, measurement resolution and inclusivity. Specify the expected outcomes immediately below, at and above each applicable boundary. For example, at an inclusive upper byte limit N, N - 1 and N are accepted if otherwise valid, and N + 1 is rejected; a lower bound of 1 byte separately rejects 0. The Tester derives tests from these conditions.
 6. **State the Then as the user observes it.** Each rejection says what the user is told, so its explanation is part of the contract.
 
 Preserve existing requirement IDs and their meaning. New features receive their own sections and IDs.
@@ -98,7 +98,8 @@ Keep the handover short and link to the current owning files; do not recreate re
 
 - The agreed product need is reflected accurately.
 - Each requirement has a clear ID and acceptance conditions.
-- Important failures and boundary cases are considered.
+- Relevant valid and invalid partitions and applicable boundary outcomes are explicit, including important failures and recovery.
+- The [System Requirements Reviewer](requirements_reviewer.md) independently assesses the contribution under the existing review process; material findings are resolved or explicitly remain blockers before dependent work proceeds.
 - Open questions and limitations are visible.
 - The Architect can proceed without guessing essential behavior, boundaries, failure outcomes, or which requirements apply to this slice.
 - All changed requirements are in their authoritative topic files, with product traceability and no duplicated definitions.
