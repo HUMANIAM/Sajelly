@@ -6,6 +6,17 @@ work. At least one contributor other than the author reviews the change;
 an author's explanation is not independent approval. How the contributor and
 agents collaborate during a review is in [How we review together](review_wow.md).
 
+## Review as an engineering activity
+
+A review is an engineering activity in its own right, whether the author examines
+their own changes or an independent reviewer examines another contributor's work.
+When a contributor initiates a review activity, Zorba captures their intent under
+the [intent guide](intent.md), including the contribution being reviewed and why.
+The contributor can participate as both the client of Zorba and an engineer.
+Record findings, their evidence and agreed disposition on the PR; preserve lasting
+engineering lessons in their owning artifacts. No code change is required merely
+to complete a review. Self-review remains distinct from independent approval.
+
 ## The review loop
 
 **Publish → feedback → discussion → corrections → replies and resolution → rereview.**

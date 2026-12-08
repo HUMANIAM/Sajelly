@@ -1,12 +1,12 @@
 # [Contribution title]
 
 **Author:** [Contributor name or agreed identifier]  
-**Category:** [`feature` | `bug_fix` | `refactor` | `doc` | `test` | `chore` | `host_fix`]  
+**Category:** [`feature` | `bug_fix` | `refactor` | `doc` | `test` | `chore` | `host_fix` | `review`]  
 **Date:** [YYYY-MM-DD]
 
 ## Intent
 
-[In third-person, everyday language: who needs what, and why it matters. Describe the desired change, not a technical solution or transcript.]
+[In third-person, everyday language: who wants what, and why it matters. Describe the contributor's intent, not a technical solution or transcript. Keep it short; include the source reference when useful. The Scope, Completion conditions and Clarification questions sections below are optional when the intent already makes them clear and no material uncertainty remains.]
 
 ## Scope
 
