@@ -32,6 +32,18 @@ The interaction spans the client and backend application. Provider adapters belo
 | Active proposal | Owns one unconfirmed customer and sale note and its revision for the interaction. Applies understood corrections through the applicable domain rules. |
 | Customer and Sale Rules | Enforce the applicable [customer](../requirements/customers.md) and [sale](../requirements/sales.md) semantics. |
 
+## Resource constraints
+
+The backend shall bound the amount of decoded audio accumulated in memory during recording processing.
+
+The Speech Workflow owns the recording constraints defined by [VOICE-005](../requirements/voice_interaction.md#voice-005--record-customer-information) and determines the decoded audio budget according to the audio format required by the model.
+
+The media infrastructure provides a bounded decoding capability. It enforces the supplied output budget during decoding and reports a violation before exceeding it.
+
+Media infrastructure owns the mechanism, not the product policy. Changes to recording limits shall not require changes to the decoding mechanism.
+
+See [server-side recording checks](adrs/voice-invocation/server-side-recording-checks.md) for the decision and its trade-offs.
+
 ## Component interactions
 
 - **Recording:** The client captures audio and submits it to the backend for interpretation ([VOICE-005](../requirements/voice_interaction.md#voice-005--record-customer-information), [VOICE-001](../requirements/voice_interaction.md#voice-001--describe-one-customer)).

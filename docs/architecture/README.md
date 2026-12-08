@@ -132,7 +132,7 @@ Each ADR states its status; one without an accepted status is a proposal. Respon
 | Drafts | [Temporary proposals in a bounded store](adrs/drafts/temporary-proposals.md): interaction without persistence, at the cost of losing proposals on restart. |
 | Voice invocation | [Provider invocation outside business authority](adrs/voice-invocation/provider-boundaries.md): inspectable speech stages and safe retries, with separate provider and business failure outcomes. |
 | Voice invocation | [One audio model understands and speaks](adrs/voice-invocation/single-audio-model.md): one provider and speech only on request, with unchanged details resting on the model and the user's review. |
-| Voice invocation | [The backend checks every recording before the model hears it](adrs/voice-invocation/server-side-recording-checks.md): exact limits on decoded audio, at the cost of decoding every recording. |
+| Voice invocation | [The backend checks every recording before the model hears it](adrs/voice-invocation/server-side-recording-checks.md): encoded size and duration constraints, enforced with bounded decoding before model invocation. |
 
 ## 8. Review and implementation handoff
 
