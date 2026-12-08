@@ -12,7 +12,7 @@
 
 ## Contribution
 
-The [backend design](../../../../backend/docs/design/README.md#bounded-recording-decoding) and its [class](../../../../backend/docs/design/diagrams/speech-entry-classes.puml) and [sequence](../../../../backend/docs/design/diagrams/speech-entry-sequence.puml) diagrams define the bounded media capability, its application-owned budget and the duration rejection path. No new decoder class, dependency or unrelated redesign is introduced.
+The [backend design](../../../../backend/docs/design/README.md#bounded-recording-decoding) and its [class](../../../../backend/docs/design/diagrams/speech-entry-classes.puml) and [sequence](../../../../backend/docs/design/diagrams/speech-entry-sequence.puml) diagrams define the bounded media capability, its fixed application-owned output budget and the duration rejection path. The budget is calculated once, not for each recording. No new decoder class, dependency or unrelated redesign is introduced.
 
 ## Handover
 

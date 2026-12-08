@@ -25,8 +25,7 @@ break empty or oversized recording
   Service --> Route : EmptyRecording / RecordingTooLarge
   Route --> Client : 422 / 413
 end
-Service -> Service : derive PCM budget from duration and MODEL_WAV
-Service -> Media : decode_to_wav(recording.webm, MODEL_WAV, max_pcm_bytes)
+Service -> Media : decode_to_wav(recording.webm, MODEL_WAV, MAX_PCM_BYTES)
 note right of Media : Check normalized PCM output before accumulating\neach chunk, including flush output.
 break PCM budget exceeded
   Media --> Service : DecodedSizeExceeded
