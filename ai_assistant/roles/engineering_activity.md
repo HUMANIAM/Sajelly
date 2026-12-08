@@ -17,13 +17,18 @@ The [Intent Guide](../guides/intent.md) governs communication and intent capture
 
 An Engineering Activity connects an approved [intent](template_intent.md) to its realization, verification and review. The [activity contract](#activity-contract) guides engineering planning and communication after intent approval; it is not a second intent template.
 It supports feature implementation, bug fixes, quality setup, documentation,
-refactoring, operations, and other engineering work.
+refactoring, operations, reviews, and other engineering work.
 
 Any engineering specialist can describe and carry forward an activity.
 Tasks, commits, and PRs realize its outcome; one activity can require several
 focused changesets. An activity category does not force every commit to use the
 same intention: feature implementation can produce doc, feature, and test commits,
-as defined in the [activity categories](#activity-categories).
+and a review can lead to changes owned by several engineering roles. Classify each
+commit by its own outcome, as defined in the [activity categories](#activity-categories).
+
+A contributor may initiate a review as a client of Zorba while also participating as an
+engineer. Zorba clarifies that contributor's intent and coordinates the review; the
+author and reviewer retain their respective responsibilities under the [review guide](../guides/reviewing.md).
 
 ## Activity categories
 
@@ -38,6 +43,7 @@ Use one of these categories to describe an engineering activity.
 | **`refactor`** | Improve internal structure or maintainability without intentionally changing observable behavior. |
 | **`chore`** | Perform repository or engineering maintenance that does not fit another intention, such as dependency, tooling, or housekeeping work. |
 | **`test`** | Add or improve tests, fixtures, test tooling, or verification evidence without intentionally changing production behavior. |
+| **`review`** | Examine an existing contribution to understand and assess its promises, changes and evidence; clarify findings and agree their disposition. A review may produce feedback, agreed corrections, or a justified decision that no change is needed. |
 
 ## Activity contract
 
