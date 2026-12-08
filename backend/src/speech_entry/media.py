@@ -56,19 +56,30 @@ class UndecodableRecording(Exception):
     """
 
 
-def decode_to_wav(recording: bytes, wav_format: WavFormat) -> DecodedRecording:
+class DecodedSizeExceeded(Exception):
+    """Normalized PCM output exceeds the caller's supplied byte budget."""
+
+
+def decode_to_wav(
+    recording: bytes, wav_format: WavFormat, max_pcm_bytes: int
+) -> DecodedRecording:
     """Decode a recording's first audio stream to WAV in the requested format.
 
     Args:
         recording: The bytes of a recording.
         wav_format: The format of the WAV to decode it to.
+        max_pcm_bytes: Nonnegative maximum normalized PCM bytes, excluding the
+            WAV header. Exactly this many bytes are permitted.
 
     Returns:
         The container the recording came in, and its audio as WAV.
 
     Raises:
         UndecodableRecording: If its audio cannot be decoded.
+        DecodedSizeExceeded: If accumulating the next PCM output would exceed
+            the budget, including output from flushing. No partial WAV is returned.
     """
+    # RED: the new budget is not enforced yet; preserve existing decoding.
     try:
         return _decode_to_wav(recording, wav_format)
     except FFmpegError as error:

@@ -1,7 +1,7 @@
 """Recordings the tests submit, described the way the requirements describe them.
 
-a_recording(format, size, audio) gives a recording by its format, its exact size
-in bytes and its audio. Its defaults make a valid recording, WebM with sound at
+a_recording(format, size, audio, duration) gives a recording by its format,
+its exact size in bytes, its audio and its duration. Its defaults make a valid recording, WebM with sound at
 its own size, so a test names only the property it varies. FFmpeg makes each
 recording once per test run, through PyAV.
 """
@@ -35,7 +35,10 @@ CUT_OFF_BYTES = 64  # Within the header, before any audio.
 
 @cache
 def a_recording(
-    format: Format = "WebM", size: int | None = None, audio: Audio = "sound"
+    format: Format = "WebM",
+    size: int | None = None,
+    audio: Audio = "sound",
+    duration: float = SOUND_SECONDS,
 ) -> bytes:
     """A recording of a format, an exact size in bytes and its audio.
 
@@ -49,12 +52,13 @@ def a_recording(
             "cut off", the recording cut off within its header, before any
             audio; "no samples", an audio track that holds none; "no audio
             track", a video track only.
+        duration: Captured audio duration in seconds for a sound recording.
     """
     if size == 0:
         return b""
     if audio == "no audio track":
         return _video_only(CONTAINERS[format])
-    seconds = 0.0 if audio == "no samples" else SOUND_SECONDS
+    seconds = 0.0 if audio == "no samples" else duration
     recording = _encoded(format, seconds)
     if audio == "cut off":
         return recording[:CUT_OFF_BYTES]
@@ -81,6 +85,9 @@ def _encoded(format: Format, seconds: float, reserved: int = 0) -> bytes:
     ) as container:
         stream = container.add_stream(codec, rate=SAMPLE_RATE)
         stream.layout = "mono"
+        if format != "WAV" and seconds > SOUND_SECONDS:
+            # Keep long duration fixtures independent of the encoded size limit.
+            stream.codec_context.bit_rate = 32_000
         container.start_encoding()  # Writes the header, even with no samples.
         sound = _frames(
             "aevalsrc",

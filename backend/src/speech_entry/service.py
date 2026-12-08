@@ -15,6 +15,8 @@ from src.speech_entry.media import Container, UndecodableRecording, decode_to_wa
 from src.speech_entry.proposal import Proposal, ProposalStore
 
 MAX_RECORDING_BYTES = 2_000_000
+MAX_RECORDING_SECONDS = 180
+MAX_PCM_BYTES = MAX_RECORDING_SECONDS * MODEL_WAV.sample_rate * MODEL_WAV.channels * 2
 BYTES_PER_MB = 1_000_000
 
 # WebM and Matroska; media names both MATROSKA, since WebM is a subset of it.
@@ -52,6 +54,16 @@ class RecordingTooLarge(SajellyError):
 
 
 @dataclass(eq=False)
+class RecordingTooLong(SajellyError):
+    """Normalized audio exceeds the duration-derived PCM output budget."""
+
+    code: ClassVar[str] = "recording_too_long"
+    messages: ClassVar[Mapping[str, str]] = {
+        "ar-EG": "التسجيل أطول من ٣ دقايق. سجّل تاني وخليه أقصر.",
+    }
+
+
+@dataclass(eq=False)
 class UnsupportedRecording(SajellyError):
     """The recording is not decodable WebM or Matroska audio."""
 
@@ -66,8 +78,8 @@ def validate_recording(recording: bytes) -> AudioInput:
 
     The size is checked first, so an empty or oversized upload is never
     decoded: a recording holds 1 to MAX_RECORDING_BYTES bytes, inclusive. Then
-    the media module decodes it, and its container must be one of
-    SUPPORTED_CONTAINERS.
+    the media module decodes it within MAX_PCM_BYTES, and its container must
+    be one of SUPPORTED_CONTAINERS.
 
     Args:
         recording: The submitted bytes, expected to be WebM audio.
@@ -78,6 +90,7 @@ def validate_recording(recording: bytes) -> AudioInput:
     Raises:
         EmptyRecording: If it is empty.
         RecordingTooLarge: If it is larger than MAX_RECORDING_BYTES.
+        RecordingTooLong: If decoded PCM would exceed MAX_PCM_BYTES.
         UnsupportedRecording: If it is not decodable WebM or Matroska audio.
     """
     if not recording:
@@ -86,7 +99,7 @@ def validate_recording(recording: bytes) -> AudioInput:
         size_mb = math.ceil(len(recording) * 10 / BYTES_PER_MB) / 10
         raise RecordingTooLarge(size_mb=size_mb)
     try:
-        decoded = decode_to_wav(recording, MODEL_WAV)
+        decoded = decode_to_wav(recording, MODEL_WAV, MAX_PCM_BYTES)
     except UndecodableRecording as error:
         raise UnsupportedRecording() from error
     if decoded.container not in SUPPORTED_CONTAINERS:
@@ -122,6 +135,7 @@ class ProposalService:
         Raises:
             EmptyRecording: If the recording is empty.
             RecordingTooLarge: If the recording is larger than MAX_RECORDING_BYTES.
+            RecordingTooLong: If decoded PCM would exceed MAX_PCM_BYTES.
             UnsupportedRecording: If it is not decodable WebM or Matroska audio.
             AudioModelError: If the model cannot interpret it.
         """
@@ -144,6 +158,7 @@ class ProposalService:
         Raises:
             EmptyRecording: If the recording is empty.
             RecordingTooLarge: If the recording is larger than MAX_RECORDING_BYTES.
+            RecordingTooLong: If decoded PCM would exceed MAX_PCM_BYTES.
             UnsupportedRecording: If it is not decodable WebM or Matroska audio.
             ProposalNotFound: If the proposal is not in the store.
             StaleRevision: If base_revision is not the current revision.
