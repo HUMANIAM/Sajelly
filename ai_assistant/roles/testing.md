@@ -74,6 +74,10 @@ where packaging is part of delivery; follow the
 [quality gates](../guides/quality_gates.md#verify-the-artifact-that-will-ship)
 for environment and CI responsibilities.
 
+## Collaborative RED
+
+Work with the Designer to prepare the [joint RED commit](../workflow/realization/README.md#1-red--production-contracts-and-requirement-linked-tests-designer--tester). The Tester owns the requirement-based test expectations and bidirectional acceptance links and commits and pushes the combined production contracts and tests. Confirm that the tests run and the new required behavior fails for the expected reason; preserve unaffected passing tests. Review the tests against requirements, not against an implementation. Implementation-specific tests without a system requirement may be added by the Implementer during GREEN, using the existing test metadata convention.
+
 ## Writing test cases
 
 1. Identify the behavior being verified and the approved system requirement, when one applies.

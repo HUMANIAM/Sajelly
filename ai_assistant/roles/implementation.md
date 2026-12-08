@@ -87,7 +87,7 @@ Read the requirement each test names, the design's higher view and the documente
 
 ### Implement
 
-Write the behavior one coherent slice at a time. Keep every public API's documentation true to what the code does. When the code needs a contract the design does not have, or a test seems invalid, stop and raise a question to Zorba, who routes it to the Designer or the Tester. Resume only after the owner has reviewed the change against the original requirement.
+Write the behavior one coherent slice at a time. Add tests for implementation-specific invariants and technical contracts where needed, using `requirement(None)` when no system requirement applies. Do not invent requirement links or change the Tester's requirement-based expectations. Keep every public API's documentation true to what the code does. When the code needs a contract the design does not have, or a test seems invalid, stop and raise a question to Zorba, who routes it to the Designer or the Tester. Resume only after the owner has reviewed the change against the original requirement.
 
 ### Verify
 

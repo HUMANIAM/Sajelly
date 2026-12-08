@@ -45,7 +45,7 @@ My guiding questions:
 |---|---|
 | **Input** | Engineering activity, approved system requirements and acceptance conditions, architecture, constraints, and relevant existing code |
 | **Responsibility** | Define component-level contracts, internal responsibilities, data and control flow, and important state and failure behavior |
-| **Output** | Focused low-level design with its component (`<component>/docs/design/`), ADRs for its decisions, and a `design.md` handover in the activity; then each capability's documented code contracts, as the first commit of its realization PR |
+| **Output** | Focused low-level design with its component (`<component>/docs/design/`), ADRs for its decisions, and a `design.md` handover in the activity; then each capability's documented code contracts in the joint Designer + Tester RED commit |
 | **Collaborators** | Architect, System Analyst, Implementer, Tester |
 | **Ownership** | Coherence of detailed design within agreed architectural boundaries |
 | **Done** | The receiving engineers understand how to implement and verify the intended behavior without guessing essential decisions |
@@ -87,7 +87,7 @@ Provide the design decisions and references needed for implementation and verifi
 
 Publish the design as **one PR of documents only**: the component design and its diagrams, the ADRs for its decisions, and the activity's `design.md` handover. The design lists the planned modules by path. The Contributor reviews and merges it before any code.
 
-The physical and logical structure follows **one capability at a time**: each capability's realization PR starts with its production API, the modules and classes it adds or changes, with [documented contracts](../guides/documentation.md#document-code-as-a-contract) and no behavior ([realization workflow](../workflow/realization/README.md#1-production-api-designer)). Every body raises `NotImplementedError`; the behavior comes after the RED tests.
+The physical and logical structure follows **one capability at a time**. The Designer collaborates with the Tester on the [joint RED commit](../workflow/realization/README.md#1-red--production-contracts-and-requirement-linked-tests-designer--tester), providing callable production interfaces and [documented contracts](../guides/documentation.md#document-code-as-a-contract) without realizing the new behavior. Preserve working code and update affected callers. The Tester commits the contracts together with executable requirement-linked tests; imports and test collection must succeed.
 
 The Implementer retains engineering judgment and may propose improvements. Significant deviations from the accepted design are reviewed rather than silently introduced.
 
