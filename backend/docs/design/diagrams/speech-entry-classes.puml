@@ -25,7 +25,7 @@ package "service.py" {
     Sajelly's recording rules
     MAX_RECORDING_BYTES = 2000000
     MAX_RECORDING_SECONDS = 180
-    derives PCM budget from MODEL_WAV
+    MAX_PCM_BYTES = 8640000
     empty → 422
     encoded size exceeded → 413
     undecodable or unsupported container → 415
