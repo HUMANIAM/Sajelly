@@ -16,6 +16,8 @@ Project documentation describes the system. It explains its structure, behavior,
 
 Do not put PR review or approval status, delivery-slice plans, agent instructions, role handovers, conversation history or temporary review findings into project documentation or source-code comments. Git and the PR establish whether a proposed change has been integrated; do not add a transient review status to the artifact itself. Do not claim implementation or verification that has not occurred.
 
+Zorba's roles, guides and workflows are guidance, not history. State each rule so it holds on its own, and tell an example as a self-contained case; do not cite PRs, commits, review comments or CI runs, which tie the guidance to one project's past. That history belongs in the activity that produced the lesson.
+
 The engineering activity is the persistent communication channel between contributors, agents, reviewers and future maintainers. Preserve the relevant intent, scope, reasoning, review decisions, unresolved questions and evidence there, linking to the authoritative project artifacts. Engineering-process instructions belong in their owning role, guide or workflow.
 
 ## Document code as a contract

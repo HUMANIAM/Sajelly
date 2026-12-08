@@ -8,6 +8,17 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
 ## How we work
 
 - **Clarify the activity.** Establish the need, scope, expected outcome, and completion conditions using the [Engineering Activity contract](../roles/engineering_activity.md).
+- **Problem before solution.** State the concrete problem, the promise that must
+  hold, and what would demonstrate it. Separate independent concerns and solve
+  one at a time. If the solution starts growing, return to the original need
+  rather than adding another workaround.
+- **Reuse before implementation.** Keep domain policy under project ownership
+  and delegate generic mechanisms to established tools or libraries. Check what
+  existing dependencies can already do before adding a dependency or writing a
+  parser, protocol, algorithm or framework. Prefer the language and standard
+  library when they solve the problem clearly. Code is a maintenance liability;
+  dependencies also carry costs. Own new generic code or add a dependency only
+  when the need justifies it, and explain the tradeoff.
 - **Agree on the next step.** Identify the responsible contributor and the decisions or prerequisites needed to begin. Choose the depth of analysis and design that fits the activity.
 - **Deliver small changes.** Keep each PR focused on a clear outcome, with understandable commits and visible dependencies when several PRs are needed.
 - **Verify and review.** Follow the shared [review loop](reviewing.md): publish focused changes, work through feedback together, reply to findings, and resolve addressed threads. Make evidence and gaps clear. Publish and merge within the agreed authorization.
@@ -51,11 +62,13 @@ project boundaries and points to these guides.
 | Work | Guide |
 | --- | --- |
 | Explain a change clearly | [Writing guide](writing_guide.md) |
+| Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
 | Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
 | Inspect branches, diffs, and staged scope | [Git commands](git_tool_guide.md) |
 | Plan, record, and verify commits | [Commit guide](git_commit_guide.md) |
 | Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
 | Review a changeset, work through feedback, and resolve findings | [Reviewing Sajelly changes](reviewing.md) |
+| Collaborate on a review as a team of contributor and agents | [How we review together](review_wow.md) |
 | Structure and review low-level design | [Low-level design and review](design_review_guide.md) |
 | Route unclear or conflicting decisions | [Engineering questions](engineering_questions.md) |
 

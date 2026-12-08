@@ -1,20 +1,20 @@
 # Writing a Sajelly PR description
 
-Write a short review guide that helps an engineer understand the change, choose
-where to start, and judge the verification. A sentence or a few bullets per
-section is usually enough. Sajelly owns this format; generate the description
-from the contract below.
+Write a short review guide that tells the change as a story: why it is needed,
+how it meets that need, how to review it, and how the owner verified it. A
+sentence or a few bullets per section is usually enough. Sajelly owns this
+format; generate the description from the contract below.
 
-Use the section names below as Markdown headings, including their emojis.
+Use the section names below as Markdown headings, including their emojis, and
+**How to review** as a `###` subsection of the Changeset.
 
 ## Description contract
 
 | Section | What to include |
 | --- | --- |
 | **🎯 Why** | Explain the need and how this change addresses it. Link an existing activity description or issue when relevant. Setup work can explain the collaboration need directly; do not invent an activity record retrospectively. |
-| **📝 Changes** | Summarize the overall change in plain language, linking the files, folders, or documents mentioned inline. Leave individual file explanations in file comments. |
-| **👀 How to review** | Link a useful starting point and highlight what deserves attention. List the assumptions you made, so the reviewer can confirm them. The reviewer chooses which details to inspect. For dependent PRs, include a compact linked dependency graph and the direct parent. |
-| **✅ Verification** | Summarize what was checked, the result, CI status, and any meaningful gap. Use ✅ for passed checks, ❌ for failures, ⏳ for pending checks, and ⏭️ for checks not run, with a reason. Link detailed evidence or include commands only when they help the review. |
+| **📦 Changeset** | Tell, at a higher level, how the change realizes the Why: its parts and how they fit together, in plain language, without a file-by-file or technical listing; file comments carry that detail. Then a **How to review** subsection walks the reviewer through the changeset step by step, in an order that builds understanding: usually the path the change was developed along, such as requirement, evidence, behavior, then supporting code. Each step links where to look and says what to notice. List the assumptions you made, so the reviewer can confirm them. For dependent PRs, include a compact linked dependency graph and the direct parent. |
+| **✅ Verification** | The owner verifies the work before asking others for a second eye; report that verification here. Summarize what was checked, the result, CI status, and any meaningful gap. Use ✅ for passed checks, ❌ for failures, ⏳ for pending checks, and ⏭️ for checks not run, with a reason. Link detailed evidence or include commands only when they help the review. |
 | **👥 Review status** | Name the author and the role they played. Then log each review cycle in order: **Cycle N — reviewer, date:** the findings, and the commits that resolve them, or the reason a finding stays open. End with what the PR is waiting for, such as a re-review, a decision or the merge. Before the first review, say it is awaiting engineering review. |
 
 Keep descriptions brief and make their references clickable. Link named artifacts
@@ -41,7 +41,7 @@ number after it is published, because the next free number can be taken first. A
 Use a larger diagram only when the dependencies need one. Link an existing
 native stack map when available.
 
-Explain a significant tradeoff in Why or How to review when it affects the
+Explain a significant tradeoff in Why or the Changeset when it affects the
 reviewer's decision. Separate design-rationale and testing-strategy sections
 are not required. Do not fill the description with routine command logs,
 check counts, repeated disclaimers, or implementation history.

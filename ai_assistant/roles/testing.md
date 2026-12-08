@@ -32,6 +32,14 @@ implementation being tested.
   capabilities in the language of the domain, encapsulating the mechanics of
   interacting with the system. Test cases shall express what is being verified
   rather than how communication takes place.
+- **Read like the requirement.** A reader goes from an acceptance row to its
+  test and back without translating. A test's inputs and outcomes use the
+  words and quantities of the contract it verifies: a requirement's test speaks
+  the requirement's language, and a capability's test speaks the capability's.
+  Fixtures, helpers, test configuration and constants exist for that clarity,
+  not for ceremony. Keep them small and minimal, because each line is a
+  liability carried forward. If a test case needs a comment to explain what its
+  input means for the requirement, a helper is missing or badly named.
 - **Test code is communication.** Treat test code as a first-class engineering
   artifact. A current or future maintainer should be able to read a test and
   understand what the system promises today without navigating unnecessary
@@ -43,11 +51,34 @@ The testing infrastructure handles the mechanics of verification; the test case
 expresses the meaning of verification. Keep the infrastructure as simple as
 possible while supporting clear, reliable and repeatable tests.
 
+## Evidence before production changes
+
+A review may reveal missing evidence rather than missing behavior. First add
+and run the smallest requirement-linked regression against the existing
+implementation. If it already passes, retain the test and avoid adding
+production logic merely to satisfy the finding. If it fails for the intended
+behavior, make the smallest correction and rerun. A failing setup is not RED;
+an uncovered defensive branch is not, on its own, proof that the branch is
+unreachable. Report exactly which inputs and conditions the evidence covers.
+
+Verify the observable information and behavior promised by a contract, not just
+its shape or successful execution. For example, a conversion test may need to
+verify preserved content as well as output format. Use meaningful boundaries
+and controlled inputs; retain regression tests for still-relevant promises
+when simplifying implementation.
+
+Keep test code and test-owned helpers outside the shipped production namespace.
+Organize them by the component and test level they verify, and keep production
+imports independent of test infrastructure. Exercise the installed artifact
+where packaging is part of delivery; follow the
+[quality gates](../guides/quality_gates.md#verify-the-artifact-that-will-ship)
+for environment and CI responsibilities.
+
 ## Writing test cases
 
 1. Identify the behavior being verified and the approved system requirement, when one applies.
 2. Structure executable tests using **Given / When / Then** comments beside the setup, action, and assertions. Comments and docstrings must stay true as the code changes ([documenting code as a contract](../guides/documentation.md#document-code-as-a-contract)): never restate the code's current values or state.
-3. Cover expected behavior, failures, and important boundary conditions.
+3. Cover expected behavior, failures, and important boundary conditions. Follow the [acceptance conditions' partitions](analysis.md#acceptance-conditions-equivalence-partitioning-and-boundary-values): one test per property the requirement names, varying only that property while a helper's defaults keep the others valid, with its boundary values on both sides.
 4. Test through public interfaces at the simplest level that provides convincing evidence. Their [documented contracts](../guides/documentation.md#document-code-as-a-contract) state what each one guarantees. Assert only what the entity under test promises; a collaborator's responsibility is verified in the collaborator's own tests, not through this one.
 5. Give each test case a unique ID and link it to any relevant requirement IDs.
 6. Implement automated tests using pytest for the backend and [Vitest or Playwright](#frontend-test-metadata) for the frontend. Mark each test with its requirement IDs, or `None` when no requirement applies.
@@ -55,7 +86,7 @@ possible while supporting clear, reliable and repeatable tests.
 
 ## Test case format
 
-**Test ID:** Unique identifier, e.g. `TC-IMG-007-01`
+**Test ID:** `TC-<requirement>-<NNN>`: three digits, numbered from 001 in the order of the requirement's acceptance rows, e.g. `TC-VOICE-005-001`. A test without a requirement uses its area, e.g. `TC-HEALTH-001` or `TC-MEDIA-001`.
 
 **Requirements:** Relevant requirement IDs, or `None` with a short explanation when no requirement applies
 
@@ -90,7 +121,7 @@ scenario.
 
 ## Example — Sajelly Notebook Import
 
-**Test ID:** TC-IMG-007-01
+**Test ID:** TC-IMG-007-001
 
 **Requirement:** IMG-007
 
@@ -144,7 +175,7 @@ Vitest and Playwright have no custom markers. Each test name therefore starts
 with the test ID, followed by the requirement IDs in brackets and then the title:
 
 ```ts
-it("TC-VOICE-005-03 [VOICE-005] pause keeps the audio and resume continues it", async () => {
+it("TC-VOICE-005-015 [VOICE-005] pause keeps the audio and resume continues it", async () => {
   // Given …
   // When …
   // Then …
