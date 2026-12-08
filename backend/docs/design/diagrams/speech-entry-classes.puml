@@ -23,11 +23,16 @@ package "service.py" {
   }
   class "validate_recording()" as Policy {
     Sajelly's recording rules
+    MAX_RECORDING_BYTES = 2000000
+    MAX_RECORDING_SECONDS = 180
+    derives PCM budget from MODEL_WAV
     empty → 422
-    max MAX_RECORDING_BYTES → 413
-    Container.MATROSKA, decodable → 415
-    decodes to MODEL_WAV, returns AudioInput
+    encoded size exceeded → 413
+    undecodable or unsupported container → 415
+    RecordingTooLong → 422
+    returns AudioInput
   }
+  class RecordingTooLong <<SajellyError>>
 }
 
 package "media.py" {
@@ -41,12 +46,21 @@ package "media.py" {
     WAV
     OTHER
   }
-  class "decode_to_wav(recording, WavFormat)" as Media {
+  class "decode_to_wav()" as Media {
+    recording: bytes
+    wav_format: WavFormat
+    max_pcm_bytes: int
     16-bit PCM WAV; PyAV stays inside
-    knows none of its callers
-    returns the Container and the WAV
+    enforces PCM budget during decoding
+    returns DecodedRecording
     UndecodableRecording if no audio decodes
+    DecodedSizeExceeded if budget exceeded
   }
+  class DecodedRecording <<value>> {
+    container: Container
+    wav: bytes
+  }
+  class DecodedSizeExceeded <<Exception>>
 }
 
 package "voice_interaction_store.py" {
@@ -123,7 +137,10 @@ class StubAudioModel <<stub_audio_model.py>>
 
 Route --> VoiceInteractionService : calls
 VoiceInteractionService --> Policy : 1. validate
-Policy --> Media : decode
+Policy --> Media : decode with PCM budget
+Media ..> DecodedRecording : returns
+Media ..> DecodedSizeExceeded : raises
+Policy ..> RecordingTooLong : translates budget violation
 VoiceRecording --> Locale
 VoiceTurn ..> VoiceRecording : keeps as columns
 VoiceInteractionService --> VoiceInteractionStore : open / get draft / begin, complete, fail, cancel a correction

@@ -48,7 +48,7 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The endpoints of the [HTTP contract](#4-http-contract), the wiring of configuration, model and service, and the status for each failure. No rules. |
 | [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send, the supported languages and currencies, and `SajellyRequestValidationError` for a request that does not match its model. |
 | [`src/speech_entry/errors.py`](../../src/speech_entry/errors.py) | `SajellyError`, the shape every failure shares: a stable code, the values that explain it, and a message per language. Each layer defines its failures beside the rule that raises them. |
-| [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Decodes a recording to 16-bit PCM WAV in the format its caller requests (`decode_to_wav`, `WavFormat`: channels and sample rate), and names the container it came in (`Container`). Built on PyAV, which its contract never names, so replacing the library changes this module alone. It knows nothing of its callers, and decides nothing about which recordings Sajelly accepts. |
+| [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Decodes a recording to 16-bit PCM WAV in the format its caller requests (`decode_to_wav`, `WavFormat`: channels and sample rate), within a caller-supplied PCM output budget, and names the container it came in (`Container`). Built on PyAV, which its contract never names, so replacing the library changes this module alone. It knows nothing of its callers, and decides nothing about which recordings Sajelly accepts. |
 | [`src/speech_entry/sale_model.py`](../../src/speech_entry/sale_model.py) | The customer and sale drafts, with the balance rule, and the confirmed ledger records. |
 | [`src/speech_entry/voice_interaction_model.py`](../../src/speech_entry/voice_interaction_model.py) | The voice interaction session and its turns, the `Locale` each turn is spoken in, the `VoiceRecording` a turn keeps (a submitted recording with its locale), the audio model's answer (`TurnAnswer`) and the draft it carries (`SaleNoteDraft`), with the constraints the database enforces. |
 | [`src/speech_entry/voice_interaction_store.py`](../../src/speech_entry/voice_interaction_store.py) | The store's interface, `VoiceInteractionStore`: only what the service needs (open, begin, complete, fail or cancel a correction, get the draft), its errors, and its bound, `MAX_VOICE_INTERACTIONS`. |
@@ -56,7 +56,7 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the audio it hears (`AudioInput`, WAV in `MODEL_WAV`) and speaks (`SpokenAudio`, MP3), the provider-neutral settings an audio model is constructed with, and its error. It answers in the `TurnAnswer` a turn keeps. |
 | [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by OpenAI. |
 | [`src/speech_entry/stub_audio_model.py`](../../src/speech_entry/stub_audio_model.py) | A scripted audio model, for running the backend without a provider. It starts with no answers; whoever runs it, such as a test, scripts them and reads what it was asked. |
-| [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Coordinates each request: checks the business rules, delegates to the audio model and the voice interaction store, and returns the outcome. Both collaborators are injected, so tests can replace them. Holds Sajelly's recording rules (`validate_recording`): the size limit first, then decoding through `media.py` and the accepted containers, with the error for each refused recording. |
+| [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Coordinates each request: checks the business rules, delegates to the audio model and the voice interaction store, and returns the outcome. Both collaborators are injected, so tests can replace them. Holds Sajelly's recording rules (`validate_recording`): the encoded size limit first, then bounded decoding through `media.py` and the accepted containers, with the error for each refused recording. |
 
 ### Dependencies
 
@@ -71,6 +71,16 @@ The [architecture](../../../docs/architecture/README.md#external-dependencies) l
 | python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
 | PyAV (`av`) | `media.py` | Decodes recordings to WAV ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
 | httpx2 | `openai_audio_model.py` | An async HTTP client for the provider, so no provider SDK is added. |
+
+### Bounded recording decoding
+
+The service owns the limits in [VOICE-005](../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information): `MAX_RECORDING_BYTES = 2_000_000` and `MAX_RECORDING_SECONDS = 180`. It rejects empty and oversized encoded recordings before decoding.
+
+The output budget is derived from the duration limit and `MODEL_WAV` in `audio_model.py`: seconds × sample rate × channels × bytes per sample. For the current 24,000 Hz, mono, 16-bit PCM format, this is 180 × 24,000 × 1 × 2 = **8,640,000 PCM bytes**. This measures normalized audio samples, not the WAV header or total process memory.
+
+The media contract is `decode_to_wav(recording: bytes, wav_format: WavFormat, max_pcm_bytes: int) -> DecodedRecording`. The caller supplies a nonnegative PCM budget. Media counts normalized PCM output incrementally, including output from flushing the encoder/resampler. It checks each output chunk before accumulating it, stops and raises `DecodedSizeExceeded` if the next chunk would exceed the budget, and returns no partial recording on failure. Exactly the supplied budget is permitted. The budget excludes container headers and decoder/resampler overhead. Media does not know Sajelly's duration limit or decide which containers Sajelly accepts.
+
+The service maps `DecodedSizeExceeded` to `RecordingTooLong` and `UndecodableRecording` to `UnsupportedRecording`. On successful decoding it checks the returned container against `SUPPORTED_CONTAINERS` before returning `AudioInput`. The first detected failure is reported; a budget violation during decoding is reported even if the container would later be rejected. Neither the model nor the interaction store is called for a rejected recording. The same validation applies to initial and correction recordings.
 
 ## 3. Logical structure
 
@@ -134,13 +144,14 @@ errors  { "error": string,       a stable code the client maps to its own words
 | 413 | `recording_too_large` | `audio` is larger than `MAX_RECORDING_BYTES` | `size_mb`, `limit_mb` |
 | 415 | `unsupported_recording` | `audio` is not decodable WebM or Matroska audio, including one with no samples | none |
 | 422 | `empty_recording` | `audio` is empty | none |
+| 422 | `recording_too_long` | Normalized audio would exceed the duration-derived PCM output budget | none |
 | 404 | `voice_interaction_not_found` | The session is not in the store: never started, pushed out by newer sessions, or lost in a restart | none |
 | 409 | `ongoing_correction` | A correction arrives while the session has one ongoing | none |
 | 409 | `no_ongoing_correction` | A cancel arrives while the session has no ongoing correction | none |
 | 502 | `audio_model_failed` | The provider is unreachable, returns an error, or replies in an unusable shape. A correction is kept as failed, the draft stays as it was, and the session takes the next correction | none |
 | 499 | `correction_cancelled` | The correction was cancelled while it was ongoing; its answer is kept, and the draft stays as it was | none |
 
-**Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the session is looked up. A cancel is noticed when the model's answer is kept, so 499 comes last.
+**Order:** validate the request schema first, then check empty and oversized encoded recordings, then perform bounded decoding and check the returned container. Report the first failure according to the recording validation contract above. Every recording problem is reported before the session is looked up. A cancel is noticed when the model's answer is kept, so 499 comes last.
 
 **Startup:** the server reads its configuration when it starts. If the real model is selected without a `SAJELLY_AUDIO_MODEL_API_KEY`, or the model choice is unknown, it refuses to start and logs why. A misconfigured deployment is an operational failure to investigate, never an answer to a request. With `SAJELLY_AUDIO_MODEL=stub` it starts without a key, with an audio model that answers only what is scripted. Each start begins with an empty store.
 
@@ -158,6 +169,7 @@ In Egyptian Arabic, the first release's language:
 | `recording_too_large` | «حجم التسجيل {size_mb} ميجا، والحد {limit_mb} ميجا. سجّل تاني وخليه أقصر.» |
 | `unsupported_recording` | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
 | `empty_recording` | «التسجيل فاضي. سجّل تاني من التطبيق.» |
+| `recording_too_long` | «التسجيل أطول من ٣ دقايق. سجّل تاني وخليه أقصر.» |
 | `voice_interaction_not_found` | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
 | `ongoing_correction` | «لسه بنفهم التصحيح اللي فات. استنى شوية أو ألغيه.» |
 | `no_ongoing_correction` | «مفيش تصحيح شغال دلوقتي، والملاحظة زي ما هي.» |
