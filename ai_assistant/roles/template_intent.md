@@ -4,11 +4,31 @@
 **Category:** [`feature` | `bug_fix` | `refactor` | `doc` | `test` | `chore` | `host_fix`]  
 **Date:** [YYYY-MM-DD]
 
-## Intent
+Use the following structure as a starting point, not a mandatory layout.
+Adapt headings, combine related sections and use meaningful visual cues where
+they help the intended reader, following the [Writing Guide](../guides/writing_guide.md).
+The intent, agreed scope and constraints, observable completion conditions,
+clarification questions and review information must remain easy to identify.
+A small correction may need only a few sentences; a new experience may benefit
+from examples. Remove template guidance before presenting the artifact.
 
-[In third-person, everyday language: who needs what, and why it matters. Describe the desired change, not a technical solution or transcript.]
+## 🌍 Intent
 
-## Scope
+[In everyday language: who needs what, and why it matters. Preserve the
+contributor's meaning and voice; describe the desired change, not a technical
+solution or transcript.]
+
+## 🎯 What do we want to achieve?
+
+[Desired outcomes, where useful to explain the intent separately.]
+
+## 💬 Expected experience
+
+[Where useful, describe what a person should be able to do or experience.
+Use concrete examples to help readers imagine the change; label illustrative
+examples as such, not as approved requirements.]
+
+## 📌 Scope and boundaries
 
 **In:**
 - [What is included from the contributor's perspective.]
@@ -16,19 +36,21 @@
 **Out:**
 - [What is explicitly excluded or deferred. Do not invent exclusions.]
 
-## Completion conditions
+[Preserve agreed constraints and distinguish unresolved boundaries.]
+
+## ✅ What does success look like?
 
 - [What the contributor expects to see, do, or experience when the change is complete. Use human outcomes, not technical test procedures.]
 
-## Clarification questions
+## ❓ Clarification questions
 
 | Question | Contributor's answer |
-| --- | --- |
+|---|---|
 | [Question needed to clarify intent] | [Agreed answer, or Pending] |
 
 [Remove placeholder rows. If no clarification is required, state "None — intent is clear."]
 
-## Review
+## 🤝 Review
 
 **Status:** [Draft | Awaiting contributor review | Approved]  
 **Contributor decision:** [Pending | Approved on YYYY-MM-DD | Changes requested]
