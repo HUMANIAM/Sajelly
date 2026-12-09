@@ -3,16 +3,18 @@
 from dataclasses import dataclass
 from typing import Protocol
 
-from src.speech_entry.media import WavFormat
+from src.speech_entry.media import DecodeFormat, DecodeTarget
 from src.speech_entry.proposal import Note
 
 # The WAV the model hears.
-MODEL_WAV = WavFormat(channels=1, sample_rate=24_000)
+MODEL_AUDIO_FORMAT = DecodeTarget(
+    format=DecodeFormat.WAV_PCM16, channels=1, sample_rate=24_000
+)
 
 
 @dataclass(frozen=True)
 class AudioInput:
-    """Speech as the model hears it: WAV in MODEL_WAV."""
+    """Speech as the model hears it: WAV in MODEL_AUDIO_FORMAT."""
 
     wav: bytes
 
