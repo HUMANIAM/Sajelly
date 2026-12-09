@@ -6,7 +6,7 @@
 
 An engineering artifact describes its own responsibilities, contracts, constraints and guarantees. It must not depend unnecessarily on the internal mechanics of its consumers.
 
-Apply the same principle to documentation as to software: a provider defines what it provides, not how a particular caller uses it. A requirement describes expected behavior, not its implementation. An architecture describes the system or component, not how the receiving engineer performs their work.
+Apply the same principle to documentation as to software: a provider defines what it provides, not how a particular caller uses it. A requirement describes expected behavior, not its implementation. An architecture describes the system or component, not how the receiving engineer performs their work. **A role should know its contribution, not how its consumers perform their work.** Define the responsibilities and interfaces needed for collaboration; leave work sequencing to workflows and the receiving role's internal process to its own charter.
 
 Reference other artifacts through their defined boundaries. Do not copy their authoritative definitions. Document actual dependencies and interaction contracts when they are necessary to understand the system.
 

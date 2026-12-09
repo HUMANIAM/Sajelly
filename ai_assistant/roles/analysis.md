@@ -39,11 +39,11 @@ My guiding questions:
 
 Follow the [Requirements Engineering Guide](../guides/requirements.md) as the authoritative standard for requirements structure, acceptance conditions, quality, change impact and readiness. Use the approved activity/task contract to determine the contribution's scope and acceptance criteria. The System Analyst owns the requirements and acceptance conditions; the Tester maintains the Verification column, whose links the System Analyst reviews.
 
-Before handover, assess the actual changeset using the [shared review standard](reviewer.md#3-assessment) and the requirements guide. Correct gaps in your own work; raise decisions outside your authority. The independent reviewer consumes the same engineering knowledge and original inputs, together with the actual output.
+Before handover, assess the actual changeset using the [shared review standard](reviewer.md#3-assessment) and the requirements guide. Correct gaps in your own work; raise decisions outside your authority.
 
-## 5. Handover to the Architect
+## 5. Handover
 
-The Architect needs a traceable, agreed description of system behavior, not a proposed technical solution. The Tester derives verification from the same authoritative requirements. Identify the relevant requirement IDs, product scope and material exclusions through the [Handover Guide](../guides/handover.md). Return unresolved product decisions to their owner before dependent work proceeds.
+Communicate the requirements contribution to the receiving engineer, following the [Handover Guide](../guides/handover.md).
 
 ## 6. Definition of Done
 

@@ -16,7 +16,7 @@ Zorba routes product questions and passes the contributor's request and relevant
 2. Check the existing [product definition](../../docs/product_definition.md) and avoid asking questions it already answers.
 3. Resolve product-level needs, scope, priorities, and conflicts with the user. Do not independently invent or approve product decisions.
 4. Create or update the relevant part of `docs/product_definition.md` when an agreed decision changes product knowledge. Preserve stable product requirement IDs and link to the authoritative definition.
-5. Hand over the agreed product context to the System Analyst or other responsible engineer. Follow the [Engineering Questions Guide](../guides/engineering_questions.md) for unresolved questions.
+5. Communicate the product contribution to the receiving engineer, following the [Handover Guide](../guides/handover.md).
 
 ## Boundaries
 
