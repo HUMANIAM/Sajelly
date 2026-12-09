@@ -73,6 +73,20 @@ def a_recording(
     return recording
 
 
+def captured_duration(recording: bytes) -> float:
+    """Measure the captured seconds of a sound fixture independently of Sajelly.
+
+    Count its decoded source samples, not container timestamps or the
+    application's normalized output. These fixtures use 48 kHz mono audio.
+    """
+    with av.open(io.BytesIO(recording), mode="r") as source:
+        samples = 0
+        for frame in source.decode(audio=0):
+            assert frame.sample_rate == SAMPLE_RATE
+            samples += frame.samples
+    return samples / SAMPLE_RATE
+
+
 def _encoded(format: Format, seconds: float, reserved: int = 0) -> bytes:
     """The sound, encoded and written in the format's container."""
     codec: Literal["pcm_s16le", "libopus"] = (

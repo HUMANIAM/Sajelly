@@ -14,7 +14,12 @@ from src.speech_entry.service import (
     validate_recording,
 )
 
-from sajelly_testing_helpers.recordings import Audio, Format, a_recording
+from sajelly_testing_helpers.recordings import (
+    Audio,
+    Format,
+    a_recording,
+    captured_duration,
+)
 
 # The outcomes VOICE-005 gives, as _outcome writes them.
 ACCEPTED = "accepted"
@@ -35,8 +40,8 @@ def _outcome(recording: bytes) -> str:
     return ACCEPTED
 
 
-# What a row varies: a format, a size, an audio, or a rejection to explain.
-Varied = str | int | SajellyError
+# What a row varies: format, size, duration, audio, or a rejection to explain.
+Varied = str | int | float | SajellyError
 
 
 def _case(test_id: str, value: Varied, expected: str) -> object:
@@ -87,19 +92,26 @@ def test_size(size: int, expected: str) -> None:
     assert outcome == expected
 
 
+# The smallest duration step at the agreed 24 kHz measurement resolution.
+DURATION_STEP_SECONDS = 1 / 24_000
+
+
 @pytest.mark.requirement("VOICE-005")
 @pytest.mark.parametrize(
     ("duration", "expected"),
     [
+        _case("TC-VOICE-005-018", 180 - DURATION_STEP_SECONDS, ACCEPTED),
         _case("TC-VOICE-005-015", 180, ACCEPTED),
+        _case("TC-VOICE-005-019", 180 + DURATION_STEP_SECONDS, TOO_LONG),
         _case("TC-VOICE-005-016", 181, TOO_LONG),
     ],
 )
-def test_duration(duration: int, expected: str) -> None:
-    """A recording at the duration limit is accepted; a longer one is refused."""
-    # Given a decodable WebM recording within the encoded size limit
+def test_duration(duration: float, expected: str) -> None:
+    """Recordings up to 180 seconds are accepted; longer ones are refused."""
+    # Given a decodable WebM recording of the duration, within the size limit
     recording = a_recording(duration=duration)
     assert 0 < len(recording) <= 2_000_000
+    assert captured_duration(recording) == duration
 
     # When Sajelly validates it
     outcome = _outcome(recording)
