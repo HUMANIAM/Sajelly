@@ -48,8 +48,8 @@ The database and recording volume are complementary stores: transactions govern 
 
 | Component | Owns | Boundary |
 | --- | --- | --- |
-| API and access boundary | Validate keys and request/media limits, establish actor identity, authorize protected reads and commands, return structured results and spoken-feedback status | User identity comes from the validated key, never a posted owner field. Protected media is accessed through this boundary. |
-| Speech Workflow | Recording submission, durable processing identity, draft context, provider coordination, clarification, and spoken review | Produces candidate changes; cannot confirm records or bypass draft mutation checks. |
+| API and access boundary | Validate keys and transport constraints, establish actor identity, authorize protected reads and commands, return structured results and spoken-feedback status | User identity comes from the validated key, never a posted owner field. Protected media is accessed through this boundary. |
+| Speech Workflow | Recording submission and recording policy, durable processing identity, draft context, provider coordination, clarification, and spoken review | Produces candidate changes; cannot confirm records or bypass draft mutation checks. |
 | Provider Adapters | Speech-to-text, interpretation, and text-to-speech contracts; translate provider failures into application outcomes | No business rules, access keys, or direct database writes. One vendor may supply several capabilities. |
 | Draft Service | Latest unfinished state, revisions, unresolved issues, intended operation, correction history, and safe application of processing results | Writes unconfirmed progress only. Checks the expected revision before applying typed or interpreted changes. |
 | Customer and Sale Rules | Customer identification and uniqueness semantics, required fields, financial validation, derived balance, and conflict detection | Shared by draft validation and confirmation. Model output and client calculations cannot override these rules. |
@@ -78,7 +78,7 @@ A review bundle must cover every customer and sale value whose replacement the u
 
 ### Capture and interpret
 
-The API validates access and recording constraints before accepting a submission for processing. An upload is acknowledged as recoverable only after the audio and its database reference are durable. A stable submission identity prevents retry from creating another draft.
+The API validates access, and Speech Workflow validates recording constraints through its application and media capabilities before a submission is accepted for processing. An upload is acknowledged as recoverable only after the audio and its database reference are durable. A stable submission identity prevents retry from creating another draft.
 
 Speech Workflow loads the intended draft context and calls the transcription and interpretation adapters outside the database transaction. It offers understood changes to Draft Service, which applies the same customer and sale rules used at confirmation. Known information and unresolved issues are retained; no confirmed record changes.
 
