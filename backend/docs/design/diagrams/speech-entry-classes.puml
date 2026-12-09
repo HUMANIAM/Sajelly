@@ -25,18 +25,23 @@ package "service.py" {
     Sajelly's recording rules
     MAX_RECORDING_BYTES = 2000000
     MAX_RECORDING_SECONDS = 180
-    MAX_PCM_BYTES = 8640000
     empty → 422
     encoded size exceeded → 413
     undecodable or unsupported container → 415
     RecordingTooLong → 422
     returns AudioInput
   }
-  class RecordingTooLong <<SajellyError>>
+  class RecordingTooLong <<SajellyError>> {
+    limit_seconds: int
+  }
 }
 
 package "media.py" {
-  class WavFormat <<value>> {
+  enum DecodeFormat {
+    WAV_PCM16
+  }
+  class DecodeTarget <<value>> {
+    format: DecodeFormat
     channels: int
     sample_rate: int
   }
@@ -46,21 +51,20 @@ package "media.py" {
     WAV
     OTHER
   }
-  class "decode_to_wav()" as Media {
+  class "decode_to()" as Media {
     recording: bytes
-    wav_format: WavFormat
-    max_pcm_bytes: int
-    16-bit PCM WAV; PyAV stays inside
-    enforces PCM budget during decoding
+    target: DecodeTarget
+    max_seconds: float
+    derives and enforces output bound
     returns DecodedRecording
     UndecodableRecording if no audio decodes
-    DecodedSizeExceeded if budget exceeded
+    DecodedDurationExceeded if duration exceeded
   }
   class DecodedRecording <<value>> {
     container: Container
-    wav: bytes
+    audio: bytes
   }
-  class DecodedSizeExceeded <<Exception>>
+  class DecodedDurationExceeded <<Exception>>
 }
 
 package "voice_interaction_store.py" {
@@ -119,7 +123,7 @@ package "sale_model.py" {
 
 package "audio_model.py" {
   class AudioInput <<value>> {
-    wav: bytes  (WAV in MODEL_WAV)
+    wav: bytes  (WAV in MODEL_AUDIO_FORMAT)
   }
   class SpokenAudio <<value>> {
     mp3: bytes  (MP3)
@@ -137,10 +141,12 @@ class StubAudioModel <<stub_audio_model.py>>
 
 Route --> VoiceInteractionService : calls
 VoiceInteractionService --> Policy : 1. validate
-Policy --> Media : decode with PCM budget
+Policy --> Media : decode with target and duration
+Media ..> DecodeTarget : accepts
+DecodeTarget --> DecodeFormat
 Media ..> DecodedRecording : returns
-Media ..> DecodedSizeExceeded : raises
-Policy ..> RecordingTooLong : translates budget violation
+Media ..> DecodedDurationExceeded : raises
+Policy ..> RecordingTooLong : translates duration violation
 VoiceRecording --> Locale
 VoiceTurn ..> VoiceRecording : keeps as columns
 VoiceInteractionService --> VoiceInteractionStore : open / get draft / begin, complete, fail, cancel a correction
