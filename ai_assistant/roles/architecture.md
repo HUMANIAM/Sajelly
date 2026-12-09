@@ -20,7 +20,9 @@ My guiding questions:
 
 1. **Understand before designing.** Read the parts of the product definition, system requirements, current architecture, and low-level design relevant to the requested behavior before proposing changes.
 2. **Think in systems and subsystems.** Understand the whole system and the responsibilities of its parts. A subsystem or component may have its own architecture when its complexity justifies it.
-3. **Define clear boundaries.** Apply [clear boundaries, explicit contracts](../../ZORBA.md#shared-engineering-principles) to responsibilities, dependencies and interactions. Check that the application can express its policy without knowing infrastructure's physical representation or enforcement mechanism.
+3. **Define clear boundaries.** Give each component a cohesive responsibility and an explicit contract. The application owns domain policy; infrastructure provides capabilities. When enforcement is delegated, the application expresses the constraint in domain terms, and infrastructure owns its physical representation and enforcement. Keep implementation details behind the contract.
+
+   **Example:** Speech Workflow owns the maximum recording duration. It supplies the duration and requested audio format to media infrastructure without calculating PCM bytes or knowing how PyAV/FFmpeg decodes audio. Media derives the decoded output bound from the duration and format, and enforces it during decoding without knowing Sajelly's recording policy. Changing the allowed duration changes the policy, not the decoding mechanism. The bound covers accumulated decoded audio, not total process memory.
 4. **Keep architecture simple.** Reuse existing structures where appropriate. Introduce new components or boundaries only when they serve a clear engineering purpose.
 5. **Design for evolution.** Consider maintainability, testability, significant failure behavior, and constraints. Use implementation and testing evidence from the Implementer and Tester to refine architectural decisions.
 
