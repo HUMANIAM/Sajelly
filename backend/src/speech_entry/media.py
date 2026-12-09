@@ -23,15 +23,23 @@ class Container(Enum):
     OTHER = "other"
 
 
+class DecodeFormat(Enum):
+    """The supported decoded audio formats."""
+
+    WAV_PCM16 = "wav_pcm16"
+
+
 @dataclass(frozen=True)
-class WavFormat:
-    """The format of a 16-bit PCM WAV.
+class DecodeTarget:
+    """The requested decoded audio format.
 
     Attributes:
+        format: The requested encoding and container.
         channels: 1 for mono, or 2 for stereo.
         sample_rate: Samples per second.
     """
 
+    format: DecodeFormat
     channels: int
     sample_rate: int
 
@@ -42,11 +50,11 @@ class DecodedRecording:
 
     Attributes:
         container: The container it came in.
-        wav: Its first audio stream, as WAV in the requested format.
+        audio: Its first audio stream in the requested target.
     """
 
     container: Container
-    wav: bytes
+    audio: bytes
 
 
 class UndecodableRecording(Exception):
@@ -56,32 +64,33 @@ class UndecodableRecording(Exception):
     """
 
 
-class DecodedSizeExceeded(Exception):
-    """Normalized PCM output exceeds the caller's supplied byte budget."""
+class DecodedDurationExceeded(Exception):
+    """Normalized audio exceeds the caller's supplied duration limit."""
 
 
-def decode_to_wav(
-    recording: bytes, wav_format: WavFormat, max_pcm_bytes: int
+def decode_to(
+    recording: bytes, target: DecodeTarget, max_seconds: float
 ) -> DecodedRecording:
-    """Decode a recording's first audio stream to WAV in the requested format.
+    """Decode a recording's first audio stream in the requested target.
 
     Args:
         recording: The bytes of a recording.
-        wav_format: The format of the WAV to decode it to.
-        max_pcm_bytes: Nonnegative maximum normalized PCM bytes, excluding the
-            WAV header. Exactly this many bytes are permitted.
+        target: The requested output format, channels and sample rate.
+        max_seconds: Finite, nonnegative maximum normalized audio duration.
+            Complete normalized sample frames within the limit are permitted.
 
     Returns:
-        The container the recording came in, and its audio as WAV.
+        The source container and audio in the requested target.
 
     Raises:
         UndecodableRecording: If its audio cannot be decoded.
-        DecodedSizeExceeded: If accumulating the next PCM output would exceed
-            the budget, including output from flushing. No partial WAV is returned.
+        DecodedDurationExceeded: If the next output chunk would exceed the
+            duration limit, including output from flushing. No partial audio
+            is returned.
     """
-    # RED: the new budget is not enforced yet; preserve existing decoding.
+    # RED: preserve the existing decoder; duration enforcement is not implemented.
     try:
-        return _decode_to_wav(recording, wav_format)
+        return _decode_to_wav(recording, target)
     except FFmpegError as error:
         raise UndecodableRecording() from error
 
@@ -99,7 +108,7 @@ _LAYOUTS = {1: "mono", 2: "stereo"}
 _PCM_16_BIT: Final = "pcm_s16le"
 
 
-def _decode_to_wav(recording: bytes, wav_format: WavFormat) -> DecodedRecording:
+def _decode_to_wav(recording: bytes, wav_format: DecodeTarget) -> DecodedRecording:
     with av.open(io.BytesIO(recording), mode="r") as source:
         if not source.streams.audio:
             raise UndecodableRecording()
@@ -117,5 +126,5 @@ def _decode_to_wav(recording: bytes, wav_format: WavFormat) -> DecodedRecording:
             target.mux(stream.encode(None))
         return DecodedRecording(
             container=_CONTAINERS.get(source.format.name, Container.OTHER),
-            wav=output.getvalue(),
+            audio=output.getvalue(),
         )
