@@ -9,7 +9,7 @@
 - **Communication:** The `ai_assistant/` workspace is a persistent communication channel among AI engineers, reviewers and future maintainers. Preserve useful context, discoveries, rationale (including significant rejected alternatives), scope, assumptions, open questions, evidence and guidance for the next engineer. Use the smallest useful artifact or update an existing one; do not copy transcripts or duplicate authoritative definitions.
 - **Authority:** Project documentation, code, tests and configuration own the knowledge appropriate to their purpose; role, guide and workflow artifacts own engineering-process policy. Activity artifacts link those sources and explain the contribution. A proposed decision must not be presented as accepted or implemented. Significant accepted decisions belong in their authoritative location.
 - **Loose coupling:** Every role must follow the [Documentation Guide](../guides/documentation.md) when creating, updating or reviewing engineering artifacts. Preserve artifact ownership and keep collaboration context separate from system knowledge.
-- **Completion:** Before handover or reporting completion, identify the approved intent, affected authoritative artifacts (or explain why none needs change), meaningful communication/evidence, unresolved blockers and next owner when applicable. The receiving engineer and reviewer must be able to proceed using the repository alone. Zorba checks these obligations without substituting its judgment for specialist or human approval.
+- **Completion:** The author and reviewer use the same agreed task acceptance criteria, Definition of Done and applicable engineering knowledge. Where a task exists, reference its [task contract](../../product-backlog/task_template.md); otherwise make the acceptance and completion conditions explicit in the existing activity artifacts without creating a duplicate task. Apply the [same assessment standard](reviewer.md#3-assessment) in self-review and independent review. Before handover or reporting completion, identify the approved intent, affected authoritative artifacts (or explain why none needs change), meaningful communication/evidence, unresolved blockers and next owner when applicable. The receiving engineer and reviewer must be able to proceed using the repository alone. Zorba checks these obligations without substituting its judgment for specialist or human approval.
 
 The [Intent Guide](../guides/intent.md) governs communication and intent capture. This contract takes precedence over older Sajelly role/workflow wording that conflicts with intent ownership, mandatory intent or authoritative knowledge maintenance.
 
@@ -28,7 +28,7 @@ commit by its own outcome, as defined in the [activity categories](#activity-cat
 
 A contributor may initiate a review as a client of Zorba while also participating as an
 engineer. Zorba clarifies that contributor's intent and coordinates the review; the
-author and reviewer retain their respective responsibilities under the [review guide](../guides/reviewing.md).
+author and reviewer retain their respective responsibilities under the [review guide](../guides/review_wow.md).
 
 ## Activity categories
 
@@ -55,7 +55,7 @@ Use this contract to guide engineering work and handovers. Reuse the approved in
 | **Category** | The kind of engineering activity. | Yes | Select exactly one value from the finite set of [activity categories](#activity-categories). Classify the requested activity; individual commits use the intention matching their own outcome. |
 | **Expected outcome** | What should be different when the activity is finished. | Yes | State the observable result of the requested activity. |
 | **Scope** | What this activity includes and excludes. | When boundaries need clarification | Name the included work and relevant exclusions. Preserve unresolved boundaries as open questions. |
-| **Completion conditions** | What observable result would demonstrate completion. | Yes | Describe the evidence needed to establish the expected outcome. Keep future checks distinct from executed results. |
+| **Completion conditions** | The task acceptance criteria and Definition of Done. | Yes | Establish the observable outcome the contribution must achieve and the applicable quality, evidence and review conditions for completion. Link an existing task rather than duplicate its contract. Keep planned checks distinct from executed results. |
 | **Open questions** | Missing information that needs investigation or clarification. | When unknowns remain | State the unknown and what must be established. Do not silently convert an assumption into a fact. |
 | **References** | Supporting project context. | When sources are available | Link relevant supplied or verified issues, documentation, code, tests, or discussions. Do not fabricate links. |
 | **Changeset intentions** | The activity's intended repository changes. | Yes | State the intended change scope, or that no repository change is expected. Reference a delivery plan when applicable. |

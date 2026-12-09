@@ -6,9 +6,53 @@ author a change, review another's, or continue work someone else started. This
 guide is how we collaborate while doing that: who decides, how we keep each
 other informed, and how we answer one another so anyone can follow.
 
-The [review guide](reviewing.md) owns the review loop and its rules, and the
-[shared principles](README.md#how-we-work) say how to challenge a solution.
-This guide doesn't repeat them.
+The [Zorba Reviewer](../roles/reviewer.md) owns the assessment procedure and finding format used for self-review and independent review. This guide owns collaboration, publication, discussion and resolution. Both engineers apply the same engineering guides and agreed task contract.
+
+## Review as an engineering activity
+
+A review is an engineering activity in its own right, whether the author examines
+their own changes or an independent reviewer examines another contributor's work.
+When a contributor initiates a review activity, Zorba captures their intent under
+the [intent guide](intent.md), including the contribution being reviewed and why.
+The contributor can participate as both the client of Zorba and an engineer.
+Record findings, their evidence and agreed disposition on the PR; preserve lasting
+engineering lessons in their owning artifacts. No code change is required merely
+to complete a review. Self-review remains distinct from independent approval.
+
+## The review loop
+
+**Publish → feedback → discussion → corrections → replies and resolution → rereview.**
+
+1. **Prepare a focused change.** The author follows the agreed
+   [work-package and slice boundaries](README.md#one-phase-per-review), inspects
+   the diff against its actual base, and runs checks appropriate to the change. Apply the [same assessment standard](../roles/reviewer.md#3-assessment) in self-review that the independent reviewer uses.
+   Use the [Git guide](git_tool_guide.md#inspect-a-branch-against-its-base),
+   [commit guide](git_commit_guide.md), and
+   [PR description guide](pr_description_guide.md) for their respective steps.
+2. **Publish the finished slice when authorized.** Push it and open or update
+   its PR so review can start. For work spanning several PRs, publish each
+   finished slice as a draft PR before continuing with the next authorized
+   slice. Branch in dependency order; target an unmerged parent's branch and
+   state the dependency so each diff remains focused.
+3. **Review the current revision.** Apply the [review assessment and communication contract](../roles/reviewer.md#3-assessment) independently to the current revision. CI findings supplement the review; passing CI is not approval.
+4. **Work through feedback together.** Confirm each finding against the code,
+   the requirements and the CI evidence before acting on it. A confident
+   finding can be wrong; a passing test run, for example, can refute it.
+   Apply clear corrections and discuss
+   ambiguous findings, alternatives, and disagreements with the reviewer.
+   Involve the responsible owner when requirements or architecture change.
+   Record agreed decisions in their authoritative project documents so later
+   contributors do not inherit conflicting rules.
+5. **Publish the agreed corrections when authorized.** Keep review fixes
+   focused, self-review the diff, and run the relevant checks. When publication
+   is being held until questions are settled, keep the changes local. Respect
+   requests to address findings one at a time or to batch the fixes.
+6. **Reply and resolve addressed findings.** Reply to every substantive finding
+   using the rules below. The published revision must contain the correction
+   before a thread is closed as applied.
+7. **Rereview.** The reviewer examines the corrections and remaining findings
+   against the updated revision. Repeat the loop until the current review is
+   complete. Keep the PR description's verification and review status current.
 
 ## Who does what
 
@@ -52,23 +96,9 @@ This guide doesn't repeat them.
   what remains and who picks it up. The next collaborator starts from there,
   not from a conversation they did not see.
 
-## Review depth first
+## Review progress
 
-A change is reviewed from its promise down to its foundations, then back up:
-
-1. **Requirements:** what the change promises, in its acceptance criteria.
-2. **Test cases:** the promise made executable, read beside the criteria.
-3. **Helpers:** the fixtures and test data that let the tests speak the
-   requirement's language.
-4. **The leaves:** the lowest capabilities, which build on nothing else in the
-   change.
-5. **Up the tree:** each capability built from reviewed ones, up to the entry
-   point.
-
-A reviewed leaf can be trusted when reading what uses it, so each level is read
-once. For a feature that validates recordings, that means the acceptance rows,
-then the tests beside them, then the helper that builds test recordings, then
-the decoder, and only then the validation built on it.
+The [assessment procedure](../roles/reviewer.md#review-depth-first) defines the applicable depth-first review order.
 
 **Pausing a review.** When a reviewer has to stop, leave a resume note on the
 PR. It gives the state (head and CI), what is reviewed, any approval given in
@@ -84,7 +114,7 @@ decisions. The description's "Waiting for" line points to it.
   revision is not evidence about the current one.
 
 - **Reply in the finding's own thread.** A decision made in conversation is
-  recorded on the PR too; see [replies](reviewing.md#replies-and-unresolved-findings).
+  recorded on the PR too; see [replies](#replies-and-unresolved-findings).
 - **Lead with the outcome,** then the evidence: *Applied*, *Not applied*,
   *Moved* or *Deferred*, the commit link, and the CI run. Add the reason only
   when the outcome needs one.
@@ -95,9 +125,7 @@ decisions. The description's "Waiting for" line points to it.
 - **Follow a finding when it moves.** When a concern leaves one PR for another,
   link the new PR in the original thread, and reply there again once it is
   resolved.
-- **Make a finding easy to act on.** Give its severity (`[P1]`, `[P2]`,
-  `[nit]`), the reviewed revision, an anchor, the evidence, and what a fix must
-  achieve. Green CI shows the checks ran; it does not approve the design.
+- **Make a finding easy to act on.** Use the [review communication contract](../roles/reviewer.md#4-communicate-the-review). Green CI shows the checks ran; it does not approve the design.
 
 ## Decide together
 
@@ -135,3 +163,43 @@ decisions. The description's "Waiting for" line points to it.
   who can execute it. A new commit needs its own applicable evidence.
 - **Name accepted gaps.** A check nobody ran is listed under Verification with
   ⏭️, its reason, and the contributor's decision to accept it.
+
+## Replies and unresolved findings
+
+Keep replies short and specific. For an applied correction, “Applied” or
+“Changed” with a link to the fixing commit or updated file is enough. Add a
+short explanation only when it helps the reviewer understand the resolution.
+
+Resolve a finding once the agreed correction is present in the published review
+revision and the relevant check supports it. A reply alone does not establish
+that the correction was made. Do not resolve a thread merely to clear the list.
+
+If a finding remains unresolved, reply with the current question, the missing
+information, a proposed alternative, or the reason for disagreement, and leave
+the thread open. A justified decision not to change something is a valid
+resolution once agreed with the reviewer; do not silently ignore a finding.
+
+A review can also happen in conversation. Record its findings and decisions on
+the PR: log them as a review cycle in the description, and quote an approval
+given in conversation in a PR comment. Then link that comment from the artifact
+that records the approval.
+
+When later discussion changes an earlier decision, update the affected
+documents and leave a brief clarification on the original thread. Distinguish
+an applied change from a suggestion or a decision still awaiting agreement.
+
+## Publication and phase boundaries
+
+Follow the current publication instructions. A request for review or local
+discussion does not itself authorize pushing, publishing comments, changing
+PR metadata, or merging. Existing authorization remains valid within its scope;
+respect any later instruction to hold publication while feedback is discussed.
+
+Completing a review, resolving threads, or passing CI does not automatically
+authorize merging or starting the next work package. Keep the agreed contributor
+approval and phase boundaries. Report who reviewed, what was addressed, and
+what remains open without presenting self-review as independent sign-off.
+
+The reviewer should be able to start with the PR description and diff, then
+follow the relevant source, decisions, and evidence. Separate phase or
+verification reports are not mandatory reviewer reading.

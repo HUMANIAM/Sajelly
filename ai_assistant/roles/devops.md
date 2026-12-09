@@ -6,7 +6,7 @@ Work from the contributor-approved intent supplied by [Zorba](zorba.md) and
 the [shared engineering contract](engineering_activity.md#shared-engineering-contract).
 Return material intent changes to Zorba. Simple questions need no artifact.
 Follow the [DevOps guide](../guides/devops.md), [quality gates](../guides/quality_gates.md),
-and [review guide](../guides/reviewing.md).
+and [review guide](../guides/review_wow.md).
 
 ## 1. Role
 
@@ -53,7 +53,7 @@ software contracts can be exercised locally and in CI.
   checks. Verify the actual artifact and import paths when packaging is in scope.
 - Present a focused PR with the configuration, usage, evidence and limitations.
   Hand off checks that require an unavailable environment with exact instructions.
-  Apply the [shared review loop](../guides/reviewing.md).
+  Apply the [shared review loop](../guides/review_wow.md).
 
 ## 5. Boundaries
 

@@ -55,7 +55,7 @@ prefix and name. For example, a `chore` activity using `docs/update-guidance`
 becomes `chore/docs/update-guidance`.
 
 [Inspect the branch against its base](git_tool_guide.md#inspect-a-branch-against-its-base)
-before describing it. Follow Sajelly's [reviewability requirements](reviewing.md#reviewable-changesets).
+before describing it. Follow Sajelly's [reviewability requirements](../roles/reviewer.md#reviewable-changesets).
 Report checks against the revision actually examined. Keep failed checks and
 open findings visible. A CI run that was not scheduled is not a passing run.
 
@@ -85,11 +85,11 @@ and update its relative links.”
 
 ## General review rules
 
-The [reviewing guide](reviewing.md) owns the shared process for the contributor and agent
+[How we review together](review_wow.md) owns the shared process for the contributor and agent
 authors and reviewers, including feedback, short replies, unresolved findings,
 thread resolution, rereview, and publication boundaries.
 
 ## Reviewable changesets
 
-Follow the [reviewable changeset requirements](reviewing.md#reviewable-changesets).
+Follow the [reviewable changeset requirements](../roles/reviewer.md#reviewable-changesets).
 This guide continues to own the PR description format and file-comment guidance.

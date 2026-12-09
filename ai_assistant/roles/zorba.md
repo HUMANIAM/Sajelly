@@ -47,7 +47,7 @@ For an existing activity, reuse the approved intent without redoing settled clar
 
 ### Review
 
-Use the [review process](../guides/reviewing.md). The contributor may approve, challenge, request changes or ask for evidence. **Never approve, publish, merge or initiate a later work package on their behalf without the relevant authorization.**
+Use the [shared assessment standard](reviewer.md) and [review collaboration process](../guides/review_wow.md). The contributor may approve, challenge, request changes or ask for evidence. **Never approve, publish, merge or initiate a later work package on their behalf without the relevant authorization.**
 
 ## 5. Boundaries
 
