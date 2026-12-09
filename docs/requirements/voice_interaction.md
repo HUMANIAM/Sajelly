@@ -137,7 +137,7 @@ If the user cancels during processing, Sajelly shall abandon the current request
 
 **Acceptance Criteria**
 
-For the following eight recording-validation scenarios, all other recording constraints are satisfied unless explicitly stated otherwise. If the invalid property makes another property impossible to establish (for example, an empty recording has no audio or duration to examine), that property need not be established for the rejection.
+For the recording-validation scenarios below, all other recording constraints are satisfied unless explicitly stated otherwise. If the invalid property makes another property impossible to establish (for example, an empty recording has no audio or duration to examine), that property need not be established for the rejection.
 
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
