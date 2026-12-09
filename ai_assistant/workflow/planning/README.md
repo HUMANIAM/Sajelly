@@ -57,7 +57,7 @@ Zorba coordinates only the stages needed for the authorized scope. When multiple
 4. **Design** (when needed): establish or reference the detailed physical structure and contracts.
 5. **Tester** (when needed): review requirement-based scenarios **directly in test source files**, without making them executable.
 
-A specialist may proceed directly when its authoritative inputs already exist and are approved. When a stage produces or changes an artifact, Zorba presents its **focused PR** for Contributor review before starting work that depends on that change. If nothing changed, point to the existing source or decision; **do not require a PR for a no-op stage**. Follow [one phase per review](../../guides/README.md#one-phase-per-review) and the [review process](../../guides/reviewing.md).
+A specialist may proceed directly when its authoritative inputs already exist and are approved. When a stage produces or changes an artifact, Zorba presents its **focused PR** for Contributor review before starting work that depends on that change. If nothing changed, point to the existing source or decision; **do not require a PR for a no-op stage**. Follow [one phase per review](../../guides/README.md#one-phase-per-review) and the [review process](../../guides/review_wow.md).
 
 Resolve unclear information through the [Engineering Questions Guide](../../guides/engineering_questions.md). Product questions go to the Product Engineer, who works with the Contributor. Do not silently expand scope or approve changes on the Contributor's behalf.
 

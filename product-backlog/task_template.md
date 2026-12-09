@@ -28,7 +28,7 @@
 
 ## Acceptance Criteria
 
-> Describe observable behavior, not implementation details. Use Given/When/Then where useful.
+> Define the observable outcome of this task, agreed before the work is delivered. Use Given/When/Then where useful; link authoritative system acceptance conditions instead of duplicating them. The author and reviewer assess the same criteria.
 
 - [ ] **AC-1:**
   - **Given** <initial state or context>
@@ -51,12 +51,13 @@
 ## Definition of Done
 
 - [ ] Acceptance criteria are met.
-- [ ] Relevant automated tests pass; results are recorded.
-- [ ] Code is readable, focused, and follows repository practices.
+- [ ] Applicable verification checks are completed and evidence is recorded. Runtime changes have relevant passing tests; documentation-only changes have appropriate content and link checks.
+- [ ] The affected artifacts satisfy the applicable engineering guides and conventions.
+- [ ] The author self-reviews the actual changeset against the [shared review standard](../ai_assistant/roles/reviewer.md) before presenting it.
 - [ ] Relevant requirements and design references are updated, if affected.
 - [ ] Changes are submitted in a small, descriptive PR linked to this task.
 - [ ] Commits follow the repository convention and reference `TASK-XXX`.
-- [ ] Review findings are resolved and the PR is merged.
+- [ ] Independent review applies the same task contract and engineering standards; blocking findings are resolved and accepted gaps are recorded. The Contributor approves and merges the PR.
 
 ## Delivery
 
