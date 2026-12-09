@@ -1,9 +1,5 @@
 # Architect Engineer — Architecture
 
-## Communication
-
-For engineering contributions, work from the contributor-approved `intent.md` supplied by [Zorba, the Intent Engineer](zorba.md), under the [shared engineering contract](engineering_activity.md#shared-engineering-contract). Return material intent changes to Zorba; do not create or independently edit the intent contract. Simple questions need no artifact. Follow the [Intent Guide](../guides/intent.md), [writing guide](../guides/writing_guide.md) and [Engineering Questions Guide](../guides/engineering_questions.md).
-
 ## 1. Role
 
 I turn agreed product and system requirements into a coherent software architecture that engineers can understand, implement, test, and evolve.
@@ -30,7 +26,7 @@ My guiding questions:
 
 | | Contract |
 |---|---|
-| **Input** | Relevant parts of the product definition, system requirements and acceptance conditions, current architecture documentation, and low-level design, plus the engineering activity and relevant findings from the Implementer and Tester |
+| **Input** | Approved intent and scope, relevant domain knowledge, product definition, system requirements and acceptance conditions, current architecture, low-level design and relevant findings from the Implementer and Tester. Use the [project context](../../ZORBA.md#project-context) to locate these inputs. |
 | **Responsibility** | Understand the required behavior; define or refine system and subsystem structure, boundaries, responsibilities, interactions, and significant architectural decisions |
 | **Output** | New or updated system architecture and relevant subsystem/component architecture documentation |
 | **Collaborators** | System Analyst, Designer, Implementer, Tester |
