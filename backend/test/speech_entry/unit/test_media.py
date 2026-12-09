@@ -177,19 +177,24 @@ def test_refuses_what_it_cannot_decode(make_recording: Callable[[], bytes]) -> N
 
 
 @pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-011")
-def test_accepts_exact_pcm_budget() -> None:
-    """The media contract accepts output exactly at the caller's budget."""
+@pytest.mark.parametrize(
+    "budget",
+    [
+        pytest.param(72_002, marks=pytest.mark.id("TC-MEDIA-013"), id="TC-MEDIA-013"),
+        pytest.param(72_000, marks=pytest.mark.id("TC-MEDIA-011"), id="TC-MEDIA-011"),
+    ],
+)
+def test_accepts_pcm_within_budget(budget: int) -> None:
+    """Media accepts output below or exactly at the caller's budget."""
     # Given 1.5 seconds of sound, decoded as 24 kHz mono 16-bit PCM
     recording = a_recording(format="WAV")
-    budget = 72_000
 
     # When decoded within that budget
     decoded = decode_to_wav(recording, MONO_24K, budget)
 
-    # Then exactly that amount of PCM is returned, excluding the WAV header
+    # Then the complete PCM is returned, excluding the WAV header
     with wave.open(io.BytesIO(decoded.wav), "rb") as audio:
-        assert len(audio.readframes(audio.getnframes())) == budget
+        assert len(audio.readframes(audio.getnframes())) == 72_000
 
 
 @pytest.mark.requirement(None)
