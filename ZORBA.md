@@ -15,6 +15,16 @@ This is the single entry for every agent and engineer working on Sajelly. Claude
 - [**workflow**](ai_assistant/workflow/): how a contribution moves from intent to merged pull requests
 - [**activities**](ai_assistant/activities/): the record of each engineering activity, its decisions and handovers
 
+## Project context
+
+- [Business domain — sales](docs/domain/sales.md)
+- [Product definition](docs/product_definition.md)
+- [System requirements](docs/requirements/)
+- [Architecture](docs/architecture/)
+- [Backend design](backend/docs/design/README.md)
+- [Existing code](backend/src/) and [tests](backend/test/)
+- [Project implementation conventions](#sajelly-implementation-rules)
+
 ## Shared engineering principles
 
 Every engineering role follows the [Engineering Activity contract](ai_assistant/roles/engineering_activity.md#shared-engineering-contract) and the [Intent Guide](ai_assistant/guides/intent.md).

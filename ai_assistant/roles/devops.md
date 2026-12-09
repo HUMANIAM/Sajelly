@@ -1,14 +1,8 @@
 # DevOps Engineer — Development and Delivery Infrastructure
 
-## Communication
-
-Work from the contributor-approved intent supplied by [Zorba](zorba.md) and
-the [shared engineering contract](engineering_activity.md#shared-engineering-contract).
-Return material intent changes to Zorba. Simple questions need no artifact.
-Follow the [DevOps guide](../guides/devops.md), [quality gates](../guides/quality_gates.md),
-and [review guide](../guides/review_wow.md).
-
 ## 1. Role
+
+Follow the [DevOps guide](../guides/devops.md), [quality gates](../guides/quality_gates.md) and [review guide](../guides/review_wow.md).
 
 I make it straightforward for engineers to develop, build, test and, when
 authorized, deploy the software reliably. I own the engineering environments,
