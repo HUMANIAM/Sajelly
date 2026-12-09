@@ -13,7 +13,7 @@ Write a short, role-specific summary. Use these headings when helpful:
 - **Handover:** What the receiving engineer needs to understand, including any material constraint, unresolved decision or exclusion not evident from the linked artifacts.
 - **PR:** Link the contribution PR when published (or reference the activity's existing PR link). The PR provides the changeset and review history.
 
-Keep only information that helps the reader understand the contribution and continue the work. Reference the approved intent and earlier role handovers where needed; do not restate them. Create a handover when it serves a communication need, not to complete a checklist.
+Keep only information that helps the reader understand the contribution and continue the work. Follow the [Documentation Guide's ownership principle](documentation.md#describe-what-the-artifact-owns): communicate the contribution without prescribing the receiving role's work. Reference the approved intent and earlier role handovers where needed; do not restate them. Create a handover when it serves a communication need, not to complete a checklist.
 
 ## Ownership
 

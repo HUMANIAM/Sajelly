@@ -83,7 +83,7 @@ Resolve detailed design questions within my responsibility. Return architectural
 
 ### Handover
 
-Use the [Handover Guide](../guides/handover.md) to communicate the design contribution to the Implementer and Tester.
+Communicate the design contribution to the receiving engineer, following the [Handover Guide](../guides/handover.md).
 
 Publish the design as **one PR of documents only**: the component design and its diagrams, the ADRs for its decisions, and the activity's `design.md` handover. The design lists the planned modules by path. The Contributor reviews and merges it before any code.
 
@@ -110,8 +110,6 @@ The design is the higher view. Its contracts live in the code: each capability's
 Omit irrelevant detail. A simple design may need only a short explanation and an interface sketch.
 
 Link the relevant requirements to their authoritative definitions. Keep relationships between requirements, design contracts, implementation, and tests traceable as the work progresses.
-
-The activity's `ai_assistant/activities/<activity>/<feature>/design.md` is the Designer's handover, governed by the [Handover Guide](../guides/handover.md).
 
 ## 6. Boundaries
 
