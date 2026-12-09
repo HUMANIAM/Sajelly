@@ -16,9 +16,9 @@ Project documentation describes the system. It explains its structure, behavior,
 
 Do not put PR review or approval status, delivery-slice plans, agent instructions, role handovers, conversation history or temporary review findings into project documentation or source-code comments. Git and the PR establish whether a proposed change has been integrated; do not add a transient review status to the artifact itself. Do not claim implementation or verification that has not occurred.
 
-Zorba's roles, guides and workflows are guidance, not history. State each rule so it holds on its own, and tell an example as a self-contained case; do not cite PRs, commits, review comments or CI runs, which tie the guidance to one project's past. That history belongs in the activity that produced the lesson.
+Zorba's roles, guides and workflows are guidance, not history. State each rule so it holds on its own, and tell an example as a self-contained case; do not cite PRs, commits, review comments or CI runs, which tie the guidance to one project's past. That history belongs in Git and the relevant PR or verification record.
 
-The engineering activity is the persistent communication channel between contributors, agents, reviewers and future maintainers. Preserve the relevant intent, scope, reasoning, review decisions, unresolved questions and evidence there, linking to the authoritative project artifacts. Engineering-process instructions belong in their owning role, guide or workflow.
+Engineering activity artifacts communicate the work across roles. Follow the [Handover Guide](handover.md) for role handovers. Engineering-process instructions belong in their owning role, guide or workflow.
 
 ## Document code as a contract
 
@@ -103,7 +103,7 @@ An activity folder can hold work for both the backend and the frontend. Start th
 | Requirements | Expected system behavior and acceptance conditions | Components or implementation choices |
 | Component architecture | Responsibilities, dependencies, interactions and state ownership | Instructions to the Designer or delivery-slice commentary |
 | Interface and code comments | Inputs, outputs, guarantees and relevant invariants | Unnecessary caller-specific assumptions or review history |
-| Activity handoff | Why the work matters, decisions, evidence, open questions and next action | Repeating authoritative definitions |
+| Activity handoff | See the [Handover Guide](handover.md) | Repeating another artifact's knowledge |
 
 For example, instead of "The receiving designer defines the schemas and reviews the proposed architectural decisions before implementation", link the architectural decisions directly: "Architectural decisions are indexed in [the ADR index]."
 

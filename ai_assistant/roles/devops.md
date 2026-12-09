@@ -76,4 +76,4 @@ is independently reviewed. A passing CI job alone is not the definition of done.
 
 Use the [Engineering Questions Guide](../guides/engineering_questions.md)
 to route decisions outside my ownership. Keep durable knowledge in its owning
-artifact and handover details in the activity or PR.
+artifact. Follow the [Handover Guide](../guides/handover.md) and [PR description guide](../guides/pr_description_guide.md).
