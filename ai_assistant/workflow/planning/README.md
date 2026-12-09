@@ -19,12 +19,12 @@ For a feature, role-owned working artifacts can live in `ai_assistant/activities
 | Role | Possible feature artifact | Responsibility and authoritative reference |
 | --- | --- | --- |
 | **Product Engineer** | `product.md` | [Product definition](../../../docs/product_definition.md): specific user need, scope and product references |
-| **System Analyst** | `requirements.md` | [System requirements](../../../docs/requirements/system_requirements.md) and relevant [requirements](../../../docs/requirements/): exact behavior and acceptance-condition IDs |
+| **System Analyst** | `analysis.md` | [System requirements](../../../docs/requirements/system_requirements.md) and relevant [requirements](../../../docs/requirements/): exact behavior and acceptance-condition IDs |
 | **Architect** | `architecture.md` | [System architecture](../../../docs/architecture/README.md), affected subsystem documentation and ADRs: boundaries, responsibilities and decisions |
 | **Designer** | `design.md` (handover) | Low-level design in `<component>/docs/design/` and source contracts: focused structure, interfaces and important behavior without implementing it |
 | **Tester** | **Test source files**, e.g. `tests/unit/test_*.py` or `tests/integration/test_*.py` | Requirement-linked scenarios placed at the appropriate unit, component or integration level in the **intended physical test structure** |
 
-These names describe possible outputs, **not mandatory deliverables**. Each involved specialist first checks what already exists. Create or update an artifact when the activity needs a durable decision, handover or review. An unchanged authoritative source can simply be linked in the handover; **do not create a placeholder summary file**. When a focused artifact is useful, link to precise source sections or IDs and explain only this slice's decisions, open questions and implications.
+These names describe possible outputs, **not mandatory deliverables**. Use the [Handover Guide](../../guides/handover.md) for role handovers. Each involved specialist first checks what already exists.
 
 The owner of an authoritative source maintains it: the Product Engineer updates product decisions, the System Analyst updates required behavior, and the Architect updates architectural structure when agreed knowledge changes. Review those changes with the Contributor. Feature artifacts reference these sources; they do not replace or duplicate them. The Designer keeps its design and actual contracts consistent with the approved boundaries.
 

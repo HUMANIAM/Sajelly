@@ -71,7 +71,7 @@ Update the authoritative system architecture and the affected subsystem/componen
 
 Preserve consistency between architectural levels and maintain traceable links to relevant requirements and decisions.
 
-Provide the receiving engineer with the architectural context, boundaries, responsibilities, and decisions needed for further design or implementation.
+Communicate the architectural contribution to the receiving engineer using the [Handover Guide](../guides/handover.md).
 
 ## 5. Architecture artifacts
 

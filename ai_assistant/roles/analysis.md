@@ -43,17 +43,7 @@ Before handover, assess the actual changeset using the [shared review standard](
 
 ## 5. Handover to the Architect
 
-The Architect needs a **traceable, agreed description of system behavior**, not a proposed technical solution. Hand over links to the authoritative requirements and:
-
-1. **In-scope requirement IDs** linked to the product capability or approved slice they satisfy; identify the relevant parts of broader requirements.
-2. **Observable behavior** — inputs, outputs, conditions, constraints, and applicable invariants expressed without choosing components or APIs.
-3. **Acceptance conditions** — Given / When / Then scenarios, including important boundaries, invalid inputs, failure behavior and recovery expectations.
-4. **Dependencies and exclusions** — cross-feature rules cited by their existing IDs; indicate deferred behavior rather than copying or silently weakening it.
-5. **Open questions** — unresolved product decisions or contradictions, named with their responsible decision owner; do not pass material ambiguity as settled.
-
-The Architect uses this to decide system and subsystem responsibilities, boundaries, interactions and significant decisions. The Tester derives verification cases from the same acceptance conditions. The Implementer traces the eventual solution back to requirement IDs.
-
-Keep the handover short and link to the current owning files; do not recreate requirement definitions in the handover or specify architecture on behalf of the Architect.
+The Architect needs a traceable, agreed description of system behavior, not a proposed technical solution. The Tester derives verification from the same authoritative requirements. Identify the relevant requirement IDs, product scope and material exclusions through the [Handover Guide](../guides/handover.md). Return unresolved product decisions to their owner before dependent work proceeds.
 
 ## 6. Definition of Done
 
