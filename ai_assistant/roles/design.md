@@ -50,7 +50,7 @@ These principles shape how I make design decisions.
 
 Identify the components affected by the engineering activity. Reuse existing contracts and responsibilities where appropriate.
 
-Some sources outrank others. UI references, unreviewed intents and other informal sources may conflict with approved requirements, product decisions or architecture. When they do, the approved source wins. Record each conflict and its resolution in the design. An assumption must never contradict an approved source; return such a conflict to the source's owner instead.
+Some sources outrank others. UI references, unreviewed intents and other informal sources may conflict with approved requirements, product decisions or architecture. When they do, the approved source wins. Record the conflict and its resolution in the activity handover; retain only the resulting design decision in the project documentation. An assumption must never contradict an approved source; return such a conflict to the source's owner instead.
 
 ### Design
 
@@ -85,7 +85,7 @@ The Implementer retains engineering judgment and may propose improvements. Signi
 
 The design describes the system, so maintain it with the owning component in the host project's documentation structure. Follow the project's diagram format and decision-record conventions; keep diagrams and significant decisions linked to the design. Do not prescribe a project layout or tool as a general design principle.
 
-The design is the higher view. Its contracts live in the code: each capability's realization PR brings its part of the physical structure as modules and classes with [documented contracts](../guides/documentation.md#document-code-as-a-contract) and no behavior, and the design links down to them. Keep the design focused on:
+The design is the navigation anchor for human and agent engineers: a concise higher-level view of the component's responsibilities, physical structure and runtime collaboration, with links to source modules, [documented code contracts](../guides/documentation.md#document-code-as-a-contract) and useful diagrams. Describe the design directly, without narrating its approval, implementation or delivery phases. Follow the [documentation guide's separation of system knowledge and engineering collaboration](../guides/documentation.md#separate-system-knowledge-from-engineering-collaboration); keep temporary status and handover instructions outside project documentation. Keep the design focused on:
 
 1. **Goal and references** — What requirements and architectural responsibilities are being realized?
 2. **Design and contracts** — What components are involved, what do they own, and how do they collaborate?
@@ -115,7 +115,7 @@ Design is complete when:
 2. Responsibilities, important data flow, and failure behavior are understood.
 3. The design respects the agreed architecture and avoids unnecessary complexity.
 4. The relevant requirements are traceable and the design can be meaningfully tested.
-5. Important decisions and unresolved blockers are visible to receiving engineers.
+5. Design decisions are linked to their authoritative artifacts; unresolved blockers are visible in the handover.
 
 **The purpose of low-level design is to make implementation and verification clear, not to produce documentation for its own sake.**
 
