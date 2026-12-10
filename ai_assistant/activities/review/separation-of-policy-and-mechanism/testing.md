@@ -2,13 +2,17 @@
 
 ## Contribution
 
-Designer: align the public audio decoder target, duration parameter, returned audio and domain error with the accepted design. Tester: align existing duration and explanation cases; verify TC-MEDIA-014 against the real PyAV-backed public capability and TC-MEDIA-015 against observed source-frame consumption.
+Designer: declare the incremental normalized frame-decoding boundary. Tester: verify the decoder's duration boundaries using real recordings and control frame requests at the declared boundary.
 
-The regression uses a 30-second compressed recording and a one-second duration limit (48,000 PCM bytes). Python-traced peak must not exceed the limit plus a provisional 256 KiB overhead allowance. The fixture is constructed before tracing. The test addresses output accumulation, not total process memory or native allocation. TC-MEDIA-015 separately observes source frames requested by the decoder and checks that rejection occurs before the complete recording is consumed; it does not measure native read-ahead. Native allocation measurement remains separate; the earlier subprocess experiment did not measure it.
+TC-MEDIA-014 checks rejection of a real 30-second recording with a one-second limit. TC-MEDIA-015 checks exactly three requests for half-second frames: two fit, the third exceeds the limit, and no fourth may be requested. The provisional allocation threshold and third-party interception are removed. Frame requests establish early termination at the declared boundary, not a quantitative memory bound or vendor read-ahead.
+
+VOICE-005 test identifiers follow the first acceptance row that references each case; the tests and verification links were renumbered together. The former 013/011/012 decoder cases are now 011/012/013 respectively. Historical CI and review records retain their original identifiers.
 
 ## Handover
 
-The old decode loop deliberately remains unbounded in RED. Duration enforcement, including flushing, and translation of DecodedDurationExceeded into RecordingTooLong are GREEN work. Confirm the new failure reasons in CI before accepting RED; the provisional tolerance needs calibration against actual GREEN behavior.
+The old decode loop remains unchanged in RED; the new frame-decoding contract is declared but not implemented or called. GREEN realizes incremental normalized frame decoding (including resampler flush), counts samples at the target rate, checks the limit before accumulating output, and maps DecodedDurationExceeded into RecordingTooLong. Ensure that rejected output is not returned and the source is closed. Review the vendor integration for incremental consumption without buffering the complete output. The original P1 resource finding remains open for independent rereview and actual GREEN evidence.
+
+An unsupported container is decoded before its format is rejected; if decoding hits the duration limit first, the duration error takes precedence. No policy change is intended.
 
 ## PR
 

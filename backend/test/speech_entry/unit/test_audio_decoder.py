@@ -267,18 +267,16 @@ def test_stops_requesting_frames_when_duration_limit_is_exceeded(
     frame_duration = 0.5
     samples_per_frame = int(frame_duration * target.sample_rate)
 
-    frame = AudioFrame(format="s16", layout="mono", samples=samples_per_frame)
-    frame.sample_rate = target.sample_rate
-    for plane in frame.planes:
-        plane.update(bytes(plane.buffer_size))  # Silence.
+    frames = []
+    for _ in range(3):
+        frame = AudioFrame(format="s16", layout="mono", samples=samples_per_frame)
+        frame.sample_rate = target.sample_rate
+        for plane in frame.planes:
+            plane.update(bytes(plane.buffer_size))  # Silence.
+        frames.append(frame)
 
     request_frame = Mock(
-        side_effect=[
-            frame,
-            frame,
-            frame,
-            AssertionError("Requested a frame after exceeding limit"),
-        ]
+        side_effect=[*frames, AssertionError("Requested a frame after exceeding limit")]
     )
     frame_source = Mock(return_value=iter(request_frame, None))
     monkeypatch.setattr(audio_decoder, "decode_frames", frame_source)

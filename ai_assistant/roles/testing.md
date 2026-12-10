@@ -22,7 +22,11 @@ implementation being tested.
   how the current implementation happens to work. Assert exact expectations
   unless the contract or established measurement limitations justify a tolerance;
   name and explain that tolerance. Match the observation to the promise: memory
-  measurements alone do not establish early termination.
+  measurements alone do not establish early termination. Before designing tests,
+  identify existing collaborator capabilities and documented guarantees with the
+  Designer. Verify our component's behavior and its use of those capabilities,
+  not vendor internals. If verification needs intrusive mocks, reconsider the
+  boundary together before complicating the test.
 - **Use the minimum sufficient tests and test data.** Each case must add distinct evidence. Reuse existing verification instead of repeating it; test different contracts separately.
 - **Testing infrastructure enables verification.** Keep application launch,
   dependency configuration, test data setup, observation and cleanup in reusable
