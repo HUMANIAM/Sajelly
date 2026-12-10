@@ -6,7 +6,7 @@ import pytest
 from src.speech_entry import service
 from src.speech_entry.audio_model import MODEL_AUDIO_FORMAT, AudioInput
 from src.speech_entry.errors import SajellyError
-from src.speech_entry.media import (
+from src.speech_entry.audio_decoder import (
     Container,
     DecodedDurationExceeded,
     DecodedRecording,
@@ -26,12 +26,12 @@ from src.speech_entry.service import (
     "recording",
     [
         pytest.param(
-            b"abc",
+            b"abc",  # One byte below the encoded size limit
             marks=pytest.mark.id("TC-VOICE-005-020"),
             id="TC-VOICE-005-020",
         ),
         pytest.param(
-            b"abcd",
+            b"abcd",  # Exactly at the encoded size limit
             marks=pytest.mark.id("TC-VOICE-005-006"),
             id="TC-VOICE-005-006",
         ),

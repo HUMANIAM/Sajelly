@@ -7,7 +7,11 @@ import pytest
 from src.speech_entry import service
 from src.speech_entry.service import RecordingTooLong, validate_recording
 
-from sajelly_testing_helpers.recordings import Format, an_audio_record, captured_duration
+from sajelly_testing_helpers.recordings import (
+    Format,
+    an_audio_record,
+    captured_duration,
+)
 
 
 @pytest.mark.requirement("VOICE-005")

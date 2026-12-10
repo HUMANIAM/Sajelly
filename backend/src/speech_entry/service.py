@@ -1,7 +1,7 @@
 """Turns recordings into proposal revisions and speaks their summaries.
 
 The service holds Sajelly's rules for a recording (VOICE-005): its size, its
-format and its audio. The media module only decodes.
+format and its audio. The audio decoder only decodes.
 """
 
 import math
@@ -16,14 +16,14 @@ from src.speech_entry.audio_model import (
     SpokenAudio,
 )
 from src.speech_entry.errors import SajellyError
-from src.speech_entry.media import Container, UndecodableRecording, decode_to
+from src.speech_entry.audio_decoder import Container, UndecodableRecording, decode_to
 from src.speech_entry.proposal import Proposal, ProposalStore
 
 MAX_RECORDING_BYTES = 2_000_000
 MAX_RECORDING_SECONDS = 180
 BYTES_PER_MB = 1_000_000
 
-# WebM and Matroska; media names both MATROSKA, since WebM is a subset of it.
+# WebM and Matroska; the audio decoder names both MATROSKA, since WebM is a subset of it.
 SUPPORTED_CONTAINERS = frozenset({Container.MATROSKA})
 
 
@@ -83,7 +83,7 @@ def validate_recording(recording: bytes) -> AudioInput:
 
     The size is checked first, so an empty or oversized upload is never
     decoded: a recording holds 1 to MAX_RECORDING_BYTES bytes, inclusive. Then
-    the media module decodes it within MAX_RECORDING_SECONDS, and its
+    the audio decoder decodes it within MAX_RECORDING_SECONDS, and its
     container must be one of SUPPORTED_CONTAINERS.
 
     Args:

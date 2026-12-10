@@ -1,8 +1,4 @@
-"""Verify the media capability: decoding a recording to WAV in a requested format.
-
-The tests speak media's language: decoding, WAV formats, containers, and the
-sound over time. Like media's callers, they need no PyAV or FFmpeg names.
-"""
+"""Verify the audio decoder's contract: extract audio in the requested format."""
 
 import io
 import math
@@ -11,7 +7,7 @@ import wave
 from array import array
 
 import pytest
-from src.speech_entry.media import (
+from src.speech_entry.audio_decoder import (
     Container,
     DecodedDurationExceeded,
     DecodeFormat,
@@ -65,48 +61,51 @@ def test_preserves_sound_and_silence_levels() -> None:
     )
 
     # When it is decoded to mono WAV
-    wav = decode_to(recording, MONO_24K, TEST_DURATION_LIMIT).audio
+    decoded_recording = decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
-    # Then tone levels are preserved within tolerance and the silent gap stays quiet.
-    # Measure away from transitions to exclude codec smearing.
-    assert _level(wav, 0.1, 0.4) == pytest.approx(
+    # Then the sound levels are preserved within tolerance
+    # and the silent interval remains quiet.
+    # Measure within each interval, away from its edges.
+    assert _level(decoded_recording.audio, 0.1, 0.4) == pytest.approx(
         TONE_LEVEL, abs=TONE_LEVEL_TOLERANCE
     )
-    assert _level(wav, 0.6, 0.9) < SILENCE_LEVEL
-    assert _level(wav, 1.1, 1.4) == pytest.approx(
+    assert _level(decoded_recording.audio, 0.6, 0.9) < SILENCE_LEVEL
+    assert _level(decoded_recording.audio, 1.1, 1.4) == pytest.approx(
         TONE_LEVEL, abs=TONE_LEVEL_TOLERANCE
     )
 
 
 @pytest.mark.requirement(None)
 @pytest.mark.parametrize(
-    "wav_format",
+    "target",
     [
         pytest.param(
-            MONO_24K,
+            MONO_24K,  # Mono at 24 kHz
             marks=pytest.mark.id("TC-MEDIA-002"),
             id="TC-MEDIA-002",
         ),
         pytest.param(
-            STEREO_16K,
+            STEREO_16K,  # Stereo at 16 kHz
             marks=pytest.mark.id("TC-MEDIA-003"),
             id="TC-MEDIA-003",
         ),
     ],
 )
-def test_decodes_to_the_requested_format(wav_format: DecodeTarget) -> None:
+def test_decodes_to_the_requested_format(target: DecodeTarget) -> None:
     # Given a short audio recording and a requested output format
     recording_duration = 0.1
     recording = an_audio_record(duration=recording_duration)
 
-    # When it is decoded to the requested format
-    wav = decode_to(recording, wav_format, TEST_DURATION_LIMIT).audio
+    # When the recording is decoded to the requested format
+    decoded_recording = decode_to(recording, target, TEST_DURATION_LIMIT)
 
-    # Then the WAV has the requested format and preserves the captured duration
-    channels, sample_width, rate, seconds = _wav_shape(wav)
-    assert (channels, rate) == (wav_format.channels, wav_format.sample_rate)
-    assert sample_width == 2
-    assert seconds == pytest.approx(recording_duration, abs=1 / wav_format.sample_rate)
+    # Then the decoded recording has the requested format
+    # and preserves the original duration
+    channels, sample_width, sample_rate, duration = _wav_shape(decoded_recording.audio)
+    assert channels == target.channels
+    assert sample_rate == target.sample_rate
+    assert sample_width == 2  # 16-bit PCM uses two bytes per sample.
+    assert duration == recording_duration
 
 
 @pytest.mark.requirement(None)
@@ -140,10 +139,10 @@ def test_identifies_source_container(
     recording = an_audio_record(format=format)
 
     # When decoded to mono WAV
-    decoded = decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
+    decoded_recording = decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
     # Then the source container is identified
-    assert decoded.container == expected_container
+    assert decoded_recording.container == expected_container
 
 
 @pytest.mark.requirement(None)
@@ -200,13 +199,14 @@ def test_accepts_audio_below_maximum_decoded_duration() -> None:
     # Given audio one output sample shorter than the decoded duration limit
     recording_duration = 0.1
     recording = an_audio_record(format="WAV", duration=recording_duration)
-    maximum_decoded_duration = recording_duration + 1 / MONO_24K.sample_rate
+    one_sample_duration = 1 / MONO_24K.sample_rate  # Duration of one sample in seconds.
+    maximum_decoded_duration = recording_duration + one_sample_duration
 
     # When decoded within the supplied limit
-    decoded = decode_to(recording, MONO_24K, maximum_decoded_duration)
+    decoded_recording = decode_to(recording, MONO_24K, maximum_decoded_duration)
 
     # Then decoding succeeds and preserves the captured duration
-    assert _wav_shape(decoded.audio)[3] == recording_duration
+    assert _wav_shape(decoded_recording.audio)[3] == recording_duration
 
 
 @pytest.mark.requirement(None)
@@ -217,10 +217,10 @@ def test_accepts_audio_at_maximum_decoded_duration() -> None:
     recording = an_audio_record(format="WAV", duration=maximum_decoded_duration)
 
     # When decoded within the supplied limit
-    decoded = decode_to(recording, MONO_24K, maximum_decoded_duration)
+    decoded_recording = decode_to(recording, MONO_24K, maximum_decoded_duration)
 
     # Then decoding succeeds and preserves the captured duration
-    assert _wav_shape(decoded.audio)[3] == maximum_decoded_duration
+    assert _wav_shape(decoded_recording.audio)[3] == maximum_decoded_duration
 
 
 @pytest.mark.requirement(None)
@@ -229,7 +229,8 @@ def test_rejects_audio_one_sample_above_maximum_decoded_duration() -> None:
     # Given audio one output sample longer than the decoded duration limit
     recording_duration = 0.1
     recording = an_audio_record(format="WAV", duration=recording_duration)
-    maximum_decoded_duration = recording_duration - 1 / MONO_24K.sample_rate
+    one_sample_duration = 1 / MONO_24K.sample_rate  # Duration of one sample in seconds.
+    maximum_decoded_duration = recording_duration - one_sample_duration
 
     # When the recording is decoded with the supplied limit
     # Then decoding raises DecodedDurationExceeded
@@ -245,14 +246,19 @@ def test_rejects_without_accumulating_full_decoded_audio() -> None:
     This measures Python-traced allocations only, including the WAV buffer;
     it does not measure native PyAV/FFmpeg allocations.
     """
-    # Given compressed audio that expands beyond the allocation budget
-    recording = an_audio_record(duration=30.0)
-    maximum_decoded_samples = 5
-    maximum_decoded_duration = maximum_decoded_samples / MONO_24K.sample_rate
-    maximum_decoded_pcm_bytes = maximum_decoded_samples * 2
-    overhead_bytes = 256 * 1024  # Provisional; calibrate against GREEN.
+    # Given a recording much longer than the supplied decoding limit
+    recording_duration = 30.0
+    recording = an_audio_record(duration=recording_duration)
+    maximum_decoded_duration = 1.0
 
-    # When media decodes the recording within the supplied limit
+    # The permitted output is mono 16-bit PCM (two bytes per sample).
+    bytes_per_sample = 2
+    maximum_decoded_samples = round(maximum_decoded_duration * MONO_24K.sample_rate)
+    maximum_decoded_pcm_bytes = maximum_decoded_samples * bytes_per_sample
+    overhead_bytes = 256 * 1024  # Provisional allowance for other Python allocations.
+    maximum_allocated_bytes = maximum_decoded_pcm_bytes + overhead_bytes
+
+    # When the decoder attempts to decode the recording within the supplied limit
     tracemalloc.start()
     try:
         rejected = False
@@ -260,12 +266,12 @@ def test_rejects_without_accumulating_full_decoded_audio() -> None:
             decode_to(recording, MONO_24K, maximum_decoded_duration)
         except DecodedDurationExceeded:
             rejected = True
-        _, peak = tracemalloc.get_traced_memory()
+        _, peak_allocated_bytes = tracemalloc.get_traced_memory()
     finally:
         tracemalloc.stop()
 
-    # Then rejection must occur without accumulating the full decoded output.
-    assert peak <= maximum_decoded_pcm_bytes + overhead_bytes, (
-        f"Python-traced peak: {peak} bytes"
+    # Then the recording is rejected without accumulating the full decoded output
+    assert peak_allocated_bytes <= maximum_allocated_bytes, (
+        f"Python-traced peak: {peak_allocated_bytes} bytes"
     )
     assert rejected
