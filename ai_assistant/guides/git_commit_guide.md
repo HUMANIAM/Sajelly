@@ -68,6 +68,15 @@ as the `activity` in the Git commit header defined by
 
 Choose the intention that describes the coherent committed outcome. A change
 that contains independent intentions should be split into separate commits.
+Use `review` for a committed review outcome, such as durable findings or their
+agreed disposition. A correction arising from review uses the activity that
+describes its actual outcome (for example `bug_fix`, `doc`, or `test`); reference
+the finding in its message.
+
+Group all artifacts of one coherent engineering role contribution in the same
+commit: its authoritative project changes and its necessary Zorba handover or
+engineering-workspace changes. Do not scatter one role's contribution across
+commits by file type, or combine unrelated role contributions. Separate logical design, joint RED (Designer contracts and Tester tests with requirement links), GREEN implementation and verification as defined by the [realization workflow](../workflow/realization/README.md). A coherent collaborative contribution can include multiple roles; attribute each role and keep the artifacts together.
 Exploration, analysis, and design may exist before a commit; when their results
 enter the repository, classify the committed outcome rather than the
 conversation that produced it.

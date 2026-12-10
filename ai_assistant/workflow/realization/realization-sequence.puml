@@ -27,30 +27,28 @@ group PR 1 — Low-level design, documents only (when no approved design exists)
 end
 
 loop Each capability, in the order they build on each other: one PR
-  group Commit 1 — Production API (when the capability needs one)
+  group Commit 1 — RED (Designer + Tester)
     Zorba -> Designer: The capability and its design
-    Designer -> Designer: Modules and documented contracts, no behavior
-  end
-  group Commit 2 — RED tests linked to requirements
-    Zorba -> Tester: The capability's API + scenarios
+    Designer -> Tester: Callable production contracts, existing behavior preserved
+    Zorba -> Tester: Approved requirements + scenarios
     opt Missing contract or unclear expected behavior
       Tester --> Zorba: Raise blocker
       Zorba -> Designer: Route to responsible owner
       Designer --> Zorba: Reviewed contract / decision
     end
     Tester -> Tester: Executable tests; link test <-> requirement
-    Tester -> Tester: Push alone; CI records meaningful RED
+    Tester -> Tester: Commit contracts + tests + links together\nBuild and collect; push meaningful RED
   end
-  group Commit 3 — GREEN, the minimal implementation
+  group Commit 2 — GREEN, the minimal implementation
     Zorba -> Implementer: RED tests
     opt Missing contract or conflict
       Implementer --> Zorba: Raise question
       Zorba -> Designer: Route to responsible owner
       Designer --> Zorba: Reviewed correction
     end
-    Implementer -> Implementer: Minimal behavior; tests GREEN
+    Implementer -> Implementer: Minimal behavior + implementation-specific tests; GREEN
   end
-  group Commit 4 — Verification report
+  group Commit 3 — Verification report
     Tester -> Tester: Report: RED column -> RED commit,\nGREEN column -> GREEN commit
   end
   Zorba -> Contributor: Present the capability PR
@@ -59,7 +57,7 @@ end
 
 note over Contributor,Implementer
 When both paths are GREEN, an integration PR follows the
-same four commits: end-to-end tests RED against the real
+same three commits: end-to-end tests RED against the real
 backend, the mock replaced, GREEN, and its report.
 end note
 @enduml

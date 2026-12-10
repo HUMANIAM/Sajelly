@@ -121,11 +121,11 @@ Sajelly shall allow users to record customer information and corrections directl
 
 The following MVP constraints shall apply to both initial and correction recordings:
 
-- Supported format: WebM only.
-- Maximum duration: 240 seconds (4 minutes) of captured audio, excluding paused time.
-- Maximum size: 25,000,000 bytes (25 MB).
+- Supported containers: Matroska, including WebM, containing decodable audio samples.
+- Captured audio duration: positive, up to 180 seconds (3 minutes), inclusive, excluding paused time.
+- Encoded recording size: 1 to 2,000,000 bytes (2 MB), inclusive.
 
-Users shall be able to pause recording without discarding captured audio, then resume or send it. Reaching the 240-second limit shall pause capture, preserve the audio, and offer Send or Restart; the limit shall never trigger automatic submission.
+Users shall be able to pause recording without discarding captured audio, then resume or send it. Reaching the duration or size limit shall pause capture, preserve the audio, and offer Send or Restart; neither limit shall trigger automatic submission.
 
 Before Restart discards an existing recording, Sajelly shall clearly explain that the captured audio will be lost and require an explicit choice to **Confirm Restart** or **Cancel**. Cancel shall retain the recording; Confirm Restart shall discard the previous audio and begin a new recording.
 
@@ -137,20 +137,26 @@ If the user cancels during processing, Sajelly shall abandon the current request
 
 **Acceptance Criteria**
 
+For recording validation, all other constraints hold where applicable. Reject an invalid recording without requiring properties that cannot be established.
+
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
-| Valid recording accepted | **Given** a valid WebM recording within the duration and size limits<br>**When** submitted<br>**Then** Sajelly accepts it for processing. | — |
-| Unsupported format | **Given** an unsupported recording format<br>**When** submitted<br>**Then** Sajelly rejects it and explains the issue. | — |
-| Longer than 240 seconds | **Given** a submitted recording longer than 240 seconds<br>**When** submitted<br>**Then** Sajelly rejects it and explains the duration limit. | — |
-| Larger than 25,000,000 bytes | **Given** a recording larger than 25,000,000 bytes<br>**When** submitted<br>**Then** Sajelly rejects it and explains the size limit. | — |
-| Exactly at a limit | **Given** a recording exactly at either limit, with the other limit satisfied<br>**When** submitted<br>**Then** it is accepted if otherwise valid. | — |
-| Pause and resume | **Given** the user pauses an in-progress recording<br>**When** they choose Resume<br>**Then** recording continues with the previously captured audio intact and paused time does not consume the duration allowance. | — |
-| 240-second limit reached | **Given** a recording reaches 240 seconds of captured audio<br>**When** the limit is reached<br>**Then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything. | — |
+| Supported format accepted | **Given** a recording in a supported container<br>**When** submitted<br>**Then** Sajelly accepts it for processing. | [TC-VOICE-005-001](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-002](../../backend/test/speech_entry/unit/test_service.py) · unit; [TC-VOICE-005-003](../../backend/test/speech_entry/integration/test_service_media.py), [TC-VOICE-005-004](../../backend/test/speech_entry/integration/test_service_media.py) · integration |
+| Unsupported format rejected | **Given** a recording in an unsupported container<br>**When** submitted<br>**Then** Sajelly rejects it and explains that the user should record again. | [TC-VOICE-005-005](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-006](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-007](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-008](../../backend/test/speech_entry/unit/test_service.py) · unit |
+| Valid size accepted | **Given** a recording within the permitted encoded size range<br>**When** submitted<br>**Then** Sajelly accepts it for processing. | [TC-VOICE-005-001](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-002](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-009](../../backend/test/speech_entry/unit/test_service.py) · unit |
+| Invalid size rejected | **Given** a recording outside the permitted encoded size range<br>**When** submitted<br>**Then** Sajelly rejects it before decoding and explains why: it is empty, or it is over the size limit. | [TC-VOICE-005-010](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-011](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-012](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-013](../../backend/test/speech_entry/unit/test_service.py) · unit |
+| Valid duration accepted | **Given** a recording within the permitted captured audio duration<br>**When** submitted<br>**Then** Sajelly accepts it for processing. | [TC-VOICE-005-001](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-014](../../backend/test/speech_entry/unit/test_service.py) · unit; [TC-VOICE-005-003](../../backend/test/speech_entry/integration/test_service_media.py), [TC-VOICE-005-004](../../backend/test/speech_entry/integration/test_service_media.py) · integration |
+| Invalid duration rejected | **Given** a recording exceeding the permitted captured audio duration<br>**When** submitted<br>**Then** Sajelly rejects it and explains the duration limit. | [TC-VOICE-005-015](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-016](../../backend/test/speech_entry/unit/test_service.py) · unit; [TC-VOICE-005-017](../../backend/test/speech_entry/integration/test_service_media.py) · integration |
+| Decodable audio accepted | **Given** a recording containing decodable audio samples<br>**When** submitted<br>**Then** Sajelly accepts it for processing. | [TC-VOICE-005-001](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-002](../../backend/test/speech_entry/unit/test_service.py) · unit; [TC-VOICE-005-003](../../backend/test/speech_entry/integration/test_service_media.py), [TC-VOICE-005-004](../../backend/test/speech_entry/integration/test_service_media.py) · integration |
+| Undecodable audio rejected | **Given** a recording without decodable audio samples<br>**When** submitted<br>**Then** Sajelly rejects it before speech processing and explains that the user should record again. | [TC-VOICE-005-008](../../backend/test/speech_entry/unit/test_service.py), [TC-VOICE-005-018](../../backend/test/speech_entry/unit/test_service.py) · unit |
+| Pause and resume | **Given** the user pauses an in-progress recording<br>**When** they choose Resume<br>**Then** recording continues with the previously captured audio intact. | — |
+| Size limit reached | **Given** a recording reaches the size limit<br>**When** the limit is reached<br>**Then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything. | — |
+| Duration limit reached | **Given** a recording reaches the captured audio duration limit<br>**When** the limit is reached<br>**Then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything. | — |
 | Send while paused | **Given** the recording is paused<br>**When** the user chooses Send<br>**Then** the captured audio is submitted without requiring Resume. | — |
 | Restart warning | **Given** the user selects Restart while captured audio exists<br>**When** the warning is displayed<br>**Then** the user is informed that restarting will discard that audio and must explicitly choose Confirm Restart or Cancel. | — |
 | Restart cancelled | **Given** the Restart warning is displayed<br>**When** the user chooses Cancel<br>**Then** the existing recording remains intact and is not restarted or submitted. | — |
 | Restart confirmed | **Given** the Restart warning is displayed<br>**When** the user chooses Confirm Restart<br>**Then** the existing recording is discarded and a new recording can begin. | — |
-| Correction recording | **Given** a correction recording<br>**When** submitted<br>**Then** the same format, duration, and size rules apply. | — |
+| Correction recording | **Given** a correction recording<br>**When** submitted<br>**Then** the same format, size, duration and decodable audio rules apply as for an initial recording. | — |
 | Processing state | **Given** a valid recording is sent<br>**When** Sajelly starts processing<br>**Then** a loading indicator and Cancel action are visible and other interactions are blocked. | — |
 | Processing succeeds | **Given** processing succeeds without cancellation<br>**When** the proposed note is ready<br>**Then** Sajelly exits Processing and presents the note for review without saving a business record. | — |
 | Cancel during processing | **Given** Sajelly is processing a recording<br>**When** the user selects Cancel<br>**Then** Sajelly abandons the request, discards the recording, shows "تم إلغاء الطلب وحذف التسجيل", and returns to the ready-to-record state without saving data. | — |

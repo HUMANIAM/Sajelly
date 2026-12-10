@@ -33,7 +33,7 @@ One backend deployment is sufficient. These responsibilities are modules within 
 | OpenAI API (`gpt-audio-1.5`) | External speech model: understands recordings and speaks summaries |
 | FastAPI and Uvicorn | HTTP application and its server |
 | python-multipart | Receiving recordings as form uploads |
-| PyAV (bundles FFmpeg's libraries) | Decoding WebM recordings for the audio model |
+| PyAV (bundles FFmpeg's libraries) | Decoding WebM and Matroska recordings for the audio model |
 | httpx2 | HTTP client for calling external providers |
 
 ## 3. System structure
@@ -48,8 +48,8 @@ The database and recording volume are complementary stores: transactions govern 
 
 | Component | Owns | Boundary |
 | --- | --- | --- |
-| API and access boundary | Validate keys and request/media limits, establish actor identity, authorize protected reads and commands, return structured results and spoken-feedback status | User identity comes from the validated key, never a posted owner field. Protected media is accessed through this boundary. |
-| Speech Workflow | Recording submission, durable processing identity, draft context, provider coordination, clarification, and spoken review | Produces candidate changes; cannot confirm records or bypass draft mutation checks. |
+| API and access boundary | Validate keys and transport constraints, establish actor identity, authorize protected reads and commands, return structured results and spoken-feedback status | User identity comes from the validated key, never a posted owner field. Protected media is accessed through this boundary. |
+| Speech Workflow | Recording submission and recording policy, durable processing identity, draft context, provider coordination, clarification, and spoken review | Produces candidate changes; cannot confirm records or bypass draft mutation checks. |
 | Provider Adapters | Speech-to-text, interpretation, and text-to-speech contracts; translate provider failures into application outcomes | No business rules, access keys, or direct database writes. One vendor may supply several capabilities. |
 | Draft Service | Latest unfinished state, revisions, unresolved issues, intended operation, correction history, and safe application of processing results | Writes unconfirmed progress only. Checks the expected revision before applying typed or interpreted changes. |
 | Customer and Sale Rules | Customer identification and uniqueness semantics, required fields, financial validation, derived balance, and conflict detection | Shared by draft validation and confirmation. Model output and client calculations cannot override these rules. |
@@ -78,7 +78,7 @@ A review bundle must cover every customer and sale value whose replacement the u
 
 ### Capture and interpret
 
-The API validates access and recording constraints before accepting a submission for processing. An upload is acknowledged as recoverable only after the audio and its database reference are durable. A stable submission identity prevents retry from creating another draft.
+The API validates access, and Speech Workflow validates recording constraints through its application and media capabilities before a submission is accepted for processing. An upload is acknowledged as recoverable only after the audio and its database reference are durable. A stable submission identity prevents retry from creating another draft.
 
 Speech Workflow loads the intended draft context and calls the transcription and interpretation adapters outside the database transaction. It offers understood changes to Draft Service, which applies the same customer and sale rules used at confirmation. Known information and unresolved issues are retained; no confirmed record changes.
 
@@ -132,7 +132,7 @@ Each ADR states its status; one without an accepted status is a proposal. Respon
 | Drafts | [Temporary proposals in a bounded store](adrs/drafts/temporary-proposals.md): interaction without persistence, at the cost of losing proposals on restart. |
 | Voice invocation | [Provider invocation outside business authority](adrs/voice-invocation/provider-boundaries.md): inspectable speech stages and safe retries, with separate provider and business failure outcomes. |
 | Voice invocation | [One audio model understands and speaks](adrs/voice-invocation/single-audio-model.md): one provider and speech only on request, with unchanged details resting on the model and the user's review. |
-| Voice invocation | [The backend checks every recording before the model hears it](adrs/voice-invocation/server-side-recording-checks.md): exact limits on decoded audio, at the cost of decoding every recording. |
+| Voice invocation | [The backend checks every recording before the model hears it](adrs/voice-invocation/server-side-recording-checks.md): encoded size and duration constraints, enforced with bounded decoding before model invocation. |
 
 ## 8. Review and implementation handoff
 

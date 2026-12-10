@@ -22,13 +22,14 @@ A blank **Answer** means the question is open. A short answer with a link means 
 
 ## Current team — whom to ask
 
-Use this routing table to choose the owner of a question or the next piece of work. [Zorba](../roles/zorba.md) coordinates routing and gives specialists a concise handover summary. Every role uses the [shared Intent Guide](intent.md) when clarification is needed; it does not imply that every conversation needs an activity document.
+Use this routing table to choose the owner of a question or the next piece of work. [Zorba](../roles/zorba.md) coordinates routing and passes context using the [Handover Guide](handover.md). Every role uses the [shared Intent Guide](intent.md) when clarification is needed; it does not imply that every conversation needs an activity document.
 
 | Question or work | Responsible role | Where the answer belongs |
 | --- | --- | --- |
 | What does the contributor want, why, and which role should handle it? | [Zorba, the Intent Engineer](../roles/zorba.md) | Contributor-approved `intent.md` contract for engineering contributions; concise routing context for questions. |
 | Which product need, capability, experience, priority, or scope should be agreed? | [Product Engineer](../roles/product.md) | Product definition, agreed with the contributor. |
 | What behavior, business rules, and acceptance conditions must the system satisfy? | [System Analyst](../roles/analysis.md) | System requirements. |
+| Does an engineering contribution satisfy its task contract and applicable engineering knowledge? | [Zorba Reviewer](../roles/reviewer.md) | Independent local review findings or GitHub PR review comments. Artifacts remain with their responsible owner. For requirements use the [Requirements Engineering Guide](requirements.md). |
 | Which system or subsystem owns a responsibility, boundary, or interaction? | [Architect](../roles/architecture.md) | Architecture and architectural decisions. |
 | What detailed contracts and component collaboration implement the agreed architecture? | [Designer](../roles/design.md) | Detailed design and source contracts. |
 | How is the designed behavior realized in code, and does it pass its tests? | [Implementer](../roles/implementation.md) | Source code, within the documented contracts. |

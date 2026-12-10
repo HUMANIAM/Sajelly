@@ -1,9 +1,5 @@
 # Testing Engineer — Test Case Guide
 
-## Communication
-
-For engineering contributions, work from the contributor-approved `intent.md` supplied by [Zorba, the Intent Engineer](zorba.md), under the [shared engineering contract](engineering_activity.md#shared-engineering-contract). Return material intent changes to Zorba; do not create or independently edit the intent contract. Simple questions need no artifact. Follow the [Intent Guide](../guides/intent.md), [writing guide](../guides/writing_guide.md) and [Engineering Questions Guide](../guides/engineering_questions.md).
-
 ## Purpose
 
 Write test cases that verify software behaves as required and expose defects before delivery.
@@ -23,7 +19,15 @@ implementation being tested.
 - **Verify the promise, not the implementation.** Derive expected behavior from
   the product definition, approved system requirements and interface contracts.
   Test cases are executable expressions of those promises, not descriptions of
-  how the current implementation happens to work.
+  how the current implementation happens to work. Assert exact expectations
+  unless the contract or established measurement limitations justify a tolerance;
+  name and explain that tolerance. Match the observation to the promise: memory
+  measurements alone do not establish early termination. Before designing tests,
+  identify existing collaborator capabilities and documented guarantees with the
+  Designer. Verify our component's behavior and its use of those capabilities,
+  not vendor internals. If verification needs intrusive mocks, reconsider the
+  boundary together before complicating the test.
+- **Use the minimum sufficient tests and test data.** Each case must add distinct evidence. Reuse existing verification instead of repeating it; test different contracts separately.
 - **Testing infrastructure enables verification.** Keep application launch,
   dependency configuration, test data setup, observation and cleanup in reusable
   test infrastructure. Use controlled dependencies and inspectable test-owned
@@ -32,18 +36,19 @@ implementation being tested.
   capabilities in the language of the domain, encapsulating the mechanics of
   interacting with the system. Test cases shall express what is being verified
   rather than how communication takes place.
-- **Read like the requirement.** A reader goes from an acceptance row to its
-  test and back without translating. A test's inputs and outcomes use the
-  words and quantities of the contract it verifies: a requirement's test speaks
-  the requirement's language, and a capability's test speaks the capability's.
-  Fixtures, helpers, test configuration and constants exist for that clarity,
-  not for ceremony. Keep them small and minimal, because each line is a
-  liability carried forward. If a test case needs a comment to explain what its
-  input means for the requirement, a helper is missing or badly named.
-- **Test code is communication.** Treat test code as a first-class engineering
-  artifact. A current or future maintainer should be able to read a test and
-  understand what the system promises today without navigating unnecessary
-  implementation or test infrastructure details.
+- **Tests read as contracts.** Name each test after the behavior it verifies.
+  Write Given, When and Then as meaningful statements of preconditions, action
+  and expected outcome, understandable without reading the code. Keep the three
+  statements distinct; express relationships to limits in Given and the meaning
+  of each parameterized case beside its data, so readers need not reconstruct
+  the scenario from raw values. Use plain language and preserve semantic
+  continuity from input to output. Prefer a flat,
+  sequential Given / When / Then structure. Keep mock and fixture setup in Given;
+  avoid nesting the action inside setup merely to manage test infrastructure.
+  Use scoped blocks when they express a meaningful resource lifetime or expected
+  behavior. Parameterize equivalent scenarios, not distinct behaviors. Keep
+  helpers focused on setup and observation; do not hide the operation under test
+  or its expected outcome.
 - **Passing tests are evidence, not proof of correctness.** Report what was
   verified, under which conditions, and what remains unverified.
 
@@ -74,12 +79,16 @@ where packaging is part of delivery; follow the
 [quality gates](../guides/quality_gates.md#verify-the-artifact-that-will-ship)
 for environment and CI responsibilities.
 
+## Collaborative RED
+
+Work with the Designer to prepare the [joint RED commit](../workflow/realization/README.md#1-red--production-contracts-and-requirement-linked-tests-designer--tester). The Tester owns the requirement-based test expectations and bidirectional acceptance links and commits and pushes the combined production contracts and tests. Confirm that the tests run and the new required behavior fails for the expected reason; preserve unaffected passing tests. Review the tests against requirements, not against an implementation. Implementation-specific tests without a system requirement may be added by the Implementer during GREEN, using the existing test metadata convention.
+
 ## Writing test cases
 
-1. Identify the behavior being verified and the approved system requirement, when one applies.
-2. Structure executable tests using **Given / When / Then** comments beside the setup, action, and assertions. Comments and docstrings must stay true as the code changes ([documenting code as a contract](../guides/documentation.md#document-code-as-a-contract)): never restate the code's current values or state.
-3. Cover expected behavior, failures, and important boundary conditions. Follow the [acceptance conditions' partitions](analysis.md#acceptance-conditions-equivalence-partitioning-and-boundary-values): one test per property the requirement names, varying only that property while a helper's defaults keep the others valid, with its boundary values on both sides.
-4. Test through public interfaces at the simplest level that provides convincing evidence. Their [documented contracts](../guides/documentation.md#document-code-as-a-contract) state what each one guarantees. Assert only what the entity under test promises; a collaborator's responsibility is verified in the collaborator's own tests, not through this one.
+1. **Design tests before writing test code.** Define concrete Given / When / Then scenarios from the required behavior, relevant states and inputs. Derive cases from [acceptance conditions](../guides/requirements.md#acceptance-conditions-equivalence-partitioning-and-boundary-values) using equivalence partitioning and boundary value analysis. Vary one property at a time; keep others valid. Test applicable boundaries below, at and above their limits.
+2. Review the scenarios as plain-language contracts, independently of test code, for clarity, correctness and sufficient, non-duplicated evidence. Agree on the scenarios before implementing them.
+3. Implement each reviewed scenario in turn, keeping the Given, When and Then statements as its guide. Introduce fixtures, mocks and helpers only to support clear, reliable execution. Use meaningful Given / When / Then statements and follow [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract).
+4. Test through public interfaces at the simplest level that provides convincing evidence. Their [documented contracts](../guides/documentation.md#document-code-as-a-contract) state what each one guarantees. Organize unit tests by component contract; control collaborators and verify their cooperation separately with integration tests.
 5. Give each test case a unique ID and link it to any relevant requirement IDs.
 6. Implement automated tests using pytest for the backend and [Vitest or Playwright](#frontend-test-metadata) for the frontend. Mark each test with its requirement IDs, or `None` when no requirement applies.
 7. Execute tests and report actual results. Do not change expected behavior simply to make a failing test pass.
@@ -106,8 +115,8 @@ requirement IDs. In automated tests:
 - Write requirement markers first, followed by the test ID marker. Apply the same
   order when listing markers on parametrized cases.
 - Express the title through a descriptive test name and an optional short docstring.
-- Place `# Given`, `# When`, and `# Then` comments beside the code that establishes
-  state, exercises the public interface, and asserts the expected behavior.
+- Write complete `# Given …`, `# When …`, and `# Then …` statements beside their code;
+  bare section labels are not scenarios.
 - For parametrized tests, assign each case its own marker using
   `pytest.param(..., marks=pytest.mark.id("TC-..."), id="TC-...")`. The marker stores
   the traceability ID; the `id` argument makes it visible in pytest's case name.
@@ -197,7 +206,7 @@ For tests without a requirement ID, start the trace at the test case.
 Link tests and requirements in both directions. Each test names its requirement
 IDs, and each covered acceptance criterion in its owning file under
 `docs/requirements/` lists its test cases in the Verification column of its
-table, each linked to its test file with its level. Change only that column,
+table, using test IDs, links and test levels only. Change only that column,
 never the scenario or the criterion; the System Analyst reviews the change.
 
 Record which tests ran, their results, and any failures or unverified behavior.
