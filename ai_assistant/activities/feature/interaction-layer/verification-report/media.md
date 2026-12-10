@@ -241,21 +241,21 @@ At RED, each ❌ failed only because the behavior was missing: `DecodedDurationE
 | Change | Commit | What it verifies |
 | --- | --- | --- |
 | The PyAV frame decoder is internal | `fae73d8` | `_decode_frames` keeps PyAV's types out of the public contract. TC-MEDIA-015 patches the private name, with its expectations unchanged |
-| Audio that decodes to no samples is undecodable | `56853f2` (RED), `2a02228` (GREEN) | TC-MEDIA-016: an empty frame source raises `UndecodableRecording`, not a WAV header alone. At RED it failed with "DID NOT RAISE UndecodableRecording", and the other 40 tests passed ([CI run 48586446246](https://github.com/HUMANIAM/WebAcademy/actions/runs/48586446246)) |
+| Audio that decodes to no samples is undecodable | `56853f2` (RED), `2a02228` (GREEN) | TC-MEDIA-016: an empty frame source raises `UndecodableRecording`, not a WAV header alone. At RED it failed with "DID NOT RAISE UndecodableRecording", and the other 40 tests passed ([CI run 48586446246](https://github.com/HUMANIAM/WebAcademy/actions/runs/48586446246)). At GREEN, 41 of 41 passed ([CI run 48586694159](https://github.com/HUMANIAM/WebAcademy/actions/runs/48586694159)) |
+| A limit of a whole number of samples keeps its last sample | `82dc880` (RED), `132d116` (GREEN) | TC-MEDIA-017: 27 samples at 24 kHz within a limit of 27 / 24000 seconds are all kept. Floating point multiplies that limit back to 26.999999999999996 samples, so the decoder now adds a millionth of a sample before flooring. At RED only TC-MEDIA-017 failed, raising `DecodedDurationExceeded`; the other 41 tests passed ([CI run 48588963544](https://github.com/HUMANIAM/WebAcademy/actions/runs/48588963544)) |
 
-**Commit:** `2a02228`
+**Commit:** `132d116`
 
 | Check | Result |
 |---|---|
-| Tests | Passed: 41 of 41 |
+| Tests | Passed: 42 of 42 |
 | Coverage | 98.28% (gate 90%) |
 | Lint / Format | Passed |
 | Static analysis | Passed |
 | Security checks | Passed |
 
-- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/48586694159)
+- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/48589198688)
 
 **Not verified:**
 - **FFmpeg's own memory use:** the tests prove the decoder stops consuming frames at the limit, but they don't measure native memory.
-- **Limits that aren't whole samples:** `max_seconds` is a `float`, so a limit that should be an exact number of samples can round down by one. The 180-second policy is exact, and the boundary tests pass.
 - **The real WebM with an empty audio track** (TC-MEDIA-010): FFmpeg refuses it before any frame is decoded. So the no-samples check is reached through the controlled frame source in TC-MEDIA-016, not through that recording.
