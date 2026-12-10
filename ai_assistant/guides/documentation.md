@@ -35,7 +35,7 @@ Documentation is a contract, not commentary. Code tells the story of the busines
 - **Guarantees:** the guarantees and constraints that hold for every caller, never how one particular caller uses it.
 - **Module docstrings:** a module docstring explains the module's responsibility. Mention transport, framework or other implementation details only when they are essential to that responsibility.
 
-**Documentation stays true as the code changes.** This rule is strict: the Implementer and the Tester must follow it. A comment or docstring states what the code means, what it guarantees and how to change it, never the current values or state the code already shows. Restated values go stale with the next change, and documentation that disagrees with the code surprises its reader.
+**Document meaning, constraints and guarantees.** Do not repeat information already expressed by names, types, signatures or code. Reference the owning definition instead.
 
 ```python
 # Yes: stays true when a language is added.
