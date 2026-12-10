@@ -76,7 +76,7 @@ The [architecture](../../../docs/architecture/README.md#external-dependencies) l
 
 The [service](../../src/speech_entry/service.py) owns Sajelly's recording acceptance policy ([VOICE-005](../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)). It supplies the permitted duration and requested audio format to the decoder and translates decoding failures into recording rejection errors.
 
-The [audio decoder](../../src/speech_entry/audio_decoder.py) extracts audio in the requested `DecodeTarget` and enforces the supplied duration limit while consuming normalized audio frames. It rejects a recording as soon as the limit is exceeded, without accumulating the complete decoded output. The frame-decoding operation isolates the vendor mechanism from duration enforcement.
+The [audio decoder](../../src/speech_entry/audio_decoder.py) implements [AUDIO-001](../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording) and extracts audio in the requested `DecodeTarget` and enforces the supplied duration limit while consuming normalized audio frames. It rejects a recording as soon as the limit is exceeded, without accumulating the complete decoded output. The frame-decoding operation isolates the vendor mechanism from duration enforcement.
 
 ## 3. Logical structure
 

@@ -5,8 +5,10 @@
 | Field | Value |
 |---|---|
 | **ID** | `TASK-XXX` |
-| **Type** | `feature` / `fix` / `refactor` / `docs` / `chore` |
-| **Status** | `planned` / `in-progress` / `in-review` / `done` |
+| **Type** | `feature` / `fix` / `refactor` / `docs` / `test` / `chore` |
+| **Status** | ⚪ `planned` / 🟡 `in-progress` / 🔎 `in-review` / ✅ `done` |
+| **Phase** | Planning / Design / Execution / Other |
+| **Creation date** | YYYY-MM-DD |
 | **Epic** | `EPIC-XXX` — [Epic name](<relative-link>) |
 | **Feature** | `FEAT-XXX` — [Feature name](<relative-link>) |
 | **Dependencies** | Task IDs or `None` |
@@ -17,6 +19,14 @@
 **Why is this task needed?**
 
 <Describe the problem or desired outcome in 1–3 sentences.>
+
+## Progress
+
+| Activity | Status | Artifact / evidence |
+|---|---|---|
+| <Activity> | ✅ Completed / ➡️ In progress / ⚪ Planned / 🔎 In review | <Link when available> |
+
+> Keep progress current as work advances. A completed activity is not a completed task: the Definition of Done remains the completion gate. Use only the activities needed for the task.
 
 ## Scope
 

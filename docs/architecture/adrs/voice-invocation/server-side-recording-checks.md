@@ -2,7 +2,7 @@
 
 **Status:** Accepted on 2026-11-30. Amended on 2026-12-04: the size was the only limit, and Matroska was accepted with WebM, its format read by FFmpeg. Amended on 2026-12-08: duration and bounded decoding are required in addition to the encoded size limit.
 
-**Requirements:** [VOICE-005](../../../requirements/voice_interaction.md#voice-005--record-customer-information).
+**Requirements:** [VOICE-005](../../../requirements/voice_interaction.md#voice-005--record-customer-information) (recording acceptance policy); [AUDIO-001](../../../requirements/audio_decoder.md#audio-001--decode-a-recording) (decoder behavior).
 
 ## Context
 
