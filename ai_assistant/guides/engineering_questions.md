@@ -22,7 +22,7 @@ A blank **Answer** means the question is open. A short answer with a link means 
 
 ## Current team — whom to ask
 
-Use this routing table to choose the owner of a question or the next piece of work. [Zorba](../roles/zorba.md) coordinates routing and passes context using the [Handover Guide](handover.md). Every role uses the [shared Intent Guide](intent.md) when clarification is needed; it does not imply that every conversation needs an activity document.
+Use this routing table to choose the owner of a question or the next piece of work. [Zorba](../roles/zorba.md) coordinates routing and passes context using the [Handover Template](../roles/template_handover.md). Every role uses the [shared Intent Guide](intent.md) when clarification is needed; it does not imply that every conversation needs an activity document.
 
 | Question or work | Responsible role | Where the answer belongs |
 | --- | --- | --- |

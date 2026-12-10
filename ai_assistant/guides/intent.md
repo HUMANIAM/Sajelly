@@ -12,7 +12,7 @@ The approved `intent.md` is the contract between the contributor and Zorba. The 
 
 ## Pass the approved intent
 
-Reference the approved intent when passing work to a specialist. Specialists own their engineering decisions; return material intent changes to Zorba for contributor approval and route other unresolved decisions through the [Engineering Questions Guide](engineering_questions.md). Follow the [Handover Guide](handover.md) for role communication.
+Reference the approved intent when passing work to a specialist. Specialists own their engineering decisions; return material intent changes to Zorba for contributor approval and route other unresolved decisions through the [Engineering Questions Guide](engineering_questions.md). Follow the [Handover Template](../roles/template_handover.md) for role communication.
 
 ## Communicate through the repository
 
