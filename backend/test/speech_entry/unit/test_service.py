@@ -1,6 +1,6 @@
 """Verify the voice interaction service's recording acceptance contract."""
 
-from unittest.mock import patch
+from unittest.mock import Mock
 
 import pytest
 from src.speech_entry import service
@@ -49,9 +49,11 @@ def test_accepts_recording_within_encoded_size_limit(
     )
     decoded = DecodedRecording(Container.MATROSKA, b"decoded audio")
 
-    with patch.object(service, "decode_to", return_value=decoded) as decode:
-        # When the service validates the recording
-        audio = validate_recording(recording)
+    decode = Mock(return_value=decoded)
+    monkeypatch.setattr(service, "decode_to", decode)
+
+    # When the service validates the recording
+    audio = validate_recording(recording)
 
     # Then it requests the model's format within the configured duration limit
     decode.assert_called_once_with(
@@ -71,30 +73,31 @@ def test_rejects_recording_above_maximum_supported_size(
     recording = b"abcde"
     monkeypatch.setattr(service, "MAX_RECORDING_BYTES", maximum_supported_recording_size)
 
-    # When validated, then it is rejected before decoding
-    with (
-        patch.object(service, "decode_to") as decode,
-        pytest.raises(RecordingTooLarge) as rejection,
-    ):
+    decode = Mock()
+    monkeypatch.setattr(service, "decode_to", decode)
+
+    # When the service validates the recording
+    with pytest.raises(RecordingTooLarge) as rejection:
         validate_recording(recording)
 
+    # Then the recording is rejected before decoding
     assert rejection.value.code == "recording_too_large"
     decode.assert_not_called()
 
 
 @pytest.mark.requirement("VOICE-005")
 @pytest.mark.id("TC-VOICE-005-007")
-def test_rejects_empty_recording() -> None:
+def test_rejects_empty_recording(monkeypatch: pytest.MonkeyPatch) -> None:
     # Given a recording with no encoded bytes
     recording = b""
+    decode = Mock()
+    monkeypatch.setattr(service, "decode_to", decode)
 
-    # When validated, then it is rejected as empty before decoding
-    with (
-        patch.object(service, "decode_to") as decode,
-        pytest.raises(EmptyRecording) as rejection,
-    ):
+    # When the service validates the recording
+    with pytest.raises(EmptyRecording) as rejection:
         validate_recording(recording)
 
+    # Then the recording is rejected as empty before decoding
     assert rejection.value.code == "empty_recording"
     decode.assert_not_called()
 
@@ -142,35 +145,35 @@ def test_production_maximum_supported_recording_duration() -> None:
         ),
     ],
 )
-def test_rejects_unsupported_recording_container(container: Container) -> None:
+def test_rejects_unsupported_recording_container(
+    container: Container, monkeypatch: pytest.MonkeyPatch
+) -> None:
     # Given valid-sized audio decoded from an unsupported container
     recording = b"recording"
     decoded = DecodedRecording(container, b"decoded audio")
+    monkeypatch.setattr(service, "decode_to", Mock(return_value=decoded))
 
-    # When validated, then the service rejects the unsupported container
-    with (
-        patch.object(service, "decode_to", return_value=decoded),
-        pytest.raises(UnsupportedRecording) as rejection,
-    ):
+    # When the service validates the recording
+    with pytest.raises(UnsupportedRecording) as rejection:
         validate_recording(recording)
 
+    # Then the service rejects the unsupported container
     assert rejection.value.code == "unsupported_recording"
 
 
 @pytest.mark.requirement("VOICE-005")
 @pytest.mark.id("TC-VOICE-005-014")
-def test_rejects_undecodable_recording() -> None:
+def test_rejects_undecodable_recording(monkeypatch: pytest.MonkeyPatch) -> None:
     # Given a valid-sized recording whose audio cannot be decoded
     recording = b"recording"
     assert 0 < len(recording) <= service.MAX_RECORDING_BYTES
+    monkeypatch.setattr(service, "decode_to", Mock(side_effect=UndecodableRecording))
 
-    # When validated, then decoding failure becomes a product rejection
-    with (
-        patch.object(service, "decode_to", side_effect=UndecodableRecording),
-        pytest.raises(UnsupportedRecording) as rejection,
-    ):
+    # When the service validates the recording
+    with pytest.raises(UnsupportedRecording) as rejection:
         validate_recording(recording)
 
+    # Then decoding failure becomes an unsupported recording rejection
     assert rejection.value.code == "unsupported_recording"
 
 
@@ -186,13 +189,13 @@ def test_rejects_recording_exceeding_supported_duration(
         service, "MAX_RECORDING_SECONDS", maximum_supported_recording_duration
     )
 
-    # When validated, then the service reports the permitted duration in minutes
-    with (
-        patch.object(service, "decode_to", side_effect=DecodedDurationExceeded),
-        pytest.raises(RecordingTooLong) as rejection,
-    ):
+    monkeypatch.setattr(service, "decode_to", Mock(side_effect=DecodedDurationExceeded))
+
+    # When the service validates the recording
+    with pytest.raises(RecordingTooLong) as rejection:
         validate_recording(recording)
 
+    # Then the service rejects it and reports the permitted duration in minutes
     assert rejection.value.code == "recording_too_long"
     assert rejection.value.limit_minutes == 1
 
