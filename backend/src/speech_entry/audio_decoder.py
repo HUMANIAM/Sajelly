@@ -99,7 +99,9 @@ def decode_to(
         raise UndecodableRecording() from error
 
 
-def decode_frames(source: InputContainer, target: DecodeTarget) -> Iterator[AudioFrame]:
+def _decode_frames(
+    source: InputContainer, target: DecodeTarget
+) -> Iterator[AudioFrame]:
     """Decode and normalize the first audio stream incrementally.
 
     Args:
@@ -149,7 +151,7 @@ def _decode_to(
             wav.setsampwidth(_BYTES_PER_SAMPLE)
             wav.setframerate(target.sample_rate)
             samples = 0
-            for frame in decode_frames(source, target):
+            for frame in _decode_frames(source, target):
                 samples += frame.samples
                 if samples > max_samples:
                     raise DecodedDurationExceeded()
