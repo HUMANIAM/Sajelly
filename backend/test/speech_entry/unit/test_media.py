@@ -110,17 +110,20 @@ def test_decodes_to_the_requested_format(wav_format: DecodeTarget) -> None:
     ("format", "expected_container"),
     [
         pytest.param(
-            "WebM", Container.MATROSKA,
+            "WebM",
+            Container.MATROSKA,
             marks=pytest.mark.id("TC-MEDIA-004"),
             id="TC-MEDIA-004",
         ),
         pytest.param(
-            "Ogg", Container.OGG,
+            "Ogg",
+            Container.OGG,
             marks=pytest.mark.id("TC-MEDIA-005"),
             id="TC-MEDIA-005",
         ),
         pytest.param(
-            "WAV", Container.WAV,
+            "WAV",
+            Container.WAV,
             marks=pytest.mark.id("TC-MEDIA-006"),
             id="TC-MEDIA-006",
         ),

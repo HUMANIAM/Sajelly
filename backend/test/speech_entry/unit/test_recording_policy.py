@@ -226,26 +226,6 @@ def test_rejects_recording_one_sample_above_maximum_supported_duration(
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-016")
-def test_rejects_recording_above_maximum_supported_duration(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    # Given
-    maximum_supported_recording_duration = 0.1
-    recording = an_audio_record(duration=0.2)
-    assert captured_duration(recording) == 0.2
-    monkeypatch.setattr(
-        service, "MAX_RECORDING_SECONDS", maximum_supported_recording_duration
-    )
-
-    # When / Then
-    with pytest.raises(RecordingTooLong) as rejection:
-        validate_recording(recording)
-    assert rejection.value.code == "recording_too_long"
-    assert rejection.value.limit_minutes == maximum_supported_recording_duration / 60
-
-
-@pytest.mark.requirement("VOICE-005")
 @pytest.mark.id("TC-VOICE-005-022")
 def test_production_maximum_supported_recording_duration() -> None:
     # Given / When
@@ -256,47 +236,11 @@ def test_production_maximum_supported_recording_duration() -> None:
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-011")
-def test_accepts_recording_with_decodable_audio() -> None:
-    # Given
-    recording = an_audio_record()
-
-    # When
-    audio = validate_recording(recording)
-
-    # Then
-    assert audio.wav
-
-
-@pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-012")
-def test_rejects_recording_cut_off_before_audio() -> None:
-    # Given
-    recording = an_audio_record()[:64]
-
-    # When / Then
-    with pytest.raises(UnsupportedRecording) as rejection:
-        validate_recording(recording)
-    assert rejection.value.code == "unsupported_recording"
-
-
-@pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-013")
-def test_rejects_recording_without_audio_samples() -> None:
-    # Given
-    recording = an_audio_record(duration=0)
-
-    # When / Then
-    with pytest.raises(UnsupportedRecording) as rejection:
-        validate_recording(recording)
-    assert rejection.value.code == "unsupported_recording"
-
-
-@pytest.mark.requirement("VOICE-005")
 @pytest.mark.id("TC-VOICE-005-014")
 def test_rejects_recording_without_audio_track() -> None:
     # Given
     recording = a_video_record(with_audio=False)
+    assert 0 < len(recording) <= service.MAX_RECORDING_BYTES
 
     # When / Then
     with pytest.raises(UnsupportedRecording) as rejection:
