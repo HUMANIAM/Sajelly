@@ -4,9 +4,16 @@ The Tester's record of what the recording-rule tests verify, and what they
 found. Each capability of the speech-entry backend has its own report in this
 folder.
 
-**Requirement:** [VOICE-005](../../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information), the recording rules: decodable WebM or Matroska audio, at most 2,000,000 bytes, however long the recording lasts. Until review, the rules said WebM only; the RED and GREEN evidence below verifies that original contract, and [Verification after review](#verification-after-review) verifies the current one.
+**Requirement:** [VOICE-005](../../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information), the recording rules. Today: decodable audio samples in Matroska, including WebM; 1 to 2,000,000 bytes; and up to 180 seconds of captured audio. The contract changed during review. Each section below verifies the contract of its own revision, and [Bounded decoding](#bounded-decoding) verifies the current one.
 
-**Tests:** [`test_recording_policy.py`](../../../../../backend/test/speech_entry/unit/test_recording_policy.py), unit level, against `validate_recording` and the failures it raises; until the split below, these tests were `test_media.py`. [`test_media.py`](../../../../../backend/test/speech_entry/unit/test_media.py) now verifies the media capability itself.
+**Tests today:**
+- [`test_service.py`](../../../../../backend/test/speech_entry/unit/test_service.py): VOICE-005's rules in `validate_recording`, at unit level.
+- [`test_audio_decoder.py`](../../../../../backend/test/speech_entry/unit/test_audio_decoder.py): the audio decoder's own contract, TC-MEDIA-001 to -016.
+- [`test_service_media.py`](../../../../../backend/test/speech_entry/integration/test_service_media.py): the service and the real decoder together.
+
+Earlier sections name the files their revisions used:
+- `test_media.py`, until the media and policy split, at [`c80c860`](https://github.com/HUMANIAM/WebAcademy/blob/c80c860/Sajelly/backend/test/speech_entry/unit/test_media.py);
+- then `test_recording_policy.py` and `test_media.py`, at [`f415a44`](https://github.com/HUMANIAM/WebAcademy/tree/f415a44a1be87a1b119e6e54ebbf9877a60b514f/Sajelly/backend/test/speech_entry/unit).
 
 | Acceptance criterion | Test case | Level | What it verifies | RED (`20ae098`) | GREEN (`68ed8c9`) |
 | --- | --- | --- | --- | --- | --- |
@@ -170,3 +177,85 @@ tables above keep the IDs their runs used; this is how they map:
 
 The CI run that verifies this revision is linked from the PR's verification
 section.
+
+## Bounded decoding
+
+Review found that a small upload could decode to unbounded audio in memory. The
+contributor limited captured audio to 180 seconds and separated the policy from
+the mechanism:
+- **The service** owns the rule: `MAX_RECORDING_SECONDS` and `RecordingTooLong`, with the limit in minutes.
+- **The audio decoder** enforces a limit its caller supplies: `decode_to(recording, target, max_seconds)` raises `DecodedDurationExceeded`.
+
+The RED was designed and reviewed in its own PR,
+[#147](https://github.com/HUMANIAM/WebAcademy/pull/147), and merged into this
+branch. It renamed `media.py` to `audio_decoder.py` and renumbered the tests; its
+[testing handover](../../../review/separation-of-policy-and-mechanism/testing.md)
+records the new IDs. The sections above keep the IDs their runs used.
+
+| Acceptance criterion | Test case | Level | What it verifies | RED (`993e599`) | GREEN (`af5d7cb`) |
+| --- | --- | --- | --- | --- | --- |
+| Valid duration accepted | TC-VOICE-005-001, -014 | unit | the service asks the decoder for the model's format within `MAX_RECORDING_SECONDS`, which is 180 | ✅ | ✅ |
+| Valid duration accepted | TC-VOICE-005-003 | integration | a real 180-second WebM is accepted, as exactly 4,320,000 samples at 24 kHz | ✅ | ✅ |
+| Invalid duration rejected | TC-VOICE-005-015 | unit | `DecodedDurationExceeded` becomes `RecordingTooLong`, with the limit in minutes | ❌ | ✅ |
+| Invalid duration rejected | TC-VOICE-005-016 | unit | the duration limit's Egyptian Arabic explanation | ✅ | ✅ |
+| Invalid duration rejected | TC-VOICE-005-017 | integration | a real 180.1-second WebM is rejected with the three-minute limit | ❌ | ✅ |
+| Decoder: duration boundary | TC-MEDIA-011, -012 | unit | one sample under the limit, and exactly at it, decode in full | ✅ | ✅ |
+| Decoder: duration boundary | TC-MEDIA-013 | unit | one sample over the limit raises `DecodedDurationExceeded` | ❌ | ✅ |
+| Decoder: duration boundary | TC-MEDIA-014 | unit | a real 30-second recording is rejected at a one-second limit | ❌ | ✅ |
+| Decoder: bounded consumption | TC-MEDIA-015 | unit | with half-second frames and a one-second limit, decoding stops at the third frame and requests no fourth | ❌ | ✅ |
+
+At RED, each ❌ failed only because the behavior was missing: `DecodedDurationExceeded` was not raised, or the service didn't map it. The ✅ cases already held. At GREEN, all pass with their expectations unchanged.
+
+### RED evidence
+
+**Commit:** `993e599`, #147's final RED, merged into this branch as `3839290`.
+
+| Check | Result |
+|---|---|
+| Tests | 35 passed, 5 failed as RED expects: TC-MEDIA-013, -014, -015 and TC-VOICE-005-015, -017 |
+| Lint / Format | Passed |
+| Static analysis | Passed |
+| Security checks | Passed |
+
+- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/48577167758)
+
+### GREEN evidence
+
+**Commit:** `af5d7cb`, after main was merged in (`6f5fab1`).
+- `_decode_frames` converts the first audio stream to the requested format frame by frame, with PyAV's `AudioResampler`, and flushes the resampler at the end.
+- `decode_to` counts the samples and raises `DecodedDurationExceeded` before writing the frame that would pass the limit. The WAV is written frame by frame with the standard library's `wave`.
+- The service maps the error to `RecordingTooLong`.
+
+| Check | Result |
+|---|---|
+| Tests | Passed: 40 of 40 |
+| Coverage | 98.25% (gate 90%) |
+| Lint / Format | Passed |
+| Static analysis | Passed |
+| Security checks | Passed |
+
+- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/48583066102)
+
+### Verification after GREEN review
+
+| Change | Commit | What it verifies |
+| --- | --- | --- |
+| The PyAV frame decoder is internal | `fae73d8` | `_decode_frames` keeps PyAV's types out of the public contract. TC-MEDIA-015 patches the private name, with its expectations unchanged |
+| Audio that decodes to no samples is undecodable | `56853f2` (RED), `2a02228` (GREEN) | TC-MEDIA-016: an empty frame source raises `UndecodableRecording`, not a WAV header alone. At RED it failed with "DID NOT RAISE UndecodableRecording", and the other 40 tests passed ([CI run 48586446246](https://github.com/HUMANIAM/WebAcademy/actions/runs/48586446246)) |
+
+**Commit:** `2a02228`
+
+| Check | Result |
+|---|---|
+| Tests | Passed: 41 of 41 |
+| Coverage | 98.28% (gate 90%) |
+| Lint / Format | Passed |
+| Static analysis | Passed |
+| Security checks | Passed |
+
+- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/48586694159)
+
+**Not verified:**
+- **FFmpeg's own memory use:** the tests prove the decoder stops consuming frames at the limit, but they don't measure native memory.
+- **Limits that aren't whole samples:** `max_seconds` is a `float`, so a limit that should be an exact number of samples can round down by one. The 180-second policy is exact, and the boundary tests pass.
+- **The real WebM with an empty audio track** (TC-MEDIA-010): FFmpeg refuses it before any frame is decoded. So the no-samples check is reached through the controlled frame source in TC-MEDIA-016, not through that recording.
