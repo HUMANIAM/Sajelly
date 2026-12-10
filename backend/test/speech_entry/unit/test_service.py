@@ -43,7 +43,9 @@ def test_accepts_recording_within_encoded_size_limit(
     # Given decodable supported audio below or at the encoded size limit
     maximum_supported_recording_size = 4
     maximum_supported_recording_duration = 0.1
-    monkeypatch.setattr(service, "MAX_RECORDING_BYTES", maximum_supported_recording_size)
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_BYTES", maximum_supported_recording_size
+    )
     monkeypatch.setattr(
         service, "MAX_RECORDING_SECONDS", maximum_supported_recording_duration
     )
@@ -71,7 +73,9 @@ def test_rejects_recording_above_maximum_supported_size(
     # Given a recording one byte larger than the encoded size limit
     maximum_supported_recording_size = 4
     recording = b"abcde"
-    monkeypatch.setattr(service, "MAX_RECORDING_BYTES", maximum_supported_recording_size)
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_BYTES", maximum_supported_recording_size
+    )
 
     decode = Mock()
     monkeypatch.setattr(service, "decode_to", decode)

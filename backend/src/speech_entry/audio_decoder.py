@@ -97,9 +97,7 @@ def decode_to(
         raise UndecodableRecording() from error
 
 
-def decode_frames(
-    source: InputContainer, target: DecodeTarget
-) -> Iterator[AudioFrame]:
+def decode_frames(source: InputContainer, target: DecodeTarget) -> Iterator[AudioFrame]:
     """Decode and normalize the first audio stream incrementally.
 
     Args:
