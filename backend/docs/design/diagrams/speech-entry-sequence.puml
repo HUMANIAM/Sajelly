@@ -29,8 +29,8 @@ Service -> Media : decode_to(recording.webm, MODEL_AUDIO_FORMAT, MAX_RECORDING_S
 note right of Media : Derive output bound from target and duration.\nCheck each output chunk before accumulating, including flush.
 break duration exceeded
   Media --> Service : DecodedDurationExceeded
-  Service --> Route : RecordingTooLong(limit_seconds=MAX_RECORDING_SECONDS)
-  Route --> Client : 422 recording_too_long\ncontext: limit_seconds
+  Service --> Route : RecordingTooLong(limit_minutes=MAX_RECORDING_SECONDS / 60)
+  Route --> Client : 422 recording_too_long\ncontext: limit_minutes
 end
 break audio cannot be decoded
   Media --> Service : UndecodableRecording

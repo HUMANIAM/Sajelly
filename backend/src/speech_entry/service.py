@@ -59,13 +59,13 @@ class RecordingTooLarge(SajellyError):
 
 @dataclass(eq=False)
 class RecordingTooLong(SajellyError):
-    """The recording exceeds the configured duration limit in seconds."""
+    """The recording exceeds the duration limit, expressed in minutes."""
 
     code: ClassVar[str] = "recording_too_long"
     messages: ClassVar[Mapping[str, str]] = {
-        "ar-EG": "التسجيل أطول من {limit_seconds} ثانية. سجّل تاني وخليه أقصر.",
+        "ar-EG": "التسجيل أطول من {limit_minutes} دقايق. سجّل تاني وخليه أقصر.",
     }
-    limit_seconds: int
+    limit_minutes: float
 
 
 @dataclass(eq=False)
@@ -83,8 +83,8 @@ def validate_recording(recording: bytes) -> AudioInput:
 
     The size is checked first, so an empty or oversized upload is never
     decoded: a recording holds 1 to MAX_RECORDING_BYTES bytes, inclusive. Then
-    the media module decodes it within MAX_RECORDING_SECONDS, and its container must
-    be one of SUPPORTED_CONTAINERS.
+    the media module decodes it within MAX_RECORDING_SECONDS, and its
+    container must be one of SUPPORTED_CONTAINERS.
 
     Args:
         recording: The submitted bytes, expected to be WebM audio.
@@ -104,7 +104,7 @@ def validate_recording(recording: bytes) -> AudioInput:
         size_mb = math.ceil(len(recording) * 10 / BYTES_PER_MB) / 10
         raise RecordingTooLarge(size_mb=size_mb)
     try:
-        decoded = decode_to_wav(recording, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)
+        decoded = decode_to(recording, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)
     except UndecodableRecording as error:
         raise UnsupportedRecording() from error
     if decoded.container not in SUPPORTED_CONTAINERS:
