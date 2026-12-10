@@ -51,7 +51,7 @@ package "audio_decoder.py" {
     WAV
     OTHER
   }
-  class "decode_frames()" as FrameDecoder
+  class "_decode_frames()" as FrameDecoder
   class "decode_to()" as Media {
     recording: bytes
     target: DecodeTarget

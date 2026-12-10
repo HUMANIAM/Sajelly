@@ -279,7 +279,7 @@ def test_stops_requesting_frames_when_duration_limit_is_exceeded(
         side_effect=[*frames, AssertionError("Requested a frame after exceeding limit")]
     )
     frame_source = Mock(return_value=iter(request_frame, None))
-    monkeypatch.setattr(audio_decoder, "decode_frames", frame_source)
+    monkeypatch.setattr(audio_decoder, "_decode_frames", frame_source)
 
     # When the recording is decoded within the supplied limit
     # Then the third frame exceeds the limit and no further frame is requested
