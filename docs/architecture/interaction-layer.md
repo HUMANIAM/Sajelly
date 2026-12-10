@@ -14,14 +14,14 @@ The interaction layer manages spoken entry, review and correction of customer an
 flowchart LR
     U[Workshop user] --> C[Client interaction]
     C <--> B[Speech Workflow]
-    B <--> M[Media infrastructure]
+    B <--> M[Audio decoder]
     B <--> P[Provider Adapters]
     P <--> E[External speech provider]
     B <--> D[Active proposal]
     D --> R[Customer and Sale Rules]
 ```
 
-The interaction spans the client and backend application. Media infrastructure and provider adapters belong to the backend; external speech providers are outside Sajelly. The active proposal is a logical state boundary, not a separate service.
+The interaction spans the client and backend application. Audio decoder and provider adapters belong to the backend; external speech providers are outside Sajelly. The active proposal is a logical state boundary, not a separate service.
 
 ## Responsibilities
 
@@ -29,7 +29,7 @@ The interaction spans the client and backend application. Media infrastructure a
 | --- | --- |
 | Client interaction | Recording controls, request lifecycle, cancellation, structured review, playback and spoken correction. Tracks the active request and displayed proposal. |
 | Speech Workflow | Owns recording policy and validates recordings before provider invocation; coordinates interpretation and returns structured customer and sale information with a matching spoken summary. |
-| Media infrastructure | Decodes recordings into the requested audio format, enforces the supplied duration constraint during decoding and reports violations. |
+| Audio decoder | Decodes recordings into the requested audio format, enforces the supplied duration constraint during decoding and reports violations. |
 | Provider Adapters | Translate between application contracts and external interpretation and speech-generation interfaces. Providers have no authority to confirm business records. |
 | Active proposal | Owns one unconfirmed customer and sale note and its revision for the interaction. Applies understood corrections through the applicable domain rules. |
 | Customer and Sale Rules | Enforce the applicable [customer](../requirements/customers.md) and [sale](../requirements/sales.md) semantics. |
@@ -38,9 +38,9 @@ The interaction spans the client and backend application. Media infrastructure a
 
 The backend shall bound the amount of decoded audio accumulated in memory during recording processing.
 
-The Speech Workflow owns the recording constraints defined by [VOICE-005](../requirements/voice_interaction.md#voice-005--record-customer-information). It supplies the maximum duration and the required audio format to the media capability.
+The Speech Workflow owns the recording constraints defined by [VOICE-005](../requirements/voice_interaction.md#voice-005--record-customer-information). It supplies the maximum duration and the required audio format to the audio decoder.
 
-Media infrastructure translates the supplied duration and format into a decoded output bound and enforces it incrementally, before exceeding it. The Speech Workflow does not calculate the physical size of decoded audio. This bounds accumulated decoded audio per recording, not total process memory.
+Audio decoder translates the supplied duration and format into a decoded output bound and enforces it incrementally, before exceeding it. The Speech Workflow does not calculate the physical size of decoded audio. This bounds accumulated decoded audio per recording, not total process memory.
 
 See [server-side recording checks](adrs/voice-invocation/server-side-recording-checks.md) for the decision and its trade-offs.
 

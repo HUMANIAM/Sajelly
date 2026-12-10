@@ -10,7 +10,7 @@ title Sale draft by voice — start, correct, speak
 participant Client
 participant "route" as Route
 participant "VoiceInteractionService" as Service
-participant "media" as Media
+participant "audio decoder" as Media
 participant "VoiceInteractionStore" as Store
 participant "AudioModel" as Model
 
