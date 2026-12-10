@@ -30,6 +30,7 @@ TEST_DURATION_LIMIT = 10.0  # Generous duration limit for short fixtures.
 
 FULL_SCALE = 32_768  # The largest magnitude of a 16-bit sample.
 TONE_LEVEL = 0.5 / math.sqrt(2)  # A sine's RMS level.
+TONE_LEVEL_TOLERANCE = 0.001
 SILENCE_LEVEL = 0.01  # -40 dBFS: quiet enough to be the gap.
 
 
@@ -57,8 +58,7 @@ def _wav_shape(wav: bytes) -> tuple[int, int, int, float]:
 
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-001")
-def test_preserves_recorded_sound_and_silence() -> None:
-    """Decoding keeps what was said: sound where there was sound, silence between."""
+def test_preserves_sound_and_silence_levels() -> None:
     # Given a WebM recording: a tone for 0.5 s, a 0.5 s silent gap, the tone again
     recording = an_audio_record(
         duration=1.5, expression="if(between(t,0.5,1.0),0,0.5*sin(2*PI*440*t))"
@@ -67,11 +67,15 @@ def test_preserves_recorded_sound_and_silence() -> None:
     # When it is decoded to mono WAV
     wav = decode_to(recording, MONO_24K, TEST_DURATION_LIMIT).audio
 
-    # Then the tone keeps its level, within Opus's loss, and the gap stays quiet;
-    # each window keeps 0.1 s from the edges, which a lossy codec blurs
-    assert _level(wav, 0.1, 0.4) == pytest.approx(TONE_LEVEL, rel=0.2)
+    # Then tone levels are preserved within tolerance and the silent gap stays quiet.
+    # Measure away from transitions to exclude codec smearing.
+    assert _level(wav, 0.1, 0.4) == pytest.approx(
+        TONE_LEVEL, abs=TONE_LEVEL_TOLERANCE
+    )
     assert _level(wav, 0.6, 0.9) < SILENCE_LEVEL
-    assert _level(wav, 1.1, 1.4) == pytest.approx(TONE_LEVEL, rel=0.2)
+    assert _level(wav, 1.1, 1.4) == pytest.approx(
+        TONE_LEVEL, abs=TONE_LEVEL_TOLERANCE
+    )
 
 
 @pytest.mark.requirement(None)
@@ -91,14 +95,14 @@ def test_preserves_recorded_sound_and_silence() -> None:
     ],
 )
 def test_decodes_to_the_requested_format(wav_format: DecodeTarget) -> None:
-    # Given
+    # Given a short audio recording and a requested output format
     recording_duration = 0.1
     recording = an_audio_record(duration=recording_duration)
 
     # When it is decoded to the requested format
     wav = decode_to(recording, wav_format, TEST_DURATION_LIMIT).audio
 
-    # Then
+    # Then the WAV has the requested format and preserves the captured duration
     channels, sample_width, rate, seconds = _wav_shape(wav)
     assert (channels, rate) == (wav_format.channels, wav_format.sample_rate)
     assert sample_width == 2
@@ -132,24 +136,23 @@ def test_decodes_to_the_requested_format(wav_format: DecodeTarget) -> None:
 def test_identifies_source_container(
     format: Format, expected_container: Container
 ) -> None:
-    # Given
+    # Given audio in the selected source container
     recording = an_audio_record(format=format)
 
-    # When
+    # When decoded to mono WAV
     decoded = decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
-    # Then
+    # Then the source container is identified
     assert decoded.container == expected_container
-    assert decoded.audio[:4] == b"RIFF"
 
 
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-007")
 def test_rejects_empty_recording() -> None:
-    # Given
+    # Given an empty recording
     recording = b""
 
-    # When / Then
+    # When decoded, then the recording is rejected as undecodable
     with pytest.raises(UndecodableRecording):
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
@@ -157,10 +160,10 @@ def test_rejects_empty_recording() -> None:
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-008")
 def test_rejects_corrupt_recording() -> None:
-    # Given
+    # Given bytes that do not encode a recording
     recording = b"not a recording"
 
-    # When / Then
+    # When decoded, then the recording is rejected as undecodable
     with pytest.raises(UndecodableRecording):
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
@@ -168,10 +171,10 @@ def test_rejects_corrupt_recording() -> None:
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-009")
 def test_rejects_recording_without_audio_track() -> None:
-    # Given
+    # Given a video recording with no audio track
     recording = a_video_record(with_audio=False)
 
-    # When / Then
+    # When decoded, then the recording is rejected as undecodable
     with pytest.raises(UndecodableRecording):
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
@@ -179,10 +182,10 @@ def test_rejects_recording_without_audio_track() -> None:
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-010")
 def test_rejects_recording_without_audio_samples() -> None:
-    # Given
+    # Given an audio container with no captured samples
     recording = an_audio_record(duration=0)
 
-    # When / Then
+    # When decoded, then the recording is rejected as undecodable
     with pytest.raises(UndecodableRecording):
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
@@ -190,41 +193,41 @@ def test_rejects_recording_without_audio_samples() -> None:
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-013")
 def test_accepts_audio_below_maximum_decoded_duration() -> None:
-    # Given
+    # Given audio one output sample shorter than the decoded duration limit
     recording_duration = 0.1
     recording = an_audio_record(format="WAV", duration=recording_duration)
     maximum_decoded_duration = recording_duration + 1 / MONO_24K.sample_rate
 
-    # When
+    # When decoded within the supplied limit
     decoded = decode_to(recording, MONO_24K, maximum_decoded_duration)
 
-    # Then
+    # Then decoding succeeds and preserves the captured duration
     assert _wav_shape(decoded.audio)[3] == recording_duration
 
 
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-011")
 def test_accepts_audio_at_maximum_decoded_duration() -> None:
-    # Given
+    # Given audio exactly at the decoded duration limit
     maximum_decoded_duration = 0.1
     recording = an_audio_record(format="WAV", duration=maximum_decoded_duration)
 
-    # When
+    # When decoded within the supplied limit
     decoded = decode_to(recording, MONO_24K, maximum_decoded_duration)
 
-    # Then
+    # Then decoding succeeds and preserves the captured duration
     assert _wav_shape(decoded.audio)[3] == maximum_decoded_duration
 
 
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-012")
 def test_rejects_audio_one_sample_above_maximum_decoded_duration() -> None:
-    # Given
+    # Given audio one output sample longer than the decoded duration limit
     recording_duration = 0.1
     recording = an_audio_record(format="WAV", duration=recording_duration)
     maximum_decoded_duration = recording_duration - 1 / MONO_24K.sample_rate
 
-    # When / Then
+    # When decoded, then it is rejected for exceeding the supplied limit
     with pytest.raises(DecodedDurationExceeded):
         decode_to(recording, MONO_24K, maximum_decoded_duration)
 
@@ -244,7 +247,7 @@ def test_rejects_without_accumulating_full_decoded_audio() -> None:
     maximum_decoded_pcm_bytes = maximum_decoded_samples * 2
     overhead_bytes = 256 * 1024  # Provisional; calibrate against GREEN.
 
-    # When the actual PyAV-backed media capability decodes the recording
+    # When media decodes the recording within the supplied limit
     tracemalloc.start()
     try:
         rejected = False

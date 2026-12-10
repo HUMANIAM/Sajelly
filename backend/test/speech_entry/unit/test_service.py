@@ -1,0 +1,238 @@
+"""Verify the voice interaction service's recording acceptance contract."""
+
+from unittest.mock import patch
+
+import pytest
+from src.speech_entry import service
+from src.speech_entry.audio_model import MODEL_AUDIO_FORMAT, AudioInput
+from src.speech_entry.errors import SajellyError
+from src.speech_entry.media import (
+    Container,
+    DecodedDurationExceeded,
+    DecodedRecording,
+    UndecodableRecording,
+)
+from src.speech_entry.service import (
+    EmptyRecording,
+    RecordingTooLarge,
+    RecordingTooLong,
+    UnsupportedRecording,
+    validate_recording,
+)
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.parametrize(
+    "recording",
+    [
+        pytest.param(
+            b"abc",
+            marks=pytest.mark.id("TC-VOICE-005-020"),
+            id="TC-VOICE-005-020",
+        ),
+        pytest.param(
+            b"abcd",
+            marks=pytest.mark.id("TC-VOICE-005-006"),
+            id="TC-VOICE-005-006",
+        ),
+    ],
+)
+def test_accepts_recording_within_encoded_size_limit(
+    recording: bytes, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Given decodable supported audio below or at the encoded size limit
+    maximum_supported_recording_size = 4
+    maximum_supported_recording_duration = 0.1
+    monkeypatch.setattr(service, "MAX_RECORDING_BYTES", maximum_supported_recording_size)
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_SECONDS", maximum_supported_recording_duration
+    )
+    decoded = DecodedRecording(Container.MATROSKA, b"decoded audio")
+
+    with patch.object(service, "decode_to", return_value=decoded) as decode:
+        # When the service validates the recording
+        audio = validate_recording(recording)
+
+    # Then it requests the model's format within the configured duration limit
+    decode.assert_called_once_with(
+        recording, MODEL_AUDIO_FORMAT, maximum_supported_recording_duration
+    )
+    # And returns exactly the decoded audio for the model
+    assert audio == AudioInput(wav=decoded.audio)
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-008")
+def test_rejects_recording_above_maximum_supported_size(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given a recording one byte larger than the encoded size limit
+    maximum_supported_recording_size = 4
+    recording = b"abcde"
+    monkeypatch.setattr(service, "MAX_RECORDING_BYTES", maximum_supported_recording_size)
+
+    # When validated, then it is rejected before decoding
+    with (
+        patch.object(service, "decode_to") as decode,
+        pytest.raises(RecordingTooLarge) as rejection,
+    ):
+        validate_recording(recording)
+
+    assert rejection.value.code == "recording_too_large"
+    decode.assert_not_called()
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-007")
+def test_rejects_empty_recording() -> None:
+    # Given a recording with no encoded bytes
+    recording = b""
+
+    # When validated, then it is rejected as empty before decoding
+    with (
+        patch.object(service, "decode_to") as decode,
+        pytest.raises(EmptyRecording) as rejection,
+    ):
+        validate_recording(recording)
+
+    assert rejection.value.code == "empty_recording"
+    decode.assert_not_called()
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-021")
+def test_production_maximum_supported_recording_size() -> None:
+    # Given the production recording policy
+    # When reading its encoded size limit
+    maximum_supported_recording_size = service.MAX_RECORDING_BYTES
+
+    # Then the limit is 2 MB
+    assert maximum_supported_recording_size == 2_000_000
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-022")
+def test_production_maximum_supported_recording_duration() -> None:
+    # Given the production recording policy
+    # When reading its captured duration limit
+    maximum_supported_recording_duration = service.MAX_RECORDING_SECONDS
+
+    # Then the limit is three minutes
+    assert maximum_supported_recording_duration == 180
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.parametrize(
+    "container",
+    [
+        pytest.param(
+            Container.WAV,
+            marks=pytest.mark.id("TC-VOICE-005-003"),
+            id="TC-VOICE-005-003",
+        ),
+        pytest.param(
+            Container.OGG,
+            marks=pytest.mark.id("TC-VOICE-005-004"),
+            id="TC-VOICE-005-004",
+        ),
+        pytest.param(
+            Container.OTHER,
+            marks=pytest.mark.id("TC-VOICE-005-024"),
+            id="TC-VOICE-005-024",
+        ),
+    ],
+)
+def test_rejects_unsupported_recording_container(container: Container) -> None:
+    # Given valid-sized audio decoded from an unsupported container
+    recording = b"recording"
+    decoded = DecodedRecording(container, b"decoded audio")
+
+    # When validated, then the service rejects the unsupported container
+    with (
+        patch.object(service, "decode_to", return_value=decoded),
+        pytest.raises(UnsupportedRecording) as rejection,
+    ):
+        validate_recording(recording)
+
+    assert rejection.value.code == "unsupported_recording"
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-014")
+def test_rejects_undecodable_recording() -> None:
+    # Given a valid-sized recording whose audio cannot be decoded
+    recording = b"recording"
+    assert 0 < len(recording) <= service.MAX_RECORDING_BYTES
+
+    # When validated, then decoding failure becomes a product rejection
+    with (
+        patch.object(service, "decode_to", side_effect=UndecodableRecording),
+        pytest.raises(UnsupportedRecording) as rejection,
+    ):
+        validate_recording(recording)
+
+    assert rejection.value.code == "unsupported_recording"
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-019")
+def test_rejects_recording_exceeding_supported_duration(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given a valid-sized recording whose decoded audio exceeds the duration limit
+    recording = b"recording"
+    maximum_supported_recording_duration = 60
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_SECONDS", maximum_supported_recording_duration
+    )
+
+    # When validated, then the service reports the permitted duration in minutes
+    with (
+        patch.object(service, "decode_to", side_effect=DecodedDurationExceeded),
+        pytest.raises(RecordingTooLong) as rejection,
+    ):
+        validate_recording(recording)
+
+    assert rejection.value.code == "recording_too_long"
+    assert rejection.value.limit_minutes == 1
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.parametrize(
+    ("rejection", "explanation"),
+    [
+        pytest.param(
+            UnsupportedRecording(),
+            "مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.",
+            marks=pytest.mark.id("TC-VOICE-005-005"),
+            id="TC-VOICE-005-005",
+        ),
+        pytest.param(
+            EmptyRecording(),
+            "التسجيل فاضي. سجّل تاني من التطبيق.",
+            marks=pytest.mark.id("TC-VOICE-005-009"),
+            id="TC-VOICE-005-009",
+        ),
+        pytest.param(
+            RecordingTooLarge(size_mb=2.5),
+            "حجم التسجيل ٢٫٥ ميجا، والحد ٢ ميجا. سجّل تاني وخليه أقصر.",  # noqa: RUF001
+            marks=pytest.mark.id("TC-VOICE-005-010"),
+            id="TC-VOICE-005-010",
+        ),
+        pytest.param(
+            RecordingTooLong(limit_minutes=3.0),
+            "التسجيل أطول من ٣ دقايق. سجّل تاني وخليه أقصر.",
+            marks=pytest.mark.id("TC-VOICE-005-017"),
+            id="TC-VOICE-005-017",
+        ),
+    ],
+)
+def test_explains_recording_rejection(
+    rejection: SajellyError, explanation: str
+) -> None:
+    # Given a product rejection with an expected Egyptian Arabic explanation
+    # When the rejection is explained in Egyptian Arabic
+    explained = rejection.describe("ar-EG")
+
+    # Then the user receives the expected reason and recovery instruction
+    assert explained == explanation
