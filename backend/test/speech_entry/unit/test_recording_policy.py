@@ -1,10 +1,9 @@
-"""Verify VOICE-005's recording rules: which recordings Sajelly accepts.
+"""Verify the recording constraints and rejection explanations of VOICE-005."""
 
-Each test varies one property of a recording, its format, size, duration or
-audio, and keeps the others valid, as VOICE-005's acceptance criteria do.
-"""
+from unittest.mock import patch
 
 import pytest
+from src.speech_entry import service
 from src.speech_entry.errors import SajellyError
 from src.speech_entry.service import (
     EmptyRecording,
@@ -15,164 +14,332 @@ from src.speech_entry.service import (
 )
 
 from sajelly_testing_helpers.recordings import (
-    Audio,
     Format,
-    a_recording,
+    a_video_record,
+    an_audio_record,
     captured_duration,
 )
 
-# The outcomes VOICE-005 gives, as _outcome writes them.
-ACCEPTED = "accepted"
-UNSUPPORTED = "rejected: unsupported_recording"
-EMPTY = "rejected: empty_recording"
-TOO_LARGE = "rejected: recording_too_large (size_mb=2.1, limit_mb=2.0)"
-TOO_LONG = "rejected: recording_too_long (limit_minutes=3.0)"
-
-
-def _outcome(recording: bytes) -> str:
-    """What Sajelly makes of a recording: accepted, or rejected with its reason."""
-    try:
-        validate_recording(recording)
-    except SajellyError as rejection:
-        context = rejection.context.items()
-        values = ", ".join(f"{name}={value}" for name, value in context)
-        return f"rejected: {rejection.code}" + (f" ({values})" if values else "")
-    return ACCEPTED
-
-
-# What a row varies: format, size, duration, audio, or a rejection to explain.
-Varied = str | int | float | SajellyError
-
-
-def _case(test_id: str, value: Varied, expected: str) -> object:
-    """One row of a table: a test ID, the value it varies and what to expect."""
-    return pytest.param(value, expected, marks=pytest.mark.id(test_id), id=test_id)
-
-
-@pytest.mark.requirement("VOICE-005")
-@pytest.mark.parametrize(
-    ("format", "expected"),
-    [
-        _case("TC-VOICE-005-001", "WebM", ACCEPTED),
-        _case("TC-VOICE-005-002", "Matroska", ACCEPTED),
-        _case("TC-VOICE-005-003", "WAV", UNSUPPORTED),
-        _case("TC-VOICE-005-004", "Ogg", UNSUPPORTED),
-    ],
-)
-def test_format(format: Format, expected: str) -> None:
-    """A supported format is accepted; an unsupported one is rejected."""
-    # Given a decodable recording within the size limit, in the format
-    recording = a_recording(format=format)
-
-    # When Sajelly validates it
-    outcome = _outcome(recording)
-
-    # Then it is accepted, or rejected as unsupported
-    assert outcome == expected
-
-
-@pytest.mark.requirement("VOICE-005")
-@pytest.mark.parametrize(
-    ("size", "expected"),
-    [
-        _case("TC-VOICE-005-006", 2_000_000, ACCEPTED),
-        _case("TC-VOICE-005-007", 0, EMPTY),
-        _case("TC-VOICE-005-008", 2_000_001, TOO_LARGE),
-    ],
-)
-def test_size(size: int, expected: str) -> None:
-    """A size up to 2,000,000 bytes is accepted; none, or more, is rejected."""
-    # Given a decodable WebM recording of the size in bytes
-    recording = a_recording(size=size)
-
-    # When Sajelly validates it
-    outcome = _outcome(recording)
-
-    # Then it is accepted, or rejected for its size
-    assert outcome == expected
-
-
-# The smallest duration step at the agreed 24 kHz measurement resolution.
+# One sample at the normalized audio measurement resolution.
 DURATION_STEP_SECONDS = 1 / 24_000
 
 
 @pytest.mark.requirement("VOICE-005")
 @pytest.mark.parametrize(
-    ("duration", "expected"),
+    "format",
     [
-        _case("TC-VOICE-005-018", 180 - DURATION_STEP_SECONDS, ACCEPTED),
-        _case("TC-VOICE-005-015", 180, ACCEPTED),
-        _case("TC-VOICE-005-019", 180 + DURATION_STEP_SECONDS, TOO_LONG),
-        _case("TC-VOICE-005-016", 181, TOO_LONG),
+        pytest.param(
+            "WebM",
+            marks=pytest.mark.id("TC-VOICE-005-001"),
+            id="TC-VOICE-005-001",
+        ),
+        pytest.param(
+            "Matroska",
+            marks=pytest.mark.id("TC-VOICE-005-002"),
+            id="TC-VOICE-005-002",
+        ),
     ],
 )
-def test_duration(duration: float, expected: str) -> None:
-    """Recordings up to 180 seconds are accepted; longer ones are refused."""
-    # Given a decodable WebM recording of the duration, within the size limit
-    recording = a_recording(duration=duration)
-    assert 0 < len(recording) <= 2_000_000
-    assert captured_duration(recording) == duration
+def test_accepts_supported_recording_format(format: Format) -> None:
+    # Given
+    recording = an_audio_record(format=format)
 
-    # When Sajelly validates it
-    outcome = _outcome(recording)
+    # When
+    audio = validate_recording(recording)
 
-    # Then it is accepted or rejected for its duration
-    assert outcome == expected
+    # Then
+    assert audio.wav
 
 
 @pytest.mark.requirement("VOICE-005")
 @pytest.mark.parametrize(
-    ("audio", "expected"),
+    "format",
     [
-        _case("TC-VOICE-005-011", "sound", ACCEPTED),
-        _case("TC-VOICE-005-012", "cut off", UNSUPPORTED),
-        _case("TC-VOICE-005-013", "no samples", UNSUPPORTED),
-        _case("TC-VOICE-005-014", "no audio track", UNSUPPORTED),
+        pytest.param(
+            "WAV",
+            marks=pytest.mark.id("TC-VOICE-005-003"),
+            id="TC-VOICE-005-003",
+        ),
+        pytest.param(
+            "Ogg",
+            marks=pytest.mark.id("TC-VOICE-005-004"),
+            id="TC-VOICE-005-004",
+        ),
     ],
 )
-def test_audio(audio: Audio, expected: str) -> None:
-    """Audio that decodes is accepted; audio that does not is rejected."""
-    # Given a WebM recording within the size limit, with the audio
-    recording = a_recording(audio=audio)
+def test_rejects_unsupported_recording_format(format: Format) -> None:
+    # Given
+    recording = an_audio_record(format=format)
 
-    # When Sajelly validates it
-    outcome = _outcome(recording)
+    # When / Then
+    with pytest.raises(UnsupportedRecording) as rejection:
+        validate_recording(recording)
+    assert rejection.value.code == "unsupported_recording"
 
-    # Then it is accepted, or rejected as unsupported
-    assert outcome == expected
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-020")
+def test_accepts_recording_below_maximum_supported_size(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given
+    recording = an_audio_record()
+    maximum_supported_recording_size = len(recording) + 1
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_BYTES", maximum_supported_recording_size
+    )
+
+    # When
+    audio = validate_recording(recording)
+
+    # Then
+    assert audio.wav
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-006")
+def test_accepts_recording_at_maximum_supported_size(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given
+    recording = an_audio_record()
+    maximum_supported_recording_size = len(recording)
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_BYTES", maximum_supported_recording_size
+    )
+
+    # When
+    audio = validate_recording(recording)
+
+    # Then
+    assert audio.wav
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-008")
+def test_rejects_recording_above_maximum_supported_size(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given
+    recording = an_audio_record()
+    maximum_supported_recording_size = len(recording) - 1
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_BYTES", maximum_supported_recording_size
+    )
+
+    # When / Then
+    with (
+        patch.object(service, "decode_to") as decode,
+        pytest.raises(RecordingTooLarge) as rejection,
+    ):
+        validate_recording(recording)
+    assert rejection.value.code == "recording_too_large"
+    decode.assert_not_called()
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-007")
+def test_rejects_empty_recording() -> None:
+    # Given
+    recording = b""
+
+    # When / Then
+    with (
+        patch.object(service, "decode_to") as decode,
+        pytest.raises(EmptyRecording) as rejection,
+    ):
+        validate_recording(recording)
+    assert rejection.value.code == "empty_recording"
+    decode.assert_not_called()
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-021")
+def test_production_maximum_supported_recording_size() -> None:
+    # Given / When
+    maximum_supported_recording_size = service.MAX_RECORDING_BYTES
+
+    # Then
+    assert maximum_supported_recording_size == 2_000_000
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-018")
+def test_accepts_recording_below_maximum_supported_duration(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given
+    recording_duration = 0.1
+    maximum_supported_recording_duration = recording_duration + DURATION_STEP_SECONDS
+    recording = an_audio_record(duration=recording_duration)
+    assert captured_duration(recording) == recording_duration
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_SECONDS", maximum_supported_recording_duration
+    )
+
+    # When
+    audio = validate_recording(recording)
+
+    # Then
+    assert audio.wav
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-015")
+def test_accepts_recording_at_maximum_supported_duration(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given
+    maximum_supported_recording_duration = 0.1
+    recording = an_audio_record(duration=maximum_supported_recording_duration)
+    assert captured_duration(recording) == maximum_supported_recording_duration
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_SECONDS", maximum_supported_recording_duration
+    )
+
+    # When
+    audio = validate_recording(recording)
+
+    # Then
+    assert audio.wav
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-019")
+def test_rejects_recording_one_sample_above_maximum_supported_duration(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given
+    recording_duration = 0.1
+    maximum_supported_recording_duration = recording_duration - DURATION_STEP_SECONDS
+    recording = an_audio_record(duration=recording_duration)
+    assert captured_duration(recording) == recording_duration
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_SECONDS", maximum_supported_recording_duration
+    )
+
+    # When / Then
+    with pytest.raises(RecordingTooLong) as rejection:
+        validate_recording(recording)
+    assert rejection.value.code == "recording_too_long"
+    assert rejection.value.limit_minutes == maximum_supported_recording_duration / 60
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-016")
+def test_rejects_recording_above_maximum_supported_duration(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given
+    maximum_supported_recording_duration = 0.1
+    recording = an_audio_record(duration=0.2)
+    assert captured_duration(recording) == 0.2
+    monkeypatch.setattr(
+        service, "MAX_RECORDING_SECONDS", maximum_supported_recording_duration
+    )
+
+    # When / Then
+    with pytest.raises(RecordingTooLong) as rejection:
+        validate_recording(recording)
+    assert rejection.value.code == "recording_too_long"
+    assert rejection.value.limit_minutes == maximum_supported_recording_duration / 60
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-022")
+def test_production_maximum_supported_recording_duration() -> None:
+    # Given / When
+    maximum_supported_recording_duration = service.MAX_RECORDING_SECONDS
+
+    # Then
+    assert maximum_supported_recording_duration == 180
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-011")
+def test_accepts_recording_with_decodable_audio() -> None:
+    # Given
+    recording = an_audio_record()
+
+    # When
+    audio = validate_recording(recording)
+
+    # Then
+    assert audio.wav
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-012")
+def test_rejects_recording_cut_off_before_audio() -> None:
+    # Given
+    recording = an_audio_record()[:64]
+
+    # When / Then
+    with pytest.raises(UnsupportedRecording) as rejection:
+        validate_recording(recording)
+    assert rejection.value.code == "unsupported_recording"
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-013")
+def test_rejects_recording_without_audio_samples() -> None:
+    # Given
+    recording = an_audio_record(duration=0)
+
+    # When / Then
+    with pytest.raises(UnsupportedRecording) as rejection:
+        validate_recording(recording)
+    assert rejection.value.code == "unsupported_recording"
+
+
+@pytest.mark.requirement("VOICE-005")
+@pytest.mark.id("TC-VOICE-005-014")
+def test_rejects_recording_without_audio_track() -> None:
+    # Given
+    recording = a_video_record(with_audio=False)
+
+    # When / Then
+    with pytest.raises(UnsupportedRecording) as rejection:
+        validate_recording(recording)
+    assert rejection.value.code == "unsupported_recording"
 
 
 @pytest.mark.requirement("VOICE-005")
 @pytest.mark.parametrize(
     ("rejection", "explanation"),
     [
-        _case(
-            "TC-VOICE-005-005",
+        pytest.param(
             UnsupportedRecording(),
             "مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.",
+            marks=pytest.mark.id("TC-VOICE-005-005"),
+            id="TC-VOICE-005-005",
         ),
-        _case(
-            "TC-VOICE-005-009",
+        pytest.param(
             EmptyRecording(),
             "التسجيل فاضي. سجّل تاني من التطبيق.",
+            marks=pytest.mark.id("TC-VOICE-005-009"),
+            id="TC-VOICE-005-009",
         ),
-        _case(
-            "TC-VOICE-005-017",
-            RecordingTooLong(limit_minutes=3.0),
-            "التسجيل أطول من ٣ دقايق. سجّل تاني وخليه أقصر.",
-        ),
-        _case(
-            "TC-VOICE-005-010",
+        pytest.param(
             RecordingTooLarge(size_mb=2.5),
             "حجم التسجيل ٢٫٥ ميجا، والحد ٢ ميجا. سجّل تاني وخليه أقصر.",  # noqa: RUF001
+            marks=pytest.mark.id("TC-VOICE-005-010"),
+            id="TC-VOICE-005-010",
+        ),
+        pytest.param(
+            RecordingTooLong(limit_minutes=3.0),
+            "التسجيل أطول من ٣ دقايق. سجّل تاني وخليه أقصر.",
+            marks=pytest.mark.id("TC-VOICE-005-017"),
+            id="TC-VOICE-005-017",
         ),
     ],
 )
-def test_explains_a_rejection(rejection: SajellyError, explanation: str) -> None:
-    """A rejected recording is explained, with what to do next."""
-    # Given a rejected recording
-    # When the rejection is explained in Egyptian Arabic
+def test_explains_recording_rejection(
+    rejection: SajellyError, explanation: str
+) -> None:
+    # Given a recording rejection
+    # When
     explained = rejection.describe("ar-EG")
 
-    # Then it says what went wrong and what to do next
+    # Then
     assert explained == explanation
