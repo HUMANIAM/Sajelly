@@ -1,4 +1,4 @@
-# Verification report — recording rules (media)
+# Verification report — recording rules (audio decoder)
 
 The Tester's record of what the recording-rule tests verify, and what they
 found. Each capability of the speech-entry backend has its own report in this
@@ -8,7 +8,7 @@ folder.
 
 **Tests today:**
 - [`test_service.py`](../../../../../backend/test/speech_entry/unit/test_service.py): VOICE-005's rules in `validate_recording`, at unit level.
-- [`test_audio_decoder.py`](../../../../../backend/test/speech_entry/unit/test_audio_decoder.py): the audio decoder's own contract, TC-MEDIA-001 to -016.
+- [`test_audio_decoder.py`](../../../../../backend/test/speech_entry/unit/test_audio_decoder.py): the audio decoder's own contract, TC-MEDIA-001 to -017.
 - [`test_service_media.py`](../../../../../backend/test/speech_entry/integration/test_service_media.py): the service and the real decoder together.
 
 Earlier sections name the files their revisions used:
