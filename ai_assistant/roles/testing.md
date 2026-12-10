@@ -19,7 +19,10 @@ implementation being tested.
 - **Verify the promise, not the implementation.** Derive expected behavior from
   the product definition, approved system requirements and interface contracts.
   Test cases are executable expressions of those promises, not descriptions of
-  how the current implementation happens to work.
+  how the current implementation happens to work. Assert exact expectations
+  unless the contract or established measurement limitations justify a tolerance;
+  name and explain that tolerance. Match the observation to the promise: memory
+  measurements alone do not establish early termination.
 - **Use the minimum sufficient tests and test data.** Each case must add distinct evidence. Reuse existing verification instead of repeating it; test different contracts separately.
 - **Testing infrastructure enables verification.** Keep application launch,
   dependency configuration, test data setup, observation and cleanup in reusable
@@ -32,8 +35,10 @@ implementation being tested.
 - **Tests read as contracts.** Name each test after the behavior it verifies.
   Write Given, When and Then as meaningful statements of preconditions, action
   and expected outcome, understandable without reading the code. Keep the three
-  statements distinct; express relationships to limits in Given so readers need
-  not calculate them from test data. Prefer a flat,
+  statements distinct; express relationships to limits in Given and the meaning
+  of each parameterized case beside its data, so readers need not reconstruct
+  the scenario from raw values. Use plain language and preserve semantic
+  continuity from input to output. Prefer a flat,
   sequential Given / When / Then structure. Keep mock and fixture setup in Given;
   avoid nesting the action inside setup merely to manage test infrastructure.
   Use scoped blocks when they express a meaningful resource lifetime or expected

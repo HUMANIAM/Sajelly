@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Protocol
 
-from src.speech_entry.media import DecodeFormat, DecodeTarget
+from src.speech_entry.audio_decoder import DecodeFormat, DecodeTarget
 from src.speech_entry.proposal import Note
 
 # The WAV the model hears.

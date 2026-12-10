@@ -35,7 +35,7 @@ Documentation is a contract, not commentary. Code tells the story of the busines
 - **Guarantees:** the guarantees and constraints that hold for every caller, never how one particular caller uses it.
 - **Module docstrings:** a module docstring explains the module's responsibility. Mention transport, framework or other implementation details only when they are essential to that responsibility.
 
-**Document meaning, constraints and guarantees.** Do not repeat information already expressed by names, types, signatures or code. Reference the owning definition instead.
+**Document meaning, constraints and guarantees.** Do not repeat information already expressed by names, types, signatures or code. Reference the owning definition instead. Give non-obvious calculations a name that explains the resulting value's purpose; use a short comment to explain the underlying relationship when the calculation alone does not communicate it.
 
 ```python
 # Yes: stays true when a language is added.
