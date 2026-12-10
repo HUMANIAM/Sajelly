@@ -30,8 +30,8 @@ implementation being tested.
   interacting with the system. Test cases shall express what is being verified
   rather than how communication takes place.
 - **Tests read as contracts.** Name each test after the behavior it verifies.
-  Keep Given, When and Then explicit, using the contract's language, meaningful
-  names and direct assertions. Parameterize equivalent scenarios, not distinct
+  Write Given, When and Then as meaningful statements of preconditions, action
+  and expected outcome, understandable without reading the code. Parameterize equivalent scenarios, not distinct
   behaviors. Keep helpers focused on setup and observation; do not hide the
   operation under test or its expected outcome.
 - **Passing tests are evidence, not proof of correctness.** Report what was
@@ -72,8 +72,8 @@ Work with the Designer to prepare the [joint RED commit](../workflow/realization
 
 1. **Design tests before writing test code.** Define concrete Given / When / Then scenarios from the required behavior, relevant states and inputs. Derive cases from [acceptance conditions](../guides/requirements.md#acceptance-conditions-equivalence-partitioning-and-boundary-values) using equivalence partitioning and boundary value analysis. Vary one property at a time; keep others valid. Test applicable boundaries below, at and above their limits.
 2. Review the scenarios for sufficient, non-duplicated evidence before implementation.
-3. Express the scenarios in executable tests. Introduce fixtures, mocks and helpers only to support clear, reliable execution. Keep Given / When / Then visible and follow [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract).
-4. Test through public interfaces at the simplest level that provides convincing evidence. Their [documented contracts](../guides/documentation.md#document-code-as-a-contract) state what each one guarantees. Assert only what the entity under test promises; a collaborator's responsibility is verified in the collaborator's own tests, not through this one.
+3. Express the scenarios in executable tests. Introduce fixtures, mocks and helpers only to support clear, reliable execution. Use meaningful Given / When / Then statements and follow [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract).
+4. Test through public interfaces at the simplest level that provides convincing evidence. Their [documented contracts](../guides/documentation.md#document-code-as-a-contract) state what each one guarantees. Organize unit tests by component contract; control collaborators and verify their cooperation separately with integration tests.
 5. Give each test case a unique ID and link it to any relevant requirement IDs.
 6. Implement automated tests using pytest for the backend and [Vitest or Playwright](#frontend-test-metadata) for the frontend. Mark each test with its requirement IDs, or `None` when no requirement applies.
 7. Execute tests and report actual results. Do not change expected behavior simply to make a failing test pass.
@@ -100,8 +100,8 @@ requirement IDs. In automated tests:
 - Write requirement markers first, followed by the test ID marker. Apply the same
   order when listing markers on parametrized cases.
 - Express the title through a descriptive test name and an optional short docstring.
-- Place `# Given`, `# When`, and `# Then` comments beside the code that establishes
-  state, exercises the public interface, and asserts the expected behavior.
+- Write complete `# Given …`, `# When …`, and `# Then …` statements beside their code;
+  bare section labels are not scenarios.
 - For parametrized tests, assign each case its own marker using
   `pytest.param(..., marks=pytest.mark.id("TC-..."), id="TC-...")`. The marker stores
   the traceability ID; the `id` argument makes it visible in pytest's case name.
