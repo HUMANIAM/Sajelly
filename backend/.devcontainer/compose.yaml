@@ -1,7 +1,18 @@
+name: sajelly-backend-dev
+
 services:
   backend:
-    image: mcr.microsoft.com/devcontainers/python:1-3.11-bookworm
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+      args:
+        HOST_UID: ${HOST_UID:-1000}
+        HOST_GID: ${HOST_GID:-1000}
     init: true
     command: sleep infinity
+    working_dir: /workspaces/Sajelly/backend
     volumes:
       - ../..:/workspaces/Sajelly
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:5678:5678"

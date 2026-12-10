@@ -27,6 +27,9 @@ The backend is a Python 3.11 application built on FastAPI and served by
 Uvicorn. The [architecture](docs/architecture/README.md#external-dependencies)
 lists its dependencies and what each one is for.
 
+For container-based development with VS Code or the host terminal, follow the
+[Docker development guide](backend/.devcontainer/README.md).
+
 ### 1. Install
 
 From `Sajelly/backend`:
