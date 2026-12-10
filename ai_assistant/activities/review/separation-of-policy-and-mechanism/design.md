@@ -12,7 +12,7 @@ Defined a format-selectable decoding capability with a duration constraint. The 
 
 ## Handover
 
-The intended interfaces and error context change in RED. Existing callable contracts remain intact until that contribution. Verification must distinguish bounded accumulation from rejection after decoding.
+The frame-decoding contract is declared in RED; implementation and duration enforcement belong to GREEN. Verify the exact frame-consumption boundary and review the vendor integration for incremental output. The broader voice-interaction design includes four module paths without corresponding files on this branch; their links were removed without changing the design or introducing unrelated stubs. Reconcile those contracts in their owning realization activity.
 
 ## PR
 

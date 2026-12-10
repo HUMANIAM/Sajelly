@@ -26,7 +26,7 @@ break empty or oversized recording
   Route --> Client : 422 / 413
 end
 Service -> Media : decode_to(recording.webm, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)
-note right of Media : Derive output bound from target and duration.\nCheck each output chunk before accumulating, including flush.
+note right of Media : Consume normalized frames incrementally.\nReject before accumulating a frame beyond the duration limit.
 break duration exceeded
   Media --> Service : DecodedDurationExceeded
   Service --> Route : RecordingTooLong(limit_minutes=MAX_RECORDING_SECONDS / 60)

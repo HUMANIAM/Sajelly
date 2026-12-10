@@ -51,6 +51,7 @@ package "audio_decoder.py" {
     WAV
     OTHER
   }
+  class "decode_frames()" as FrameDecoder
   class "decode_to()" as Media {
     recording: bytes
     target: DecodeTarget
@@ -142,6 +143,7 @@ class StubAudioModel <<stub_audio_model.py>>
 Route --> VoiceInteractionService : calls
 VoiceInteractionService --> Policy : 1. validate
 Policy --> Media : decode with target and duration
+Media ..> FrameDecoder : consumes normalized frames
 Media ..> DecodeTarget : accepts
 DecodeTarget --> DecodeFormat
 Media ..> DecodedRecording : returns

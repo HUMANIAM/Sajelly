@@ -31,7 +31,7 @@ My guiding questions:
 
 These principles shape how I make design decisions.
 
-1. **Keep the design simple.** Learn from the existing system. Reuse what fits. Introduce new interfaces, responsibilities, state or abstractions only when the problem justifies them.
+1. **Keep the design simple.** Learn from the existing system and the documented capabilities of its collaborators. Establish with the Tester what is already provided and what the component must own. Reuse what fits. Introduce new interfaces, responsibilities, state or abstractions only when the problem justifies them.
 2. **Make contracts clear.** Define inputs, outputs, ownership, preconditions, postconditions and failure behavior without ambiguity.
 3. **Design for verification.** Ensure that required behavior and guarantees can be verified through well-defined contracts.
 4. **Respect component boundaries.** Each component enforces its own contract without depending on the internal behavior of its collaborators.
@@ -85,7 +85,7 @@ The Implementer retains engineering judgment and may propose improvements. Signi
 
 The design describes the system, so maintain it with the owning component in the host project's documentation structure. Follow the project's diagram format and decision-record conventions; keep diagrams and significant decisions linked to the design. Do not prescribe a project layout or tool as a general design principle.
 
-The design is the navigation anchor for human and agent engineers: a concise higher-level view of the component's responsibilities, physical structure and runtime collaboration, with links to source modules, [documented code contracts](../guides/documentation.md#document-code-as-a-contract) and useful diagrams. Describe the design directly, without narrating its approval, implementation or delivery phases. Follow the [documentation guide's separation of system knowledge and engineering collaboration](../guides/documentation.md#separate-system-knowledge-from-engineering-collaboration); keep temporary status and handover instructions outside project documentation. Keep the design focused on:
+The design is the navigation anchor for human and agent engineers: a concise higher-level view of the component's responsibilities, physical structure and runtime collaboration, with links to source modules, [documented code contracts](../guides/documentation.md#document-code-as-a-contract) and useful diagrams. Describe the design directly, without narrating its approval, implementation or delivery phases. Follow the [documentation guide's separation of system knowledge and engineering collaboration](../guides/documentation.md#separate-system-knowledge-from-engineering-collaboration); keep temporary status and handover instructions outside project documentation. Summarize responsibilities and collaboration; link to the owning source for detailed contracts, calculations and implementation mechanisms rather than duplicating them. Keep the design focused on:
 
 1. **Goal and references** — What requirements and architectural responsibilities are being realized?
 2. **Design and contracts** — What components are involved, what do they own, and how do they collaborate?
