@@ -29,18 +29,11 @@ implementation being tested.
   capabilities in the language of the domain, encapsulating the mechanics of
   interacting with the system. Test cases shall express what is being verified
   rather than how communication takes place.
-- **Read like the requirement.** A reader goes from an acceptance row to its
-  test and back without translating. A test's inputs and outcomes use the
-  words and quantities of the contract it verifies: a requirement's test speaks
-  the requirement's language, and a capability's test speaks the capability's.
-  Fixtures, helpers, test configuration and constants exist for that clarity,
-  not for ceremony. Keep them small and minimal, because each line is a
-  liability carried forward. If a test case needs a comment to explain what its
-  input means for the requirement, a helper is missing or badly named.
-- **Test code is communication.** Treat test code as a first-class engineering
-  artifact. A current or future maintainer should be able to read a test and
-  understand what the system promises today without navigating unnecessary
-  implementation or test infrastructure details.
+- **Tests read as contracts.** Name each test after the behavior it verifies.
+  Keep Given, When and Then explicit, using the contract's language, meaningful
+  names and direct assertions. Parameterize equivalent scenarios, not distinct
+  behaviors. Keep helpers focused on setup and observation; do not hide the
+  operation under test or its expected outcome.
 - **Passing tests are evidence, not proof of correctness.** Report what was
   verified, under which conditions, and what remains unverified.
 
@@ -79,7 +72,7 @@ Work with the Designer to prepare the [joint RED commit](../workflow/realization
 
 1. Identify the behavior being verified and the approved system requirement, when one applies.
 2. Structure executable tests using **Given / When / Then** comments beside the setup, action, and assertions. Comments and docstrings must stay true as the code changes ([documenting code as a contract](../guides/documentation.md#document-code-as-a-contract)): never restate the code's current values or state.
-3. Cover expected behavior, failures, and important boundary conditions. Follow the [acceptance conditions' partitions](../guides/requirements.md#acceptance-conditions-equivalence-partitioning-and-boundary-values): one test per property the requirement names, varying only that property while a helper's defaults keep the others valid, with its boundary values on both sides.
+3. Derive test cases from [acceptance conditions](../guides/requirements.md#acceptance-conditions-equivalence-partitioning-and-boundary-values) using equivalence partitioning and boundary value analysis. Vary one property at a time; keep others valid. Test applicable boundaries below, at and above their limits.
 4. Test through public interfaces at the simplest level that provides convincing evidence. Their [documented contracts](../guides/documentation.md#document-code-as-a-contract) state what each one guarantees. Assert only what the entity under test promises; a collaborator's responsibility is verified in the collaborator's own tests, not through this one.
 5. Give each test case a unique ID and link it to any relevant requirement IDs.
 6. Implement automated tests using pytest for the backend and [Vitest or Playwright](#frontend-test-metadata) for the frontend. Mark each test with its requirement IDs, or `None` when no requirement applies.
@@ -198,7 +191,7 @@ For tests without a requirement ID, start the trace at the test case.
 Link tests and requirements in both directions. Each test names its requirement
 IDs, and each covered acceptance criterion in its owning file under
 `docs/requirements/` lists its test cases in the Verification column of its
-table, each linked to its test file with its level. Change only that column,
+table, using test IDs, links and test levels only. Change only that column,
 never the scenario or the criterion; the System Analyst reviews the change.
 
 Record which tests ran, their results, and any failures or unverified behavior.

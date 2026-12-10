@@ -38,14 +38,12 @@ Include constraints and open questions when relevant. Identify which unanswered 
 
 ### Acceptance conditions: equivalence partitioning and boundary values
 
-Acceptance conditions define when the system's behavior is acceptable. If the system satisfies every stated acceptance condition, there must be sufficient grounds to accept the relevant behavior for its intended use. Each condition must be objectively verifiable by testing, inspection, analysis or demonstration, as appropriate. Equivalence partitioning and boundary value analysis are techniques for establishing completeness, not objectives in themselves:
+Acceptance conditions specify observable behavior, not individual test cases.
 
-1. **Name the properties the outcome depends on.** A recording, for example, has a format, encoded size, captured duration and decodable audio.
-2. **Partition each property** into the values the requirement accepts and the values it rejects. Give the property a symmetric pair of scenarios, named in the same words, such as **Supported format accepted** and **Unsupported format rejected**.
-3. **Vary one property per scenario.** Keep other properties valid to isolate the outcome. Define shared preconditions once where they apply; do not repeat constraints in every row. If an invalid input makes another property unassessable (such as an empty recording with no duration), do not require that property to be established for rejection. Specify combinations of invalid inputs or interacting constraints separately when their behavior matters.
-4. **Place every input with the property it violates.** An empty recording violates the size, not the format.
-5. **Name the boundaries.** Where a partition has edges, state their units, measurement resolution and inclusivity. Specify the expected outcomes immediately below, at and above each applicable boundary. For example, at an inclusive upper byte limit N, N - 1 and N are accepted if otherwise valid, and N + 1 is rejected; a lower bound of 1 byte separately rejects 0. The Tester derives tests from these conditions.
-6. **State the Then as the user observes it.** Each rejection says what the user is told, so its explanation is part of the contract.
+- **Define the properties and constraints.** State supported values, permitted ranges, units and inclusivity once in the requirement.
+- **Specify acceptance and rejection.** Describe the expected outcome for each property, assuming other constraints hold. Specify interacting constraints when their combined behavior matters. Include user-visible failure explanations and recovery.
+- **Leave test design to the Tester.** Derive test cases using equivalence partitioning and boundary value analysis. Concrete test inputs, boundary offsets, fixtures and test configuration belong in tests, not requirements.
+- **Keep verification links concise.** List test IDs with links and test levels. Do not repeat their scenarios or inputs.
 
 Preserve existing requirement IDs and their meaning. New features receive their own sections and IDs.
 
@@ -62,7 +60,7 @@ Both the author and reviewer use the same agreed [activity contract](../roles/en
 A requirements contribution is ready for independent review when:
 
 - The agreed product need and task acceptance criteria are reflected accurately.
-- The requirements meet the quality criteria and format above, with explicit relevant partitions, boundaries, failures and recovery.
+- The requirements meet the quality criteria and format above, with clear constraints, observable acceptance and rejection, and relevant failures and recovery.
 - Change impact has been assessed across the affected contract, including unchanged conditions; IDs and traceability are maintained without duplicate definitions.
 - Open questions, limitations and verification gaps are visible. Downstream engineering can proceed without guessing essential behavior or boundaries once blocking decisions are resolved.
 - The author has assessed the actual changeset against the same standard used for independent review and recorded relevant evidence.
