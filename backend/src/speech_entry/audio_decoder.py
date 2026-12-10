@@ -94,36 +94,20 @@ def decode_to(
             duration limit, including output from flushing. No partial audio
             is returned.
     """
+    max_samples = math.floor(max_seconds * target.sample_rate + _SAMPLE_TOLERANCE)
     try:
-        return _decode_to(recording, target, max_seconds)
+        with av.open(io.BytesIO(recording), mode="r") as audio_source:
+            if not audio_source.streams.audio:
+                raise UndecodableRecording()
+
+            match target.format:
+                case DecodeFormat.WAV_PCM16:
+                    output = _decode_to_wav(audio_source, target, max_samples)
+
+            container = _CONTAINERS.get(audio_source.format.name, Container.OTHER)
     except FFmpegError as error:
         raise UndecodableRecording() from error
-
-
-def _decode_frames(
-    source: InputContainer, target: DecodeTarget
-) -> Iterator[AudioFrame]:
-    """Decode and normalize the first audio stream incrementally.
-
-    Args:
-        source: An open input container, owned and closed by the caller.
-        target: The requested output format, channels and sample rate.
-
-    Returns:
-        An iterator of normalized audio frames, including resampler flush
-        output. Each frame's samples are counted per channel.
-
-    Raises:
-        UndecodableRecording: If the source audio cannot be decoded.
-    """
-    resampler = AudioResampler(
-        format=_PCM_16_BIT,
-        layout=_LAYOUTS[target.channels],
-        rate=target.sample_rate,
-    )
-    for frame in source.decode(audio=0):
-        yield from resampler.resample(frame)
-    yield from resampler.resample(None)  # Flushes the resampler.
+    return DecodedRecording(container=container, audio=output.getvalue())
 
 
 # FFmpeg's names, which stay inside this module: the containers it reads (it
@@ -140,20 +124,6 @@ _BYTES_PER_SAMPLE = 2
 # (27 / 24000) * 24000 is 26.999999999999996. A millionth of a sample keeps
 # that last sample, and is far too small to let a real one through.
 _SAMPLE_TOLERANCE = 1e-6
-
-
-def _decode_to(
-    recording: bytes, target: DecodeTarget, max_seconds: float
-) -> DecodedRecording:
-    max_samples = math.floor(max_seconds * target.sample_rate + _SAMPLE_TOLERANCE)
-
-    with av.open(io.BytesIO(recording), mode="r") as source:
-        if not source.streams.audio:
-            raise UndecodableRecording()
-
-        output = _decode_to_wav(source, target, max_samples)
-        container = _CONTAINERS.get(source.format.name, Container.OTHER)
-    return DecodedRecording(container=container, audio=output.getvalue())
 
 
 def _decode_to_wav(
@@ -189,3 +159,29 @@ def _decode_to_wav(
         if samples == 0:
             raise UndecodableRecording()
     return output
+
+
+def _decode_frames(
+    audio_source: InputContainer, target: DecodeTarget
+) -> Iterator[AudioFrame]:
+    """Decode and normalize the first audio stream incrementally.
+
+    Args:
+        audio_source: An open input container, owned and closed by the caller.
+        target: The requested output format, channels and sample rate.
+
+    Returns:
+        An iterator of normalized audio frames, including resampler flush
+        output. Each frame's samples are counted per channel.
+
+    Raises:
+        UndecodableRecording: If the source audio cannot be decoded.
+    """
+    resampler = AudioResampler(
+        format=_PCM_16_BIT,
+        layout=_LAYOUTS[target.channels],
+        rate=target.sample_rate,
+    )
+    for frame in audio_source.decode(audio=0):
+        yield from resampler.resample(frame)
+    yield from resampler.resample(None)  # Flushes the resampler.
