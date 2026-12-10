@@ -146,24 +146,46 @@ def _decode_to(
     recording: bytes, target: DecodeTarget, max_seconds: float
 ) -> DecodedRecording:
     max_samples = math.floor(max_seconds * target.sample_rate + _SAMPLE_TOLERANCE)
-    bytes_per_frame = target.channels * _BYTES_PER_SAMPLE
-    output = io.BytesIO()
+
     with av.open(io.BytesIO(recording), mode="r") as source:
         if not source.streams.audio:
             raise UndecodableRecording()
-        with wave.open(output, "wb") as wav:
-            wav.setnchannels(target.channels)
-            wav.setsampwidth(_BYTES_PER_SAMPLE)
-            wav.setframerate(target.sample_rate)
-            samples = 0
-            for frame in _decode_frames(source, target):
-                samples += frame.samples
-                if samples > max_samples:
-                    raise DecodedDurationExceeded()
-                # A plane's buffer may be padded beyond the frame's samples.
-                pcm = bytes(frame.planes[0])[: frame.samples * bytes_per_frame]
-                wav.writeframesraw(pcm)
-            if samples == 0:
-                raise UndecodableRecording()
+
+        output = _decode_to_wav(source, target, max_samples)
         container = _CONTAINERS.get(source.format.name, Container.OTHER)
     return DecodedRecording(container=container, audio=output.getvalue())
+
+
+def _decode_to_wav(
+    audio_source: InputContainer, target: DecodeTarget, max_samples: int
+) -> io.BytesIO:
+    """Decode the first audio stream to WAV in the target format.
+
+    Raises:
+        DecodedDurationExceeded: If the audio holds more than max_samples.
+        UndecodableRecording: If the audio holds no samples.
+    """
+    bytes_per_frame = target.channels * _BYTES_PER_SAMPLE
+    output = io.BytesIO()
+
+    with wave.open(output, "wb") as wav:
+        wav.setnchannels(target.channels)
+        wav.setsampwidth(_BYTES_PER_SAMPLE)
+        wav.setframerate(target.sample_rate)
+
+        samples = 0
+        for frame in _decode_frames(audio_source, target):
+            samples += frame.samples
+            if samples > max_samples:
+                raise DecodedDurationExceeded()
+
+            # FFmpeg may pad a plane, the memory holding a frame's samples,
+            # beyond those samples.
+            padded_decoded_frame_bytes = bytes(frame.planes[0])
+            decoded_frame_size = frame.samples * bytes_per_frame
+            decoded_frame_bytes = padded_decoded_frame_bytes[:decoded_frame_size]
+            wav.writeframesraw(decoded_frame_bytes)
+
+        if samples == 0:
+            raise UndecodableRecording()
+    return output
