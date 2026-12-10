@@ -5,8 +5,14 @@ import math
 import tracemalloc
 import wave
 from array import array
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager, nullcontext
+from unittest.mock import Mock
 
+import av
 import pytest
+from av.audio.frame import AudioFrame
+from src.speech_entry import audio_decoder
 from src.speech_entry.audio_decoder import (
     Container,
     DecodedDurationExceeded,
@@ -38,6 +44,42 @@ def _level(wav: bytes, start: float, end: float) -> float:
         samples = array("h", audio.readframes(round((end - start) * rate)))
     mean_square = sum(sample * sample for sample in samples) / len(samples)
     return math.sqrt(mean_square) / FULL_SCALE
+
+
+@contextmanager
+def _observe_source_duration(
+    recording: bytes, monkeypatch: pytest.MonkeyPatch
+) -> Iterator[Callable[[], float]]:
+    """Observe audio frames requested from the real source, not native read-ahead."""
+    consumed_samples = 0
+    with av.open(io.BytesIO(recording), mode="r") as source:
+        source_sample_rate = source.streams.audio[0].sample_rate
+        assert source_sample_rate
+
+        def observe_frames() -> Iterator[AudioFrame]:
+            nonlocal consumed_samples
+            for frame in source.decode(audio=0):
+                assert isinstance(frame, AudioFrame)
+                consumed_samples += frame.samples
+                yield frame
+
+        observed_source = Mock(
+            wraps=source, streams=source.streams, format=source.format
+        )
+        observed_source.decode.return_value = observe_frames()
+
+        def open_container(
+            buffer: io.BytesIO, mode: str, format: str | None = None
+        ) -> object:
+            if mode == "r":
+                return nullcontext(observed_source)
+            return av.open(buffer, mode="w", format=format)
+
+        backend = Mock(wraps=av)
+        backend.open.side_effect = open_container
+        with monkeypatch.context() as patch:
+            patch.setattr(audio_decoder, "av", backend)
+            yield lambda: consumed_samples / source_sample_rate
 
 
 def _wav_shape(wav: bytes) -> tuple[int, int, int, float]:
@@ -275,3 +317,23 @@ def test_rejects_without_accumulating_full_decoded_audio() -> None:
         f"Python-traced peak: {peak_allocated_bytes} bytes"
     )
     assert rejected
+
+
+@pytest.mark.requirement(None)
+@pytest.mark.id("TC-MEDIA-015")
+def test_rejects_before_decoding_the_entire_recording(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given a recording much longer than the supplied decoding limit
+    recording_duration = 30.0
+    recording = an_audio_record(duration=recording_duration)
+    maximum_decoded_duration = 1.0
+
+    # Observe the source audio consumed by the decoder.
+    with _observe_source_duration(recording, monkeypatch) as consumed_duration:
+        # When the decoder attempts to decode within the supplied limit
+        with pytest.raises(DecodedDurationExceeded):
+            decode_to(recording, MONO_24K, maximum_decoded_duration)
+
+        # Then it rejects the recording before decoding the entire source
+        assert 0 < consumed_duration() < recording_duration

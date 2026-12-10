@@ -36,7 +36,7 @@ package "service.py" {
   }
 }
 
-package "media.py" {
+package "audio_decoder.py" {
   enum DecodeFormat {
     WAV_PCM16
   }

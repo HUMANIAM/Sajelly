@@ -2,7 +2,7 @@
 
 ## Contribution
 
-Defined a format-selectable decoding capability with a duration constraint. The service owns recording policy and the domain error; media owns the physical output bound.
+Defined a format-selectable decoding capability with a duration constraint. The service owns recording policy and the domain error; the audio decoder owns the physical output bound.
 
 ## Engineering artifacts
 

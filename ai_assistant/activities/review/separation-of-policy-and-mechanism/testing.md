@@ -2,9 +2,9 @@
 
 ## Contribution
 
-Designer: align the public media target, duration parameter, returned audio and domain error with the accepted design. Tester: align existing duration and explanation cases; add TC-MEDIA-014 against the real PyAV-backed public capability.
+Designer: align the public audio decoder target, duration parameter, returned audio and domain error with the accepted design. Tester: align existing duration and explanation cases; verify TC-MEDIA-014 against the real PyAV-backed public capability and TC-MEDIA-015 against observed source-frame consumption.
 
-The regression uses a 30-second compressed recording and a five-sample duration limit (10 PCM bytes). Python-traced peak must not exceed the limit plus a provisional 256 KiB overhead allowance. The fixture is constructed before tracing. The test addresses output accumulation, not total process memory or native allocation. Native allocation measurement remains separate; the earlier subprocess experiment did not measure it.
+The regression uses a 30-second compressed recording and a one-second duration limit (48,000 PCM bytes). Python-traced peak must not exceed the limit plus a provisional 256 KiB overhead allowance. The fixture is constructed before tracing. The test addresses output accumulation, not total process memory or native allocation. TC-MEDIA-015 separately observes source frames requested by the decoder and checks that rejection occurs before the complete recording is consumed; it does not measure native read-ahead. Native allocation measurement remains separate; the earlier subprocess experiment did not measure it.
 
 ## Handover
 

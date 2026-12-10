@@ -1,6 +1,6 @@
 # Sajelly Backend — Low-Level Design
 
-This document describes the intended design. The revised media interface and duration failure contract are introduced in the corresponding RED contribution; until then the existing code contracts remain unchanged.
+This document describes the intended design. The revised audio decoder interface and duration failure contract are introduced in the corresponding RED contribution; until then the existing code contracts remain unchanged.
 
 **Decisions:**
 - [One audio model understands and speaks](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)
@@ -48,7 +48,7 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The endpoints of the [HTTP contract](#4-http-contract), the wiring of configuration, model and service, and the status for each failure. No rules. |
 | [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send, the supported languages and currencies, and `SajellyRequestValidationError` for a request that does not match its model. |
 | [`src/speech_entry/errors.py`](../../src/speech_entry/errors.py) | `SajellyError`, the shape every failure shares: a stable code, the values that explain it, and a message per language. Each layer defines its failures beside the rule that raises them. |
-| [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | Decodes a recording to the requested `DecodeTarget` within a supplied duration limit and identifies the source container. Owns the physical output bound and its enforcement. PyAV stays behind the contract; media decides nothing about Sajelly's recording policy. |
+| [`src/speech_entry/audio_decoder.py`](../../src/speech_entry/audio_decoder.py) | Decodes a recording to the requested `DecodeTarget` within a supplied duration limit and identifies the source container. Owns the physical output bound and its enforcement. PyAV stays behind the contract; the audio decoder decides nothing about Sajelly's recording policy. |
 | [`src/speech_entry/sale_model.py`](../../src/speech_entry/sale_model.py) | The customer and sale drafts, with the balance rule, and the confirmed ledger records. |
 | [`src/speech_entry/voice_interaction_model.py`](../../src/speech_entry/voice_interaction_model.py) | The voice interaction session and its turns, the `Locale` each turn is spoken in, the `VoiceRecording` a turn keeps (a submitted recording with its locale), the audio model's answer (`TurnAnswer`) and the draft it carries (`SaleNoteDraft`), with the constraints the database enforces. |
 | [`src/speech_entry/voice_interaction_store.py`](../../src/speech_entry/voice_interaction_store.py) | The store's interface, `VoiceInteractionStore`: only what the service needs (open, begin, complete, fail or cancel a correction, get the draft), its errors, and its bound, `MAX_VOICE_INTERACTIONS`. |
@@ -56,7 +56,7 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the audio it hears (`AudioInput`, WAV in `MODEL_AUDIO_FORMAT`) and speaks (`SpokenAudio`, MP3), the provider-neutral settings an audio model is constructed with, and its error. It answers in the `TurnAnswer` a turn keeps. |
 | [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by OpenAI. |
 | [`src/speech_entry/stub_audio_model.py`](../../src/speech_entry/stub_audio_model.py) | A scripted audio model, for running the backend without a provider. It starts with no answers; whoever runs it, such as a test, scripts them and reads what it was asked. |
-| [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Coordinates each request: checks the business rules, delegates to the audio model and the voice interaction store, and returns the outcome. Both collaborators are injected, so tests can replace them. Holds Sajelly's recording rules (`validate_recording`): the encoded size limit first, then bounded decoding through `media.py` and the accepted containers, with the error for each refused recording. |
+| [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Coordinates each request: checks the business rules, delegates to the audio model and the voice interaction store, and returns the outcome. Both collaborators are injected, so tests can replace them. Holds Sajelly's recording rules (`validate_recording`): the encoded size limit first, then bounded decoding through `audio_decoder.py` and the accepted containers, with the error for each refused recording. |
 
 ### Dependencies
 
@@ -69,7 +69,7 @@ The [architecture](../../../docs/architecture/README.md#external-dependencies) l
 | SQLModel (SQLite, in memory) | `sale_model.py`, `voice_interaction_model.py`, `sqlite_voice_interaction_store.py` | Tables whose constraints guard every change, without persistence ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)). |
 | pydantic-settings | `config.py` | Reads and checks the configuration from the environment once, when the server starts. |
 | python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
-| PyAV (`av`) | `media.py` | Decodes recordings to WAV ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
+| PyAV (`av`) | `audio_decoder.py` | Decodes recordings to WAV ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
 | httpx2 | `openai_audio_model.py` | An async HTTP client for the provider, so no provider SDK is added. |
 
 ### Bounded recording decoding
@@ -78,7 +78,7 @@ The service owns the limits in [VOICE-005](../../../docs/requirements/voice_inte
 
 The service supplies the duration constraint and the model's requested output format (`MODEL_AUDIO_FORMAT`, owned by `audio_model.py`). The service does not calculate the physical size of decoded audio.
 
-The intended public media contract is:
+The intended public audio decoder contract is:
 
 ```python
 class DecodeFormat(Enum):
@@ -99,11 +99,11 @@ def decode_to(
 
 `DecodedRecording` contains the source `container: Container` and the decoded `audio: bytes` in the requested target. `DecodeFormat` lists supported output formats; only WAV with 16-bit PCM is supported in this slice. No additional decoder or dispatch abstraction is required. `AudioInput` remains WAV-specific to the audio model.
 
-The caller supplies a finite, nonnegative maximum duration in seconds. Media derives the output bound from the duration and target format, permitting complete normalized sample frames up to and including that bound. For the current 24,000 Hz mono PCM16 target, 180 seconds permits 8,640,000 PCM bytes. Media counts normalized output incrementally, including output from flushing, and checks each chunk before accumulating it. It raises `DecodedDurationExceeded` if the next chunk would exceed the duration bound; no partial recording is returned. The bound excludes container headers and decoder/resampler overhead and does not guarantee total process memory. `UndecodableRecording` retains its existing meaning.
+The caller supplies a finite, nonnegative maximum duration in seconds. The audio decoder derives the output bound from the duration and target format, permitting complete normalized sample frames up to and including that bound. For the current 24,000 Hz mono PCM16 target, 180 seconds permits 8,640,000 PCM bytes. The audio decoder counts normalized output incrementally, including output from flushing, and checks each chunk before accumulating it. It raises `DecodedDurationExceeded` if the next chunk would exceed the duration bound; no partial recording is returned. The bound excludes container headers and decoder/resampler overhead and does not guarantee total process memory. `UndecodableRecording` retains its existing meaning.
 
 The service calls `decode_to(recording, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)`. It maps `DecodedDurationExceeded` to `RecordingTooLong` with `limit_minutes=MAX_RECORDING_SECONDS / 60`, and `UndecodableRecording` to `UnsupportedRecording`. On successful decoding it checks the returned container against `SUPPORTED_CONTAINERS` before wrapping the decoded audio as `AudioInput`. The first detected failure is reported; a duration violation during decoding is reported even if the container would later be rejected. Neither the model nor the interaction store is called for a rejected recording. Initial and correction recordings follow the same validation.
 
-The duration error keeps its existing code and HTTP status. Its context carries the policy limit in minutes for the user-facing explanation, and the existing localization mechanism formats that value in the user's language. The service supplies the value from its duration policy; the media interface still takes seconds. No model is called for this failure.
+The duration error keeps its existing code and HTTP status. Its context carries the policy limit in minutes for the user-facing explanation, and the existing localization mechanism formats that value in the user's language. The service supplies the value from its duration policy; the audio decoder interface still takes seconds. No model is called for this failure.
 
 ## 3. Logical structure
 
