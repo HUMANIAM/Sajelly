@@ -288,3 +288,18 @@ def test_stops_requesting_frames_when_duration_limit_is_exceeded(
 
     frame_source.assert_called_once()
     assert request_frame.call_count == 3
+
+
+@pytest.mark.requirement(None)
+@pytest.mark.id("TC-MEDIA-016")
+def test_rejects_audio_stream_that_decodes_to_no_samples(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given a recording with an audio stream whose decoding yields no samples
+    recording = an_audio_record()
+    monkeypatch.setattr(audio_decoder, "_decode_frames", Mock(return_value=iter([])))
+
+    # When the recording is decoded
+    # Then decoding raises UndecodableRecording, not an empty WAV
+    with pytest.raises(UndecodableRecording):
+        decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
