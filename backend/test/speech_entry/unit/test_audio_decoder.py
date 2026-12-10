@@ -54,8 +54,8 @@ def _wav_shape(wav: bytes) -> tuple[int, int, int, float]:
         )
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-001")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-001")
 def test_preserves_sound_and_silence_levels() -> None:
     # Given a WebM recording: a tone for 0.5 s, a 0.5 s silent gap, the tone again
     recording = an_audio_record(
@@ -77,19 +77,19 @@ def test_preserves_sound_and_silence_levels() -> None:
     )
 
 
-@pytest.mark.requirement(None)
+@pytest.mark.requirement("AUDIO-001")
 @pytest.mark.parametrize(
     "target",
     [
         pytest.param(
             MONO_24K,  # Mono at 24 kHz
-            marks=pytest.mark.id("TC-MEDIA-002"),
-            id="TC-MEDIA-002",
+            marks=pytest.mark.id("TC-AUDIO-001-002"),
+            id="TC-AUDIO-001-002",
         ),
         pytest.param(
             STEREO_16K,  # Stereo at 16 kHz
-            marks=pytest.mark.id("TC-MEDIA-003"),
-            id="TC-MEDIA-003",
+            marks=pytest.mark.id("TC-AUDIO-001-003"),
+            id="TC-AUDIO-001-003",
         ),
     ],
 )
@@ -110,27 +110,27 @@ def test_decodes_to_the_requested_format(target: DecodeTarget) -> None:
     assert duration == recording_duration
 
 
-@pytest.mark.requirement(None)
+@pytest.mark.requirement("AUDIO-001")
 @pytest.mark.parametrize(
     ("format", "expected_container"),
     [
         pytest.param(
             "WebM",
             Container.MATROSKA,
-            marks=pytest.mark.id("TC-MEDIA-004"),
-            id="TC-MEDIA-004",
+            marks=pytest.mark.id("TC-AUDIO-001-004"),
+            id="TC-AUDIO-001-004",
         ),
         pytest.param(
             "Ogg",
             Container.OGG,
-            marks=pytest.mark.id("TC-MEDIA-005"),
-            id="TC-MEDIA-005",
+            marks=pytest.mark.id("TC-AUDIO-001-005"),
+            id="TC-AUDIO-001-005",
         ),
         pytest.param(
             "WAV",
             Container.WAV,
-            marks=pytest.mark.id("TC-MEDIA-006"),
-            id="TC-MEDIA-006",
+            marks=pytest.mark.id("TC-AUDIO-001-006"),
+            id="TC-AUDIO-001-006",
         ),
     ],
 )
@@ -147,8 +147,8 @@ def test_identifies_source_container(
     assert decoded_recording.container == expected_container
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-007")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-007")
 def test_rejects_empty_recording() -> None:
     # Given an empty recording
     recording = b""
@@ -159,8 +159,8 @@ def test_rejects_empty_recording() -> None:
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-008")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-008")
 def test_rejects_corrupt_recording() -> None:
     # Given bytes that do not encode a recording
     recording = b"not a recording"
@@ -171,8 +171,8 @@ def test_rejects_corrupt_recording() -> None:
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-009")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-009")
 def test_rejects_recording_without_audio_track() -> None:
     # Given a video recording with no audio track
     recording = a_video_record(with_audio=False)
@@ -183,8 +183,8 @@ def test_rejects_recording_without_audio_track() -> None:
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-010")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-010")
 def test_rejects_recording_without_audio_samples() -> None:
     # Given an audio container with no captured samples
     recording = an_audio_record(duration=0)
@@ -195,8 +195,8 @@ def test_rejects_recording_without_audio_samples() -> None:
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-011")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-011")
 def test_accepts_audio_below_maximum_decoded_duration() -> None:
     # Given audio one output sample shorter than the decoded duration limit
     recording_duration = 0.1
@@ -212,8 +212,8 @@ def test_accepts_audio_below_maximum_decoded_duration() -> None:
     assert _wav_shape(decoded_recording.audio)[3] == recording_duration
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-012")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-012")
 def test_accepts_audio_at_maximum_decoded_duration() -> None:
     # Given audio exactly at the decoded duration limit
     maximum_decoded_duration = 0.1
@@ -226,8 +226,8 @@ def test_accepts_audio_at_maximum_decoded_duration() -> None:
     assert _wav_shape(decoded_recording.audio)[3] == maximum_decoded_duration
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-013")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-013")
 def test_rejects_audio_one_sample_above_maximum_decoded_duration() -> None:
     # Given audio one output sample longer than the decoded duration limit
     recording_duration = 0.1
@@ -242,8 +242,8 @@ def test_rejects_audio_one_sample_above_maximum_decoded_duration() -> None:
         decode_to(recording, MONO_24K, maximum_decoded_duration)
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-014")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-014")
 def test_rejects_long_recording_with_short_duration_limit() -> None:
     # Given a recording much longer than the supplied decoding limit
     recording = an_audio_record(duration=30.0)
@@ -255,8 +255,8 @@ def test_rejects_long_recording_with_short_duration_limit() -> None:
         decode_to(recording, MONO_24K, maximum_decoded_duration)
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-015")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-015")
 def test_stops_requesting_frames_when_duration_limit_is_exceeded(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -290,8 +290,8 @@ def test_stops_requesting_frames_when_duration_limit_is_exceeded(
     assert request_frame.call_count == 3
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-016")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-016")
 def test_rejects_audio_stream_that_decodes_to_no_samples(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -305,8 +305,8 @@ def test_rejects_audio_stream_that_decodes_to_no_samples(
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
 
-@pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-017")
+@pytest.mark.requirement("AUDIO-001")
+@pytest.mark.id("TC-AUDIO-001-017")
 def test_keeps_every_sample_at_a_limit_floating_point_cannot_represent(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
