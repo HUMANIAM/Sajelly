@@ -54,9 +54,10 @@ def test_rejects_real_recording_exceeding_production_duration() -> None:
     assert 0 < len(recording) <= service.MAX_RECORDING_BYTES
     assert captured_duration(recording) == duration
 
-    # When validated, then the service rejects it with the three-minute limit
+    # When the service validates the recording
     with pytest.raises(RecordingTooLong) as rejection:
         validate_recording(recording)
 
+    # Then the service rejects it with the three-minute limit
     assert rejection.value.code == "recording_too_long"
     assert rejection.value.limit_minutes == 3
