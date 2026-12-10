@@ -6,13 +6,15 @@ names neither: replacing them changes this module alone.
 """
 
 import io
+import math
+import wave
 from collections.abc import Iterator
 from dataclasses import dataclass
 from enum import Enum
-from typing import Final
 
 import av
 from av.audio.frame import AudioFrame
+from av.audio.resampler import AudioResampler
 from av.container import InputContainer
 from av.error import FFmpegError
 
@@ -92,7 +94,7 @@ def decode_to(
             is returned.
     """
     try:
-        return _decode_to_wav(recording, target)
+        return _decode_to(recording, target, max_seconds)
     except FFmpegError as error:
         raise UndecodableRecording() from error
 
@@ -111,39 +113,48 @@ def decode_frames(source: InputContainer, target: DecodeTarget) -> Iterator[Audi
     Raises:
         UndecodableRecording: If the source audio cannot be decoded.
     """
-    raise NotImplementedError
+    resampler = AudioResampler(
+        format=_PCM_16_BIT,
+        layout=_LAYOUTS[target.channels],
+        rate=target.sample_rate,
+    )
+    for frame in source.decode(audio=0):
+        yield from resampler.resample(frame)
+    yield from resampler.resample(None)  # Flushes the resampler.
 
 
 # FFmpeg's names, which stay inside this module: the containers it reads (it
-# reads WebM and Matroska as one), the channel layouts, and 16-bit PCM.
+# reads WebM and Matroska as one), the channel layouts, and 16-bit samples.
 _CONTAINERS = {
     "matroska,webm": Container.MATROSKA,
     "ogg": Container.OGG,
     "wav": Container.WAV,
 }
 _LAYOUTS = {1: "mono", 2: "stereo"}
-# Final keeps the exact codec name as its type, so the type checker knows
-# add_stream returns an audio stream.
-_PCM_16_BIT: Final = "pcm_s16le"
+_PCM_16_BIT = "s16"
+_BYTES_PER_SAMPLE = 2
 
 
-def _decode_to_wav(recording: bytes, wav_format: DecodeTarget) -> DecodedRecording:
+def _decode_to(
+    recording: bytes, target: DecodeTarget, max_seconds: float
+) -> DecodedRecording:
+    max_samples = math.floor(max_seconds * target.sample_rate)
+    bytes_per_frame = target.channels * _BYTES_PER_SAMPLE
+    output = io.BytesIO()
     with av.open(io.BytesIO(recording), mode="r") as source:
         if not source.streams.audio:
             raise UndecodableRecording()
-        output = io.BytesIO()
-        with av.open(output, mode="w", format="wav") as target:
-            # The encoder resamples each frame to the stream's format, layout and
-            # rate, and encoding None flushes it.
-            stream = target.add_stream(
-                _PCM_16_BIT,
-                rate=wav_format.sample_rate,
-                layout=_LAYOUTS[wav_format.channels],
-            )
-            for frame in source.decode(audio=0):
-                target.mux(stream.encode(frame))
-            target.mux(stream.encode(None))
-        return DecodedRecording(
-            container=_CONTAINERS.get(source.format.name, Container.OTHER),
-            audio=output.getvalue(),
-        )
+        with wave.open(output, "wb") as wav:
+            wav.setnchannels(target.channels)
+            wav.setsampwidth(_BYTES_PER_SAMPLE)
+            wav.setframerate(target.sample_rate)
+            samples = 0
+            for frame in decode_frames(source, target):
+                samples += frame.samples
+                if samples > max_samples:
+                    raise DecodedDurationExceeded()
+                # A plane's buffer may be padded beyond the frame's samples.
+                pcm = bytes(frame.planes[0])[: frame.samples * bytes_per_frame]
+                wav.writeframesraw(pcm)
+        container = _CONTAINERS.get(source.format.name, Container.OTHER)
+    return DecodedRecording(container=container, audio=output.getvalue())

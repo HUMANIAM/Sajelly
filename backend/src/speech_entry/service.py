@@ -9,7 +9,12 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import ClassVar
 
-from src.speech_entry.audio_decoder import Container, UndecodableRecording, decode_to
+from src.speech_entry.audio_decoder import (
+    Container,
+    DecodedDurationExceeded,
+    UndecodableRecording,
+    decode_to,
+)
 from src.speech_entry.audio_model import (
     MODEL_AUDIO_FORMAT,
     AudioInput,
@@ -21,6 +26,7 @@ from src.speech_entry.proposal import Proposal, ProposalStore
 
 MAX_RECORDING_BYTES = 2_000_000
 MAX_RECORDING_SECONDS = 180
+SECONDS_PER_MINUTE = 60
 BYTES_PER_MB = 1_000_000
 
 # WebM and Matroska; the audio decoder names both MATROSKA, since WebM is a subset of it.
@@ -107,6 +113,9 @@ def validate_recording(recording: bytes) -> AudioInput:
         decoded = decode_to(recording, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)
     except UndecodableRecording as error:
         raise UnsupportedRecording() from error
+    except DecodedDurationExceeded as error:
+        limit_minutes = MAX_RECORDING_SECONDS / SECONDS_PER_MINUTE
+        raise RecordingTooLong(limit_minutes=limit_minutes) from error
     if decoded.container not in SUPPORTED_CONTAINERS:
         raise UnsupportedRecording()
     return AudioInput(wav=decoded.audio)
