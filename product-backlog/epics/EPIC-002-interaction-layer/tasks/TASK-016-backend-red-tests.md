@@ -35,4 +35,4 @@ Other backend capabilities and frontend behavior are outside this task.
 - [RED CI at 993e599](https://github.com/HUMANIAM/WebAcademy/actions/runs/48577167758): 35 passed, five expected failures. Subsequent targeted RED runs: [TC-MEDIA-016](https://github.com/HUMANIAM/WebAcademy/actions/runs/48586446246) and [TC-MEDIA-017](https://github.com/HUMANIAM/WebAcademy/actions/runs/48588963544).
 - [Verification report](../../../../ai_assistant/activities/feature/interaction-layer/verification-report/audio_decoder.md).
 
-Task completion accepted by the Contributor; #131 awaits merge.
+Task completion accepted by the Contributor; [#131 merged](https://github.com/HUMANIAM/WebAcademy/commit/4907222741cbffaa8f51e0d47efebbfc364cef53). Current decoder traceability: [AUDIO-001](../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording); VOICE-005 remains the recording acceptance policy.
