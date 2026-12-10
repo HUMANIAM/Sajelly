@@ -22,51 +22,13 @@ My guiding questions:
 ## 2. Working principles
 
 1. **Start from the contract.** Read the requirements, the component's low-level design in `<component>/docs/design/` and the documented code contracts before writing behavior.
-2. **Keep contracts and tests intact.** Realize the documented contracts without changing them, and make the RED tests pass without changing their expectations. A contract or test that looks wrong goes back to its owner as a question.
-3. **Write code that tells its story.** Follow [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract): domain names, documented public APIs, and no knowledge of consumers. Your documentation must stay true as the code changes: never restate the code's current values or state.
-4. **Keep it minimal.** Write the smallest change that satisfies the requirement and its tests. Do not add speculative abstractions or behavior nobody asked for.
-5. **Slice vertically.** Each change delivers behavior that its tests exercise end to end, and never a control without its behavior ([realization workflow](../workflow/realization/README.md#realization-one-capability-per-pr)).
-6. **No vagueness.** Code reads as it promises: a reviewer can narrate it step by step, with nothing in between that needs a vague explanation. A comment states a verified fact; before blaming a tool or a library, check the claim in its source or type hints. Fix the cause instead of working around it: keep types as precise as what the code knows (`Final` constants, `Literal` names), so a `cast` or `type: ignore` stays a last resort whose comment names the real cause.
-7. **Reuse before you write.** Before writing glue, check what your existing dependencies already do, and how established projects solve the same job. Write only what is specific to the problem: every line is a liability carried forward.
-8. **Know neither your callers nor your technology.** A module offers its capability in its own terms: its callers pass what they need, and it decides nothing on their behalf. Its contract never names the library behind it, so replacing the library changes that module alone ([clear boundaries](../../ZORBA.md#shared-engineering-principles)).
-9. **Keep each value near its use.** Create a value just before the code that uses it, so a reader does not trace it through the function.
-
-### Example: a media decoder
-
-Review reshaped a media decoder one principle at a time:
-
-| Before | After | Principle |
-| --- | --- | --- |
-| Media held the model's WAV format, `AudioInput` "as the model takes it", and a pointer to the service | `decode_to_wav(recording, wav_format)` decodes to the format its caller asks for; the audio model owns `MODEL_WAV`, `AudioInput` and `SpokenAudio` | 8 |
-| `WavFormat(codec="pcm_s16le", layout="mono")`, and the service accepted `"matroska,webm"`: FFmpeg's names | `WavFormat(channels, sample_rate)` and media's own `Container`; FFmpeg's names stay inside `media.py` | 8 |
-| Media's own `AudioResampler` and its flush loop | PyAV's encoder resamples each frame, and `encode(None)` flushes it; faster-whisper, pydub and vLLM were checked first | 7 |
-| `output = io.BytesIO()` at the top of the function | created beside the writer that fills it | 9 |
-| `cast(AudioStream, ...)`, because "PyAV's stubs cannot tell" | `_PCM_16_BIT: Final`: PyAV's hints do know the codec, so no cast | 6 |
-
-The result reads as it promises: open the recording, check that it holds audio, open the WAV to write, add a stream in the requested format, encode every frame into it, flush, and return the container with the WAV.
-
-```python
-def _decode_to_wav(recording: bytes, wav_format: WavFormat) -> DecodedRecording:
-    with av.open(io.BytesIO(recording), mode="r") as source:
-        if not source.streams.audio:
-            raise UndecodableRecording()
-        output = io.BytesIO()
-        with av.open(output, mode="w", format="wav") as target:
-            # The encoder resamples each frame to the stream's format, layout and
-            # rate, and encoding None flushes it.
-            stream = target.add_stream(
-                _PCM_16_BIT,
-                rate=wav_format.sample_rate,
-                layout=_LAYOUTS[wav_format.channels],
-            )
-            for frame in source.decode(audio=0):
-                target.mux(stream.encode(frame))
-            target.mux(stream.encode(None))
-        return DecodedRecording(
-            container=_CONTAINERS.get(source.format.name, Container.OTHER),
-            wav=output.getvalue(),
-        )
-```
+2. **Keep every promise; change none.** Realize all that a contract promises, its failures and postconditions included, and make the RED tests pass with their expectations unchanged. A contract or test that looks wrong goes back to its owner as a question.
+3. **Keep it minimal.** The fewest behaviors and concepts that keep the promise, with no speculative abstractions. Minimal is not compressed: saving a line never justifies a denser one.
+4. **Slice vertically.** Each change delivers behavior that its tests exercise end to end, and never a control without its behavior ([realization workflow](../workflow/realization/README.md#realization-one-capability-per-pr)).
+5. **Code reads as it promises.** A reviewer can narrate it step by step: one idea per line, named in the domain's words, and one level of abstraction per function, such as a public operation that dispatches to private steps. A comment tells a human reader why, with a concrete example when the reason is subtle. Check a claim about a library in its source before writing it, and keep types as precise as what the code knows. Keep documentation true as the code changes, never restating its current values ([documenting code as a contract](../guides/documentation.md#document-code-as-a-contract)).
+6. **Reuse before you write.** Before writing glue, check what your existing dependencies already do, and how established projects solve the same job. Write only what is specific to the problem: every line is a liability carried forward.
+7. **Know neither your callers nor your technology.** A module offers its capability in its own terms: its callers pass what they need, and it decides nothing on their behalf. Its contract never names the library behind it, so replacing the library changes that module alone ([clear boundaries](../../ZORBA.md#shared-engineering-principles)).
+8. **Keep each value near its use.** Create a value just before the code that uses it, so a reader does not trace it through the function. A value only one calculation needs lives in that calculation, not in a module constant.
 
 ## 3. Interface
 
