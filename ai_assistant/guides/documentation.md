@@ -63,6 +63,10 @@ async def correct(self, audio: AudioInput, current: Note) -> Interpretation:
     """
 ```
 
+**Prefer composition.** Build specialized capabilities from shared operations rather than combining different responsibilities into one function controlled by flags and optional arguments.
+
+For example, a media test-data generator mixed audio and video generation in one function, with branches for track setup and encoding. Separate audio and video generators can reuse container creation, frame generation and encoding. Each reads as a short sequence of operations that realizes its own purpose.
+
 Each principle is a question the author asks before review and the reviewer asks during it:
 
 | Principle | Review question |
