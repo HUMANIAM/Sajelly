@@ -23,12 +23,14 @@ Each task follows the [task template](../../task_template.md). A task gets its o
 | --- | --- | --- | --- | --- | --- |
 | [TASK-014](tasks/TASK-014-approve-realization-inputs.md) | Realization inputs approved: intent, Confirm acceptance condition, architecture | — | #101 (intent), #102 (Confirm condition, missing details), #103 (architecture review) | — | `done` |
 | [TASK-015](tasks/TASK-015-backend-design.md) | Backend low-level design (owns the HTTP contract) | TASK-014 | #105 (design), #111 (code contracts) | Carries design facts from #57 and the feasibility note from #70 | `done` |
-| [TASK-016](tasks/TASK-016-backend-red-tests.md) | Backend RED tests linked to requirements in both directions | TASK-015 | #114 (task) | Carries #68, #62, #70 and #57's fake model. Closes #62, #70, #68. | `in-progress` |
-| TASK-017 | Backend GREEN with `verification-report.md` | TASK-016 | — | Closes #57 | `planned` |
+| [TASK-016](tasks/TASK-016-backend-red-tests.md) | Backend audio decoder RED tests | TASK-015 | #131, #147 | — | `done` |
+| [TASK-017](tasks/TASK-017-backend-audio-decoder-green-tests.md) | Backend audio decoder GREEN tests and verification | TASK-016 | #131 | — | `done` |
 | TASK-018 | `frontend-design.md` referencing TASK-015's contract | TASK-015 | — | Closes #82 | `planned` |
 | TASK-019 | Frontend RED tests | TASK-018 | — | Closes #83–#87 | `planned` |
 | TASK-020 | Frontend GREEN with `frontend-verification-report.md` | TASK-019 | — | Closes #88–#90 | `planned` |
-| TASK-021 | Integration: end-to-end tests against the real backend, mock removed | TASK-017, TASK-020 | — | — | `planned` |
+| TASK-021 | Integration: end-to-end tests against the real backend, mock removed | Completed backend and TASK-020 | — | — | `planned` |
+
+Backend realization proceeds one capability at a time. TASK-016 and TASK-017 cover only the audio decoder and recording validation. Their completed work is in [#131](https://github.com/HUMANIAM/WebAcademy/pull/131), awaiting the Contributor's merge. The remaining backend capabilities (audio model, proposal store, service, HTTP and their verification) will receive focused tasks when started. The previous broad tasks' carry-over obligations for #57, #62, #68 and #70 remain to be accounted for by those capabilities; completion of the decoder does not close them. Integration requires the complete backend, not just TASK-017.
 
 Old-PR content that no task carries is superseded by `main`, or goes to its owner: requirement edits to the System Analyst, the ADR rewrite to the Architect. Every closing comment names where each part went.
 
@@ -38,7 +40,7 @@ Old-PR content that no task carries is superseded by `main`, or goes to its owne
 | --- | --- | --- |
 | How is the spoken summary produced, and what does the user hear when the model returns a malformed function call? | Designer (TASK-015) | The model writes the summary with each note or question. The same audio model speaks it only when the user taps Play (`/speak`). A malformed call is a provider failure: 502, nothing stored, with a plain-language message ([design](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md), #105). |
 | Does the response carry an `issues` list (DRAFT-002)? | System Analyst (TASK-014) | No. A detail the user did not provide is shown as «غير محدد»; resolving incomplete details stays deferred with SPEECH-004 ([VOICE-007](../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback), [analysis](../../../ai_assistant/activities/feature/interaction-layer/analysis.md#changes-and-exclusions), #102). |
-| Which folders hold each test level? | Tester with Designer (TASK-015) | Unit and component tests beside the package in `src/speech_entry/test/`; integration and system tests in `test/integration/` and `test/system/` ([design](../../../backend/docs/design/README.md#5-verification), #105). |
+| Which folders hold each test level? | Tester with Designer (TASK-015) | Every test lives in `test/`, outside the shipped package: unit and component tests in `test/speech_entry/unit/` and `test/speech_entry/component/`, integration and system tests in `test/integration/` and `test/system/` ([design](../../../backend/docs/design/README.md#5-verification), #105, #142). |
 
 ## Done
 
@@ -46,5 +48,5 @@ The epic is done when all of the following hold:
 
 - The intent's completion conditions are demonstrated.
 - Every covered acceptance criterion lists its test cases in its Verification column.
-- The Contributor has accepted the TASK-017, TASK-020 and TASK-021 verification reports.
+- The Contributor has accepted the verification reports for every backend capability, TASK-020 and TASK-021.
 - Every superseded PR is closed with a carry-over note.

@@ -1,7 +1,7 @@
 # [Contribution title]
 
 **Author:** [Contributor name or agreed identifier]  
-**Category:** [`feature` | `bug_fix` | `refactor` | `doc` | `test` | `chore` | `host_fix`]  
+**Category:** [`feature` | `bug_fix` | `refactor` | `doc` | `test` | `chore` | `host_fix` | `review`]  
 **Date:** [YYYY-MM-DD]
 
 Use the following structure as a starting point, not a mandatory layout.
@@ -9,14 +9,17 @@ Adapt headings, combine related sections and use meaningful visual cues where
 they help the intended reader, following the [Writing Guide](../guides/writing_guide.md).
 The intent, agreed scope and constraints, observable completion conditions,
 clarification questions and review information must remain easy to identify.
+Scope, completion conditions and clarification questions may be omitted when
+the intent already makes them clear and no material uncertainty remains.
 A small correction may need only a few sentences; a new experience may benefit
 from examples. Remove template guidance before presenting the artifact.
 
 ## 🌍 Intent
 
-[In everyday language: who needs what, and why it matters. Preserve the
-contributor's meaning and voice; describe the desired change, not a technical
-solution or transcript.]
+[In everyday language: who wants what, and why it matters. Preserve the
+contributor's meaning and voice; describe the contributor's intent, not a
+technical solution or transcript. Keep it short; include the source reference
+when useful.]
 
 ## 🎯 What do we want to achieve?
 

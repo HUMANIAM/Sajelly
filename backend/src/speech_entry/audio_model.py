@@ -3,14 +3,27 @@
 from dataclasses import dataclass
 from typing import Protocol
 
+from src.speech_entry.audio_decoder import DecodeFormat, DecodeTarget
 from src.speech_entry.proposal import Note
+
+# The WAV the model hears.
+MODEL_AUDIO_FORMAT = DecodeTarget(
+    format=DecodeFormat.WAV_PCM16, channels=1, sample_rate=24_000
+)
 
 
 @dataclass(frozen=True)
 class AudioInput:
-    """WAV audio with signed 16-bit PCM encoding, mono, at 24 kHz."""
+    """Speech as the model hears it: WAV in MODEL_AUDIO_FORMAT."""
 
     wav: bytes
+
+
+@dataclass(frozen=True)
+class SpokenAudio:
+    """Speech the model speaks, encoded as MP3."""
+
+    mp3: bytes
 
 
 @dataclass(frozen=True)
@@ -24,13 +37,6 @@ class Interpretation:
 
     note: Note | None
     summary: str
-
-
-@dataclass(frozen=True)
-class SpokenAudio:
-    """Speech encoded as MP3."""
-
-    mp3: bytes
 
 
 class AudioModelError(Exception):

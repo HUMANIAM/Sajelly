@@ -21,7 +21,7 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
   when the need justifies it, and explain the tradeoff.
 - **Agree on the next step.** Identify the responsible contributor and the decisions or prerequisites needed to begin. Choose the depth of analysis and design that fits the activity.
 - **Deliver small changes.** Keep each PR focused on a clear outcome, with understandable commits and visible dependencies when several PRs are needed.
-- **Verify and review.** Follow the shared [review loop](reviewing.md): publish focused changes, work through feedback together, reply to findings, and resolve addressed threads. Make evidence and gaps clear. Publish and merge within the agreed authorization.
+- **Verify and review.** Follow the shared [review loop](review_wow.md#the-review-loop): publish focused changes, work through feedback together, reply to findings, and resolve addressed threads. Make evidence and gaps clear. Publish and merge within the agreed authorization.
 
 ### One phase per review
 
@@ -48,11 +48,10 @@ diagrams. Only the architect may author custom SVG for more advanced
 architectural diagrams; generated SVG exports from PlantUML remain allowed.
 Choose views for understanding and readability rather than a fixed diagram count.
 Documentation reviews need content and link checks, not a separate verification
-report unless requested. Record review decisions in the relevant artifacts.
+report unless requested. Record review decisions in the PR and update authoritative artifacts when decisions change engineering knowledge.
 
-Keep reusable guidance here, with one authoritative guide per subject. Activity
-artifacts, decisions, progress, and delivery evidence belong in the relevant
-activity workspace. [Sajelly's engineering workflow](../../ZORBA.md) defines the
+Keep reusable guidance here, with one authoritative guide per subject. Use the
+[Handover Guide](handover.md) for role handovers and Git/PRs for change and review history. Dedicated verification reports follow their own contract. [Sajelly's engineering workflow](../../ZORBA.md) defines the
 project boundaries and points to these guides.
 
 ![Feature-based development with the V-model: connect requirements and design to unit, component, integration, and system verification](wow.png)
@@ -62,12 +61,14 @@ project boundaries and points to these guides.
 | Work | Guide |
 | --- | --- |
 | Explain a change clearly | [Writing guide](writing_guide.md) |
+| Communicate a role's contribution | [Engineering Handover](handover.md) |
 | Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
 | Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
 | Inspect branches, diffs, and staged scope | [Git commands](git_tool_guide.md) |
 | Plan, record, and verify commits | [Commit guide](git_commit_guide.md) |
 | Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
-| Review a changeset, work through feedback, and resolve findings | [Reviewing Sajelly changes](reviewing.md) |
+| Specify and assess system requirements | [Requirements Engineering](requirements.md) |
+| Assess a changeset, including self-review | [Zorba Reviewer](../roles/reviewer.md) |
 | Collaborate on a review as a team of contributor and agents | [How we review together](review_wow.md) |
 | Structure and review low-level design | [Low-level design and review](design_review_guide.md) |
 | Route unclear or conflicting decisions | [Engineering questions](engineering_questions.md) |

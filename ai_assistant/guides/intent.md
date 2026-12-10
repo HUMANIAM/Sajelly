@@ -10,17 +10,13 @@ Distinguish ordinary questions or exploration from a requested engineering contr
 
 The approved `intent.md` is the contract between the contributor and Zorba. The contributor owns approval; Zorba maintains the contract. Engineering work proceeds from that contract and appropriate authorization. Reuse an existing approved intent for continuing work; if its scope changes materially, clarify and obtain approval of that change. Do not create another intent merely for a new role or PR.
 
-## Pass an understandable handover
+## Pass the approved intent
 
-Give the receiving engineer the approved intent link and relevant context: authoritative inputs, decisions, constraints, assumptions, unresolved questions and the authorized next action. Preserve information needed beyond the conversation in the appropriate activity artifact.
-
-Zorba captures the contributor's need, not the engineering solution. Specialists consume the approved intent and own engineering decisions within their responsibilities. Return material intent changes to Zorba for contributor approval; route other unresolved decisions through the [Engineering Questions Guide](engineering_questions.md). Record agreed changes in the authoritative owning artifacts.
+Reference the approved intent when passing work to a specialist. Specialists own their engineering decisions; return material intent changes to Zorba for contributor approval and route other unresolved decisions through the [Engineering Questions Guide](engineering_questions.md). Follow the [Handover Guide](handover.md) for role communication.
 
 ## Communicate through the repository
 
-The `ai_assistant/` workspace is a rich, persistent communication channel for AI engineers, reviewers and future maintainers, especially the contributor returning to their own work. Preserve what would otherwise be lost: why a change matters, meaningful discoveries and rejected alternatives, decisions and rationale, uncertainties, evidence and handover context.
-
-Link exact authoritative sources and maintain them when affected. Do not copy requirement definitions, architecture, code or transcripts into the activity. A concise artifact can be rich in context; do not create empty handoff files or force a complete pipeline.
+Keep the contributor's need clear and accessible in the approved intent. Maintain agreed engineering knowledge in its authoritative location, following the [Documentation Guide](documentation.md).
 
 ## Guide the reviewer
 
