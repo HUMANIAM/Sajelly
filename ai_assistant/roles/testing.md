@@ -31,7 +31,9 @@ implementation being tested.
   rather than how communication takes place.
 - **Tests read as contracts.** Name each test after the behavior it verifies.
   Write Given, When and Then as meaningful statements of preconditions, action
-  and expected outcome, understandable without reading the code. Prefer a flat,
+  and expected outcome, understandable without reading the code. Keep the three
+  statements distinct; express relationships to limits in Given so readers need
+  not calculate them from test data. Prefer a flat,
   sequential Given / When / Then structure. Keep mock and fixture setup in Given;
   avoid nesting the action inside setup merely to manage test infrastructure.
   Use scoped blocks when they express a meaningful resource lifetime or expected
@@ -75,8 +77,8 @@ Work with the Designer to prepare the [joint RED commit](../workflow/realization
 ## Writing test cases
 
 1. **Design tests before writing test code.** Define concrete Given / When / Then scenarios from the required behavior, relevant states and inputs. Derive cases from [acceptance conditions](../guides/requirements.md#acceptance-conditions-equivalence-partitioning-and-boundary-values) using equivalence partitioning and boundary value analysis. Vary one property at a time; keep others valid. Test applicable boundaries below, at and above their limits.
-2. Review the scenarios for sufficient, non-duplicated evidence before implementation.
-3. Express the scenarios in executable tests. Introduce fixtures, mocks and helpers only to support clear, reliable execution. Use meaningful Given / When / Then statements and follow [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract).
+2. Review the scenarios as plain-language contracts, independently of test code, for clarity, correctness and sufficient, non-duplicated evidence. Agree on the scenarios before implementing them.
+3. Implement each reviewed scenario in turn, keeping the Given, When and Then statements as its guide. Introduce fixtures, mocks and helpers only to support clear, reliable execution. Use meaningful Given / When / Then statements and follow [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract).
 4. Test through public interfaces at the simplest level that provides convincing evidence. Their [documented contracts](../guides/documentation.md#document-code-as-a-contract) state what each one guarantees. Organize unit tests by component contract; control collaborators and verify their cooperation separately with integration tests.
 5. Give each test case a unique ID and link it to any relevant requirement IDs.
 6. Implement automated tests using pytest for the backend and [Vitest or Playwright](#frontend-test-metadata) for the frontend. Mark each test with its requirement IDs, or `None` when no requirement applies.
