@@ -152,7 +152,8 @@ def test_rejects_empty_recording() -> None:
     # Given an empty recording
     recording = b""
 
-    # When decoded, then the recording is rejected as undecodable
+    # When the recording is decoded
+    # Then decoding raises UndecodableRecording
     with pytest.raises(UndecodableRecording):
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
@@ -163,7 +164,8 @@ def test_rejects_corrupt_recording() -> None:
     # Given bytes that do not encode a recording
     recording = b"not a recording"
 
-    # When decoded, then the recording is rejected as undecodable
+    # When the recording is decoded
+    # Then decoding raises UndecodableRecording
     with pytest.raises(UndecodableRecording):
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
@@ -174,7 +176,8 @@ def test_rejects_recording_without_audio_track() -> None:
     # Given a video recording with no audio track
     recording = a_video_record(with_audio=False)
 
-    # When decoded, then the recording is rejected as undecodable
+    # When the recording is decoded
+    # Then decoding raises UndecodableRecording
     with pytest.raises(UndecodableRecording):
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
@@ -185,7 +188,8 @@ def test_rejects_recording_without_audio_samples() -> None:
     # Given an audio container with no captured samples
     recording = an_audio_record(duration=0)
 
-    # When decoded, then the recording is rejected as undecodable
+    # When the recording is decoded
+    # Then decoding raises UndecodableRecording
     with pytest.raises(UndecodableRecording):
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
 
@@ -227,7 +231,8 @@ def test_rejects_audio_one_sample_above_maximum_decoded_duration() -> None:
     recording = an_audio_record(format="WAV", duration=recording_duration)
     maximum_decoded_duration = recording_duration - 1 / MONO_24K.sample_rate
 
-    # When decoded, then it is rejected for exceeding the supplied limit
+    # When the recording is decoded with the supplied limit
+    # Then decoding raises DecodedDurationExceeded
     with pytest.raises(DecodedDurationExceeded):
         decode_to(recording, MONO_24K, maximum_decoded_duration)
 
