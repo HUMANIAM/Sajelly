@@ -36,4 +36,4 @@ Other backend capabilities and frontend behavior are outside this task.
 - [Final GREEN review](https://github.com/HUMANIAM/WebAcademy/pull/131#pullrequestreview-6283747988).
 - [Verification report](../../../../ai_assistant/activities/feature/interaction-layer/verification-report/audio_decoder.md).
 
-Task completion accepted by the Contributor; #131 awaits merge. Native decoder memory is not measured. Mid-stream format-change error handling remains a follow-up before HTTP exposure.
+Task completion accepted by the Contributor; [#131 merged](https://github.com/HUMANIAM/WebAcademy/commit/4907222741cbffaa8f51e0d47efebbfc364cef53). Current decoder traceability: [AUDIO-001](../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording); VOICE-005 remains the recording acceptance policy. Native decoder memory is not measured. Mid-stream format-change error handling remains a follow-up before HTTP exposure.
