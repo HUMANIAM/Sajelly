@@ -101,9 +101,9 @@ def decode_to(
 
 The caller supplies a finite, nonnegative maximum duration in seconds. Media derives the output bound from the duration and target format, permitting complete normalized sample frames up to and including that bound. For the current 24,000 Hz mono PCM16 target, 180 seconds permits 8,640,000 PCM bytes. Media counts normalized output incrementally, including output from flushing, and checks each chunk before accumulating it. It raises `DecodedDurationExceeded` if the next chunk would exceed the duration bound; no partial recording is returned. The bound excludes container headers and decoder/resampler overhead and does not guarantee total process memory. `UndecodableRecording` retains its existing meaning.
 
-The service calls `decode_to(recording, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)`. It maps `DecodedDurationExceeded` to `RecordingTooLong` with the configured `limit_seconds`, and `UndecodableRecording` to `UnsupportedRecording`. On successful decoding it checks the returned container against `SUPPORTED_CONTAINERS` before wrapping the decoded audio as `AudioInput`. The first detected failure is reported; a duration violation during decoding is reported even if the container would later be rejected. Neither the model nor the interaction store is called for a rejected recording. Initial and correction recordings follow the same validation.
+The service calls `decode_to(recording, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)`. It maps `DecodedDurationExceeded` to `RecordingTooLong` with `limit_minutes=MAX_RECORDING_SECONDS / 60`, and `UndecodableRecording` to `UnsupportedRecording`. On successful decoding it checks the returned container against `SUPPORTED_CONTAINERS` before wrapping the decoded audio as `AudioInput`. The first detected failure is reported; a duration violation during decoding is reported even if the container would later be rejected. Neither the model nor the interaction store is called for a rejected recording. Initial and correction recordings follow the same validation.
 
-The duration error keeps its existing code and HTTP status. Its context carries the policy limit in seconds, and the existing localization mechanism formats that value in the user's language. No model is called for this failure.
+The duration error keeps its existing code and HTTP status. Its context carries the policy limit in minutes for the user-facing explanation, and the existing localization mechanism formats that value in the user's language. The service supplies the value from its duration policy; the media interface still takes seconds. No model is called for this failure.
 
 ## 3. Logical structure
 
@@ -167,7 +167,7 @@ errors  { "error": string,       a stable code the client maps to its own words
 | 413 | `recording_too_large` | `audio` is larger than `MAX_RECORDING_BYTES` | `size_mb`, `limit_mb` |
 | 415 | `unsupported_recording` | `audio` is not decodable WebM or Matroska audio, including one with no samples | none |
 | 422 | `empty_recording` | `audio` is empty | none |
-| 422 | `recording_too_long` | Recording duration exceeds `MAX_RECORDING_SECONDS` | `limit_seconds` |
+| 422 | `recording_too_long` | Recording duration exceeds `MAX_RECORDING_SECONDS` | `limit_minutes` |
 | 404 | `voice_interaction_not_found` | The session is not in the store: never started, pushed out by newer sessions, or lost in a restart | none |
 | 409 | `ongoing_correction` | A correction arrives while the session has one ongoing | none |
 | 409 | `no_ongoing_correction` | A cancel arrives while the session has no ongoing correction | none |
@@ -192,7 +192,7 @@ In Egyptian Arabic, the first release's language:
 | `recording_too_large` | «حجم التسجيل {size_mb} ميجا، والحد {limit_mb} ميجا. سجّل تاني وخليه أقصر.» |
 | `unsupported_recording` | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
 | `empty_recording` | «التسجيل فاضي. سجّل تاني من التطبيق.» |
-| `recording_too_long` | «التسجيل أطول من {limit_seconds} ثانية. سجّل تاني وخليه أقصر.» |
+| `recording_too_long` | «التسجيل أطول من {limit_minutes} دقايق. سجّل تاني وخليه أقصر.» |
 | `voice_interaction_not_found` | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
 | `ongoing_correction` | «لسه بنفهم التصحيح اللي فات. استنى شوية أو ألغيه.» |
 | `no_ongoing_correction` | «مفيش تصحيح شغال دلوقتي، والملاحظة زي ما هي.» |

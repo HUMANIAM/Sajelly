@@ -26,7 +26,7 @@ ACCEPTED = "accepted"
 UNSUPPORTED = "rejected: unsupported_recording"
 EMPTY = "rejected: empty_recording"
 TOO_LARGE = "rejected: recording_too_large (size_mb=2.1, limit_mb=2.0)"
-TOO_LONG = "rejected: recording_too_long (limit_seconds=180)"
+TOO_LONG = "rejected: recording_too_long (limit_minutes=3.0)"
 
 
 def _outcome(recording: bytes) -> str:
@@ -158,8 +158,8 @@ def test_audio(audio: Audio, expected: str) -> None:
         ),
         _case(
             "TC-VOICE-005-017",
-            RecordingTooLong(limit_seconds=180),
-            "التسجيل أطول من ١٨٠ ثانية. سجّل تاني وخليه أقصر.",
+            RecordingTooLong(limit_minutes=3.0),
+            "التسجيل أطول من ٣ دقايق. سجّل تاني وخليه أقصر.",
         ),
         _case(
             "TC-VOICE-005-010",
