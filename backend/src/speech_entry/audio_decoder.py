@@ -65,7 +65,8 @@ class DecodedRecording:
 class UndecodableRecording(Exception):
     """A recording's audio cannot be decoded.
 
-    The recording is empty or corrupt, or it holds no audio stream.
+    The recording is empty or corrupt, it holds no audio stream, or its audio
+    decodes to no samples.
     """
 
 
@@ -158,5 +159,7 @@ def _decode_to(
                 # A plane's buffer may be padded beyond the frame's samples.
                 pcm = bytes(frame.planes[0])[: frame.samples * bytes_per_frame]
                 wav.writeframesraw(pcm)
+            if samples == 0:
+                raise UndecodableRecording()
         container = _CONTAINERS.get(source.format.name, Container.OTHER)
     return DecodedRecording(container=container, audio=output.getvalue())
