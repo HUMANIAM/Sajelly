@@ -94,7 +94,13 @@ def decode_to(
             duration limit, including output from flushing. No partial audio
             is returned.
     """
-    max_samples = math.floor(max_seconds * target.sample_rate + _SAMPLE_TOLERANCE)
+    # The tolerance avoids a floating-point precision error. A limit of exactly
+    # 27 samples at 24 kHz is 27 / 24000 seconds, but (27 / 24000) * 24000 gives
+    # 26.999999999999996, which rounds down to 26 and drops the last sample.
+    # A millionth of a sample is small enough never to let an extra one through.
+    precision_tolerance = 1e-6
+    max_samples = math.floor(max_seconds * target.sample_rate + precision_tolerance)
+
     try:
         with av.open(io.BytesIO(recording), mode="r") as audio_source:
             if not audio_source.streams.audio:
@@ -120,10 +126,6 @@ _CONTAINERS = {
 _LAYOUTS = {1: "mono", 2: "stereo"}
 _PCM_16_BIT = "s16"
 _BYTES_PER_SAMPLE = 2
-# Floating point can hold a whole number of samples as just under it:
-# (27 / 24000) * 24000 is 26.999999999999996. A millionth of a sample keeps
-# that last sample, and is far too small to let a real one through.
-_SAMPLE_TOLERANCE = 1e-6
 
 
 def _decode_to_wav(
