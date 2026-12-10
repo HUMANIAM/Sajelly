@@ -136,12 +136,16 @@ _CONTAINERS = {
 _LAYOUTS = {1: "mono", 2: "stereo"}
 _PCM_16_BIT = "s16"
 _BYTES_PER_SAMPLE = 2
+# Floating point can hold a whole number of samples as just under it:
+# (27 / 24000) * 24000 is 26.999999999999996. A millionth of a sample keeps
+# that last sample, and is far too small to let a real one through.
+_SAMPLE_TOLERANCE = 1e-6
 
 
 def _decode_to(
     recording: bytes, target: DecodeTarget, max_seconds: float
 ) -> DecodedRecording:
-    max_samples = math.floor(max_seconds * target.sample_rate)
+    max_samples = math.floor(max_seconds * target.sample_rate + _SAMPLE_TOLERANCE)
     bytes_per_frame = target.channels * _BYTES_PER_SAMPLE
     output = io.BytesIO()
     with av.open(io.BytesIO(recording), mode="r") as source:
