@@ -6,11 +6,14 @@ names neither: replacing them changes this module alone.
 """
 
 import io
+from collections.abc import Iterator
 from dataclasses import dataclass
 from enum import Enum
 from typing import Final
 
 import av
+from av.audio.frame import AudioFrame
+from av.container import InputContainer
 from av.error import FFmpegError
 
 
@@ -88,11 +91,29 @@ def decode_to(
             duration limit, including output from flushing. No partial audio
             is returned.
     """
-    # RED: preserve the existing decoder; duration enforcement is not implemented.
     try:
         return _decode_to_wav(recording, target)
     except FFmpegError as error:
         raise UndecodableRecording() from error
+
+
+def decode_frames(
+    source: InputContainer, target: DecodeTarget
+) -> Iterator[AudioFrame]:
+    """Decode and normalize the first audio stream incrementally.
+
+    Args:
+        source: An open input container, owned and closed by the caller.
+        target: The requested output format, channels and sample rate.
+
+    Returns:
+        An iterator of normalized audio frames, including resampler flush
+        output. Each frame's samples are counted per channel.
+
+    Raises:
+        UndecodableRecording: If the source audio cannot be decoded.
+    """
+    raise NotImplementedError
 
 
 # FFmpeg's names, which stay inside this module: the containers it reads (it

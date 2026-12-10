@@ -38,7 +38,7 @@ Confirmation is outside the voice interaction component. Cancel names the sessio
 
 ## 2. Physical structure
 
-Each module documents its own contracts in code.
+Each module documents its own contracts in code. Source links navigate to available modules.
 
 | Path (`Sajelly/backend/`) | Responsibility |
 | --- | --- |
@@ -49,10 +49,10 @@ Each module documents its own contracts in code.
 | [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send, the supported languages and currencies, and `SajellyRequestValidationError` for a request that does not match its model. |
 | [`src/speech_entry/errors.py`](../../src/speech_entry/errors.py) | `SajellyError`, the shape every failure shares: a stable code, the values that explain it, and a message per language. Each layer defines its failures beside the rule that raises them. |
 | [`src/speech_entry/audio_decoder.py`](../../src/speech_entry/audio_decoder.py) | Decodes a recording to the requested `DecodeTarget` within a supplied duration limit and identifies the source container. Owns the physical output bound and its enforcement. PyAV stays behind the contract; the audio decoder decides nothing about Sajelly's recording policy. |
-| [`src/speech_entry/sale_model.py`](../../src/speech_entry/sale_model.py) | The customer and sale drafts, with the balance rule, and the confirmed ledger records. |
-| [`src/speech_entry/voice_interaction_model.py`](../../src/speech_entry/voice_interaction_model.py) | The voice interaction session and its turns, the `Locale` each turn is spoken in, the `VoiceRecording` a turn keeps (a submitted recording with its locale), the audio model's answer (`TurnAnswer`) and the draft it carries (`SaleNoteDraft`), with the constraints the database enforces. |
-| [`src/speech_entry/voice_interaction_store.py`](../../src/speech_entry/voice_interaction_store.py) | The store's interface, `VoiceInteractionStore`: only what the service needs (open, begin, complete, fail or cancel a correction, get the draft), its errors, and its bound, `MAX_VOICE_INTERACTIONS`. |
-| [`src/speech_entry/sqlite_voice_interaction_store.py`](../../src/speech_entry/sqlite_voice_interaction_store.py) | The store backed by an in-memory SQLite database through SQLModel. |
+| `src/speech_entry/sale_model.py` | The customer and sale drafts, with the balance rule, and the confirmed ledger records. |
+| `src/speech_entry/voice_interaction_model.py` | The voice interaction session and its turns, the `Locale` each turn is spoken in, the `VoiceRecording` a turn keeps (a submitted recording with its locale), the audio model's answer (`TurnAnswer`) and the draft it carries (`SaleNoteDraft`), with the constraints the database enforces. |
+| `src/speech_entry/voice_interaction_store.py` | The store's interface, `VoiceInteractionStore`: only what the service needs (open, begin, complete, fail or cancel a correction, get the draft), its errors, and its bound, `MAX_VOICE_INTERACTIONS`. |
+| `src/speech_entry/sqlite_voice_interaction_store.py` | The store backed by an in-memory SQLite database through SQLModel. |
 | [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the audio it hears (`AudioInput`, WAV in `MODEL_AUDIO_FORMAT`) and speaks (`SpokenAudio`, MP3), the provider-neutral settings an audio model is constructed with, and its error. It answers in the `TurnAnswer` a turn keeps. |
 | [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by OpenAI. |
 | [`src/speech_entry/stub_audio_model.py`](../../src/speech_entry/stub_audio_model.py) | A scripted audio model, for running the backend without a provider. It starts with no answers; whoever runs it, such as a test, scripts them and reads what it was asked. |
@@ -74,17 +74,9 @@ The [architecture](../../../docs/architecture/README.md#external-dependencies) l
 
 ### Bounded recording decoding
 
-The service owns the limits in [VOICE-005](../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information): `MAX_RECORDING_BYTES = 2_000_000` and `MAX_RECORDING_SECONDS = 180`. It rejects empty and oversized encoded recordings before decoding.
+The [service](../../src/speech_entry/service.py) owns Sajelly's recording acceptance policy ([VOICE-005](../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)). It supplies the permitted duration and requested audio format to the decoder and translates decoding failures into recording rejection errors.
 
-The service supplies the duration constraint and the model's requested output format (`MODEL_AUDIO_FORMAT`, owned by `audio_model.py`). The service does not calculate the physical size of decoded audio.
-
-The public decoding contract is defined in [`audio_decoder.py`](../../src/speech_entry/audio_decoder.py): `DecodeTarget` describes the requested output format, `decode_to` returns the source container and decoded audio as a `DecodedRecording`, and `DecodeFormat` lists the supported formats (WAV with 16-bit PCM). The audio model's `AudioInput` remains WAV-specific.
-
-The caller supplies a finite, nonnegative maximum duration in seconds. The audio decoder derives the output bound from the duration and target format, permitting complete normalized sample frames up to and including that bound. For the current 24,000 Hz mono PCM16 target, 180 seconds permits 8,640,000 PCM bytes. The audio decoder counts normalized output incrementally, including output from flushing, and checks each chunk before accumulating it. It raises `DecodedDurationExceeded` if the next chunk would exceed the duration bound; no partial recording is returned. The bound excludes container headers and decoder/resampler overhead and does not guarantee total process memory. `UndecodableRecording` reports audio that cannot be decoded.
-
-The service calls `decode_to(recording, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)`. It maps `DecodedDurationExceeded` to `RecordingTooLong` with `limit_minutes=MAX_RECORDING_SECONDS / 60`, and `UndecodableRecording` to `UnsupportedRecording`. On successful decoding it checks the returned container against `SUPPORTED_CONTAINERS` before wrapping the decoded audio as `AudioInput`. The first detected failure is reported; a duration violation during decoding is reported even if the container would later be rejected. Neither the model nor the interaction store is called for a rejected recording. Initial and correction recordings follow the same validation.
-
-The duration error's context carries the policy limit in minutes for the localized user-facing explanation. The service supplies this value; the audio decoder accepts seconds.
+The [audio decoder](../../src/speech_entry/audio_decoder.py) extracts audio in the requested `DecodeTarget` and enforces the supplied duration limit while consuming normalized audio frames. It rejects a recording as soon as the limit is exceeded, without accumulating the complete decoded output. The frame-decoding operation isolates the vendor mechanism from duration enforcement.
 
 ## 3. Logical structure
 

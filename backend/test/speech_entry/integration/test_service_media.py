@@ -21,14 +21,14 @@ from sajelly_testing_helpers.recordings import (
         pytest.param(
             "WebM",
             180.0,
-            marks=pytest.mark.id("TC-VOICE-005-001"),
-            id="TC-VOICE-005-001",
+            marks=pytest.mark.id("TC-VOICE-005-003"),
+            id="TC-VOICE-005-003",
         ),
         pytest.param(
             "Matroska",
             0.1,
-            marks=pytest.mark.id("TC-VOICE-005-002"),
-            id="TC-VOICE-005-002",
+            marks=pytest.mark.id("TC-VOICE-005-004"),
+            id="TC-VOICE-005-004",
         ),
     ],
 )
@@ -50,7 +50,7 @@ def test_accepts_supported_recording(format: Format, duration: float) -> None:
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-023")
+@pytest.mark.id("TC-VOICE-005-017")
 def test_rejects_real_recording_exceeding_production_duration() -> None:
     # Given valid-sized WebM audio exceeding the production duration limit
     duration = 180.1

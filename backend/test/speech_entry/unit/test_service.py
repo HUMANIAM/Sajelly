@@ -4,14 +4,14 @@ from unittest.mock import Mock
 
 import pytest
 from src.speech_entry import service
-from src.speech_entry.audio_model import MODEL_AUDIO_FORMAT, AudioInput
-from src.speech_entry.errors import SajellyError
 from src.speech_entry.audio_decoder import (
     Container,
     DecodedDurationExceeded,
     DecodedRecording,
     UndecodableRecording,
 )
+from src.speech_entry.audio_model import MODEL_AUDIO_FORMAT, AudioInput
+from src.speech_entry.errors import SajellyError
 from src.speech_entry.service import (
     EmptyRecording,
     RecordingTooLarge,
@@ -27,13 +27,13 @@ from src.speech_entry.service import (
     [
         pytest.param(
             b"abc",  # One byte below the encoded size limit
-            marks=pytest.mark.id("TC-VOICE-005-020"),
-            id="TC-VOICE-005-020",
+            marks=pytest.mark.id("TC-VOICE-005-002"),
+            id="TC-VOICE-005-002",
         ),
         pytest.param(
             b"abcd",  # Exactly at the encoded size limit
-            marks=pytest.mark.id("TC-VOICE-005-006"),
-            id="TC-VOICE-005-006",
+            marks=pytest.mark.id("TC-VOICE-005-001"),
+            id="TC-VOICE-005-001",
         ),
     ],
 )
@@ -64,7 +64,7 @@ def test_accepts_recording_within_encoded_size_limit(
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-008")
+@pytest.mark.id("TC-VOICE-005-011")
 def test_rejects_recording_above_maximum_supported_size(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -86,7 +86,7 @@ def test_rejects_recording_above_maximum_supported_size(
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-007")
+@pytest.mark.id("TC-VOICE-005-010")
 def test_rejects_empty_recording(monkeypatch: pytest.MonkeyPatch) -> None:
     # Given a recording with no encoded bytes
     recording = b""
@@ -103,7 +103,7 @@ def test_rejects_empty_recording(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-021")
+@pytest.mark.id("TC-VOICE-005-009")
 def test_production_maximum_supported_recording_size() -> None:
     # Given the production recording policy
     # When reading its encoded size limit
@@ -114,7 +114,7 @@ def test_production_maximum_supported_recording_size() -> None:
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-022")
+@pytest.mark.id("TC-VOICE-005-014")
 def test_production_maximum_supported_recording_duration() -> None:
     # Given the production recording policy
     # When reading its captured duration limit
@@ -130,18 +130,18 @@ def test_production_maximum_supported_recording_duration() -> None:
     [
         pytest.param(
             Container.WAV,
-            marks=pytest.mark.id("TC-VOICE-005-003"),
-            id="TC-VOICE-005-003",
+            marks=pytest.mark.id("TC-VOICE-005-005"),
+            id="TC-VOICE-005-005",
         ),
         pytest.param(
             Container.OGG,
-            marks=pytest.mark.id("TC-VOICE-005-004"),
-            id="TC-VOICE-005-004",
+            marks=pytest.mark.id("TC-VOICE-005-006"),
+            id="TC-VOICE-005-006",
         ),
         pytest.param(
             Container.OTHER,
-            marks=pytest.mark.id("TC-VOICE-005-024"),
-            id="TC-VOICE-005-024",
+            marks=pytest.mark.id("TC-VOICE-005-007"),
+            id="TC-VOICE-005-007",
         ),
     ],
 )
@@ -162,7 +162,7 @@ def test_rejects_unsupported_recording_container(
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-014")
+@pytest.mark.id("TC-VOICE-005-018")
 def test_rejects_undecodable_recording(monkeypatch: pytest.MonkeyPatch) -> None:
     # Given a valid-sized recording whose audio cannot be decoded
     recording = b"recording"
@@ -178,7 +178,7 @@ def test_rejects_undecodable_recording(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.mark.requirement("VOICE-005")
-@pytest.mark.id("TC-VOICE-005-019")
+@pytest.mark.id("TC-VOICE-005-015")
 def test_rejects_recording_exceeding_supported_duration(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -207,26 +207,26 @@ def test_rejects_recording_exceeding_supported_duration(
         pytest.param(
             UnsupportedRecording(),
             "مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.",
-            marks=pytest.mark.id("TC-VOICE-005-005"),
-            id="TC-VOICE-005-005",
+            marks=pytest.mark.id("TC-VOICE-005-008"),
+            id="TC-VOICE-005-008",
         ),
         pytest.param(
             EmptyRecording(),
             "التسجيل فاضي. سجّل تاني من التطبيق.",
-            marks=pytest.mark.id("TC-VOICE-005-009"),
-            id="TC-VOICE-005-009",
+            marks=pytest.mark.id("TC-VOICE-005-012"),
+            id="TC-VOICE-005-012",
         ),
         pytest.param(
             RecordingTooLarge(size_mb=2.5),
             "حجم التسجيل ٢٫٥ ميجا، والحد ٢ ميجا. سجّل تاني وخليه أقصر.",  # noqa: RUF001
-            marks=pytest.mark.id("TC-VOICE-005-010"),
-            id="TC-VOICE-005-010",
+            marks=pytest.mark.id("TC-VOICE-005-013"),
+            id="TC-VOICE-005-013",
         ),
         pytest.param(
             RecordingTooLong(limit_minutes=3.0),
             "التسجيل أطول من ٣ دقايق. سجّل تاني وخليه أقصر.",
-            marks=pytest.mark.id("TC-VOICE-005-017"),
-            id="TC-VOICE-005-017",
+            marks=pytest.mark.id("TC-VOICE-005-016"),
+            id="TC-VOICE-005-016",
         ),
     ],
 )
