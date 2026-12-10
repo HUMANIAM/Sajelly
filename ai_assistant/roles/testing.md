@@ -31,9 +31,13 @@ implementation being tested.
   rather than how communication takes place.
 - **Tests read as contracts.** Name each test after the behavior it verifies.
   Write Given, When and Then as meaningful statements of preconditions, action
-  and expected outcome, understandable without reading the code. Parameterize equivalent scenarios, not distinct
-  behaviors. Keep helpers focused on setup and observation; do not hide the
-  operation under test or its expected outcome.
+  and expected outcome, understandable without reading the code. Prefer a flat,
+  sequential Given / When / Then structure. Keep mock and fixture setup in Given;
+  avoid nesting the action inside setup merely to manage test infrastructure.
+  Use scoped blocks when they express a meaningful resource lifetime or expected
+  behavior. Parameterize equivalent scenarios, not distinct behaviors. Keep
+  helpers focused on setup and observation; do not hide the operation under test
+  or its expected outcome.
 - **Passing tests are evidence, not proof of correctness.** Report what was
   verified, under which conditions, and what remains unverified.
 
