@@ -8,6 +8,7 @@
 | **Type** | `docs` |
 | **Status** | 🟡 `in-progress` |
 | **Phase** | Planning |
+| **Task plan approval** | ✅ Ibrahim — 2026-12-10 |
 | **Creation date** | 2026-12-10 |
 | **Epic** | [EPIC-002 — Interaction Layer](../README.md) |
 | **Feature** | Speech Model |
@@ -36,6 +37,8 @@ Establish what the Speech Model must provide to Sajelly before design or impleme
 
 ## Acceptance Criteria
 
+- [x] Contributor approves the task plan (planning, design and execution boundaries).
+
 - [x] Contributor approves the intent.
 - [x] Product scope is agreed against existing SPEECH-001, SPEECH-002 and SPEECH-003.
 - [ ] System requirements and acceptance conditions are defined and independently reviewed; application and model responsibilities are clear.
@@ -62,4 +65,4 @@ Review the intent, product handover, requirements and their links against agreed
 ## Delivery
 
 - Planning task and template: [#153](https://github.com/HUMANIAM/WebAcademy/pull/153).
-- Intent and product handover: [#135](https://github.com/HUMANIAM/WebAcademy/pull/135). Requirements delivery to be agreed; planning must be approved before design.
+- Intent and product handover: [#135](https://github.com/HUMANIAM/WebAcademy/pull/135). Requirements delivery to be agreed. The task plan is approved; the planning phase remains open until system requirements and the remaining Definition of Done are satisfied.
