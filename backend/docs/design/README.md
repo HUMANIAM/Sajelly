@@ -1,6 +1,6 @@
 # Sajelly Backend — Low-Level Design
 
-This document describes the intended design. The revised audio decoder interface and duration failure contract are introduced in the corresponding RED contribution; until then the existing code contracts remain unchanged.
+The backend design connects component responsibilities, source modules, and class and sequence diagrams.
 
 **Decisions:**
 - [One audio model understands and speaks](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)
@@ -14,7 +14,7 @@ The `speech_entry` package realizes the [Interaction Layer](../../../docs/archit
 - **correct** the draft with another recording
 - **speak** a report on request
 
-The session is a list of turns: each keeps the user's recording, its language and currency, and the audio model's answer, and every turn is the session's next revision. Each turn has a state: a correction is ongoing while the model works, then becomes the draft, and the draft it replaces becomes corrected; a cancelled correction stays cancelled, and a correction the model cannot answer becomes failed. Neither replaces the draft. A session always has exactly one draft; on confirmation it is copied to the ledger (its own slice).
+The session is a list of turns: each keeps the user's recording, its language and currency, and the audio model's answer, and every turn is the session's next revision. Each turn has a state: a correction is ongoing while the model works, then becomes the draft, and the draft it replaces becomes corrected; a cancelled correction stays cancelled, and a correction the model cannot answer becomes failed. Neither replaces the draft. A session always has exactly one draft; on confirmation it is copied to the ledger.
 
 Requirements realized:
 - [VOICE-001](../../../docs/requirements/voice_interaction.md#voice-001--describe-one-customer): one customer
@@ -27,7 +27,7 @@ The component does not:
 - recover from failures
 - validate amounts or report inconsistencies
 
-Confirm, in this slice, sends no request. Cancel names the session; its ongoing correction is cancelled and the draft stays as it was ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)).
+Confirmation is outside the voice interaction component. Cancel names the session; its ongoing correction is cancelled and the draft stays as it was ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)).
 
 **Language and currency:** each recording names the language it is spoken in and the currency of its amounts, so the user can switch either mid-conversation. The first release supports Egyptian Arabic (`ar-EG`) and Egyptian pounds (`EGP`), listed in [`schema.py`](../../src/speech_entry/schema.py); the rest of the component takes them as values.
 
@@ -78,41 +78,20 @@ The service owns the limits in [VOICE-005](../../../docs/requirements/voice_inte
 
 The service supplies the duration constraint and the model's requested output format (`MODEL_AUDIO_FORMAT`, owned by `audio_model.py`). The service does not calculate the physical size of decoded audio.
 
-The intended public audio decoder contract is:
+The public decoding contract is defined in [`audio_decoder.py`](../../src/speech_entry/audio_decoder.py): `DecodeTarget` describes the requested output format, `decode_to` returns the source container and decoded audio as a `DecodedRecording`, and `DecodeFormat` lists the supported formats (WAV with 16-bit PCM). The audio model's `AudioInput` remains WAV-specific.
 
-```python
-class DecodeFormat(Enum):
-    WAV_PCM16 = "wav_pcm16"
-
-@dataclass(frozen=True)
-class DecodeTarget:
-    format: DecodeFormat
-    channels: int
-    sample_rate: int
-
-def decode_to(
-    recording: bytes,
-    target: DecodeTarget,
-    max_seconds: float,
-) -> DecodedRecording: ...
-```
-
-`DecodedRecording` contains the source `container: Container` and the decoded `audio: bytes` in the requested target. `DecodeFormat` lists supported output formats; only WAV with 16-bit PCM is supported in this slice. No additional decoder or dispatch abstraction is required. `AudioInput` remains WAV-specific to the audio model.
-
-The caller supplies a finite, nonnegative maximum duration in seconds. The audio decoder derives the output bound from the duration and target format, permitting complete normalized sample frames up to and including that bound. For the current 24,000 Hz mono PCM16 target, 180 seconds permits 8,640,000 PCM bytes. The audio decoder counts normalized output incrementally, including output from flushing, and checks each chunk before accumulating it. It raises `DecodedDurationExceeded` if the next chunk would exceed the duration bound; no partial recording is returned. The bound excludes container headers and decoder/resampler overhead and does not guarantee total process memory. `UndecodableRecording` retains its existing meaning.
+The caller supplies a finite, nonnegative maximum duration in seconds. The audio decoder derives the output bound from the duration and target format, permitting complete normalized sample frames up to and including that bound. For the current 24,000 Hz mono PCM16 target, 180 seconds permits 8,640,000 PCM bytes. The audio decoder counts normalized output incrementally, including output from flushing, and checks each chunk before accumulating it. It raises `DecodedDurationExceeded` if the next chunk would exceed the duration bound; no partial recording is returned. The bound excludes container headers and decoder/resampler overhead and does not guarantee total process memory. `UndecodableRecording` reports audio that cannot be decoded.
 
 The service calls `decode_to(recording, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)`. It maps `DecodedDurationExceeded` to `RecordingTooLong` with `limit_minutes=MAX_RECORDING_SECONDS / 60`, and `UndecodableRecording` to `UnsupportedRecording`. On successful decoding it checks the returned container against `SUPPORTED_CONTAINERS` before wrapping the decoded audio as `AudioInput`. The first detected failure is reported; a duration violation during decoding is reported even if the container would later be rejected. Neither the model nor the interaction store is called for a rejected recording. Initial and correction recordings follow the same validation.
 
-The duration error keeps its existing code and HTTP status. Its context carries the policy limit in minutes for the user-facing explanation, and the existing localization mechanism formats that value in the user's language. The service supplies the value from its duration policy; the audio decoder interface still takes seconds. No model is called for this failure.
+The duration error's context carries the policy limit in minutes for the localized user-facing explanation. The service supplies this value; the audio decoder accepts seconds.
 
 ## 3. Logical structure
 
-| View | Shows | Review question |
-| --- | --- | --- |
-| [Classes](diagrams/speech-entry-classes.puml) | The modules' classes and how they collaborate | Does each class own one responsibility, and does the audio model know nothing about its consumers? |
-| [Sequence](diagrams/speech-entry-sequence.puml) | Create, correct and speak, with where each failure arises | Is every recording problem reported before the model is called, and does the draft change only after the model answers? |
-
-The Contributor renders the images.
+| View | Shows |
+| --- | --- |
+| [Class diagram](diagrams/speech-entry-classes.puml) | Modules, classes, responsibilities and dependencies. |
+| [Sequence diagram](diagrams/speech-entry-sequence.puml) | Create, correct and speak operations, including failure paths. |
 
 ## 4. HTTP contract
 
@@ -122,10 +101,10 @@ The Contributor renders the images.
 │   └── draft
 │       └── correction
 │           ├── cancel
-│           └── confirm        (ledger slice, not designed here)
+│           └── confirm        (ledger boundary)
 ├── speak
 └── form
-    └── submit                 (form slice, not designed here)
+    └── submit                 (form boundary)
 ```
 
 | Endpoint | Request | Response |
@@ -134,8 +113,8 @@ The Contributor renders the images.
 | `POST /voice-interaction/draft/correction` | `multipart/form-data`: `audio` (WebM or Matroska), `voice_interaction_id`, `language` (`ar-EG`), `currency` (`EGP`) | 200 `SaleDraftCorrectionResponse` (the shape of `SaleDraftResponse`) |
 | `POST /voice-interaction/draft/correction/cancel` | JSON `{"voice_interaction_id": string}` | 204, no body |
 | `POST /speak` | JSON `{"report": string}` | 200 `audio/mpeg`: the report, spoken |
-| `POST /voice-interaction/draft/correction/confirm` | JSON `{"voice_interaction_id": string, "revision": int}` | ledger slice |
-| `POST /form/submit` | manually entered or edited details; for an agent draft, its `voice_interaction_id` and `revision` | form slice |
+| `POST /voice-interaction/draft/correction/confirm` | JSON `{"voice_interaction_id": string, "revision": int}` | Outside this component's contract |
+| `POST /form/submit` | manually entered or edited details; for an agent draft, its `voice_interaction_id` and `revision` | Outside this component's contract |
 
 ```
 SaleDraftResponse                   the session's latest turn
@@ -158,7 +137,7 @@ errors  { "error": string,       a stable code the client maps to its own words
 - **No sale understood:** `draft` is `null`, and the model's `reply` says what it could not understand and which details a sale requires. The turn is still the session's draft, so the user corrects it.
 - **`null`** means the user did not give that detail; the client shows «غير محدد». `products` is `[]` when none were given.
 - **Revision:** every turn is the session's next revision, from 1, with no special case for a reply that only asks. A correction always applies to the draft, so it names no revision; at most one correction is ongoing.
-- **Speak** speaks any report the client sends; it needs no session. The language it speaks in is fixed for now, in `openai_audio_model.py`.
+- **Speak** speaks any report the client sends; it needs no session. The spoken language is defined in `openai_audio_model.py`.
 - **Cancel:** names only the session. If a correction is ongoing, its turn becomes cancelled: when the model answers, the answer is kept on that turn, the request is answered 499, and the draft stays as it was. Without an ongoing correction, the cancel is answered 409 `no_ongoing_correction`; the first draft can never be cancelled.
 
 | Status | `error` | When | `context` |
