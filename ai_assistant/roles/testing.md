@@ -20,7 +20,7 @@ implementation being tested.
   the product definition, approved system requirements and interface contracts.
   Test cases are executable expressions of those promises, not descriptions of
   how the current implementation happens to work.
-- **Use the smallest test data that provides sufficient evidence of the required behavior.**
+- **Use the minimum sufficient tests and test data.** Each case must add distinct evidence. Reuse existing verification instead of repeating it; test different contracts separately.
 - **Testing infrastructure enables verification.** Keep application launch,
   dependency configuration, test data setup, observation and cleanup in reusable
   test infrastructure. Use controlled dependencies and inspectable test-owned
@@ -70,9 +70,9 @@ Work with the Designer to prepare the [joint RED commit](../workflow/realization
 
 ## Writing test cases
 
-1. Identify the behavior being verified and the approved system requirement, when one applies.
-2. Structure executable tests using **Given / When / Then** comments beside the setup, action, and assertions. Comments and docstrings must stay true as the code changes ([documenting code as a contract](../guides/documentation.md#document-code-as-a-contract)): never restate the code's current values or state.
-3. Derive test cases from [acceptance conditions](../guides/requirements.md#acceptance-conditions-equivalence-partitioning-and-boundary-values) using equivalence partitioning and boundary value analysis. Vary one property at a time; keep others valid. Test applicable boundaries below, at and above their limits.
+1. **Design tests before writing test code.** Define concrete Given / When / Then scenarios from the required behavior, relevant states and inputs. Derive cases from [acceptance conditions](../guides/requirements.md#acceptance-conditions-equivalence-partitioning-and-boundary-values) using equivalence partitioning and boundary value analysis. Vary one property at a time; keep others valid. Test applicable boundaries below, at and above their limits.
+2. Review the scenarios for sufficient, non-duplicated evidence before implementation.
+3. Express the scenarios in executable tests. Introduce fixtures, mocks and helpers only to support clear, reliable execution. Keep Given / When / Then visible and follow [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract).
 4. Test through public interfaces at the simplest level that provides convincing evidence. Their [documented contracts](../guides/documentation.md#document-code-as-a-contract) state what each one guarantees. Assert only what the entity under test promises; a collaborator's responsibility is verified in the collaborator's own tests, not through this one.
 5. Give each test case a unique ID and link it to any relevant requirement IDs.
 6. Implement automated tests using pytest for the backend and [Vitest or Playwright](#frontend-test-metadata) for the frontend. Mark each test with its requirement IDs, or `None` when no requirement applies.
