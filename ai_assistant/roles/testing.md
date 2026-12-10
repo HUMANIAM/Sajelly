@@ -20,6 +20,7 @@ implementation being tested.
   the product definition, approved system requirements and interface contracts.
   Test cases are executable expressions of those promises, not descriptions of
   how the current implementation happens to work.
+- **Use the smallest test data that provides sufficient evidence of the required behavior.**
 - **Testing infrastructure enables verification.** Keep application launch,
   dependency configuration, test data setup, observation and cleanup in reusable
   test infrastructure. Use controlled dependencies and inspectable test-owned
