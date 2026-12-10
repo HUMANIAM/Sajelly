@@ -303,3 +303,29 @@ def test_rejects_audio_stream_that_decodes_to_no_samples(
     # Then decoding raises UndecodableRecording, not an empty WAV
     with pytest.raises(UndecodableRecording):
         decode_to(recording, MONO_24K, TEST_DURATION_LIMIT)
+
+
+@pytest.mark.requirement(None)
+@pytest.mark.id("TC-MEDIA-017")
+def test_keeps_every_sample_at_a_limit_floating_point_cannot_represent(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Given 27 samples at 24 kHz, and a limit of exactly 27 samples in seconds,
+    # which floating point holds as just under 27 samples
+    recording = an_audio_record()
+    samples = 27
+    frame = AudioFrame(format="s16", layout="mono", samples=samples)
+    frame.sample_rate = MONO_24K.sample_rate
+    for plane in frame.planes:
+        plane.update(bytes(plane.buffer_size))  # Silence.
+    monkeypatch.setattr(
+        audio_decoder, "_decode_frames", Mock(return_value=iter([frame]))
+    )
+    maximum_decoded_duration = samples / MONO_24K.sample_rate
+
+    # When decoded within that limit
+    decoded_recording = decode_to(recording, MONO_24K, maximum_decoded_duration)
+
+    # Then every sample is kept
+    with wave.open(io.BytesIO(decoded_recording.audio), "rb") as audio:
+        assert audio.getnframes() == samples
