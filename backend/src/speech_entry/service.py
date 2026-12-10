@@ -9,6 +9,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import ClassVar
 
+from src.speech_entry.audio_decoder import Container, UndecodableRecording, decode_to
 from src.speech_entry.audio_model import (
     MODEL_AUDIO_FORMAT,
     AudioInput,
@@ -16,7 +17,6 @@ from src.speech_entry.audio_model import (
     SpokenAudio,
 )
 from src.speech_entry.errors import SajellyError
-from src.speech_entry.audio_decoder import Container, UndecodableRecording, decode_to
 from src.speech_entry.proposal import Proposal, ProposalStore
 
 MAX_RECORDING_BYTES = 2_000_000

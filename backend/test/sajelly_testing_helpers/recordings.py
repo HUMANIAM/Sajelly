@@ -36,7 +36,7 @@ def an_audio_record(
     duration: float = DEFAULT_DURATION,
     expression: str = SOUND_EXPRESSION,
 ) -> bytes:
-    """Generate an audio recording for testing.
+    """Generate an audio recording of the supplied duration for testing.
 
     Args:
         format: Recording container. See Format.

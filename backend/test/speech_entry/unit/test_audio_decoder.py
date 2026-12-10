@@ -2,14 +2,10 @@
 
 import io
 import math
-import tracemalloc
 import wave
 from array import array
-from collections.abc import Callable, Iterator
-from contextlib import contextmanager, nullcontext
 from unittest.mock import Mock
 
-import av
 import pytest
 from av.audio.frame import AudioFrame
 from src.speech_entry import audio_decoder
@@ -44,42 +40,6 @@ def _level(wav: bytes, start: float, end: float) -> float:
         samples = array("h", audio.readframes(round((end - start) * rate)))
     mean_square = sum(sample * sample for sample in samples) / len(samples)
     return math.sqrt(mean_square) / FULL_SCALE
-
-
-@contextmanager
-def _observe_source_duration(
-    recording: bytes, monkeypatch: pytest.MonkeyPatch
-) -> Iterator[Callable[[], float]]:
-    """Observe audio frames requested from the real source, not native read-ahead."""
-    consumed_samples = 0
-    with av.open(io.BytesIO(recording), mode="r") as source:
-        source_sample_rate = source.streams.audio[0].sample_rate
-        assert source_sample_rate
-
-        def observe_frames() -> Iterator[AudioFrame]:
-            nonlocal consumed_samples
-            for frame in source.decode(audio=0):
-                assert isinstance(frame, AudioFrame)
-                consumed_samples += frame.samples
-                yield frame
-
-        observed_source = Mock(
-            wraps=source, streams=source.streams, format=source.format
-        )
-        observed_source.decode.return_value = observe_frames()
-
-        def open_container(
-            buffer: io.BytesIO, mode: str, format: str | None = None
-        ) -> object:
-            if mode == "r":
-                return nullcontext(observed_source)
-            return av.open(buffer, mode="w", format=format)
-
-        backend = Mock(wraps=av)
-        backend.open.side_effect = open_container
-        with monkeypatch.context() as patch:
-            patch.setattr(audio_decoder, "av", backend)
-            yield lambda: consumed_samples / source_sample_rate
 
 
 def _wav_shape(wav: bytes) -> tuple[int, int, int, float]:
@@ -236,12 +196,13 @@ def test_rejects_recording_without_audio_samples() -> None:
 
 
 @pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-013")
+@pytest.mark.id("TC-MEDIA-011")
 def test_accepts_audio_below_maximum_decoded_duration() -> None:
     # Given audio one output sample shorter than the decoded duration limit
     recording_duration = 0.1
     recording = an_audio_record(format="WAV", duration=recording_duration)
-    one_sample_duration = 1 / MONO_24K.sample_rate  # Duration of one sample in seconds.
+    # Duration of one sample in seconds.
+    one_sample_duration = 1 / MONO_24K.sample_rate
     maximum_decoded_duration = recording_duration + one_sample_duration
 
     # When decoded within the supplied limit
@@ -252,7 +213,7 @@ def test_accepts_audio_below_maximum_decoded_duration() -> None:
 
 
 @pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-011")
+@pytest.mark.id("TC-MEDIA-012")
 def test_accepts_audio_at_maximum_decoded_duration() -> None:
     # Given audio exactly at the decoded duration limit
     maximum_decoded_duration = 0.1
@@ -266,12 +227,13 @@ def test_accepts_audio_at_maximum_decoded_duration() -> None:
 
 
 @pytest.mark.requirement(None)
-@pytest.mark.id("TC-MEDIA-012")
+@pytest.mark.id("TC-MEDIA-013")
 def test_rejects_audio_one_sample_above_maximum_decoded_duration() -> None:
     # Given audio one output sample longer than the decoded duration limit
     recording_duration = 0.1
     recording = an_audio_record(format="WAV", duration=recording_duration)
-    one_sample_duration = 1 / MONO_24K.sample_rate  # Duration of one sample in seconds.
+    # Duration of one sample in seconds.
+    one_sample_duration = 1 / MONO_24K.sample_rate
     maximum_decoded_duration = recording_duration - one_sample_duration
 
     # When the recording is decoded with the supplied limit
@@ -282,58 +244,49 @@ def test_rejects_audio_one_sample_above_maximum_decoded_duration() -> None:
 
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-014")
-def test_rejects_without_accumulating_full_decoded_audio() -> None:
-    """A tiny duration limit must not allow full decoded output accumulation.
-
-    This measures Python-traced allocations only, including the WAV buffer;
-    it does not measure native PyAV/FFmpeg allocations.
-    """
+def test_rejects_long_recording_with_short_duration_limit() -> None:
     # Given a recording much longer than the supplied decoding limit
-    recording_duration = 30.0
-    recording = an_audio_record(duration=recording_duration)
+    recording = an_audio_record(duration=30.0)
     maximum_decoded_duration = 1.0
 
-    # The permitted output is mono 16-bit PCM (two bytes per sample).
-    bytes_per_sample = 2
-    maximum_decoded_samples = round(maximum_decoded_duration * MONO_24K.sample_rate)
-    maximum_decoded_pcm_bytes = maximum_decoded_samples * bytes_per_sample
-    overhead_bytes = 256 * 1024  # Provisional allowance for other Python allocations.
-    maximum_allocated_bytes = maximum_decoded_pcm_bytes + overhead_bytes
-
-    # When the decoder attempts to decode the recording within the supplied limit
-    tracemalloc.start()
-    try:
-        rejected = False
-        try:
-            decode_to(recording, MONO_24K, maximum_decoded_duration)
-        except DecodedDurationExceeded:
-            rejected = True
-        _, peak_allocated_bytes = tracemalloc.get_traced_memory()
-    finally:
-        tracemalloc.stop()
-
-    # Then the recording is rejected without accumulating the full decoded output
-    assert peak_allocated_bytes <= maximum_allocated_bytes, (
-        f"Python-traced peak: {peak_allocated_bytes} bytes"
-    )
-    assert rejected
+    # When the recording is decoded with the supplied limit
+    # Then decoding raises DecodedDurationExceeded
+    with pytest.raises(DecodedDurationExceeded):
+        decode_to(recording, MONO_24K, maximum_decoded_duration)
 
 
 @pytest.mark.requirement(None)
 @pytest.mark.id("TC-MEDIA-015")
-def test_rejects_before_decoding_the_entire_recording(
+def test_stops_requesting_frames_when_duration_limit_is_exceeded(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    # Given a recording much longer than the supplied decoding limit
-    recording_duration = 30.0
-    recording = an_audio_record(duration=recording_duration)
+    # Given a one-second limit and a source producing half-second audio frames
+    recording = an_audio_record(duration=2.0)
+    target = MONO_24K
     maximum_decoded_duration = 1.0
+    frame_duration = 0.5
+    samples_per_frame = int(frame_duration * target.sample_rate)
 
-    # Observe the source audio consumed by the decoder.
-    with _observe_source_duration(recording, monkeypatch) as consumed_duration:
-        # When the decoder attempts to decode within the supplied limit
-        with pytest.raises(DecodedDurationExceeded):
-            decode_to(recording, MONO_24K, maximum_decoded_duration)
+    frame = AudioFrame(format="s16", layout="mono", samples=samples_per_frame)
+    frame.sample_rate = target.sample_rate
+    for plane in frame.planes:
+        plane.update(bytes(plane.buffer_size))  # Silence.
 
-        # Then it rejects the recording before decoding the entire source
-        assert 0 < consumed_duration() < recording_duration
+    request_frame = Mock(
+        side_effect=[
+            frame,
+            frame,
+            frame,
+            AssertionError("Requested a frame after exceeding limit"),
+        ]
+    )
+    frame_source = Mock(return_value=iter(request_frame, None))
+    monkeypatch.setattr(audio_decoder, "decode_frames", frame_source)
+
+    # When the recording is decoded within the supplied limit
+    # Then the third frame exceeds the limit and no further frame is requested
+    with pytest.raises(DecodedDurationExceeded):
+        decode_to(recording, target, maximum_decoded_duration)
+
+    frame_source.assert_called_once()
+    assert request_frame.call_count == 3
