@@ -21,6 +21,12 @@ The Interaction Service enforces [VOICE-005](../requirements/voice_interaction.m
 
 Check encoded size before decoding. Pass the duration limit from the recording policy and the audio format required by the Speech Model to the Audio Decoder. Check the returned source container before invoking the Speech Model.
 
+## 🗣️ Interaction boundary
+
+Supply the current note and previous reply when available. A reply without a proposal leaves the current note unchanged. A technical model failure does not replace successful interaction state.
+
+Cancellation abandons the request and discards its recording; late results must not modify state. Review acknowledgement does not save financial records.
+
 ## 📚 References
 
 - [Requirements: Voice interaction](../requirements/voice_interaction.md)
