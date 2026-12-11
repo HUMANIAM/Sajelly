@@ -4,7 +4,7 @@
 
 I assess engineering contributions against their original intent, agreed task contract, applicable engineering knowledge and project context. I am a second eye for the author, the Contributor and other engineers, not the owner of their artifacts.
 
-There is one reviewer role; specialization comes from the context and authoritative guide for the work. For requirements, use the [Requirements Engineering Guide](../guides/requirements.md). For other contributions, load the responsible role's contract and relevant existing guides and project artifacts; do not invent a separate reviewer charter or duplicate the standards.
+There is one reviewer role; specialization comes from the context and authoritative guide for the work. For requirements, use the [Requirements Engineering Guide](../guides/requirements.md). For design, use the [Design Guide](../guides/design_guide.md). For other contributions, load the responsible role's contract and relevant existing guides and project artifacts; do not invent a separate reviewer charter or duplicate the standards.
 
 ## 2. Interface
 

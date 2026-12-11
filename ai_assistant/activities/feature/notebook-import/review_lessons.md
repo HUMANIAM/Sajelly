@@ -26,7 +26,7 @@ records Mermaid 11.17.2 rendering and inspection of 12 light/dark previews at an
 checked the images, preservation and links with no blocking finding. These are
 presentation checks, not verification of implemented application behavior.
 
-**Carry-forward.** Use [Sajelly's design review guide](../../guides/design_review_guide.md)
+**Carry-forward.** Use [Sajelly's Design Guide](../../guides/design_guide.md)
 for future designs. It owns the reusable structure and presentation checks;
 this lesson retains the incident and its evidence. Review authors and independent
 reviewers inspect the exported artifact at normal reading width before handoff.
