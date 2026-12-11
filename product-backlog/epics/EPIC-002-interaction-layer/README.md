@@ -85,12 +85,14 @@ A task gets its own file when it starts. The task file holds the details.
 | The response carries no issues list | [#102](https://github.com/HUMANIAM/WebAcademy/pull/102) |
 | Play speaks the summary; a broken model reply is a provider failure, and nothing is stored | [ADR](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md), [#105](https://github.com/HUMANIAM/WebAcademy/pull/105); TASK-023 aligns it with the requirements |
 | Tests live outside the shipped package | [Test layout](../../../backend/docs/design/README.md#5-verification), [#105](https://github.com/HUMANIAM/WebAcademy/pull/105), [#142](https://github.com/HUMANIAM/WebAcademy/pull/142) |
+| The model is checked two ways. Integration tests use a stub with realistic answers, in every CI run. A small system test calls the real OpenAI provider, in a nightly job. | Ibrahim, 2026-12-11; TASK-023 designs it |
 
 ## ❓ Open questions
 
+None right now.
+
 | Question | Asked by | Answered by | Status |
 |---|---|---|---|
-| How do we check the model adapter in CI without a live provider or heavy vendor mocks? | Zorba (planning) | Designer and Tester, in TASK-023 and TASK-024 | ⏳ Open |
 
 ## ✅ Definition of Done
 
