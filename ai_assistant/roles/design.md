@@ -73,7 +73,7 @@ Resolve detailed design questions within my responsibility. Return architectural
 
 ### Handover
 
-Communicate the design contribution to the receiving engineer, following the [Handover Guide](../guides/handover.md).
+Communicate the design contribution to the receiving engineer, following the [Handover Template](template_handover.md).
 
 Publish the design as **a documents-only contribution**, following the project's publication conventions and the [realization workflow's design review and merge gates](../workflow/realization/README.md#pr-1--low-level-design-documents-only-designer). Identify planned modules by path when useful. The Contributor reviews and approves the design before the corresponding code contracts change in RED.
 
