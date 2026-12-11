@@ -21,7 +21,7 @@ to complete a review. Self-review remains distinct from independent approval.
 
 ## The review loop
 
-**Publish → feedback → discussion → corrections → replies and resolution → rereview.**
+**Publish → feedback → discussion → corrections → replies and resolution → rereview → fold and merge.**
 
 1. **Prepare a focused change.** The author follows the agreed
    [work-package and slice boundaries](README.md#one-phase-per-review), inspects
@@ -44,7 +44,8 @@ to complete a review. Self-review remains distinct from independent approval.
    Record agreed decisions in their authoritative project documents so later
    contributors do not inherit conflicting rules.
 5. **Publish the agreed corrections when authorized.** Keep review fixes
-   focused, self-review the diff, and run the relevant checks. When publication
+   focused, as [review commits](#review-commits). Self-review the diff, and run
+   the relevant checks. When publication
    is being held until questions are settled, keep the changes local. Respect
    requests to address findings one at a time or to batch the fixes.
 6. **Reply and resolve addressed findings.** Reply to every substantive finding
@@ -53,6 +54,9 @@ to complete a review. Self-review remains distinct from independent approval.
 7. **Rereview.** The reviewer examines the corrections and remaining findings
    against the updated revision. Repeat the loop until the current review is
    complete. Keep the PR description's verification and review status current.
+8. **Fold and merge.** Once the contributor approves,
+   [fold the review commits into the commits they address](#fold-and-merge-after-approval),
+   then merge with a merge commit.
 
 ## Who does what
 
@@ -72,6 +76,12 @@ to complete a review. Self-review remains distinct from independent approval.
 
 ## Keep each other informed
 
+- **Tag every PR.** GitHub is how the owner and reviewers talk. Every PR shows:
+  - 🎯 **Milestone:** the ID of the epic we're working in, such as `EPIC-002`,
+    also for improvements found along the way.
+  - 🏷️ **Labels:** one per kind of change, such as `documentation`, `feature`
+    or `review`.
+  - 👤 **Assignee:** the contributor who owns the work.
 - **Fetch before you start, and read what changed.** Another collaborator may
   have pushed to the branch since you last looked. Read the new commits, say
   briefly what they changed, and build on them. A collaborator may even have
@@ -152,9 +162,12 @@ decisions. The description's "Waiting for" line points to it.
 
 ## Keep history honest
 
-- **Review fixes are new commits.** History is not rewritten while a PR is under
-  review, so every reply's commit link keeps working. Merge the base into the
-  branch to bring it up to date.
+- **Review fixes are review commits, folded in before merge.** While a PR is
+  under review, each fix is its own [review commit](#review-commits), so every
+  reply's commit link keeps working. Merge the base into the branch to bring it
+  up to date. Once the contributor approves,
+  [fold the review commits and merge](#fold-and-merge-after-approval). Main keeps
+  the designed commits, with hashes that never change.
 - **Keep earlier evidence and add to it.** A verification report keeps its RED
   and GREEN results for the revisions they verified, and appends what review
   changed with the new runs.
@@ -166,6 +179,39 @@ decisions. The description's "Waiting for" line points to it.
   who can execute it. A new commit needs its own applicable evidence.
 - **Name accepted gaps.** A check nobody ran is listed under Verification with
   ⏭️, its reason, and the contributor's decision to accept it.
+
+## Review commits
+
+During a review, each fix is its own `review` commit, so every reply can link
+to a commit that does not change.
+
+```text
+review(<component>): <what changed, as an action>
+
+<Optional short note on the finding>
+
+Addresses: <short hash> <subject of the commit it fixes>
+Finding: <link to the review comment>
+Task: <task-id-task-name>
+```
+
+- **Addresses** names the original commit on the PR that the fix belongs to.
+- **Finding** links the review comment. When the finding came up in
+  conversation, record it on the PR first and link that comment.
+
+### Fold and merge after approval
+
+Once the contributor approves:
+
+1. Check that the branch head is the approved head and already contains the
+   latest base.
+2. Fold each review commit into the commit it addresses: rebase onto the base,
+   move each review commit right after the commit its `Addresses` line names,
+   and mark it `fixup`. The original commit keeps its message. An agent
+   prepares this from the `Addresses` lines.
+3. Check that nothing changed: `git diff <approved head> HEAD` prints nothing.
+4. Push with `git push --force-with-lease=<branch>:<approved head>`.
+5. Merge with a merge commit. The commits keep their hashes on main.
 
 ## Replies and unresolved findings
 
