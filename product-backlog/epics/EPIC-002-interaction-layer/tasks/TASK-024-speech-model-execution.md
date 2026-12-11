@@ -7,7 +7,7 @@
 | 🚦 Status | ⚪ `planned` |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
 | 🔗 Depends on | [TASK-023](TASK-023-speech-model-design.md) |
-| 📦 PR | [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) — working PR; RED/GREEN delivery split to confirm |
+| 📦 PR | Not yet created — RED/GREEN delivery split to confirm |
 
 ## 🎯 Outcome
 
@@ -16,6 +16,7 @@ Realize and verify the approved Speech Model contract. Other backend capabilitie
 ## ✅ Definition of Done
 
 - [ ] Requirement-linked RED tests prepared, reusing relevant work from [#115](https://github.com/HUMANIAM/WebAcademy/pull/115); expected failures only, unrelated tests pass.
+- [ ] Relevant earlier stub work from [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) accounted for without merging implementation during planning.
 - [ ] Minimal GREEN implementation satisfies unchanged RED expectations.
 - [ ] Behavior-changing review fixes are test first.
 - [ ] Applicable CI and coverage gates pass.
