@@ -22,7 +22,7 @@ Sajelly owns the client, one backend application, a relational database, and dur
 - **Backend:** Authenticates every protected operation, coordinates speech processing, manages drafts, enforces business rules, and performs confirmed writes. The same business information is available to all authorized users.
 - **SQLite:** Holds access-key verifiers and actor identities, draft state and revisions, customer and sale records, processing results, confirmation receipts, and correction history.
 - **Persistent recording volume:** Holds original and correction audio behind backend access checks. Recordings have stable references in the database and survive application and backend restarts.
-- **External providers:** Transcribe recordings, propose interpretations, or synthesize speech. They receive only the context needed for that task and cannot read our database or invoke confirmation.
+- **External providers:** Provide speech understanding and generation through Sajelly's Speech Model adapters. They receive only the context needed for the request and cannot read our database or invoke confirmation.
 
 One backend deployment is sufficient. These responsibilities are modules within it, not separate network services. Provider calls run outside business database transactions; durable processing state supports retry after interruption without requiring a message broker.
 
@@ -30,10 +30,10 @@ One backend deployment is sufficient. These responsibilities are modules within 
 
 | Dependency | Purpose |
 | --- | --- |
-| OpenAI API (`gpt-audio-1.5`) | External speech model: understands recordings and speaks summaries |
+| OpenAI API (`gpt-audio-1.5`) | External provider for the Speech Model; understands speech and speaks supplied text |
 | FastAPI and Uvicorn | HTTP application and its server |
 | python-multipart | Receiving recordings as form uploads |
-| PyAV (bundles FFmpeg's libraries) | Decoding WebM and Matroska recordings for the audio model |
+| PyAV (bundles FFmpeg's libraries) | Decoding WebM and Matroska recordings for the Speech Model |
 | httpx2 | HTTP client for calling external providers |
 
 ## 3. System structure
@@ -50,13 +50,13 @@ The database and recording volume are complementary stores: transactions govern 
 | --- | --- | --- |
 | API and access boundary | Validate keys and transport constraints, establish actor identity, authorize protected reads and commands, return structured results and spoken-feedback status | User identity comes from the validated key, never a posted owner field. Protected media is accessed through this boundary. |
 | Speech Workflow | Recording submission and recording policy, durable processing identity, draft context, provider coordination, clarification, and spoken review | Produces candidate changes; cannot confirm records or bypass draft mutation checks. |
-| Provider Adapters | Speech-to-text, interpretation, and text-to-speech contracts; translate provider failures into application outcomes | No business rules, access keys, or direct database writes. One vendor may supply several capabilities. |
+| Speech Model | Understand decoded speech with supplied context; return a reply and optional whole proposed note. Generate speech from supplied text. | Stateless from Sajelly's perspective. Provider adapters hide external protocols; the model cannot validate business amounts, own drafts, or confirm writes. |
 | Draft Service | Latest unfinished state, revisions, unresolved issues, intended operation, correction history, and safe application of processing results | Writes unconfirmed progress only. Checks the expected revision before applying typed or interpreted changes. |
 | Customer and Sale Rules | Customer identification and uniqueness semantics, required fields, financial validation, derived balance, and conflict detection | Shared by draft validation and confirmation. Model output and client calculations cannot override these rules. |
 | Confirmation Service | Explicit-action boundary, current-state validation, atomic customer and sale commit, draft finalization, and confirmation replay | The sole application path to confirmed business writes. Speech interpretation has no confirmation capability. |
 | Persistence boundary | Transactional access to records, draft revisions, operation results, audit events, and recording references; durable media access | Stores enforce uniqueness and conditional writes. They do not decide user intent or treat a proposed change as confirmed. |
 
-The API routes explicit confirmation directly to the Confirmation Service. Speech Workflow invokes Draft Service and Provider Adapters. Draft and Confirmation services share Customer and Sale Rules and the persistence boundary; neither depends on a model's memory or on another service's rendered response.
+The API routes explicit confirmation directly to the Confirmation Service. Speech Workflow invokes Draft Service and the Speech Model through its provider-neutral boundary. Draft and Confirmation services share Customer and Sale Rules and the persistence boundary; neither depends on a model's memory or on another service's rendered response.
 
 ## 5. State and interaction contracts
 
@@ -80,7 +80,7 @@ A review bundle must cover every customer and sale value whose replacement the u
 
 The API validates access, and Speech Workflow validates recording constraints through its application and media capabilities before a submission is accepted for processing. An upload is acknowledged as recoverable only after the audio and its database reference are durable. A stable submission identity prevents retry from creating another draft.
 
-Speech Workflow loads the intended draft context and calls the transcription and interpretation adapters outside the database transaction. It offers understood changes to Draft Service, which applies the same customer and sale rules used at confirmation. Known information and unresolved issues are retained; no confirmed record changes.
+Speech Workflow supplies decoded WAV, the current note and the previous model reply when available to the Speech Model outside the database transaction. A successful response contains a reply and an optional whole proposed note. Draft Service retains the current note when no proposal is returned and applies customer and sale rules to proposed information. Stated amounts remain distinct from calculated values. Known information and unresolved issues are retained; no confirmed record changes.
 
 Before applying results, Draft Service rechecks access and the expected draft revision. A late result is retained as recoverable processing evidence but cannot silently replace later corrections. An interrupted submission can be retried by an authorized user using its retained recording.
 
@@ -94,7 +94,7 @@ Resume loads the latest persisted draft, unresolved issues, recording references
 
 ### Review and speak
 
-The backend produces one review bundle for structured presentation and spoken readback. Text-to-speech renders that bundle; it does not produce a different business interpretation. Repetition reads the relevant bundle without mutating the draft. Changed state requires a fresh review before confirmation.
+The backend produces one review bundle for structured presentation and spoken readback. The Speech Model speaks the supplied review text on request without composing a new reply; it does not produce a different business interpretation. Repetition reads the relevant bundle without mutating the draft. Changed state requires a fresh review before confirmation.
 
 The client checks the bundle identity and revision before presenting returned audio as current. Delayed feedback for another draft or an older revision cannot replace the active review.
 
@@ -130,8 +130,8 @@ Each ADR states its status; one without an accepted status is a proposal. Respon
 | Drafts and confirmation | [Versioned review and atomic confirmation](adrs/drafts/versioned-confirmation.md): explicit state-bound confirmation and durable replay results, at the cost of revision and receipt management. |
 | Drafts and evidence | [Durable progress and immutable source evidence](adrs/drafts/durable-drafts-and-evidence.md): restart recovery and traceability, with storage growth and cross-store recovery responsibilities. |
 | Drafts | [Temporary proposals in a bounded store](adrs/drafts/temporary-proposals.md): interaction without persistence, at the cost of losing proposals on restart. |
-| Voice invocation | [Provider invocation outside business authority](adrs/voice-invocation/provider-boundaries.md): inspectable speech stages and safe retries, with separate provider and business failure outcomes. |
-| Voice invocation | [One audio model understands and speaks](adrs/voice-invocation/single-audio-model.md): one provider and speech only on request, with unchanged details resting on the model and the user's review. |
+| Voice invocation | [Provider invocation outside business authority](adrs/voice-invocation/provider-boundaries.md): a replaceable Speech Model and safe retries, with separate provider and business failure outcomes. |
+| Voice invocation | [One Speech Model understands and speaks](adrs/voice-invocation/single-audio-model.md): one provider and speech only on request, with unchanged details resting on the model and the user's review. |
 | Voice invocation | [The backend checks every recording before the model hears it](adrs/voice-invocation/server-side-recording-checks.md): encoded size and duration constraints, enforced with bounded decoding before model invocation. |
 
 ## 8. Review and implementation handoff
@@ -145,6 +145,7 @@ These are verification obligations for the receiving designer, implementer, and 
 | [DRAFT-001–DRAFT-005](../requirements/drafts.md) | Draft and Confirmation services | Either the draft or saved replacement target changes after review; the stale confirmation writes nothing. A customer/sale failure is atomic, and retry after a lost response returns the original receipt. |
 | [DRAFT-006–DRAFT-007](../requirements/drafts.md) | Draft Service and both stores | Restart during processing or after corrections; recover one draft with its acknowledged audio and history. Replacement preserves earlier evidence. |
 | [VOICE-001–VOICE-006](../requirements/voice_interaction.md) | API, Speech Workflow, and Draft Service | An old recording completes after a correction or after the user selects another draft; neither newer state nor another target is overwritten. Recording limits are enforced before provider invocation; missing, invalid, ambiguous, and multiple-customer input requests clarification. |
+| [SPEECH-MODEL-001 and SPEECH-MODEL-002](../requirements/speech_model.md) | Speech Model and Speech Workflow | Preserve stated information, use supplied context, distinguish clarification from technical failure, and speak supplied text without rephrasing. |
 | [VOICE-007](../requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) | Review bundle and speech rendering | Complete review and correction without reading; repeat without mutation; fail speech delivery after commit without repeating or misreporting the write. |
 
 Before implementing, design the schemas and transport contracts that preserve these identities, versions, absence/clearing semantics, and error outcomes. Choose provider/model configuration through evaluation of the supplied recordings. The approved structured-name expectations and allowed text normalization required by [VOICE-001](../requirements/voice_interaction.md#voice-001--describe-one-customer) remain prerequisites for claiming complete interpretation verification; the architect does not invent those business expectations.
