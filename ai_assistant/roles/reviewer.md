@@ -94,9 +94,9 @@ approval or permission to merge.
   [PR description template](../guides/pr_description_guide.md#-template).
   Show dependencies, review order, and each direct parent, distinguishing
   planned slices from published PRs.
-- Give each changed file a concise
-  [GitHub file comment](../guides/pr_description_guide.md#-file-comments) explaining its
-  contribution to the review.
+- Give each changed file a short
+  [file note](../guides/pr_description_guide.md#-file-notes) saying how it serves
+  the PR.
 - Review code, interfaces and their documentation against
   [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract).
 

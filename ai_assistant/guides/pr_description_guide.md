@@ -8,7 +8,7 @@ in, and delete what you don't use.
 |---|---|
 | [📋 Template](#-template) | What to copy into the PR |
 | [💡 Filling it in](#-filling-it-in) | One rule per part |
-| [💬 File comments](#-file-comments) | One short comment per changed file |
+| [📎 File notes](#-file-notes) | One short note per changed file |
 | [🔄 Keeping it current](#-keeping-it-current) | What to update after each push |
 
 ## 📋 Template
@@ -57,14 +57,6 @@ Depends On: none
 <What failed.> [Job log](<job link>)
 
 </details>
-
-## 👥 Review status
-
-- ✅ Author self-review
-- 🔁 **Round 1, <reviewer>, <date>:** [findings](<link>), fixed in [<fix commit>](<link>)
-- ➡️ <what the PR waits for now>
-- ⚪ Fold: [approved → folded](<compare link>) shows no file changes
-- ⚪ Merge
 ```
 
 ## 💡 Filling it in
@@ -72,6 +64,8 @@ Depends On: none
 - **Title:** the headline of the PR's main commit.
 - **Branch:** `<activity>/<component>/<short-name>`, such as
   `doc/zorba/simplify-review-guides`.
+- **Tags:** 🎯 milestone: the epic, such as `EPIC-002`; 🏷️ labels: one per kind
+  of change, such as `documentation` or `feature`; 👤 assignee: the owner.
 - **Links:** pin them to the head commit (`blob/<hash>/…`), so the reviewer
   reads what you pushed.
 - **Intent:** link the approved intent. If there's none, say so.
@@ -82,15 +76,15 @@ Depends On: none
 - **Verification:** only checks that ran, each with its evidence. A check that
   didn't run gets ⏭️ and the reason. Failures stay visible.
 
-## 💬 File comments
+## 📎 File notes
 
-Give each changed file one short comment: an icon, then what changed. If a
-change is mechanical, say so.
+Give each changed file one short note, pinned to the top of the file in the
+PR's "Files changed" tab. GitHub calls it a file comment. Start with an icon,
+then say how the change serves the PR. If a change is mechanical, say so.
 
 > 🔗 Mechanical: the link to a removed Git section now points to 🧭 compare.
 
 ## 🔄 Keeping it current
 
-After each push, update ✅ Verification and 👥 Review status, and pin the links
-to the new head. Then read the description back on GitHub and check it against
-the template.
+After each push, update ✅ Verification and pin the links to the new head. Then
+read the description back on GitHub and check it against the template.
