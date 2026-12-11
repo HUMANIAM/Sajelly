@@ -8,8 +8,8 @@
 classDiagram
     class SpeechModel {
         <<Protocol>>
-        +understand(audio, locale, context) TurnAnswer
-        +speak(text, language) SpokenAudio
+        +interpret(user_input: SpeechInput, context: ConversationContext) TurnAnswer
+        +speak(text: str, language: str) SpokenAudio
     }
     class OpenAISpeechModel
     class StubSpeechModel
@@ -17,52 +17,56 @@ classDiagram
     SpeechModel <|.. StubSpeechModel
 ```
 
-```python
-class SpeechModel(Protocol):
-    async def understand(
-        self, audio: AudioInput, locale: Locale,
-        context: ConversationContext,
-    ) -> TurnAnswer: ...
-
-    async def speak(self, text: str, language: str) -> SpokenAudio: ...
-```
-
-One understanding operation handles both initial recordings and corrections. The caller supplies context; the model keeps no conversation state.
+Both operations are asynchronous. The adapter supplies the trusted system instruction separately from the caller's user input and conversation context.
 
 ## 📦 Data contracts
 
-| Value | Fields |
-| --- | --- |
-| `AudioInput` | `wav: bytes` in the architecture's input format. |
-| `Locale` | `language: str`, `currency: str`; initially `ar-EG`, `EGP`. |
-| `ConversationContext` | `current_note: SaleNoteDraft \| None = None`, `previous_reply: str \| None = None`. |
-| `TurnAnswer` | `reply: str` (non-blank), `draft: SaleNoteDraft \| None = None`. |
-| `SpokenAudio` | `mp3: bytes` containing playable MP3. |
-
 ```mermaid
 classDiagram
+    direction TB
+    class SpeechInput
+    class AudioInput {
+        +bytes wav
+    }
+    class Locale {
+        +str language
+        +str currency
+    }
+    class ConversationContext {
+        +Optional~str~ previous_reply
+    }
+    class TurnAnswer {
+        +str reply
+    }
+    class SpokenAudio {
+        +bytes mp3
+    }
     class SaleNoteDraft
     class CustomerDraft {
-        first_name: str?
-        middle_name: str?
-        last_name: str?
-        identifying_note: str?
+        +Optional~str~ first_name
+        +Optional~str~ middle_name
+        +Optional~str~ last_name
+        +Optional~str~ identifying_note
     }
     class SaleOrderDraft {
-        products: list[str]
-        total: Decimal?
-        paid: Decimal?
-        stated_remaining: Decimal?
+        +list~str~ products
+        +Optional~Decimal~ total
+        +Optional~Decimal~ paid
+        +Optional~Decimal~ stated_remaining
     }
-    SaleNoteDraft *-- "0..1" CustomerDraft : customer
-    SaleNoteDraft *-- "0..1" SaleOrderDraft : sale_order
+    SpeechInput "1" *-- "1" AudioInput : audio
+    SpeechInput "1" *-- "1" Locale : locale
+    ConversationContext --> "0..1" SaleNoteDraft : current_note
+    TurnAnswer "1" *-- "0..1" SaleNoteDraft : draft
+    SaleNoteDraft "1" *-- "0..1" CustomerDraft : customer
+    SaleNoteDraft "1" *-- "0..1" SaleOrderDraft : sale_order
 ```
 
-Use non-table Pydantic models for the draft and answer; generate the provider schema from those models. Each unknown field is absent or null; products default to an empty list. Currency comes from the supplied locale, not a guessed provider value. A draft can be incomplete. It has no provider-assigned customer ID or calculated balance.
+The current note and previous reply are independently optional. Initially the context is empty; a clarification may leave only the previous reply. The context references the caller's note, whereas the answer owns its proposed note. A reply is non-blank.
 
-Use finite `Decimal` amounts, including zero, negative and fractional values. Accept decimal JSON numbers or decimal strings without float conversion; reject booleans, non-numeric values and non-finite numbers. Serialize decimal values as strings for lossless round trips. Do not validate financial limits or calculate a balance here.
+Use non-table Pydantic models for the draft and answer; derive the provider schema from them. Unknown fields default to `None` and products to an empty list. Currency comes from the locale (initially `ar-EG` / `EGP`); neither customer IDs nor calculated balances belong to model output. Audio formats and playability follow the linked architecture and requirements.
 
-A changed draft is a whole note, not a patch. When no change is understood, return no draft. A reply can ask a question even when a draft exists.
+Use finite `Decimal` amounts, including zero, negative and fractional values. Accept decimal JSON numbers or strings without float conversion; reject booleans, non-numeric and non-finite values. Serialize decimals as strings for lossless round trips.
 
 ## 🔌 OpenAI adapter
 
@@ -73,14 +77,14 @@ sequenceDiagram
     participant C as Caller
     participant M as OpenAISpeechModel
     participant O as OpenAI
-    C->>M: understand(audio, locale, context)
-    M->>O: WAV + context + return_answer schema
+    C->>M: interpret(user_input, context)
+    M->>O: System instruction + WAV + locale + context + return_answer schema
     O-->>M: Tool arguments
     M->>M: Parse and validate TurnAnswer
     M-->>C: TurnAnswer or SpeechModelError
 ```
 
-- **Understand:** send base64 WAV, locale, current note and previous reply independently. Request text modality and one `return_answer` function call, with arguments generated from `TurnAnswer` (reply plus optional draft). This is a result envelope, not an executable business action. Require exactly one expected call; reject malformed, refused, truncated or unusable responses. No second completion is needed to retrieve the reply.
+- **Interpret:** send the system instruction separately from base64 WAV, locale and conversation context. Request text modality and one `return_answer` function call, with arguments generated from `TurnAnswer` (reply plus optional draft). This is a result envelope, not an executable business action. Require exactly one expected call; reject malformed, refused, truncated or unusable responses. No second completion is needed to retrieve the reply.
 - **Speak:** send supplied text and language, request audio output as MP3 with the configured voice, and decode the returned base64 audio. No tools or note context. Require nonempty MP3 with decodable audio frames; a header alone is not playable. The prompt requests verbatim speech; real-provider evaluation establishes fidelity.
 - Use `httpx2` as the async HTTP client; promote the existing test dependency to runtime in realization. Use a finite configurable request timeout (proposed default 60 seconds); no automatic retries in this slice. Preserve caller cancellation. Do not expose credentials, recordings or raw provider payloads in errors.
 
@@ -88,7 +92,7 @@ sequenceDiagram
 
 ## 🧪 Scripted stub
 
-Reuse the sequential script and request recording from #127. Record the full understanding request (including context) and speak request (text and language). Return the next scripted answer or raise its scripted failure. Preserve the interruption callback. Missing script entries are test setup errors, not provider failures. Require explicitly configured playable MP3 for successful speech; remove the old header-only default.
+Reuse the sequential script and request recording from #127. Record the full interpretation request (including context) and speak request (text and language). Return the next scripted answer or raise its scripted failure. Preserve the interruption callback. Missing script entries are test setup errors, not provider failures. Require explicitly configured playable MP3 for successful speech; remove the old header-only default.
 
 ## ⚙️ Configuration and failures
 
@@ -109,7 +113,7 @@ Composition selects the implementation once. Proposed environment names: `SAJELL
 | Unusable provider result / timeout / transport failure | `SpeechModelError` (`speech_model_failed`), no successful result. |
 | Invalid startup configuration | `SpeechModelNotConfigured`; application refuses to start. |
 
-Request errors follow the existing `SajellyError` contract; use separate localized messages for understanding and speech failure, without claiming that business data was saved or changed.
+Request errors follow the existing `SajellyError` contract; use separate localized messages for interpretation and speech failure, without claiming that business data was saved or changed.
 
 ## 📁 Physical structure
 
@@ -117,7 +121,7 @@ Planned paths under `backend/src/speech_entry/`:
 
 | Module | Responsibility |
 | --- | --- |
-| `speech_model.py` | Protocol, audio values, locale, context, answer, model format and request errors. |
+| `speech_model.py` | Protocol, user input, audio values, locale, context, answer, model format and request errors. |
 | `sale_model.py` | Non-table customer, sale and note values. |
 | `openai_speech_model.py` | Provider request mapping, validation and response mapping. |
 | `stub_speech_model.py` | Scripted responses and request observation. |
