@@ -1,33 +1,36 @@
-# EPIC-XXX — Epic name
+# 🎯 EPIC-XXX — Epic name
 
-Describe the product outcome and delivery scope in a few sentences.
+| | |
+|---|---|
+| 👤 Contributor | Name |
+| 📅 Created | YYYY-MM-DD |
+| 🚦 Status | ⚪ Planned |
 
-## Sources
+## 🌍 Product outcome
 
-- Link the approved intent, product definition, requirements and architecture as applicable.
+What will the customer be able to do when this epic is complete?
 
-## Tasks
+## 🎯 Scope
 
-Each started task follows the [task template](task_template.md). Keep this index current as work progresses.
+| ✅ Included | ⏭️ Deferred |
+|---|---|
+| Capability | Capability |
 
-| ID | Outcome | Depends on | Linked PRs | Carries / closes | Status |
-|---|---|---|---|---|---|
-| TASK-XXX | Describe the outcome | None | Not yet created | — | ⚪ `planned` |
+## 📋 Tasks
 
-### Navigation rules
+| Task | Outcome | PR | Status |
+|---|---|---|---|
+| [TASK-XXX](TASK_URL) | Outcome | [PR](PR_URL) or Not yet created | ⚪ Planned |
 
-- Every reference to an existing pull request must be a clickable Markdown link, including PRs in task rows, dependencies, carry-over obligations, closing references, ranges and explanatory text. Use the actual PR URL, for example `[#123](https://github.com/OWNER/REPOSITORY/pull/123)` (illustrative syntax only).
-- Expand PR ranges into individual links so every PR can be opened. Include a short purpose where it helps the reader distinguish PRs.
-- Link open, merged and closed PRs alike. GitHub is the authority for their current status; do not infer a PR's status from a task's status.
-- For a PR that does not exist yet, use "Planned" or "Not yet created". Never invent a number or URL.
-- Before publishing an epic change, check that every PR reference is linked to its intended PR and that task links resolve.
+## ❓ Open decisions
 
-## Open questions
+Decisions that affect the milestone.
 
-Record unresolved decisions that affect delivery, who owns them and their answers when agreed.
+## ✅ Definition of Done
 
-## Definition of Done
+- [ ] Product outcome demonstrated.
+- [ ] In-scope requirements verified.
+- [ ] All required tasks completed.
+- [ ] Contributor acceptance.
 
-- [ ] The agreed epic outcome is demonstrated.
-- [ ] Applicable task completion and verification criteria are satisfied.
-- [ ] Delivery and carry-over references are current.
+Keep task and PR links current.
