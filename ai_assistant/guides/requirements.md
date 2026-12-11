@@ -21,7 +21,7 @@ Start at [`docs/requirements/system_requirements.md`](../../docs/requirements/sy
 - [`drafts.md`](../../docs/requirements/drafts.md) — `DRAFT-...` review, confirmation, persistence and draft lifecycle.
 - [`customers.md`](../../docs/requirements/customers.md) — `CUST-...` customer information and identity.
 - [`sales.md`](../../docs/requirements/sales.md) — `SALE-...` payments and financial rules.
-- [`access.md`](../../docs/requirements/access.md) — `ACCESS-...` access and permissions.
+- [`access.md`](../../docs/requirements/access.md) — account access, specified when that work is planned.
 
 Before editing, read the approved [product definition](../../docs/product_definition.md), the slice's approved product scope and these existing requirements. **Update the owning definition rather than restating or copying its rules** in a new document, a slice, or another feature's requirements. Reference stable IDs across boundaries. Preserve IDs and avoid silently redefining broader requirements to suit one demonstration. When a slice exercises only part of a broader requirement, identify that coverage and its deferred behavior explicitly in the activity's analysis, not in the requirement text.
 
