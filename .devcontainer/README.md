@@ -14,17 +14,26 @@ your editor too.
 ## 🛠️ Set up your environment
 
 With Docker running and Docker Compose installed, open a terminal on your
-machine in `Sajelly/backend`. If you use Linux with custom user IDs or
+machine in the `Sajelly/` folder. This is also the folder to open in VS Code.
+If you use Linux with custom user IDs or
 `sudo` for Docker, see the Linux setup note below before the first build.
+
+Build the image and start the container with your project folder mounted:
 
 ```sh
 docker compose -f .devcontainer/compose.yaml up -d --build
 ```
 
-`-f` selects the Compose file. `--build` prepares the image, and `up -d`
-starts the backend container in the background. The first build may take a few
-minutes. When it finishes, your prompt returns and the container is ready for
-commands.
+Then install the mounted backend in the container’s Python environment:
+
+```sh
+docker compose -f .devcontainer/compose.yaml exec backend python -m pip install --no-build-isolation -r requirements-dev.txt
+```
+
+From the container’s `backend/` folder, use the commands in the
+[project README](../README.md#2-run-the-tests), such as `python -I -m pytest`.
+Edits to existing source files are available immediately. Repeat the install
+when you add, remove, rename, or replace a linked file.
 
 <details>
 <summary>Linux setup for file ownership and sudo</summary>
@@ -37,10 +46,11 @@ the container writes:
 export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
 ```
 
-If Docker requires `sudo`, prefix the Compose commands with `sudo`. For a
-build with custom IDs, use `sudo HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose`
-followed by the same arguments. Rebuild when these IDs, the Dockerfile, or
-dependencies in `pyproject.toml` change.
+If Docker requires `sudo`, prefix the Compose commands with `sudo`.
+For a build with custom IDs, run
+`sudo HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose -f .devcontainer/compose.yaml up -d --build`.
+Rebuild when these IDs, the Dockerfile, or
+dependencies in `backend/pyproject.toml` change.
 
 </details>
 
@@ -61,9 +71,14 @@ You should see `{"status":"ok"}`. That reply comes from Sajelly inside Docker
 and confirms your browser can reach it. Press **Ctrl+C** in the terminal to
 stop the server.
 
-For setup details, see the [Compose configuration](compose.yaml) and
-[Dockerfile](Dockerfile). If a step fails, include the command you ran, the
-error you saw, and any relevant terminal output in a
-[GitHub issue](https://github.com/HUMANIAM/WebAcademy/issues/new).
+## ⚙️ Setup details
+
+- [Dockerfile](Dockerfile) defines the Python version and tools included in the development image.
+- [compose.yaml](compose.yaml) defines how the container shares your project files and which ports you can reach from your machine.
+
+## 🐛 Report an issue
+
+If a step fails, include the command you ran and the error you saw when you
+[open a GitHub issue](https://github.com/HUMANIAM/WebAcademy/issues/new).
 
 Enjoy building Sajelly with Zorba! 🏗️ 👋

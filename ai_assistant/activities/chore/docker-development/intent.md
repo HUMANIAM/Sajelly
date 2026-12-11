@@ -34,9 +34,8 @@ generates.
 - Source edits are immediately available in the container, and generated files
   are accessible from Ibrahim's host account.
 - The image and build avoid unnecessary dependencies and cache usage.
-- The documented commands demonstrate wheel creation, startup and the test
-  result on the checkout. The requested passing test run remains a completion
-  condition.
+- From `Sajelly/`, the contributor can run `./sajelly-cli setup dev` and
+  `./sajelly-cli test` to prepare the container and see the test result.
 
 ## Clarification questions
 

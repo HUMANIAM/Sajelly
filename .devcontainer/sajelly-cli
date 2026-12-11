@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Run Sajelly setup and tests from the host, using the project's Compose service.
+set -euo pipefail
+
+usage() {
+    printf '%s\n' 'Usage: ./sajelly-cli setup dev' '       ./sajelly-cli test [back|front]'
+}
+
+invalid_command() {
+    usage >&2
+    exit 2
+}
+
+# Resolve the root symlink so Docker always uses this checkout's Compose file.
+script_path=$(realpath "${BASH_SOURCE[0]}")
+compose_file="$(dirname "$script_path")/compose.yaml"
+
+compose() {
+    docker compose -f "$compose_file" "$@"
+}
+
+setup_dev() {
+    # Under sudo, generated files should still belong to the contributor.
+    if [[ $(uname -s) == Linux ]]; then
+        local contributor_uid=${SUDO_UID:-$UID}
+        if [[ $contributor_uid != 0 ]]; then
+            export HOST_UID="${HOST_UID:-$contributor_uid}"
+            export HOST_GID="${HOST_GID:-${SUDO_GID:-$(id -g)}}"
+        fi
+    fi
+
+    compose up -d --build backend
+
+    # Install the mounted source and verify it imports from the container's venv.
+    compose exec -T backend python -m pip install --no-build-isolation -r requirements-dev.txt
+    compose exec -T backend python -m compileall -q src
+    compose exec -T backend python -I -c 'from src.app import app'
+    echo 'Sajelly is ready. Run ./sajelly-cli test.'
+}
+
+test_backend() {
+    local running
+    running=$(compose ps --status running -q backend)
+    if [[ -z $running ]]; then
+        echo 'Start the dev container with ./sajelly-cli setup dev.' >&2
+        exit 1
+    fi
+    compose exec -T backend python -I -m pytest
+}
+
+run_tests() {
+    if (( $# == 0 )); then
+        echo 'Skipping frontend tests (no suite yet).'
+        test_backend
+        return
+    fi
+
+    (( $# == 1 )) || invalid_command
+    case $1 in
+        back)
+            test_backend
+            ;;
+        front)
+            echo 'Sajelly has no frontend tests yet.' >&2
+            exit 1
+            ;;
+        *)
+            invalid_command
+            ;;
+    esac
+}
+
+case ${1-} in
+    setup)
+        [[ $# == 2 && $2 == dev ]] || invalid_command
+        setup_dev
+        ;;
+    test)
+        shift
+        run_tests "$@"
+        ;;
+    --help|-h)
+        (( $# == 1 )) || invalid_command
+        usage
+        ;;
+    *)
+        invalid_command
+        ;;
+esac

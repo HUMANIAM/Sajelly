@@ -10,14 +10,33 @@ This tooling change uses Sajelly's existing packaging and HTTP contracts. It
 adds no application API or acceptance scenarios. The existing health and
 installed-package tests exercise the backend through its normal boundaries.
 
-The image will take runtime, test and build requirements from the project's
-packaging metadata. Running and debugging will import the mounted source.
-Verification will build and install a fresh wheel in a temporary environment
-that shares the image's dependencies, then run the existing suite in isolated
-mode. This preserves the installed-package assertion and avoids stale source
-or a second copy of the dependencies.
+The image takes runtime, test and build requirements from the project's
+packaging metadata. Setup installs the mounted backend using the editable
+installation in `requirements-dev.txt`. The everyday test command runs pytest
+against that installation. The project-root CLI runs setup and tests through the same
+Compose service. CI checks the regular package installation.
 
 ## Verification
+
+On Linux, Docker Compose built and started a clean copy of the PR branch
+through a private rootless Podman socket. Both `./sajelly-cli test` and
+`./sajelly-cli test back` passed all seven tests with 96.50% coverage,
+including after a second setup. The coverage file belonged to the host user.
+A temporary failing test returned exit status 1. After stopping the service,
+the CLI printed the setup command. Docker Engine required a sudo password
+on the verification host.
+
+In the updated rootless Podman image, one editable installation with networking
+disabled supported two consecutive `python -I -m pytest` runs. All 42 tests
+passed both times with 97.99% coverage.
+
+After the move to `Sajelly/.devcontainer/`, Docker Compose resolved the project
+root as both the build context and the mounted workspace. Rootless Podman built
+the image there. Running `sh .devcontainer/check-package.sh` from the mounted
+project root passed all 42 tests with 97.99% coverage. A host request to
+`/api/health` on a temporary loopback port returned `{"status":"ok"}`.
+
+The original backend-folder setup was verified as follows.
 
 | Check | Result |
 | --- | --- |
@@ -33,9 +52,7 @@ or a second copy of the dependencies.
 
 `pyproject.toml` owns dependencies. The image contains dependencies from the
 build-time metadata. The mounted checkout owns the source used by Uvicorn and
-debugpy. The package check takes a fresh source copy for each run and tests the
-installed wheel through isolated Python. A stale image after editing dependency
-metadata is resolved by rebuilding with Compose. The package tests check both
+debugpy. A stale image after editing dependency metadata is resolved by rebuilding with Compose. The package tests check both
 the app's import location and the absence of tests in the installed package.
 
 Compose supplies UID/GID to the image build and publishes the app and debugger
@@ -56,13 +73,12 @@ Depends On: none
 
 | File | Review note |
 | --- | --- |
-| `backend/.devcontainer/Dockerfile` | Installs packaging-declared dependencies and debugpy for container users. Uses a slim Python base and maps the development user to a non-root host UID/GID. |
-| `backend/.devcontainer/compose.yaml` | Lets host Compose and VS Code use one service with live source, the configured IDs, and local-only ports. The host ports must be available. |
-| `backend/.devcontainer/check-package.sh` | Lets developers test a fresh installed wheel while sharing image dependencies. Runs from the backend directory, where the packaging inputs are `pyproject.toml` and `src/`. |
-| `backend/.dockerignore` | Limits the Compose build context to dependency metadata and the Dockerfile. Source is supplied by the bind mount. |
-| `backend/.vscode/launch.json` | Lets host VS Code attach to debugpy and resolve breakpoint paths. The opened workspace is the backend directory. |
-| `backend/.gitignore` | Allows the shared launch file to be tracked while excluding local VS Code settings. Mechanical support for the attach configuration. |
-| `backend/.devcontainer/README.md` | Gives developers the Docker commands, rebuild triggers, and debugging steps. Assumes a working Docker daemon and a host terminal opened in the backend directory. |
-| `README.md` | Links developers to the Docker guide alongside the existing backend instructions. |
+| `.devcontainer/Dockerfile` | Builds the image from the backend's dependency metadata and maps the development user to the host UID/GID. |
+| `.devcontainer/compose.yaml` | Mounts the Sajelly project and runs backend commands from its backend folder. Both published ports bind to host loopback. |
+| `.devcontainer/devcontainer.json` | Opens the mounted Sajelly project as the VS Code workspace. |
+| `.devcontainer/sajelly-cli` and `sajelly-cli` | Provide the Docker setup and test commands through a project-root symlink. |
+| `.dockerignore` | Limits the project build context to backend dependency metadata and the Dockerfile. |
+| `.devcontainer/README.md` | Guides contributors from the Sajelly folder through setup and a host-browser health check. |
+| `README.md` | Introduces the CLI and shows the expected setup and test output. |
 | `ai_assistant/activities/chore/docker-development/intent.md` | Preserves Ibrahim's approved intent and the scope Zorba handed to implementation. |
 | `ai_assistant/activities/chore/docker-development/delivery.md` | Records the slice, review focus, evidence and Docker Engine verification limit for maintainers. |
