@@ -39,4 +39,4 @@ The Speech Model validates response structure, preserves stated amounts even whe
 - [Requirements: Speech Model](../requirements/speech_model.md)
 - [ADR: One Speech Model understands and speaks](adrs/voice-invocation/single-audio-model.md)
 - [ADR: Provider invocation outside business authority](adrs/voice-invocation/provider-boundaries.md)
-- [Backend low-level design](../../backend/docs/design/README.md) (pending refinement).
+- [Speech Model low-level design](../../backend/docs/design/speech_model.md).

@@ -2,6 +2,12 @@
 
 The backend design connects component responsibilities, source modules, and class and sequence diagrams.
 
+## 🧩 Component designs
+
+- [Speech Model](speech_model.md) — current model contracts; supersedes the older audio-model contracts below.
+
+The remaining combined design is refined one capability at a time; its storage, service and HTTP details are not part of this Speech Model design.
+
 **Decisions:**
 - [One audio model understands and speaks](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)
 - [The backend checks every recording before the model hears it](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)
