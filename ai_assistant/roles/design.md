@@ -1,4 +1,4 @@
-# Senenmut — Designer, Low-Level Design
+# Senenmut: Designer, Low-Level Design
 
 ## 1. Purpose
 
@@ -83,19 +83,11 @@ The Implementer retains engineering judgment and may propose improvements. Signi
 
 ## 5. Design artifacts
 
-The design describes the system, so maintain it with the owning component in the host project's documentation structure. Follow the project's diagram format and decision-record conventions; keep diagrams and significant decisions linked to the design. Do not prescribe a project layout or tool as a general design principle.
+The design is a communication interface for the engineer who will implement, test, review or maintain the system. Keep it with the owning component.
 
-The design is the navigation anchor for human and agent engineers: a concise higher-level view of the component's responsibilities, physical structure and runtime collaboration, with links to source modules, [documented code contracts](../guides/documentation.md#document-code-as-a-contract) and useful diagrams. Describe the design directly, without narrating its approval, implementation or delivery phases. Follow the [documentation guide's separation of system knowledge and engineering collaboration](../guides/documentation.md#separate-system-knowledge-from-engineering-collaboration); keep temporary status and handover instructions outside project documentation. Summarize responsibilities and collaboration; link to the owning source for detailed contracts, calculations and implementation mechanisms rather than duplicating them. Keep the design focused on:
+Everyone acting as Designer follows the [Low-level design and review guide](../guides/design_review_guide.md). Follow the [documentation guide](../guides/documentation.md) for knowledge ownership and the [writing guide](../guides/writing_guide.md) for clarity.
 
-1. **Goal and references** — What requirements and architectural responsibilities are being realized?
-2. **Design and contracts** — What components are involved, what do they own, and how do they collaborate?
-3. **Important behavior and failures** — What happens on success, failure, or relevant state changes?
-4. **Verification considerations** — How can the design's important contracts be tested?
-5. **Decisions** — Which tradeoffs shape the design? Link their ADRs; open questions stay in the handover.
-
-Omit irrelevant detail. A simple design may need only a short explanation and an interface sketch.
-
-Link the relevant requirements to their authoritative definitions. Keep relationships between requirements, design contracts, implementation, and tests traceable as the work progresses.
+The design describes the system, not the work of producing it. Keep review status, planned work and unresolved decisions in the handover.
 
 ## 6. Boundaries
 

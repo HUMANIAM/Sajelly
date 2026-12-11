@@ -1,51 +1,53 @@
 # Low-level design and review
 
-This guide covers low-level design: the responsibilities, data, interfaces,
-classes, and interactions inside the proposed solution. The design owner uses
-it to prepare and self-review the design; the design reviewer uses it to check
-that the design can satisfy its requirements.
+Design is for the engineer who will build, test, review or maintain the software. Every human or AI acting as Designer follows this guide.
 
-Carry reusable lessons forward by updating these rules directly.
-Keep this guide independent of feature-specific artifacts.
+**Make the design simple, not incomplete.** Keep the information the reader needs. Remove repetition, unnecessary words and mechanics that belong elsewhere. Follow the [Writing Guide](writing_guide.md) and [Designer's working principles](../roles/design.md#3-working-principles).
 
 ## Structure the design document
 
-Start with one document that introduces the design and links to any detailed
-sections. Use the following order where it fits the work; a small change may
-need only a few paragraphs.
+Use the smallest set of views that explains the component. A simple change may need only a few of these.
 
-1. **Goal and scope.** Explain what the design addresses and link the relevant requirements. State the boundaries of the change.
-2. **Solution overview.** Name the main parts, explain what each does, and show how they work together. Use a simple diagram when it helps.
-3. **Design details.** Group details by responsibility. Describe the data, interfaces, rules, classes, and relationships needed to understand each part.
-4. **Important flows.** Explain the main path and relevant failures, retries, or conflicting updates. Use a sequence diagram when it makes the interaction clearer.
-5. **Verification.** Explain how the design will be checked against its requirements. Distinguish planned checks from results already obtained.
+| Section | What it communicates |
+| --- | --- |
+| References | Owning requirements and architecture. |
+| Class diagrams | Interfaces, domain types and relationships. |
+| Runtime interactions | Who initiates an operation, how components collaborate and what they return. |
+| Alternative implementations | Purpose and how to select them. |
+| Configuration | Settings, supported values and defaults. |
+| Failures | What failed, why and how to recover. |
+| Physical structure | Module paths and responsibilities, as an index to the code. |
 
-Describe each class fully in one section or diagram. Other diagrams can refer
-to that section instead of repeating the full definition. Keep long explanations
-in the surrounding text.
+Use short text for guarantees, decisions or constraints that a diagram cannot express. Link architectural dependencies and decisions rather than copying them. Keep verification plans and implementation work in the appropriate handover or test artifact.
 
-Split large diagrams into smaller diagrams for individual parts or flows.
-Preserve all classes, fields, methods, connections, arrow directions,
-relationship counts, and rules when doing so. Call out intentional design changes.
+### Class diagrams
+
+- Start with the component interface and its contracts. Show its implementations and the domain types at the boundary. Do not expand internal domain structures in the overview.
+- Expand the data model in a separate view when needed. Use `+member: Type` for public members, `-` for private members when relevant, and typed parameters and returns for operations. Show optional values and collections explicitly.
+- Use the correct UML relationship and multiplicity. Distinguish composition, aggregation, association, dependency, inheritance and interface realization. Do not imply ownership where none exists.
+- Each view must make sense on its own. Show the members needed to understand that view. Shared types may appear in connected views, but their definitions must agree. Expand nested types only where their details matter.
+- Do not repeat a diagram as a table, code block or prose. Link the authoritative code contract when it exists.
+
+### Sequence diagrams
+
+Show the actual initiator, the component and its collaborators. Use domain operation names, meaningful inputs and results. Cover important success and failure paths. Keep external providers behind their adapter; callers depend on the component interface, not the provider protocol.
+
+Use a diagram when it communicates relationships or behavior better than words. A short statement, a line with icons or a small table is enough for simple choices.
 
 ## Link the supporting files
 
-- Link the requirements the design addresses instead of copying them into the design document.
-- Link classes and interfaces to their actual Sajelly definitions when they exist. Mark proposed code locations clearly; do not link to files that do not exist.
-- If the code only declares data types or interfaces, say that the behavior is still unimplemented. These declarations do not prove that the application works.
-- Keep each editable diagram file beside its exported image and link both. Regenerate the image whenever the diagram changes.
-- Link existing tests and their results when available. Label future checks as planned; naming a test does not mean it has passed.
+Link authoritative requirements, architecture and existing source contracts. Identify planned module paths without broken links. Keep provider mechanics inside the adapter and implementation details at their owning source. Preserve essential design decisions; move deferred experiments and verification gaps to the handover.
+
+Keep editable diagram sources with their exports when exports are used. Follow the project's diagram format convention. Regenerate exports when the source changes.
 
 ## Check what the reviewer sees
 
-1. Open the exported image on its own and in the intended document at normal reading width. Use about 850 pixels when no narrower target is specified; check light and dark surroundings where supported.
-2. Read class names, members, labels, cardinalities, and arrow directions without zoom. Check for clipping, overlapping text, and invisible lines; split dense views further.
-3. Give static images an opaque, contrasting background. Verify the exported SVG paints that background and text fits its boxes with the actual font and labels.
-4. Compare the image with its source and verify ownership, design preservation, and navigation. A reviewer other than the author examines the exported result as well as the source diff.
-5. Record the revision, rendering tool/version, viewing conditions, result, and limitations in the feature's existing validation evidence. Presentation checks do not prove application behavior.
+Read the rendered document at normal reading width. Check names, types, labels, cardinalities, arrow directions, clipping and layout. Split crowded diagrams. For exported images, check contrast in supported themes and compare with the editable source.
+
+Walk through representative acceptance scenarios, including failure and state changes. Check that diagrams and contracts agree, ownership is clear and the design can be tested. Record missing evidence honestly; a design or declared interface does not prove working behavior.
 
 ## Owner and reviewer responsibilities
 
-- **Design owner:** Structure the design using the sections above, link its supporting files, and complete the self-review checks before requesting review. Walk each flow through the text, the contracts and every diagram, and check that they agree on the order of steps and on when state changes. Correct findings or explain the decision clearly.
-- **Review layer by layer.** Review the design one layer at a time, from the data model and its interfaces through storage and the transport schema to the service and the routes. Close each layer before the next, and keep the review's progress in one PR comment.
-- **Design reviewer:** Follow the design from requirements through responsibilities, interfaces, and flows. Challenge unclear ownership, missing rules, failure handling, and unsupported verification claims. Check every code contract against [documenting code as a contract](documentation.md#document-code-as-a-contract) and the [Designer's working principles](../roles/design.md#2-working-principles). Ask: does every name come from the product definition? Does each interface offer only what its consumer needs? Does the service only orchestrate? Does the data enforce the invariants? Does every failure say what went wrong and how to recover, and blame the right party? Inspect the exported diagrams using the same self-review checks and point findings to the relevant design section or source definition.
+The author self-reviews before publishing. The reviewer checks the actual rendered document and its source against the approved requirements, architecture and [public contract guidance](documentation.md#document-code-as-a-contract).
+
+Review one coherent section at a time. Discuss findings with the contributor before publishing agreed corrections, following the [review workflow](review_wow.md). Preserve reusable lessons in this guide, not in private agent memory.
