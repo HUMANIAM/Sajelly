@@ -69,9 +69,10 @@ as the `activity` in the Git commit header defined by
 Choose the intention that describes the coherent committed outcome. A change
 that contains independent intentions should be split into separate commits.
 Use `review` for a committed review outcome, such as durable findings or their
-agreed disposition. A correction arising from review uses the activity that
-describes its actual outcome (for example `bug_fix`, `doc`, or `test`); reference
-the finding in its message.
+agreed disposition, and for each correction made during a review. A review
+commit names the original commit it addresses in an `Addresses:` trailer and
+links the review comment in a `Finding:` trailer. See
+[Review commits](review_wow.md#review-commits).
 
 Group all artifacts of one coherent engineering role contribution in the same
 commit: its authoritative project changes and its necessary Zorba handover or
