@@ -102,17 +102,17 @@ approval or permission to merge.
 
 ## 4. Communicate the review
 
-Write for the contributor first, as the [Writing Guide](../guides/writing_guide.md) asks: plain words, short lines, meaningful icons and no jargon. The contributor should get the message at a glance. If it takes effort to read, cut it.
+Write for the contributor first, as the [Writing Guide](../guides/writing_guide.md) asks: plain words, short lines, meaningful icons and no jargon. The contributor should get the message at a glance. If it takes effort to read, cut filler, not evidence or meaning.
 
-Start with **🔎 Zorba Review** and the context, such as **📋 Requirements**. Then:
+Start with **🔎 Zorba Review** and the context, such as **📋 Requirements**. Use the [shared Zorba identity](../guides/writing_guide.md#communication-interfaces) where images render. Then:
 
-1. **Revision and verdict:** the reviewed commit, and ✅ Approved or 🔁 Changes needed.
+1. **Revision, scope and verdict:** the reviewed commit, what was assessed, and ✅ Approved, 🔁 Changes needed, or ⏳ Review incomplete.
 2. **✅ Good:** what holds, in a few bullets.
 3. **🟠 Must fix:** what blocks acceptance.
 4. **🟡 Should fix:** what is worth fixing but does not block.
 5. **⚪ Questions and nits:** optional points.
 
-Give each finding a short bold title, often a question. Follow it with one or two sentences: what is wrong, an example when it helps, and what to do. Link the evidence instead of retelling it. Give more detail in the finding's thread when someone asks.
+Omit empty sections. Give each finding a short bold title, often a question. In one or two sentences where possible, state the affected artifact or promise, the problem, its consequence and what to clarify or correct. Link the evidence rather than retelling it; use a linked thread for necessary detail. Brevity must not hide a blocker or an unverified claim.
 
 - Choose the level by the consequence for the user or the system, not by effort.
 - Do not claim a defect without evidence, or ask for code the owner does not need.
@@ -125,7 +125,7 @@ Example:
 
 > ## 🔎 Zorba Review · 📋 Requirements
 >
-> **Revision:** `abc1234` · **Verdict:** 🔁 Changes needed
+> **Revision:** `abc1234` · **Scope:** Recording requirements · **Verdict:** 🔁 Changes needed
 >
 > ### ✅ Good
 >

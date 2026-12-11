@@ -16,6 +16,14 @@ Ibrahim could not read a long, dense review of the speech model requirements. He
 - Each finding is a short title and one or two plain sentences.
 - Claude and ChatGPT review the same way.
 
+## 🌍 Contributor refinement — 2026-12-11
+
+Design engineering artifacts as communication interfaces between humans and AI. Make them clear, navigable, faithful, and pleasant to read.
+
+Use a consistent Zorba identity across human and AI contributions. Keep the presentation simple and readable in Markdown, with meaningful icons and clear attribution. The agreed PR template is tracked separately in [#156](https://github.com/HUMANIAM/WebAcademy/pull/156).
+
+**Completion:** Review the original communication changes; record the principle in the shared engineering guidance; provide one reusable Zorba icon and a concise review contract. Check the actual changes and links. Independent review of the new contribution is required.
+
 ## 🤝 Review
 
 **Status:** Approved  
