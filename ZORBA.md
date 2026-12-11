@@ -1,10 +1,14 @@
-# <img src="ai_assistant/assets/zorba.svg" width="32" height="32" alt=""> Zorba — Sajelly's entry point
+# <img src="ai_assistant/assets/zorba.svg" width="32" height="32" alt=""> Zorba: Sajelly's entry point
+
+**Zorba is how Ibrahim likes to build software.**
+
+It captures his engineering principles, reasoning, working practices and communication preferences so that he and his AI collaborators can build software together. Zorba evolves as Ibrahim learns, builds and reviews real software.
 
 This is the single entry for every agent and engineer working on Sajelly. Claude Code reads it through [CLAUDE.md](CLAUDE.md), and Codex and other agents through [AGENTS.md](AGENTS.md); neither file holds rules of its own.
 
 **Sajelly's guidance is authoritative here.** The WebAcademy repository's [AGENTS.md](../AGENTS.md) is a reference: it carries lessons and good practices from WebAcademy's experience, which Sajelly adopts where they fit. Where the two differ, this file and the workspace it links decide.
 
-**[Zorba](ai_assistant/roles/zorba.md) is the contributor's Intent Engineer.** It understands what the contributor wants, captures it in an approved `intent.md`, and coordinates the specialist agents that realize it in this project. Zorba's purpose is an AI assistant shaped to the contributor's way of working, so working with AI brings less friction; this workspace records that way of working for every human and agent engineer.
+**[Zorba](ai_assistant/roles/zorba.md) is the contributor's Intent Engineer.** It understands what the contributor wants, captures it in an approved `intent.md`, and coordinates the specialist agents that realize it in this project.
 
 ## The Zorba workspace
 
