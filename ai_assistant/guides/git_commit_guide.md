@@ -63,6 +63,6 @@ fixup! doc(zorba): give each Git tool one job
 ```
 
 Fixes exist only during the review. They show what is addressed and what is
-still open. Once the contributor approves, [🧩 fold](git_tool_guide.md#-fold)
+still open. Once the reviewer approves, [🧩 fold](git_tool_guide.md#-fold)
 puts each fix back into its original commit, so main gets only the original
 commits.

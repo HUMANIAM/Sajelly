@@ -68,7 +68,7 @@ Fixes can stack: a fix on a fix still leads back to its original commit.
 
 ## 🚀 push
 
-The contributor merges in parallel, so push only while the PR is open.
+The owner merges in parallel, so push only while the PR is open.
 
 ```bash
 state=$(gh pr view --json state -q .state)                # OPEN, MERGED or CLOSED
@@ -84,17 +84,19 @@ While a PR is under review, merge main in and never rebase, so every review
 link keeps working. For a stacked PR, merge the parent PR's branch instead.
 
 ```bash
-git fetch origin        # get the latest main
-git merge origin/main   # bring it into your branch
+git config rerere.enabled true      # once: remember how you fix a conflict
+git config rerere.autoUpdate true   # once: reuse that fix when 🧩 fold replays commits
+git fetch origin                    # get the latest main
+git merge origin/main               # bring it into your branch
 ```
 
 ## 🧩 fold
 
-Only after the contributor approves. Every fix folds back into its original
+Only after the reviewer approves. Every fix folds back into its original
 commit, and no fix lands on main.
 
 ```bash
-approved=<hash>                                          # the head the contributor approved
+approved=<hash>                                          # the head the reviewer approved
 branch=$(git branch --show-current)                      # your branch
 git fetch origin                                         # get the latest main
 git rebase --autosquash origin/main                      # fold each fix into its original commit
@@ -103,5 +105,7 @@ git diff --quiet "$approved" HEAD && echo "✅ same content"
 git push --force-with-lease="$branch:$approved"          # replace the approved head, nothing newer
 ```
 
-❗ A fix left, a conflict or no ✅? Don't push. Undo with `git rebase --abort`
-or `git reset --hard "$approved"`, and ask the contributor.
+- 🔁 Stopped on a conflict that Git fixed "using previous resolution"? Check
+  it, then `git rebase --continue`.
+- ❗ A fix left, any other conflict, or no ✅? Don't push. Undo with
+  `git rebase --abort` or `git reset --hard "$approved"`, and ask the owner.
