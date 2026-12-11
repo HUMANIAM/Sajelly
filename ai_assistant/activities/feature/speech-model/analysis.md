@@ -24,7 +24,7 @@ Follow the [epic scope](../../../../product-backlog/epics/EPIC-002-interaction-l
 - Align the existing [Note](../../../../backend/src/speech_entry/proposal.py) and [provider ADR](../../../../docs/architecture/adrs/voice-invocation/single-audio-model.md) with the requirements. The note may contain invalid stated amounts; distinguish those from malformed provider results. Current note and previous reply are context; no proposed note means keep the existing note.
 - Sajelly owns financial validation; the model communicates supplied findings when that workflow is realized. Do not pull full clarification or recovery into this slice.
 - Use **Speech Model** as the capability name. Update implementation/ADR terminology as part of design, not by renaming unrelated code in planning. Define voice/configuration and decoded WAV contract.
-- Design the agreement gate and deployment control before real-data use; final agreement, lawful basis, provider configuration, DPA and transfer safeguards need owner/legal verification. Do not enable real customer processing merely because an agreement is accepted.
+- Design the agreement gate and test-only control from [PRIVACY-001 and PRIVACY-002](../../../../docs/requirements/privacy.md). Verify the release obligations in that contract before real-data use.
 - Tester: approve the four fixtures' expected fields and product comparisons; assess real-model replies and spoken fidelity separately from adapter checks.
 
 **Reference:** [Google Conversation Design — Error handling](https://developers.google.com/assistant/conversation-design/errors).
