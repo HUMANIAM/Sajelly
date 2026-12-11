@@ -171,7 +171,7 @@ Sajelly shall preserve unfinished draft progress across application closures and
 | Reopen the application | **Given** an unfinished draft with multiple corrections<br>**When** the application is closed and reopened<br>**Then** the latest draft information and unresolved issues remain available. | — |
 | Backend restart | **Given** an unfinished draft<br>**When** the backend restarts<br>**Then** an authorized user can retrieve and resume its latest persisted state. | — |
 | One draft across corrections | **Given** multiple corrections to the same draft<br>**When** unfinished entries are listed<br>**Then** they appear as one unfinished draft rather than separate entries. | — |
-| Another user resumes | **Given** one authorized user starts a draft<br>**When** another authorized user resumes it<br>**Then** the latest information is available according to ACCESS-002. | — |
+| Another user resumes | **Given** one authorized user starts a draft<br>**When** another authorized user resumes it<br>**Then** the latest information is available according to [ACCESS-002](../product_definition.md#access-002). | — |
 | Confirmed draft leaves the list | **Given** a confirmed draft<br>**When** unfinished entries are listed<br>**Then** that draft no longer appears in the list. | — |
 | Resume without confirming | **Given** an unfinished draft is resumed<br>**When** the user continues working<br>**Then** no confirmation occurs automatically. | — |
 
