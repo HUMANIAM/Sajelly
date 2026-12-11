@@ -1,20 +1,17 @@
 # Speech Model — Product Handover
 
-## Contribution
+## 🎯 Contribution
 
-The [approved intent](intent.md) is supported by Sajelly's existing product definition. The original Speech Model scope is unchanged. On 2026-12-11 Ibrahim additionally requested an accessible user agreement, disclosure of the current external provider (OpenAI), applicable privacy obligations and a configurable test-only agreement bypass. The [product privacy section](../../../../docs/product_definition.md#privacy-and-user-agreement) owns that decision. The agreement must be in place before real customer data is processed; synthetic-data tests can exercise the speech slice independently.
+The [approved intent](intent.md) is covered by [SPEECH-001, SPEECH-002 and SPEECH-003](../../../../docs/product_definition.md#speech-entry).
 
-## Engineering artifacts
+Added the contributor-approved [Privacy and User Agreement](../../../../docs/product_definition.md#privacy-and-user-agreement) to the product definition.
 
-[Sajelly Speech Entry](../../../../docs/product_definition.md#speech-entry):
-- [SPEECH-001](../../../../docs/product_definition.md#speech-001--describe-one-customer) — understand spoken customer and purchase information.
-- [SPEECH-002](../../../../docs/product_definition.md#speech-002--review-customer-details) — let the user hear what Sajelly understood.
-- [SPEECH-003](../../../../docs/product_definition.md#speech-003--correct-by-voice-or-typing) — understand spoken corrections in context.
+## 🤝 Handover to System Analyst
 
-## Handover to System Analyst
+Understand speech and contextual corrections, and speak supplied text. Respect the [milestone scope](../../../../product-backlog/epics/EPIC-002-interaction-layer/README.md#first-slice-product-scope).
 
-The agreed slice covers understanding initial speech and corrections using the supplied context, and speaking supplied text on request. The Speech Model does not own financial validation, confirmation or persistence. Existing first-slice exclusions remain in effect.
+Users must accept the agreement before using Sajelly. Define observable behavior in system requirements; provider details and the test configuration belong to design.
 
-## PR
+## 🔗 PR
 
 [#135](https://github.com/HUMANIAM/WebAcademy/pull/135)
