@@ -1,0 +1,31 @@
+# TASK-030 — Simplify the Review Guides
+
+| | |
+|---|---|
+| 👤 Contributor | Ibrahim |
+| 📅 Created | 2026-12-11 |
+| 🚦 Status | 🟡 In progress |
+| 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
+| 🔗 Depends on | None |
+| 📦 PR | Not yet created |
+
+## 🎯 Outcome
+
+Each guide on how we work together does one job, simply enough that a human or
+agent engineer reads it once and knows what to do.
+[Intent](../../../../ai_assistant/activities/doc/simplify-review-guides/intent.md)
+
+| Order | Guide | Its one job |
+|---|---|---|
+| 1 | [🧰 Git tools](../../../../ai_assistant/guides/git_tool_guide.md) | The few commands we use, one tool per step |
+| 2 | [📝 Commit guide](../../../../ai_assistant/guides/git_commit_guide.md) | Everything about commits, review fixes included |
+| 3 | [📄 PR description guide](../../../../ai_assistant/guides/pr_description_guide.md) | How to describe a PR, with its template |
+| 4 | [🤝 How we review together](../../../../ai_assistant/guides/review_wow.md) | How we combine them to collaborate |
+
+## ✅ Definition of Done
+
+- [ ] Each rule is said once; the other guides link to it.
+- [ ] The guides agree with each other.
+- [ ] Every link to the guides still works.
+- [ ] Blocking review findings resolved.
+- [ ] Contributor reads each guide and accepts it.
