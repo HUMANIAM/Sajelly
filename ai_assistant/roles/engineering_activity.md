@@ -61,7 +61,7 @@ Use this contract to guide engineering work and handovers. Reuse the approved in
 | **Changeset intentions** | The activity's intended repository changes. | Yes | State the intended change scope, or that no repository change is expected. Reference a delivery plan when applicable. |
 
 Engineers plan and deliver the activity's changes under the
-[commit guide](../guides/git_commit_guide.md#changeset-intentions) and
+[commit guide](../guides/git_commit_guide.md#-one-outcome-per-commit) and
 [PR guide](../guides/pr_description_guide.md#reviewable-changesets).
 
 ## Example — Duplicate payment

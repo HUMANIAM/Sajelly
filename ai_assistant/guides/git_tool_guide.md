@@ -1,52 +1,107 @@
-# Git guide
+# 🧰 Git tools
 
-Use these commands from the repository you are working in. The commit and PR guides explain when to use them and what to record.
+The Git commands our [way of working](review_wow.md) uses, and nothing more.
+Each tool does one thing. Run them in your terminal or Git Bash. The
+[commit guide](git_commit_guide.md) says what to write in a commit.
 
-## Inspect local changes
+| Tool | Does one thing |
+|---|---|
+| [🔄 sync](#-sync) | Start from the latest, and read what others pushed |
+| [🔍 inspect](#-inspect) | See your own changes |
+| [🧭 compare](#-compare) | See what your branch changes against its base |
+| [📝 commit](#-commit) | Record one commit |
+| [🩹 fix](#-fix) | Record the fixes for review comments on one commit |
+| [🚀 push](#-push) | Publish, only while the PR is open |
+| [📥 update](#-update) | Bring main into your branch |
+| [🧩 fold](#-fold) | Fold every fix into its original commit, once approved |
 
-```bash
-git branch --show-current
-git status --untracked-files=all
-git diff
-git diff --cached
-```
+## 🔄 sync
 
-Read the unstaged diff and the staged diff separately. Open untracked files directly. To read an untracked text file as a diff, use `git diff --no-index -- /dev/null <file>`. Exit code 1 means the files differ. To narrow a tracked diff to one file or directory, add `-- <path>`.
-
-## Inspect a branch against its base
-
-Check out the branch you want to describe or review. Use the base branch specified for the task. Ask which branch to use if the base is unclear.
-
-```bash
-base='<base-branch>'
-git rev-parse HEAD
-git log --oneline "$base"..HEAD
-git diff --stat "$base"...HEAD
-git diff "$base"...HEAD
-```
-
-Use the commit ID to record the version you inspected. The log lists commits on the active branch that are outside the base. The diff shows the committed changes since the branches diverged. Inspect local changes separately when they are in scope.
-
-## Stage and check changes
-
-Stage the files in the planned commit with `git add -- <path>...`. Use `git add -p -- <path>` to select hunks in a tracked file.
+Others push too. Read their commits before you build on them.
 
 ```bash
-git diff --cached
-git diff --cached --check
+git fetch origin               # get the latest from GitHub
+git log --oneline HEAD..@{u}   # what others pushed: read these first
+git pull --ff-only             # move your branch up to theirs
 ```
 
-Read the staged diff to confirm exactly what will be committed. The second command checks for whitespace errors and conflict markers. Verify behavior with the checks appropriate to the project.
+## 🔍 inspect
 
-## Record and confirm a commit
+```bash
+git status --short   # which files changed
+git diff             # changed, not staged
+git diff --cached    # staged: goes into the next commit
+```
 
-Put the complete commit message in a plain-text file, then run `git commit -F <message-file>`. Use `git show --format=fuller HEAD` to confirm the recorded hash, message, and changes. Use `git status --untracked-files=all` to see what remains.
+## 🧭 compare
 
-## Fix a published stacked PR
+The base is `origin/main`. For a stacked PR, it is the parent PR's branch.
 
-1. Commit the fix on the branch of the PR that owns the changed file.
-2. Bring the fix up the stack, in stack order, in one of two ways:
-   - Merge each parent into its child and push normally.
-   - Rebase each child onto its updated parent and push with `git push --force-with-lease --force-if-includes`.
-3. Never use a plain `--force`. The lease refuses the push when the remote changed since your last fetch, and `--force-if-includes` also refuses when you have not integrated those changes.
-4. Update the description of every affected PR with the new evidence. A rebase marks existing review comments outdated and replaces commit links; refresh those links.
+```bash
+git log --oneline origin/main..HEAD   # your commits
+git diff origin/main...HEAD           # what they change
+```
+
+## 📝 commit
+
+Write the message in a file first.
+
+```bash
+git add -- <path>...           # stage the files of this commit
+git diff --cached --check      # prints nothing: no conflict markers or stray spaces
+git commit -F <message-file>   # record the commit with your message
+git show --stat HEAD           # the hash, message and files you recorded
+```
+
+## 🩹 fix
+
+`<hash>` is the commit the review comments were made on: the original commit,
+or an earlier fix when the comments were on that fix. All fixes for comments
+on the same commit go into one fix.
+
+```bash
+git add -- <path>...                                    # stage the fixes
+git commit --fixup=<hash> -m "$(cat <message-file>)"    # record them as a fix of <hash>
+```
+
+Fixes can stack: a fix on a fix still leads back to its original commit.
+
+## 🚀 push
+
+The contributor merges in parallel, so push only while the PR is open.
+
+```bash
+state=$(gh pr view --json state -q .state)                # OPEN, MERGED or CLOSED
+test "$state" = OPEN && git push || echo "⛔ not pushed"   # push only while it is open
+```
+
+- 🆕 First push of a new branch: `git push -u origin HEAD`.
+- ⛔ Push refused? Someone pushed since you looked: 🔄 sync, then push again.
+
+## 📥 update
+
+While a PR is under review, merge main in and never rebase, so every review
+link keeps working. For a stacked PR, merge the parent PR's branch instead.
+
+```bash
+git fetch origin        # get the latest main
+git merge origin/main   # bring it into your branch
+```
+
+## 🧩 fold
+
+Only after the contributor approves. Every fix folds back into its original
+commit, and no fix lands on main.
+
+```bash
+approved=<hash>                                          # the head the contributor approved
+branch=$(git branch --show-current)                      # your branch
+git fetch origin                                         # get the latest main
+git rebase --autosquash origin/main                      # fold each fix into its original commit
+git log --format=%s origin/main..HEAD | grep '^fixup!'   # prints nothing: no fix left
+git diff --quiet "$approved" HEAD && echo "✅ same content"
+git push --force-with-lease="$branch:$approved"          # replace the approved head, nothing newer
+```
+
+❗ A fix left, a conflict or no ✅? Don't push. Undo with `git rebase --abort`
+or `git reset --hard "$approved"`, and ask the contributor.
