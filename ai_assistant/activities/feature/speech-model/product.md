@@ -2,7 +2,7 @@
 
 ## 🎯 Contribution
 
-The [approved intent](intent.md) is covered by [SPEECH-001, SPEECH-002 and SPEECH-003](../../../../docs/product_definition.md#speech-entry).
+The [approved intent](intent.md) is covered by [ENTRY-001, ENTRY-002 and ENTRY-003](../../../../docs/product_definition.md#customer-entry).
 
 Added the contributor-approved [Privacy and User Agreement](../../../../docs/product_definition.md#privacy-and-user-agreement) to the product definition.
 

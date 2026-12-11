@@ -38,6 +38,8 @@ Customers may share the same name when their complete identifying information di
 
 ### CUST-003 — Identify and Resolve Existing Customers
 
+**Product:** [ENTRY-007](../product_definition.md#entry-007).
+
 **Requirement**
 
 Sajelly shall help users identify the intended customer when searching, selecting, or confirming customer information.

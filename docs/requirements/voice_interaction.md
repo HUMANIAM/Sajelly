@@ -6,6 +6,8 @@ Customer, sales, draft and [audio decoding](audio_decoder.md) rules are defined 
 
 ### VOICE-001 — Describe One Customer
 
+**Product:** [ENTRY-001](../product_definition.md#entry-001).
+
 **Requirement**
 
 Sajelly shall accept an initial recording describing exactly one customer and their associated products.
@@ -40,6 +42,8 @@ Do not infer these expected values independently during implementation or testin
 
 ### VOICE-002 — Clarify Financial Information
 
+**Product:** [ENTRY-006](../product_definition.md#entry-006).
+
 **Requirement**
 
 When financial information is missing, invalid, or inconsistent according to [Sales Requirements](sales.md), Sajelly shall explain the issue and help the user resolve it through natural conversation.
@@ -59,6 +63,8 @@ Financial values shall not be guessed or silently adjusted.
 | Corrected amounts | **Given** corrected financial information<br>**When** the correction is understood<br>**Then** the draft is updated according to DRAFT-003 and remains available for review. | — |
 
 ### VOICE-003 — Correct Through Voice or Typing
+
+**Product:** [ENTRY-003](../product_definition.md#entry-003).
 
 **Requirement**
 
@@ -88,6 +94,8 @@ Conversational clarification shall follow VOICE-004.
 
 ### VOICE-004 — Resolve Incomplete or Unclear Information
 
+**Product:** [ENTRY-006](../product_definition.md#entry-006).
+
 **Requirement**
 
 When information is missing, unclear, or ambiguous, Sajelly shall help users complete it through natural conversation or typing.
@@ -114,6 +122,8 @@ Financial clarification shall follow [VOICE-002](#voice-002--clarify-financial-i
 | All issues resolved | **Given** all issues are resolved<br>**When** the draft is updated<br>**Then** it remains available for review without automatic confirmation. | — |
 
 ### VOICE-005 — Record Customer Information
+
+**Product:** [ENTRY-001](../product_definition.md#entry-001), [ENTRY-005](../product_definition.md#entry-005).
 
 Users can record customer information and corrections directly in Sajelly.
 
@@ -195,6 +205,8 @@ If the user cancels, abandon the request, discard the recording, show **"تم إ
 
 ### VOICE-006 — Recover from Recording and Processing Failures
 
+**Product:** [ENTRY-001](../product_definition.md#entry-001).
+
 **Requirement**
 
 Sajelly shall help users recover from recording upload and speech-processing failures without unnecessarily losing their work.
@@ -224,6 +236,8 @@ Draft preservation and record history follow [DRAFT-006](drafts.md#draft-006--re
 | Recording survives a restart | **Given** processing fails after a successful recording upload<br>**When** the backend restarts<br>**Then** the uploaded recording remains available for recovery. | — |
 
 ### VOICE-007 — Spoken Review and Feedback
+
+**Product:** [ENTRY-002](../product_definition.md#entry-002), [ENTRY-004](../product_definition.md#entry-004).
 
 **Requirement**
 

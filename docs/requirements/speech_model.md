@@ -4,7 +4,7 @@ The Speech Model understands speech and speaks supplied text.
 
 ### MODEL-001 — Understand Speech
 
-**Product:** [SPEECH-001](../product_definition.md#speech-001--describe-one-customer), [SPEECH-002](../product_definition.md#speech-002--review-customer-details), [SPEECH-003](../product_definition.md#speech-003--correct-by-voice-or-typing), [SPEECH-004](../product_definition.md#speech-004--resolve-incomplete-or-invalid-details).
+**Product:** [ENTRY-001](../product_definition.md#entry-001), [ENTRY-002](../product_definition.md#entry-002), [ENTRY-003](../product_definition.md#entry-003), [ENTRY-006](../product_definition.md#entry-006).
 
 **Requirement**
 
@@ -35,7 +35,7 @@ Fixture expected outputs must be agreed before claiming accuracy: first/middle/l
 
 ### MODEL-002 — Generate Speech
 
-**Product:** [SPEECH-002](../product_definition.md#speech-002--review-customer-details). Supports [VOICE-007](voice_interaction.md#voice-007--spoken-review-and-feedback).
+**Product:** [ENTRY-002](../product_definition.md#entry-002). Supports [VOICE-007](voice_interaction.md#voice-007--spoken-review-and-feedback).
 
 **Requirement**
 

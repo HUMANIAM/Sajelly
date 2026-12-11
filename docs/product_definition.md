@@ -1,122 +1,76 @@
 # Sajelly
 
-**Product Definition**
+## 🎯 1. Purpose
 
-## 1. Purpose
+Sajelly helps small business owners keep track of their customers, purchases, payments, and what’s still owed through natural conversation, without requiring reading or writing.
 
-Help small business owners keep track of their customers, purchases, payments, and outstanding balances through natural conversation, without requiring reading or writing.
+Only the details you confirm become part of your business records.
 
-Sajelly helps users capture information accurately, correct mistakes, and stay in control of what becomes part of their business records.
+## 🧱 2. Problem
 
+Small business owners who can’t read or write often need someone else to update their financial records, find an entry, or correct a mistake. Switching from a handwritten notebook to a digital form still leaves them needing help.
 
-## 2. Problem
+With Sajelly, they can do this themselves by speaking.
 
-Many small business owners rely on handwritten notebooks to track customers, purchases, payments, and outstanding balances.
+## 👥 3. Users
 
-These records can be difficult to maintain, search, correct, and retrieve. Mistakes or missing information can lead to confusion about who owes money and how much.
+- **Business owners** own their financial records. They can use Sajelly by voice if they can’t read or write, or if they prefer speaking.
+- **Trusted helpers** are people the owner chooses, such as a family member, to help manage those records in the same app.
 
-For business owners who cannot read or write, managing these records often depends on help from others, limiting their ability to manage their business independently.
+<a name="product-expectations"></a>
 
+## 🧭 4. What you can expect from Sajelly
 
-## 3. Users
+- 🌱 **Easy to use.** You can use Sajelly even if you can’t read or write, or if you’re new to using apps.
+- 🗣️ **Speak naturally.** Talk to Sajelly in your own words, as you would with a helpful accounting assistant.
+- 💬 **Help when you need it.** If a detail is missing or unclear, Sajelly asks a simple question and keeps track of what you’ve already said.
+- ✅ **You decide.** Only the details you confirm become part of your business records.
+- 🎯 **Records you can trust.** You can check and correct what Sajelly understood. If a save fails, Sajelly tells you.
+- 🕰️ **A history you can follow.** You can revisit a record to see where it came from and what changed.
+- 🔒 **Privacy.** Sajelly protects your information and your customers’ information from the moment you speak. You choose who can help manage your records.
 
-Sajelly is designed for small business owners and people who help them manage their business records.
+<a name="privacy-and-user-agreement"></a>
 
-- **Business owner:** Manages customers, purchases, payments, and outstanding balances. May have limited reading, writing, or technology skills and needs a simple way to manage records independently.
+### 📜 Privacy and user agreement
 
-- **Trusted helper:** Assists the business owner with recording, reviewing, correcting, and organizing business information, including transferring existing handwritten records.
+Before you begin, read the agreement or listen to it. Ask questions in your own words, and Sajelly will explain in plain language. You can ask follow-up questions until you feel ready to decide.
 
-The business owner and trusted helpers work with the same business information.
+Asking a question doesn’t mean you agree. You choose whether to accept. You can start using Sajelly once you accept the agreement.
 
-**Initial users:** The first business owner is a metal oven workshop owner. Family members will initially help transfer his existing notebook records into Sajelly.
+**Privacy references.** [Egyptian Personal Data Protection Law No. 151 of 2020](https://pdpc.gov.eg/) · [EU General Data Protection Regulation](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/)
 
+## 🧩 5. Capabilities
 
-## 4. Product Principles
+<a name="customer-entry"></a>
 
-- **Simplicity and accessibility:** Sajelly should be easy to use, including for people who cannot read or write or have little experience with technology.
+### 🧾 Customer entry
 
-- **Natural interaction:** Users should communicate naturally, without needing to follow rigid instructions or understand how the system works. Sajelly should behave like a helpful accountant.
+Describe one customer’s purchases and payments, then check the details before adding them to your business records.
 
-- **Help, don't obstruct:** When information is missing, unclear, or inconsistent, Sajelly should help users resolve it through simple questions. Avoid unnecessary repetition and friction.
+| Reference | Capability | What you can do |
+|---|---|---|
+| <a name="entry-001"></a>`ENTRY-001` | 🎙️ Start a draft | Tell Sajelly what one customer bought, naming one or more products. |
+| <a name="entry-002"></a>`ENTRY-002` | 👀 Review the draft | Listen to or read the customer’s name, what they bought, what they paid, and what they still owe. |
+| <a name="entry-003"></a>`ENTRY-003` | ✏️ Correct a detail | Say or type what needs to change. Sajelly keeps the other details as they are and asks if your correction is unclear. |
+| <a name="entry-004"></a>`ENTRY-004` | ✅ Confirm the entry | If someone else changed the entry, review their changes first. Only the details you confirm become part of your business records. Sajelly tells you whether the entry was saved. |
+| <a name="entry-005"></a>`ENTRY-005` | ❌ Cancel the entry | Stop without adding the draft to your business records. |
+| <a name="entry-006"></a>`ENTRY-006` | 💬 Fill in missing details | Start with what you know. If something is missing or doesn’t add up, Sajelly asks a question and keeps the details you already gave. |
+| <a name="entry-007"></a>`ENTRY-007` | 👥 Choose the right customer | Tell customers apart even when they share a name. Review the existing details before deciding whether to replace them. |
+| <a name="entry-008"></a>`ENTRY-008` | ⏸️ Resume a draft | Pick up where you left off, with your corrections in place. A trusted helper with access can continue the draft too. |
+| <a name="entry-009"></a>`ENTRY-009` | 🕰️ Revisit a saved entry | Review the saved details, listen to the original recording, and check earlier corrections. |
 
-- **Human control:** Users review and confirm information before it becomes part of their business records. Sajelly does not make business decisions on their behalf.
+**Recording limits.** Each recording supports up to 3 minutes of captured audio and up to 2 MB. Pauses don’t count toward the time limit. [Recording requirements (VOICE-005)](requirements/voice_interaction.md#voice-005--record-customer-information)
 
-- **Accuracy and trust:** Sajelly should never guess uncertain information or present an unsuccessful operation as successful. Users should be able to understand and correct what was recorded.
+**How we know it works.** A business owner or trusted helper can complete an entry, correct a mistake, and confirm an accurate record without technical assistance. An owner who can’t read or write can do this by speaking and listening.
 
-- **Traceability:** Users should be able to revisit recorded information and understand where it came from and how it changed.
+**Delivery scope.** The first release covers a subset of these capabilities. [Voice Entry and Review: first-slice decisions](../ai_assistant/activities/feature/interaction-layer/product.md)
 
-- **Privacy:** Business and customer information should be protected and accessible only to trusted people.
+### 🔐 Account access
 
+| Reference | Capability | What you can do |
+|---|---|---|
+| <a name="access-001"></a>`ACCESS-001` | Sign in | Sign in to your Sajelly account. |
+| <a name="access-002"></a>`ACCESS-002` | Choose trusted helpers | As the owner, choose who can help manage your business records and give them access. |
+| <a name="access-003"></a>`ACCESS-003` | Sign up | Create your Sajelly account. |
 
-### Privacy and User Agreement
-
-Sajelly protects its users' personal and financial information.
-
-Before using Sajelly, users must read or listen to the user agreement and explicitly accept it. If they disagree, they cannot proceed.
-
-**Compliance references:**
-- [EU General Data Protection Regulation (GDPR)](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)
-- [Egyptian Personal Data Protection Law No. 151/2020](https://pdpc.gov.eg/)
-
-## 5. Capabilities
-
-### Speech Entry
-
-**Proposed delivery slice:** [Voice Entry and Review — scoped product IDs and first-slice decisions](../ai_assistant/activities/feature/interaction-layer/product.md). The product capabilities below remain authoritative.
-
-Users can describe a customer, their products, and financial details naturally through speech, one customer at a time.
-
-Speech recordings support up to **three minutes (180 seconds) of captured audio** and up to **2 MB**. Pauses do not count toward the duration; [VOICE-005](requirements/voice_interaction.md#voice-005--record-customer-information) owns the detailed recording behavior.
-
-Sajelly helps users complete missing information, clarify uncertainties, and correct mistakes through conversation. Typing is also available.
-
-Users can review what Sajelly understood and explicitly confirm it before it becomes part of their business records.
-
-#### SPEECH-001 — Describe One Customer
-
-Users can describe a customer and their purchases naturally through speech, including multiple products in a single entry.
-
-#### SPEECH-002 — Review Customer Details
-
-Users can review what Sajelly understood about a customer, their products, payments, and outstanding balance, through speech or visually.
-
-Sajelly helps users identify and correct missing or inconsistent information before saving.
-
-#### SPEECH-003 — Correct by Voice or Typing
-
-Users can correct customer and financial information naturally through speech or typing.
-
-Sajelly understands corrections in the context of the conversation, helps clarify ambiguous instructions, and preserves information the user did not intend to change.
-
-#### SPEECH-004 — Resolve Incomplete or Invalid Details
-
-Users can provide information even when some details are missing or unclear.
-
-Sajelly helps them complete or correct the information through natural conversation, without losing what has already been provided.
-
-#### SPEECH-005 — Confirm Customer Details
-
-Users can review their completed customer details and explicitly confirm them before saving.
-
-Sajelly makes it clear whether the information was saved successfully and helps users review any changes made by someone else before confirming.
-
-#### SPEECH-006 — Identify Customers and Confirm Replacements
-
-Users can find and distinguish customers, even when they share the same name.
-
-Sajelly helps users identify the correct customer, clarify uncertainties, and review existing information before deciding whether to replace it.
-
-#### SPEECH-007 — Resume Unfinished Work
-
-Users can return to unfinished customer entries and continue where they left off, without losing previously provided information or corrections.
-
-Trusted helpers can continue work started by another person.
-
-After confirmation, users can revisit saved customer information, listen to the original recordings, and review previous corrections.
-
-
-#### Speech Entry — Success Criteria
-
-The Speech Entry experience is successful when the business owner or a trusted helper can complete a customer entry, resolve mistakes, and save it correctly without needing technical assistance.
-
-The experience should remain simple and accessible to users with limited reading, writing, or technology skills.
+**Delivery scope.** Sign-up and trusted helper permissions are planned for a later release.

@@ -2,7 +2,7 @@
 
 **Status:** Proposed for engineer review.
 
-**Context:** The [product principles](../../product_definition.md#4-product-principles) call for a simple, trustworthy experience. The earlier architecture already proposed Python, FastAPI, SQLModel, and a persistent database. Speech Entry needs concurrent review, atomic confirmed changes, durable audio, and recovery, but no independently deployed business services.
+**Context:** The [product expectations](../../product_definition.md#product-expectations) call for a simple, trustworthy experience. The earlier architecture already proposed Python, FastAPI, SQLModel, and a persistent database. Speech Entry needs concurrent review, atomic confirmed changes, durable audio, and recovery, but no independently deployed business services.
 
 ## Decision
 

@@ -20,7 +20,7 @@ The workshop owner can record, send, review, play and correct one customer's ent
 |---|---|
 | Record, pause/resume, send, processing and cancel/discard (VOICE-005) | Durable recording preservation and recovery (VOICE-006) |
 | Understand one customer's spoken information (VOICE-001) | Multiple-customer entries |
-| Visual review and on-demand Play/Replay (DRAFT-002, VOICE-007); unspecified details shown as «غير محدد» | Full incomplete/invalid-detail resolution (SPEECH-004), structured issue list |
+| Visual review and on-demand Play/Replay (DRAFT-002, VOICE-007); unspecified details shown as «غير محدد» | Full incomplete/invalid-detail resolution (ENTRY-006), structured issue list |
 | Spoken corrections (VOICE-003, DRAFT-003) | Typed corrections |
 | Confirm acknowledgement (VOICE-007), no save | Financial persistence (DRAFT-005), saved-record retrieval and cross-session resume |
 | Speech Model verification with representative recordings, fake model responses and the real OpenAI provider | [Privacy and User Agreement](../../../docs/product_definition.md#privacy-and-user-agreement) captured at product level; requirements and realization deferred with access controls before real customer use |

@@ -2,6 +2,8 @@
 
 These requirements define access to Sajelly's business information and traceability of user actions for the MVP.
 
+The product capabilities cover [ACCESS-001](../product_definition.md#access-001) (sign in), [ACCESS-002](../product_definition.md#access-002) (choose trusted helpers), and [ACCESS-003](../product_definition.md#access-003) (sign up). The system requirements below describe MVP access through individual keys. Owner-managed permissions and sign-up are planned for later.
+
 ### ACCESS-001 — Access Through Unique Keys
 
 **Requirement**
@@ -46,6 +48,8 @@ Draft modification and confirmation shall follow [Draft Requirements](drafts.md)
 - **Given** a user without a valid access key, **when** they request shared business information, **then** access is denied.
 
 ### ACCESS-003 — Traceability
+
+**Product:** [ENTRY-009](../product_definition.md#entry-009) (revisit a saved entry).
 
 **Requirement**
 

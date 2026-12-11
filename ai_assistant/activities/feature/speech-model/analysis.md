@@ -12,7 +12,7 @@ Follow the [epic scope](../../../../product-backlog/epics/EPIC-002-interaction-l
 
 | Now | Later |
 |---|---|
-| Interpret one customer's decoded speech; preserve stated details | Full missing/invalid financial detail resolution (SPEECH-004 / VOICE-002, VOICE-004) |
+| Interpret one customer's decoded speech; preserve stated details | Full missing/invalid financial detail resolution (ENTRY-006 / VOICE-002, VOICE-004) |
 | Use current note and previous reply for spoken corrections; no proposal when unchanged | Typed correction and cross-session resume |
 | Return review reply and speak supplied text on request | Structured issue list |
 | Report model failures without successful result or note mutation | VOICE-006 retry, preservation and durable recovery |

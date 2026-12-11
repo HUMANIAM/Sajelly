@@ -2,7 +2,7 @@
 
 **Status:** Approved 
 **Creation Date:** 2026-11-25  
-**Authoritative product definition:** [Sajelly Speech Entry](../../../../docs/product_definition.md#speech-entry)
+**Authoritative product definition:** [Sajelly Customer entry](../../../../docs/product_definition.md#customer-entry)
 
 ## Purpose
 

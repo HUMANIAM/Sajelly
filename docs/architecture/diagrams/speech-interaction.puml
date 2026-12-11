@@ -1,6 +1,6 @@
 @startuml speech-interaction
 ' Overview of Speech Entry and its persistence points.
-' Product: ../../product_definition.md#speech-entry
+' Product: ../../product_definition.md#customer-entry
 ' Behavior: ../../requirements/voice_interaction.md and ../../requirements/drafts.md
 skinparam backgroundColor white
 skinparam monochrome true
