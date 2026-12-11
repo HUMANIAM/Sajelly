@@ -84,13 +84,7 @@ The full clarification workflow may supply Sajelly's validation findings to the 
 
 ## Resource constraints
 
-The backend shall bound the amount of decoded audio accumulated in memory during recording processing.
-
-The Speech Workflow owns the recording constraints defined by [VOICE-005](../requirements/voice_interaction.md#voice-005--record-customer-information). It supplies the maximum duration and the required audio format to the audio decoder.
-
-The audio decoder implements [AUDIO-001](../requirements/audio_decoder.md#audio-001--decode-a-recording). It translates the supplied duration and format into a decoded output bound and enforces it incrementally, before exceeding it. The Speech Workflow does not calculate the physical size of decoded audio. This bounds accumulated decoded audio per recording, not total process memory.
-
-See [server-side recording checks](adrs/voice-invocation/server-side-recording-checks.md) for the decision and its trade-offs.
+The Speech Workflow owns recording acceptance and supplies the output format and maximum duration to the [Audio Decoder](audio_decoder.md), which enforces the decoded output bound.
 
 ## Component interactions
 
