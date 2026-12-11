@@ -2,29 +2,34 @@
 
 Sajelly helps workshop users record, review and manage customer and sale information through speech. A frontend communicates with one backend application that coordinates the Speech Model, Audio Decoder and storage.
 
-## 🧭 C4 views
+## 🧭 System Views
 
-### 🌍 C1 — System context
+### 🌍 System Context
 
 ![System context](diagrams/C1_system_context.svg)
 
 [Mermaid source](diagrams/C1_system_context.mmd)
 
-### 📦 C2 — Containers
+### 📦 Containers
 
 ![Containers](diagrams/C2_containers.svg)
 
 [Mermaid source](diagrams/C2_containers.mmd)
 
-### 🧩 C3 — Components
+### 🧩 Components
 
 ![Backend components](diagrams/C3_components.svg)
 
 [Mermaid source](diagrams/C3_components.mmd)
 
-These views describe the target architecture. The stores are logical responsibilities, not separate backend services. The recording object store is filesystem-backed; confirmed financial records use SQLite. ¹ Financial writes require explicit user confirmation through the Confirmation Service; the Interaction Service cannot bypass it.
-
-**Component architecture:** [Interaction Layer](interaction-layer.md)
+| Component | Responsibility |
+| --- | --- |
+| ⚙️ [Interaction Service](interaction-layer.md) | Coordinates the voice interaction. |
+| 🎵 [Audio Decoder](audio_decoder.md) | Decodes recordings into the requested audio format. |
+| 🧠 [Speech Model](speech_model.md) | Understands speech and speaks supplied text. |
+| 🗂️ Voice Interaction Store | Holds conversation state and drafts. |
+| 🎙️ Recording Object Store | Stores binary audio recordings. |
+| 💰 Financial Store | Stores confirmed customer and sale records through the Confirmation Service. |
 
 ## 1. Scope and authority
 
