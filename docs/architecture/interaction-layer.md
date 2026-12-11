@@ -82,9 +82,17 @@ sequenceDiagram
 
 The full clarification workflow may supply Sajelly's validation findings to the Speech Model for explanation; realizing that workflow is deferred. The model has no authority to save or confirm records.
 
-## Resource constraints
+## 🎙️ Recording policy
 
-The Speech Workflow owns recording acceptance and supplies the output format and maximum duration to the [Audio Decoder](audio_decoder.md), which enforces the decoded output bound.
+The Interaction Service enforces [VOICE-005](../requirements/voice_interaction.md#voice-005--record-customer-information):
+
+| Constraint | Policy |
+| --- | --- |
+| Encoded size | 1 to 2,000,000 bytes (2 MB), inclusive. |
+| Captured audio duration | Greater than zero, at most 180 seconds. |
+| Accepted source containers | WebM and Matroska. |
+
+Check encoded size before decoding. Supply the duration limit and the format required by the [Speech Model](speech_model.md) to the [Audio Decoder](audio_decoder.md). Check the returned source container before invoking the Speech Model.
 
 ## Component interactions
 
