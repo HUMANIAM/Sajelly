@@ -7,7 +7,7 @@
 | 🚦 Status | 🟡 `in progress` |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
 | 🔗 Depends on | [TASK-025 — Speech Model Requirements](TASK-025-speech-model-requirements.md) |
-| 📦 PR | [#160 — Architecture](https://github.com/HUMANIAM/WebAcademy/pull/160); low-level design PR being prepared |
+| 📦 PR | [#160 — Architecture](https://github.com/HUMANIAM/WebAcademy/pull/160); [#162 — Low-level design](https://github.com/HUMANIAM/WebAcademy/pull/162) |
 
 ## 🎯 Outcome
 
