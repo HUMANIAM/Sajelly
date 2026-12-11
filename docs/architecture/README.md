@@ -24,7 +24,7 @@ Sajelly helps workshop users record, review and manage customer and sale informa
 
 | Component | Responsibility |
 | --- | --- |
-| ⚙️ [Interaction Service](interaction-layer.md) | Coordinates the voice interaction. |
+| ⚙️ [Interaction Service](interaction_service.md) | Coordinates the voice interaction. |
 | 🎵 [Audio Decoder](audio_decoder.md) | Decodes recordings into the requested audio format. |
 | 🧠 [Speech Model](speech_model.md) | Understands speech and speaks supplied text. |
 | 🗂️ Voice Interaction Store | Holds conversation state and drafts. |

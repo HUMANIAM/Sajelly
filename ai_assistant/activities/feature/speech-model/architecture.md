@@ -22,7 +22,7 @@ Test design, executable changes, provider evaluation, privacy and access control
 ## 📦 Engineering artifacts
 
 - [System architecture](../../../../docs/architecture/README.md)
-- [Interaction Layer architecture](../../../../docs/architecture/interaction-layer.md)
+- [Interaction Layer architecture](../../../../docs/architecture/interaction_service.md)
 - [Speech Model ADR](../../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)
 - [Provider boundaries](../../../../docs/architecture/adrs/voice-invocation/provider-boundaries.md)
 
