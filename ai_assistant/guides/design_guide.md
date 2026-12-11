@@ -11,6 +11,7 @@ Design makes software understandable before it is implemented.
 - Define inputs, outputs, guarantees and invariants. Keep state, rules and knowledge with their owners.
 - One capability, one interface. Let services orchestrate; isolate external providers behind interfaces.
 - Design for success, failure and recovery, including state already changed when a dependency fails.
+- Make important behavior and failures observable. Record useful signals, not every internal step.
 - Introduce only what is needed.
 
 ## 📝 Communicate the design
