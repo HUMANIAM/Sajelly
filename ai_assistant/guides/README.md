@@ -60,6 +60,7 @@ project boundaries and points to these guides.
 
 | Work | Guide |
 | --- | --- |
+| Start from what the owner wants | [Intent](../roles/intent_clarification.md) |
 | Explain a change clearly | [Writing guide](writing_guide.md) |
 | Communicate a role's contribution | [Handover Template](../roles/template_handover.md) |
 | Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
