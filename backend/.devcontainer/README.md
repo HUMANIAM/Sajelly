@@ -1,69 +1,69 @@
-# Sajelly Docker development
+# 🐳 Docker-based development
 
-Open `backend/` in VS Code on the host. Docker with Compose and access to the
-Docker daemon are required. The checkout is mounted at `/workspaces/Sajelly`,
-and container commands run as a non-root user with the host's UID and GID.
-The image includes Python, the runtime and test dependencies, the Python build
-backend, and debugpy.
+Keep your host machine clean while you contribute to Sajelly.
 
-## Start the container
+## 🔬 How it works
 
-From `backend/`:
+Your project files stay on your machine. Docker gives you and your AI agent a
+development container with the tools to build, run, and debug Sajelly.
 
-```bash
-export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
+You both work on the same files. Save a change in your editor and the container
+sees it immediately. Make a change inside the container and you’ll see it in
+your editor too.
+
+## 🛠️ Set up your environment
+
+With Docker running and Docker Compose installed, open a terminal on your
+machine in `Sajelly/backend`. If you use Linux with custom user IDs or
+`sudo` for Docker, see the Linux setup note below before the first build.
+
+```sh
 docker compose -f .devcontainer/compose.yaml up -d --build
-alias sajelly='docker compose -f .devcontainer/compose.yaml exec backend'
 ```
 
-If your account uses `sudo` to access Docker, prefix the Compose command
-and the command in the alias with `sudo`. To pass non-default IDs for a
-privileged build, use `sudo HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose`
-with the same Compose arguments.
+`-f` selects the Compose file. `--build` prepares the image, and `up -d`
+starts the backend container in the background. The first build may take a few
+minutes. When it finishes, your prompt returns and the container is ready for
+commands.
 
-Set the same IDs in each host terminal before running Compose if your UID or
-GID differs from 1000. Rebuild when the dependencies in `pyproject.toml`, the
-Dockerfile, or those IDs change. Source edits are visible immediately.
+<details>
+<summary>Linux setup for file ownership and sudo</summary>
 
-## Run, debug, build, and test
+The container uses user and group IDs of 1000 by default. If yours differ,
+set them in each host terminal before running Compose so you own the files
+the container writes:
 
-```bash
-# Start with live reload. Stop with Ctrl+C.
-sajelly python -m uvicorn src.app:app --host 0.0.0.0 --reload
-
-# Build a wheel into the checkout's ignored reports directory.
-sajelly python -m pip wheel --no-deps --no-build-isolation --wheel-dir reports/wheels .
-
-# Compile source and tests into the checkout's ignored reports directory.
-sajelly python -X pycache_prefix=reports/bytecode -m compileall -q src test
-
-# Build a fresh wheel, install it, and run tests against it.
-sajelly sh .devcontainer/check-package.sh
+```sh
+export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
 ```
 
-The development server responds at `http://127.0.0.1:8000/api/health`.
-The package check shares the image's dependencies and accepts pytest
-arguments, such as `--junitxml=reports/integration.xml`.
+If Docker requires `sudo`, prefix the Compose commands with `sudo`. For a
+build with custom IDs, use `sudo HOST_UID="$(id -u)" HOST_GID="$(id -g)" docker compose`
+followed by the same arguments. Rebuild when these IDs, the Dockerfile, or
+dependencies in `pyproject.toml` change.
 
-To debug locally, install the **Python Debugger** extension in VS Code. Stop
-the reload server and run:
+</details>
 
-```bash
-sajelly python -X frozen_modules=off -m debugpy --listen 0.0.0.0:5678 --wait-for-client \
-  -m uvicorn src.app:app --host 0.0.0.0
+## ✅ Verify it from your browser
+
+In the same **host terminal**, run this command and leave it running:
+
+```sh
+docker compose -f .devcontainer/compose.yaml exec backend python -m uvicorn src.app:app --host 0.0.0.0 --reload
 ```
 
-Set a breakpoint and start **Attach to Sajelly in Docker** in VS Code. Send
-the health request to hit a breakpoint in the health handler.
+`exec backend` runs the command inside the container. It starts the Sajelly
+server and reloads it when you edit the source.
 
-To work in VS Code's Dev Containers mode, install **Dev Containers** and
-select **Dev Containers: Reopen in Container**. In the container terminal,
-run the Python and shell commands above without the `sajelly` prefix.
+When you see `Application startup complete`, open the
+[health endpoint](http://127.0.0.1:8000/api/health) in your **host browser**.
+You should see `{"status":"ok"}`. That reply comes from Sajelly inside Docker
+and confirms your browser can reach it. Press **Ctrl+C** in the terminal to
+stop the server.
 
-Stop the container from the host with
-`docker compose -f .devcontainer/compose.yaml stop`.
+For setup details, see the [Compose configuration](compose.yaml) and
+[Dockerfile](Dockerfile). If a step fails, include the command you ran, the
+error you saw, and any relevant terminal output in a
+[GitHub issue](https://github.com/HUMANIAM/WebAcademy/issues/new).
 
-For an SSH checkout, use VS Code **Remote - SSH** to open the remote
-`backend/` folder, then select **Dev Containers: Reopen in Container**.
-Docker and the checkout must both be on the SSH host, with Docker accessible
-to your SSH account.
+Enjoy building Sajelly with Zorba! 🏗️ 👋
