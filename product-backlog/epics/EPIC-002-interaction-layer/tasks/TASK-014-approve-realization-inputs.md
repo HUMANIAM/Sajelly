@@ -66,7 +66,7 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 
 ## Impact & Traceability
 
-- **Requirements:** DRAFT-002 and DRAFT-005 ([drafts](../../../../docs/requirements/drafts.md)); VOICE-005 and VOICE-007 ([voice interaction](../../../../docs/requirements/voice_interaction.md)); SPEECH-005 ([product definition](../../../../docs/product_definition.md)).
+- **Requirements:** DRAFT-002 and DRAFT-005 ([drafts](../../../../docs/requirements/drafts.md)); VOICE-005 and VOICE-007 ([voice interaction](../../../../docs/requirements/voice_interaction.md)); ENTRY-004 ([product definition](../../../../docs/product_definition.md)).
 - **Affected artifacts:**
   - `intent.md`, `analysis.md` and `architecture.md` in the interaction-layer activity
   - the owning requirement file

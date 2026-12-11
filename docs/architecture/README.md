@@ -8,7 +8,7 @@
 
 ## 1. Scope and authority
 
-The [product definition](../product_definition.md#speech-entry) and [requirements](../requirements/system_requirements.md) own the required behavior. This architecture assigns responsibilities, state ownership, collaboration, and failure boundaries for the complete Speech Entry workflow: capture, clarification, correction, review, explicit confirmation, recovery, and history.
+The [product definition](../product_definition.md#customer-entry) and [requirements](../requirements/system_requirements.md) own the required behavior. This architecture assigns responsibilities, state ownership, collaboration, and failure boundaries for the complete Speech Entry workflow: capture, clarification, correction, review, explicit confirmation, recovery, and history.
 
 Speech Entry covers customer and sale entry, review, correction, confirmation and retrieval. Business confirmation and durable storage are separate from the interaction layer. Image processing and subsequent payment workflows are outside this architecture's scope.
 
