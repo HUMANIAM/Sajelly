@@ -20,7 +20,7 @@ agent engineer reads it once and knows what to do.
 | 1 | [🧰 Git tools](../../../../ai_assistant/guides/git_tool_guide.md) | The few commands we use, one tool per step |
 | 2 | [📝 Commit guide](../../../../ai_assistant/guides/git_commit_guide.md) | Everything about commits, review fixes included |
 | 3 | [📄 PR description guide](../../../../ai_assistant/guides/pr_description_guide.md) | How to describe a PR, with its template |
-| 4 | [🤝 How we review together](../../../../ai_assistant/guides/review_wow.md) | How we combine them to collaborate |
+| 4 | [🤝 How we work together](../../../../ai_assistant/guides/review_wow.md) | How we combine them to collaborate |
 
 ## ✅ Definition of Done
 

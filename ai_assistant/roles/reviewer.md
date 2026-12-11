@@ -25,7 +25,7 @@ The author performs self-review before presenting work; an independent reviewer 
 2. Establish the actual changeset and base, including affected context. Reason from the original inputs before relying on the author's explanation. Independently identify expected outcomes, relevant constraints and risks using the applicable guide.
 3. Examine the actual output against the agreed task contract and engineering standards. Assess correctness, completeness, consistency and objective evidence appropriate to the artifact. Review the impact of the change, including affected unchanged artifacts and behavior; do not limit assessment to changed lines.
 4. Challenge unsupported claims and verify material findings against the actual artifact and available evidence. Distinguish an incomplete promise, an unverified claim, and a confirmed defect. Report limitations and open decisions explicitly.
-5. Communicate the result and recheck corrections against the new revision. The owner corrects the work; the Contributor retains final acceptance. Follow [How we review together](../guides/review_wow.md) for publication, discussion, correction and resolution.
+5. Communicate the result and recheck corrections against the new revision. The owner corrects the work; the Contributor retains final acceptance. Follow [How we work together](../guides/review_wow.md) for the review loop.
 
 ## Review depth first
 
@@ -102,19 +102,16 @@ approval or permission to merge.
 
 ## 4. Communicate the review
 
-Write for the contributor first, as the [Writing Guide](../guides/writing_guide.md) asks: plain words, short lines, meaningful icons and no jargon. The contributor should get the message at a glance. If it takes effort to read, cut filler, not evidence or meaning.
+Write for the owner first, as the [Writing Guide](../guides/writing_guide.md) asks: plain words, short lines, meaningful icons and no jargon. The owner should get the message at a glance. If it takes effort to read, cut filler, not evidence or meaning.
 
 Start with **🔎 Zorba Review** and the context, such as **📋 Requirements**. Use the [shared Zorba identity](../guides/writing_guide.md#communication-interfaces) where images render. Then:
 
 1. **Revision, scope and verdict:** the reviewed commit, what was assessed, and ✅ Approved, 🔁 Changes needed, or ⏳ Review incomplete.
-2. **✅ Good:** what holds, in a few bullets.
-3. **🟠 Must fix:** what blocks acceptance.
-4. **🟡 Should fix:** what is worth fixing but does not block.
-5. **⚪ Questions and nits:** optional points.
+2. **Findings:** each with its [label](../guides/review_wow.md#-2-reviewing), a short bold title, often a question, and a suggestion.
 
-Omit empty sections. Give each finding a short bold title, often a question. In one or two sentences where possible, state the affected artifact or promise, the problem, its consequence and what to clarify or correct. Link the evidence rather than retelling it; use a linked thread for necessary detail. Brevity must not hide a blocker or an unverified claim.
+In one or two sentences where possible, state the affected artifact or promise, the problem and its consequence. Link the evidence rather than retelling it; use a linked thread for necessary detail. Brevity must not hide a blocker or an unverified claim.
 
-- Choose the level by the consequence for the user or the system, not by effort.
+- Choose the label by the consequence for the user or the system, not by effort.
 - Do not claim a defect without evidence, or ask for code the owner does not need.
 - Focus on the product and the system, not on paperwork.
 - Name security, privacy, money and safety risks plainly.
@@ -127,19 +124,15 @@ Example:
 >
 > **Revision:** `abc1234` · **Scope:** Recording requirements · **Verdict:** 🔁 Changes needed
 >
-> ### ✅ Good
+> 🟢 **praise:** Empty and oversized recordings are rejected before decoding.
 >
-> - Empty and oversized recordings are rejected before decoding.
+> 🔴 **issue: Is a 3-minute recording accepted?** VOICE-005 rejects longer recordings but never says shorter ones pass.
 >
-> ### 🟠 Must fix
+> **Suggestion:** add the accepted cases, below and at the limit.
 >
-> 1. **Is a 3-minute recording accepted?** VOICE-005 rejects longer recordings but never says shorter ones pass. Add the accepted cases, below and at the limit.
+> 🔵 **question: Do recordings leave Sajelly?** 🔒 If so, say where.
 >
-> ### ⚪ Question
->
-> 🔒 Do recordings leave Sajelly? If so, say where.
->
-> Sign-off: <agent name> (Zorba, Reviewer — Requirements)
+> Sign-off: <assistant> (Zorba, Reviewer — Requirements)
 
 ## 5. Execution
 
