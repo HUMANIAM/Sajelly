@@ -10,7 +10,6 @@ Each requirement has one authoritative definition. Other requirements reference 
 - [Voice Interaction Requirements](voice_interaction.md)
 - [Audio Decoder Requirements](audio_decoder.md)
 - [Speech Model Requirements](speech_model.md)
-- [Privacy Requirements](privacy.md)
 - [Draft Requirements](drafts.md)
 - [Sales Requirements](sales.md)
 - [Access Requirements](access.md)

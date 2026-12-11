@@ -21,7 +21,7 @@ Define and agree the Speech Model requirements and acceptance conditions within 
 - [x] Independent review received ([Claude's review](https://github.com/HUMANIAM/WebAcademy/pull/135#issuecomment-7605310744)).
 - [x] Corrections and privacy decision recorded for independent rereview.
 - [x] Original review findings closed by [Claude's rereview](https://github.com/HUMANIAM/WebAcademy/pull/135#issuecomment-7612631193).
-- [ ] Contributor accepts proposed agreement/access release boundary and removal of bypass flag.
+- [x] Contributor approved Speech Model-only scope and privacy deferral on 2026-12-11.
 - [ ] Corrected requirements and milestone links verified.
 - [ ] Final independent rereview and contributor acceptance completed.
 - [ ] Planning artifacts merged, without premature implementation.
