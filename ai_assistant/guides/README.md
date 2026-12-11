@@ -71,7 +71,7 @@ project boundaries and points to these guides.
 | Specify and assess system requirements | [Requirements Engineering](requirements.md) |
 | Assess a changeset, including self-review | [Zorba Reviewer](../roles/reviewer.md) |
 | Work together on a change, from review to merge | [How we work together](review_wow.md) |
-| Structure and review low-level design | [Low-level design and review](design_review_guide.md) |
+| Structure and review low-level design | [Design Guide](design_guide.md) |
 | Route unclear or conflicting decisions | [Engineering questions](engineering_questions.md) |
 
 Use the written commit guide's activity names and `Task:` footer. The image's
