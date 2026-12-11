@@ -10,7 +10,7 @@ Added the contributor-approved [Privacy and User Agreement](../../../../docs/pro
 
 Understand speech and contextual corrections, and speak supplied text. Respect the [milestone scope](../../../../product-backlog/epics/EPIC-002-interaction-layer/README.md#first-slice-product-scope).
 
-Users must accept the agreement before using Sajelly. Define observable behavior in system requirements; provider details and the test configuration belong to design.
+Users must accept the agreement before using Sajelly. Define observable behavior in system requirements; provider details belong to requirements and design. The proposed milestone delivers synthetic-data testing before real-data access and agreement.
 
 ## 🔗 PR
 
