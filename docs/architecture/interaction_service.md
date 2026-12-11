@@ -9,8 +9,6 @@ The Interaction Service coordinates customer and sale interactions. It owns appl
 | 🎵 [Audio Decoder](audio_decoder.md) | Decode recordings within the supplied duration limit. |
 | 🧠 [Speech Model](speech_model.md) | Understand speech and speak supplied text. |
 
-The service depends on component contracts, not on PyAV, FFmpeg or external speech provider APIs. Voice interaction storage will be detailed when its architecture is addressed.
-
 ## 🎙️ Recording policy
 
 The Interaction Service enforces [VOICE-005](../requirements/voice_interaction.md#voice-005--record-customer-information):
@@ -21,7 +19,7 @@ The Interaction Service enforces [VOICE-005](../requirements/voice_interaction.m
 | Captured audio duration | Greater than zero, at most 180 seconds. |
 | Accepted source containers | WebM and Matroska. |
 
-Check encoded size before decoding. Supply the duration limit and the format required by the Speech Model to the Audio Decoder. Check the returned source container before invoking the Speech Model.
+Check encoded size before decoding. Pass the duration limit from the recording policy and the audio format required by the Speech Model to the Audio Decoder. Check the returned source container before invoking the Speech Model.
 
 ## 📚 References
 
