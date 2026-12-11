@@ -5,7 +5,7 @@
 | 👤 Contributor | Ibrahim |
 | 📅 Created | Not recorded |
 | 🚦 Status | 🟡 In progress |
-| 🚧 Now | Speech Model: requirements approved in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135), design next ([TASK-023](tasks/TASK-023-speech-model-design.md)) |
+| 🚧 Now | Speech Model: requirements approved in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135), design next ([TASK-023](tasks/TASK-023-speech-model-design.md)) · Simplifying the review guides ([TASK-030](tasks/TASK-030-simplify-review-guides.md)) |
 
 ## 🌍 Product outcome
 
@@ -34,7 +34,7 @@ Sajelly's backend takes one customer's spoken entry. It checks the recording, un
 
 ## 🗺️ How the epic is built
 
-Read from bottom to top: an arrow means "is needed by". ✅ done · 🔎 in review · ⚪ planned.
+Read from bottom to top: an arrow means "is needed by". ✅ done · 🟡 in progress · 🔎 in review · ⚪ planned.
 
 ```mermaid
 flowchart BT
@@ -50,13 +50,14 @@ flowchart BT
   T027["⚪ TASK-027<br/>Service: start, correct, speak, cancel"]
   T028["⚪ TASK-028<br/>HTTP API"]
   T029["⚪ TASK-029<br/>Clean up old PRs"]
+  T030["🟡 TASK-030<br/>Simplify the review guides"]
   T014 --> T015 --> T016 --> T017 --> T022 --> T025 --> T023
   T023 --> T024 --> T027
   T023 --> T026 --> T027
   T027 --> T028 --> T029
 ```
 
-🤝 TASK-024 and TASK-026 can run in parallel.
+🤝 TASK-024 and TASK-026 can run in parallel. TASK-030 improves how we work and needs no other task.
 
 ## 📋 Tasks
 
@@ -74,6 +75,7 @@ flowchart BT
 | 9 | TASK-027 | Service: start, correct, speak and cancel, with the decoder, Speech Model and store | Not yet created | ⚪ Planned |
 | 10 | TASK-028 | HTTP API: routes, schema and configuration | Not yet created | ⚪ Planned |
 | 11 | [TASK-029](tasks/TASK-029-clean-up-old-prs.md) | Old PRs closed and their branches deleted | No PR needed | ⚪ Planned |
+| Any | [TASK-030](tasks/TASK-030-simplify-review-guides.md) | Each guide on how we work together does one job, each rule said once | Not yet created | 🟡 In progress |
 
 A task gets its own file when it starts. The task file holds the details.
 
