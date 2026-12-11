@@ -1,8 +1,28 @@
-# Sajelly — Speech Entry Architecture
+# 🏛️ Sajelly Architecture
 
-![Speech Entry interaction and persistence](diagrams/speech-interaction.svg)
+Sajelly helps workshop users record, review and manage customer and sale information through speech. A frontend communicates with one backend application that coordinates the Speech Model, Audio Decoder and storage.
 
-[Interaction source](diagrams/speech-interaction.puml)
+## 🧭 C4 views
+
+### 🌍 C1 — System context
+
+![System context](diagrams/C1_system_context.svg)
+
+[Mermaid source](diagrams/C1_system_context.mmd)
+
+### 📦 C2 — Containers
+
+![Containers](diagrams/C2_containers.svg)
+
+[Mermaid source](diagrams/C2_containers.mmd)
+
+### 🧩 C3 — Components
+
+![Backend components](diagrams/C3_components.svg)
+
+[Mermaid source](diagrams/C3_components.mmd)
+
+These views describe the target architecture. The stores are logical responsibilities, not separate backend services. The recording object store is filesystem-backed; confirmed financial records use SQLite. ¹ Financial writes require explicit user confirmation through the Confirmation Service; the Interaction Service cannot bypass it.
 
 **Component architecture:** [Interaction Layer](interaction-layer.md)
 
@@ -40,7 +60,7 @@ One backend deployment is sufficient. These responsibilities are modules within 
 
 <a id="3-the-system-in-four-views-c4"></a>
 
-The system consists of one client, one backend application, SQLite, and a persistent recording volume, with external speech and language providers outside the Sajelly boundary. The table below assigns logical component responsibilities within these boundaries.
+The C4 views above show the system and its containers and components. The table below assigns logical component responsibilities within these boundaries.
 
 The database and recording volume are complementary stores: transactions govern business state and its references, while the recording store preserves source bytes. Neither a provider response nor the client's displayed state is authoritative.
 
@@ -151,7 +171,3 @@ These are verification obligations for the receiving designer, implementer, and 
 Before implementing, design the schemas and transport contracts that preserve these identities, versions, absence/clearing semantics, and error outcomes. Choose provider/model configuration through evaluation of the supplied recordings. The approved structured-name expectations and allowed text normalization required by [VOICE-001](../requirements/voice_interaction.md#voice-001--describe-one-customer) remain prerequisites for claiming complete interpretation verification; the architect does not invent those business expectations.
 
 This documentation delivery checks requirement links, consistency between decisions and interactions, and diagram presentation. Application acceptance remains separate.
-
-## 9. Earlier structural views
-
-The earlier [context](diagrams/C1_system_context.svg), [container](diagrams/C2_containers.svg), [component](diagrams/C3_components.svg), and [initial overview](diagrams/C4_intial_architecture_overview.png) images are retained as historical proposals. Their image-import, Android-specific, and audio-only assumptions are not the current architecture. Use the structure and interaction diagrams above for this proposal.
