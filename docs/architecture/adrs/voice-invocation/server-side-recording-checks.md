@@ -6,11 +6,11 @@
 
 ## Context
 
-Recordings must be WebM or Matroska (of which WebM is a subset) and comply with the encoded size and captured audio duration limits in VOICE-005. A recording exactly at either limit is accepted if it meets the other constraints. The audio model accepts WAV or MP3, not WebM. Limiting the encoded recording size does not sufficiently bound its decoded size: a small compressed recording can produce a large amount of decoded audio.
+Recordings must be WebM or Matroska (of which WebM is a subset) and comply with the encoded size and captured audio duration limits in VOICE-005. A recording exactly at either limit is accepted if it meets the other constraints. The Speech Model receives decoded WAV as specified in SPEECH-MODEL-001; the external provider does not accept WebM. Limiting the encoded recording size does not sufficiently bound its decoded size: a small compressed recording can produce a large amount of decoded audio.
 
 ## Decision
 
-- **Before the model.** The backend checks size, format and decoded audio duration before invoking the audio model.
+- **Before the model.** The backend checks size, format and decoded audio duration before invoking the Speech Model.
 - **Size first.** The size is checked before anything is decoded, so an oversized upload is refused without being processed.
 - **Decoded for the model.** It decodes the WebM or Matroska audio with PyAV and resamples it to the WAV the model needs. A recording that does not decode, or carries no audio, is unsupported.
 - **Bounded decoding.** The backend enforces a decoded PCM output budget during decoding rather than decoding the entire recording before checking its size. The Speech Workflow supplies the maximum duration and required audio format. The audio decoder derives the output budget from those inputs and enforces it during decoding, reporting a violation before exceeding it. This bounds accumulated decoded PCM output per recording, not the total memory consumption of the backend process.

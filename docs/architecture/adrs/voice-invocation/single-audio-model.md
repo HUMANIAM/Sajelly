@@ -1,10 +1,10 @@
-# One audio model understands and speaks
+# One Speech Model understands and speaks
 
-**Status:** Accepted on 2026-11-30.
+**Status:** Accepted on 2026-11-30. Amendment proposed on 2026-12-11 to align with the approved Speech Model requirements.
 
-**Requirements:** [VOICE-001](../../../requirements/voice_interaction.md#voice-001--describe-one-customer), [VOICE-003](../../../requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing), [VOICE-007](../../../requirements/voice_interaction.md#voice-007--spoken-review-and-feedback), [DRAFT-003](../../../requirements/drafts.md#draft-003--apply-corrections-to-a-draft).
+**Requirements:** [SPEECH-MODEL-001 and SPEECH-MODEL-002](../../../requirements/speech_model.md), [VOICE-001](../../../requirements/voice_interaction.md#voice-001--describe-one-customer), [VOICE-003](../../../requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing), [VOICE-007](../../../requirements/voice_interaction.md#voice-007--spoken-review-and-feedback), [DRAFT-003](../../../requirements/drafts.md#draft-003--apply-corrections-to-a-draft).
 
-Refines [provider invocation outside business authority](provider-boundaries.md): one provider implements both interpretation and speech.
+Refines [provider invocation outside business authority](provider-boundaries.md): one provider implements both speech understanding and generation behind a replaceable Speech Model boundary.
 
 ## Context
 
@@ -14,14 +14,14 @@ Speech entry must understand recordings of a customer's purchase in the language
 
 ## Decision
 
-- **One model.** A single audio model, `gpt-audio-1.5`, both understands recordings and speaks summaries. There is no separate transcription or speech service.
-- **Whole notes through a function call.** For a new recording or a correction, the model returns the **whole** note as currently understood through `update_note`. Its reply can ask for clarification alongside the note. When it cannot identify any note or update to propose, it can return a question alone.
-- **Validated arguments.** The application validates the function's arguments, because the model offers no strict structured output.
-- **Malformed replies fail.** Invalid JSON, wrong types, an unknown function, an amount that is not a whole, non-negative number of pounds, or an empty summary is a provider failure. Nothing is stored and the request is not retried.
-- **Each correction supplies the whole note.** A changed note becomes the next revision. The model carries forward unrelated details (DRAFT-003), and the user checks the result on review.
-- **The model writes the summary.** Each note or question comes with a short summary written by the model in the note's language.
-- **Speech only on request.** The summary is spoken, by the same model in a separate request, only when the user asks to hear it. No audio is produced that the user may not need.
-- **The note stays the authority.** The spoken summary may not match the note word for word. It helps the user check the note.
+- **One Speech Model boundary.** The current external provider is `gpt-audio-1.5`. One provider adapter implements speech understanding and generation; there is no separate transcription service. A scripted stub implements the same boundary without external calls.
+- **Whole notes and replies.** A request carries decoded WAV and available current note and previous reply. Understanding returns a reply and, when there is new or changed information, the whole proposed note. A reply without a proposal leaves the current note unchanged. The external adapter hides the provider's function-calling protocol.
+- **Validate structure, not business validity.** The adapter validates the structure of the provider response. Sajelly owns customer and financial rules and calculated amounts. A structurally usable note preserves stated amounts, even fractional, negative or conflicting values.
+- **Malformed replies fail.** Invalid JSON, wrong types, an unknown function, or an unusable reply is a technical failure, not a successful clarification. No successful reply or proposal is returned; the current note stays unchanged. A stated amount that violates business rules is not a technical failure.
+- **Caller owns context.** The model does not own interaction state. The caller supplies the current note and previous reply independently, including a previous question when there is no note. A changed proposal carries forward unrelated details (DRAFT-003); the application controls revisions.
+- **The model writes the reply.** Each successful understanding request returns a short reply in the user's language. When Sajelly supplies validation findings, the model explains them without silently changing stated amounts; the full clarification workflow remains deferred.
+- **Speech only on request.** In a separate request the model speaks supplied non-empty text with the configured supported voice, without additions, omissions or rephrasing. Empty text is invalid input; unusable audio is a technical failure.
+- **The application owns the note and confirmation.** The reply helps the user review the understood information; speech generation faithfully speaks the supplied reply, not a new interpretation. Neither model output nor playback authorizes a business write.
 
 ## Alternatives and consequences
 
@@ -31,5 +31,5 @@ Speech entry must understand recordings of a customer's purchase in the language
 
 **Consequences:**
 - DRAFT-003 rests on the model and the user's review. Only tests against the real provider can show it holds.
-- The model's extraction accuracy has not been measured.
+- The model's extraction accuracy and speech fidelity still require verification.
 - The provider facts above come from its documentation; they are re-checked when the adapter is implemented.

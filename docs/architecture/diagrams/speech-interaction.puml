@@ -10,14 +10,14 @@ hide footbox
 
 actor "User\n(owner / trusted helper)" as User
 participant "Sajelly\nSpeech Entry" as Sajelly
-participant "Speech service\n(external)" as Speech
+participant "Speech provider\n(external)" as Speech
 database "Drafts and\nbusiness records" as Records
 
 User -> Sajelly : Record one customer,\nproducts and amounts
 Sajelly -> Records : Preserve recording and unfinished entry
 Records --> Sajelly : Draft saved
-Sajelly -> Speech : Interpret recording
-Speech --> Sajelly : Proposed details and uncertainties
+Sajelly -> Speech : Understand WAV + context
+Speech --> Sajelly : Reply and optional whole note
 
 ' Name search can be ambiguous; exact identifying information must be unique.
 ' Customer resolution is enforced by business rules and persistence, not the speech provider.
@@ -43,8 +43,8 @@ loop Clarification or corrections needed
     Sajelly --> User : Ask only for missing or unclear details
     User -> Sajelly : Correct or complete by voice or typing
     opt Spoken correction
-        Sajelly -> Speech : Interpret correction in draft context
-        Speech --> Sajelly : Intended changes or clarification needed
+        Sajelly -> Speech : Understand WAV + context
+        Speech --> Sajelly : Reply and optional whole note
     end
     Sajelly -> Records : Save understood changes and correction history
     Sajelly --> User : Updated draft and recalculated balance\nUnrelated details remain unchanged

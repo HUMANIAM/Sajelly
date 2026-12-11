@@ -18,7 +18,7 @@ Define the provider-neutral Speech Model architecture and low-level contracts fr
 - [ ] Architecture defines responsibilities and satisfies approved requirements.
 - [ ] Low-level design defines the interfaces, supported provider capabilities and failure behavior without exposing OpenAI's protocol to callers.
 - [ ] Relevant contracts from [#127](https://github.com/HUMANIAM/WebAcademy/pull/127) accounted for.
-- [ ] Verification approach agreed with Tester: fake model checks, real OpenAI checks and service–decoder–model integration.
+- [ ] Architecture and low-level design delivered as separate commits in one PR. Test design, with the System Analyst and Tester, follows in TASK-024.
 - [ ] Design and references verified.
 - [ ] Blocking review findings resolved.
 - [ ] Design contribution accepted.

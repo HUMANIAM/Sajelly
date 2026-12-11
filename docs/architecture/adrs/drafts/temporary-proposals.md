@@ -14,7 +14,7 @@ A cancelled request, though, keeps running on the backend. Unless the backend le
 
 ## Decision
 
-- **A draft is a voice interaction session.** The session holds its metadata and a list of turns. Each turn keeps the user's recording, its language and currency, and the audio model's answer, which carries the whole draft and the model's reply. Every turn is the session's next revision; there is no special case for an answer that only asks a question.
+- **A draft is a voice interaction session.** The session holds its metadata and a list of turns. Each turn keeps the user's recording, its language and currency, and the Speech Model's successful reply with an optional whole proposed note. The current note is retained when no proposal is returned; the previous successful reply remains available as context even if no note exists. Every turn is the session's next revision; there is no special case for an answer that only asks a question.
 - **In memory, bounded.** Sessions live in an in-memory SQLite database of at most 100 sessions. When a 101st starts, the one updated longest ago leaves.
   - There is no expiry.
   - A session that has left, or any session after a restart, is unknown (404).
