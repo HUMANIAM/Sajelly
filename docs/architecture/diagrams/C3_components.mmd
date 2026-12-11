@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph B["Backend"]
+        I["⚙️ Interaction Service"]
+        A["🎵 Audio Decoder"]
+        M["🧠 Speech Model"]
+        subgraph S["🗄️ Storage"]
+            V["🗂️ Voice Interaction Store"]
+            R["🎙️ Recording Object Store"]
+            F["💰 Financial Store"]
+            FS["Filesystem"]
+            DB["SQLite"]
+        end
+        P["PyAV / FFmpeg"]
+        T["Matroska / WebM, Ogg, WAV, other"]
+    end
+    C["📱 Client"]
+    O["OpenAI"]
+    C --> I
+    I --> A
+    I --> M
+    I --> V
+    I --> R
+    A --> P
+    P -->|Classifies| T
+    M --> O
+    R --> FS
+    F --> DB
+    classDef system fill:#e9f2ff,stroke:#3673b9,color:#193c65,stroke-width:2px
+    class I system

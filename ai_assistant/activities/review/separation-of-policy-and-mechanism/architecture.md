@@ -7,7 +7,7 @@ Separated the recording duration policy from its physical enforcement. Speech Wo
 ## Engineering artifacts
 
 - [System architecture](../../../../docs/architecture/README.md#4-components-and-responsibilities)
-- [Interaction layer](../../../../docs/architecture/interaction-layer.md#resource-constraints)
+- [Interaction layer](../../../../docs/architecture/interaction_service.md#-recording-policy)
 - [Recording checks decision](../../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)
 
 ## Handover to Designer
