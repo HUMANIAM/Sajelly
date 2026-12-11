@@ -47,7 +47,7 @@ software contracts can be exercised locally and in CI.
   checks. Verify the actual artifact and import paths when packaging is in scope.
 - Present a focused PR with the configuration, usage, evidence and limitations.
   Hand off checks that require an unavailable environment with exact instructions.
-  Apply the [shared review loop](../guides/review_wow.md).
+  Follow [the review loop](../guides/review_wow.md#-the-loop).
 
 ## 5. Boundaries
 

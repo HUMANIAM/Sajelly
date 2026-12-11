@@ -21,7 +21,7 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
   when the need justifies it, and explain the tradeoff.
 - **Agree on the next step.** Identify the responsible contributor and the decisions or prerequisites needed to begin. Choose the depth of analysis and design that fits the activity.
 - **Deliver small changes.** Keep each PR focused on a clear outcome, with understandable commits and visible dependencies when several PRs are needed.
-- **Verify and review.** Follow the shared [review loop](review_wow.md#the-review-loop): publish focused changes, work through feedback together, reply to findings, and resolve addressed threads. Make evidence and gaps clear. Publish and merge within the agreed authorization.
+- **Verify and review.** Follow [the loop](review_wow.md#-the-loop) in How we work together: ask for review, answer every finding, then fold and merge. Make evidence and gaps clear.
 
 ### One phase per review
 
@@ -69,7 +69,7 @@ project boundaries and points to these guides.
 | Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
 | Specify and assess system requirements | [Requirements Engineering](requirements.md) |
 | Assess a changeset, including self-review | [Zorba Reviewer](../roles/reviewer.md) |
-| Collaborate on a review as a team of contributor and agents | [How we review together](review_wow.md) |
+| Work together on a change, from review to merge | [How we work together](review_wow.md) |
 | Structure and review low-level design | [Low-level design and review](design_review_guide.md) |
 | Route unclear or conflicting decisions | [Engineering questions](engineering_questions.md) |
 

@@ -21,7 +21,7 @@ simply enough that a human or agent engineer reads it once and knows what to do.
   - 🧰 **Git tools:** the few commands we use, one tool per step.
   - 📝 **Commit guide:** everything about commits, review fixes included.
   - 📄 **PR description guide:** how to describe a PR, with its template.
-  - 🤝 **How we review together:** how we combine them to collaborate: asking
+  - 🤝 **How we work together:** how we combine them to collaborate: asking
     for review, giving it, addressing it, reaching out and settling
     disagreements.
 - Each rule is said once, in one place; the other guides link to it.
