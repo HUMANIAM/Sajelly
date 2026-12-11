@@ -9,7 +9,7 @@ The backend design connects component responsibilities, source modules, and clas
 
 ## 1. Component
 
-The `speech_entry` package realizes the [Interaction Layer](../../../docs/architecture/interaction-layer.md)'s **Speech Workflow**, **Provider Adapters**, **Active proposal** and the balance part of **Customer and Sale Rules**. It runs a voice interaction session that drafts a sale, through three operations:
+The `speech_entry` package realizes the [Interaction Layer](../../../docs/architecture/interaction_service.md)'s **Speech Workflow**, **Provider Adapters**, **Active proposal** and the balance part of **Customer and Sale Rules**. It runs a voice interaction session that drafts a sale, through three operations:
 - **start** the session with a recording
 - **correct** the draft with another recording
 - **speak** a report on request
