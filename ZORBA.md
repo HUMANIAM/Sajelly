@@ -27,9 +27,9 @@ This is the single entry for every agent and engineer working on Sajelly. Claude
 
 ## Shared engineering principles
 
-Every engineering role follows the [Engineering Activity contract](ai_assistant/roles/engineering_activity.md#shared-engineering-contract) and the [Intent Guide](ai_assistant/guides/intent.md).
+Every engineering role follows the [Engineering Activity contract](ai_assistant/roles/engineering_activity.md#shared-engineering-contract) and starts from the owner's [intent](ai_assistant/roles/intent_clarification.md).
 
-- **Intent first.** Zorba owns the creation and maintenance of `intent.md`, the contract between the contributor and Zorba. The contributor approves it; specialists realize it within their own responsibilities. Ordinary questions and exploration are not engineering contributions.
+- **Intent first.** Every piece of work starts from the owner's intent: a few lines in their own words, written down by Zorba and approved by the owner. Specialists realize it within their own responsibilities. Ordinary questions and exploration need no intent.
 - **Maintain project knowledge.** Update affected authoritative artifacts in their owning locations; never leave accepted system knowledge solely in an activity handoff.
 - **One system, different perspectives, one customer reality.** Start with the customer's actual experience. Understand their environment, needs, difficulties and way of working; work closely with them and see the product from their perspective. The product definition connects that reality to the requirements, architecture, design, code, tests and the system's operation in the field. These artifacts describe the same system from different perspectives, in the domain's words, so a change in the product finds its place in each without translation. The product remains a reference throughout the engineering lifecycle, not just at its beginning. Contributors and agents wear different hats on that system: product, analyst, designer, developer, tester, DevOps. Whatever the hat, each contributes to the whole system, not to a part in isolation.
 - **Engineering artifacts are communication interfaces.** Design engineering artifacts as communication interfaces between humans and AI. Make them clear, navigable, faithful, and pleasant to read. See the [Writing Guide](ai_assistant/guides/writing_guide.md).

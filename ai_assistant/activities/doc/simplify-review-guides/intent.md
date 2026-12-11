@@ -1,10 +1,6 @@
 # Simplify the review guides
 
-**Author:** Ibrahim
-
-**Category:** `doc`
-
-**Date:** 2026-12-11
+**Author:** Ibrahim · **Category:** `doc` · **Date:** 2026-12-11
 
 ## 🌍 Intent
 
@@ -17,4 +13,4 @@ simply enough that anyone reads it once and knows what to do.
 
 ## 🤝 Review
 
-**Status:** Awaiting approval, requested in conversation on 2026-12-11
+**Status:** Awaiting approval
