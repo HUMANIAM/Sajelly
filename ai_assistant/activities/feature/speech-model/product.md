@@ -2,7 +2,7 @@
 
 ## Contribution
 
-The [approved intent](intent.md) is supported by Sajelly's existing product definition. No product definition change is needed.
+The [approved intent](intent.md) is supported by Sajelly's existing product definition. The original Speech Model scope is unchanged. On 2026-12-11 Ibrahim additionally requested an accessible user agreement, disclosure of the current external provider (OpenAI), applicable privacy obligations and a configurable test-only agreement bypass. The [product privacy section](../../../../docs/product_definition.md#privacy-and-user-agreement) owns that decision. The agreement must be in place before real customer data is processed; synthetic-data tests can exercise the speech slice independently.
 
 ## Engineering artifacts
 
