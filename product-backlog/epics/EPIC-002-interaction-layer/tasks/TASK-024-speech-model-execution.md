@@ -11,7 +11,7 @@
 
 ## 🎯 Outcome
 
-Realize and verify the approved Speech Model contract. Other backend capabilities, frontend and financial persistence remain outside this task.
+Realize and verify the approved Speech Model contract. Other backend capabilities, frontend, financial persistence and privacy agreement/access realization remain outside this task.
 
 ## ✅ Definition of Done
 
@@ -20,6 +20,8 @@ Realize and verify the approved Speech Model contract. Other backend capabilitie
 - [ ] Minimal GREEN implementation satisfies unchanged RED expectations.
 - [ ] Behavior-changing review fixes are test first.
 - [ ] Applicable CI and coverage gates pass.
+- [ ] Real OpenAI model behavior verified with representative recordings without identifiable customer data.
+- [ ] Integration test verifies service → audio decoder → Speech Model → service response.
 - [ ] Verification report records RED/GREEN and review evidence; adapter correctness distinguished from real-provider effectiveness and any unverified accuracy.
 - [ ] Blocking review findings resolved.
 - [ ] Contribution accepted and delivery PR merged.

@@ -23,7 +23,9 @@ The workshop owner can record, send, review, play and correct one customer's ent
 | Visual review and on-demand Play/Replay (DRAFT-002, VOICE-007); unspecified details shown as «غير محدد» | Full incomplete/invalid-detail resolution (SPEECH-004), structured issue list |
 | Spoken corrections (VOICE-003, DRAFT-003) | Typed corrections |
 | Confirm acknowledgement (VOICE-007), no save | Financial persistence (DRAFT-005), saved-record retrieval and cross-session resume |
-| Synthetic recordings only; send only necessary data (PRIVACY-002) | Real-data rollout: ACCESS-001, agreement (PRIVACY-001), provider disclosure (PRIVACY-002) and approved release checks |
+| Speech Model verification with representative recordings, fake model responses and the real OpenAI provider | [Privacy and User Agreement](../../../docs/product_definition.md#privacy-and-user-agreement) captured at product level; requirements and realization deferred with access controls before real customer use |
+
+The current Speech Model task verifies the service → audio decoder → Speech Model → service response pipeline. Use representative recordings without identifiable customer data; exercise the real provider, not only a stub.
 
 Backend and frontend are realized independently, then integrated using the [realization workflow](../../../ai_assistant/workflow/realization/README.md). No broader clarification or recovery workflow is added by this milestone; model-level failure reporting and financial interpretation boundaries are defined for review in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135).
 
@@ -52,7 +54,7 @@ Backend and frontend are realized independently, then integrated using the [real
 
 ## ❓ Open decisions
 
-- **Contributor:** Accept or revise the proposed synthetic-only milestone and agreement/access release boundary in [Claude's rereview](https://github.com/HUMANIAM/WebAcademy/pull/135#issuecomment-7612631193) before closing TASK-025.
+- **Review:** Ibrahim approved the Speech Model-only scope and privacy deferral on 2026-12-11. Final rereview in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135).
 - **Designer / Tester:** How is the model adapter verified in CI without a live provider or intrusive vendor mocks? (TASK-023 / TASK-024)
 
 Existing decisions: no `issues` list ([#102](https://github.com/HUMANIAM/WebAcademy/pull/102)); Play requests speech from the summary, malformed model call is a provider failure with no stored result ([ADR](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md), [#105](https://github.com/HUMANIAM/WebAcademy/pull/105); subject to current review); tests live outside the shipped package in the documented [test layout](../../../backend/docs/design/README.md#5-verification) ([#105](https://github.com/HUMANIAM/WebAcademy/pull/105), [#142](https://github.com/HUMANIAM/WebAcademy/pull/142)).
