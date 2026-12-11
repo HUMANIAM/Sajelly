@@ -47,8 +47,6 @@ classDiagram
 
     ConversationContext --> "0..1" SaleNoteDraft : last_draft
     TurnAnswer "1" *-- "0..1" SaleNoteDraft : draft
-    SaleNoteDraft "1" *-- "0..1" CustomerDraft
-    SaleNoteDraft "1" *-- "0..1" SaleOrderDraft
 ```
 
 Both operations are asynchronous.
