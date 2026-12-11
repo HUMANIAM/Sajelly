@@ -2,71 +2,102 @@
 
 [Architecture](../../../docs/architecture/speech_model.md) · [Requirements](../../../docs/requirements/speech_model.md)
 
-## 🧩 Interface
+## 🧩 Class diagrams
+
+### Speech Model and its contracts
 
 ```mermaid
 classDiagram
+    direction TB
+
     class SpeechModel {
         <<Protocol>>
         +interpret(user_input: SpeechInput, context: ConversationContext) TurnAnswer
         +speak(text: str, language: str) SpokenAudio
     }
+
     class OpenAISpeechModel
     class StubSpeechModel
+
+    class SpeechInput {
+        +audio: AudioInput
+        +locale: Locale
+    }
+
+    class ConversationContext {
+        +last_draft: Optional~SaleNoteDraft~
+        +last_reply: Optional~str~
+    }
+
+    class TurnAnswer {
+        +draft: Optional~SaleNoteDraft~
+        +reply: str
+    }
+
+    class SpokenAudio {
+        +mp3: bytes
+    }
+
     SpeechModel <|.. OpenAISpeechModel
     SpeechModel <|.. StubSpeechModel
+    SpeechModel ..> SpeechInput
+    SpeechModel ..> ConversationContext
+    SpeechModel ..> TurnAnswer
+    SpeechModel ..> SpokenAudio
 ```
 
-Both operations are asynchronous. The adapter supplies the trusted system instruction separately from the caller's user input and conversation context.
+Both operations are asynchronous. The adapter supplies the system instruction separately from user input and context.
 
-## 📦 Data contracts
+### Data model relationships
 
 ```mermaid
 classDiagram
     direction TB
+
     class SpeechInput
+
     class AudioInput {
-        +bytes wav
+        +wav: bytes
     }
+
     class Locale {
-        +str language
-        +str currency
+        +language: str
+        +currency: str
     }
-    class ConversationContext {
-        +Optional~str~ previous_reply
+
+    class ConversationContext
+    class TurnAnswer
+
+    class SaleNoteDraft {
+        +customer: Optional~CustomerDraft~
+        +sale_order: Optional~SaleOrderDraft~
     }
-    class TurnAnswer {
-        +str reply
-    }
-    class SpokenAudio {
-        +bytes mp3
-    }
-    class SaleNoteDraft
+
     class CustomerDraft {
-        +Optional~str~ first_name
-        +Optional~str~ middle_name
-        +Optional~str~ last_name
-        +Optional~str~ identifying_note
+        +first_name: Optional~str~
+        +middle_name: Optional~str~
+        +last_name: Optional~str~
+        +identifying_note: Optional~str~
     }
+
     class SaleOrderDraft {
-        +list~str~ products
-        +Optional~Decimal~ total
-        +Optional~Decimal~ paid
-        +Optional~Decimal~ stated_remaining
+        +products: list~str~
+        +total: Optional~Decimal~
+        +paid: Optional~Decimal~
+        +stated_remaining: Optional~Decimal~
     }
-    SpeechInput "1" *-- "1" AudioInput : audio
-    SpeechInput "1" *-- "1" Locale : locale
-    ConversationContext --> "0..1" SaleNoteDraft : current_note
+
+    SpeechInput "1" *-- "1" AudioInput
+    SpeechInput "1" *-- "1" Locale
+    ConversationContext --> "0..1" SaleNoteDraft : last_draft
     TurnAnswer "1" *-- "0..1" SaleNoteDraft : draft
-    SaleNoteDraft "1" *-- "0..1" CustomerDraft : customer
-    SaleNoteDraft "1" *-- "0..1" SaleOrderDraft : sale_order
+    SaleNoteDraft "1" *-- "0..1" CustomerDraft
+    SaleNoteDraft "1" *-- "0..1" SaleOrderDraft
 ```
 
-The current note and previous reply are independently optional. Initially the context is empty; a clarification may leave only the previous reply. The context references the caller's note, whereas the answer owns its proposed note. A reply is non-blank.
-
-Use non-table Pydantic models for the draft and answer; derive the provider schema from them. Unknown fields default to `None` and products to an empty list. Currency comes from the locale (initially `ar-EG` / `EGP`); neither customer IDs nor calculated balances belong to model output. Audio formats and playability follow the linked architecture and requirements.
-
-Use finite `Decimal` amounts, including zero, negative and fractional values. Accept decimal JSON numbers or strings without float conversion; reject booleans, non-numeric and non-finite values. Serialize decimals as strings for lossless round trips.
+- A non-blank reply accompanies a whole proposed draft or no draft. Without a proposal, the caller retains its last draft.
+- Use non-table Pydantic draft and answer models as the provider schema source. Currency comes from the locale (initially `ar-EG` / `EGP`); customer IDs and calculated balances stay outside model output.
+- Finite `Decimal` amounts preserve stated values, including financially invalid amounts. Accept JSON numbers or decimal strings without float conversion; reject booleans, non-numeric and non-finite values. Serialize decimals as strings.
 
 ## 🔌 OpenAI adapter
 
