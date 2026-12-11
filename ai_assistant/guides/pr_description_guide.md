@@ -11,7 +11,7 @@ Use the [PR Description Template](../roles/template_pr_description.md) to guide 
 
 ## Prepare the review
 
-Follow the [branch naming and activity categories](../roles/engineering_activity.md#activity-categories): `{ACTIVITY}/{current_format}`. [Inspect the branch against its base](git_tool_guide.md#inspect-a-branch-against-its-base) and follow [reviewability requirements](../roles/reviewer.md#reviewable-changesets). A missing or skipped CI run is not a pass.
+Follow the [branch naming and activity categories](../roles/engineering_activity.md#activity-categories): `{ACTIVITY}/{current_format}`. [Inspect the branch against its base](git_tool_guide.md#-compare) and follow [reviewability requirements](../roles/reviewer.md#reviewable-changesets). A missing or skipped CI run is not a pass.
 
 ### Publication check
 

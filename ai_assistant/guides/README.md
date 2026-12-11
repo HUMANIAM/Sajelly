@@ -64,8 +64,8 @@ project boundaries and points to these guides.
 | Communicate a role's contribution | [Handover Template](../roles/template_handover.md) |
 | Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
 | Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
-| Inspect branches, diffs, and staged scope | [Git commands](git_tool_guide.md) |
-| Plan, record, and verify commits | [Commit guide](git_commit_guide.md) |
+| Run the Git steps of our way of working | [Git tools](git_tool_guide.md) |
+| Write a commit, and a fix during review | [Commit guide](git_commit_guide.md) |
 | Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
 | Specify and assess system requirements | [Requirements Engineering](requirements.md) |
 | Assess a changeset, including self-review | [Zorba Reviewer](../roles/reviewer.md) |

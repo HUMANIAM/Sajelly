@@ -26,7 +26,7 @@ to complete a review. Self-review remains distinct from independent approval.
 1. **Prepare a focused change.** The author follows the agreed
    [work-package and slice boundaries](README.md#one-phase-per-review), inspects
    the diff against its actual base, and runs checks appropriate to the change. Apply the [same assessment standard](../roles/reviewer.md#3-assessment) in self-review that the independent reviewer uses.
-   Use the [Git guide](git_tool_guide.md#inspect-a-branch-against-its-base),
+   Use the [Git guide](git_tool_guide.md#-compare),
    [commit guide](git_commit_guide.md), and
    [PR description guide](pr_description_guide.md) for their respective steps.
 2. **Publish the finished slice when authorized.** Push it and open or update
