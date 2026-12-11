@@ -62,7 +62,7 @@ Use this contract to guide engineering work and handovers. Reuse the approved in
 
 Engineers plan and deliver the activity's changes under the
 [commit guide](../guides/git_commit_guide.md#-one-outcome-per-commit) and
-[PR guide](../guides/pr_description_guide.md#reviewable-changesets).
+[PR guide](../guides/pr_description_guide.md).
 
 ## Example — Duplicate payment
 
