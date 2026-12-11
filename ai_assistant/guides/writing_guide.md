@@ -23,4 +23,10 @@ Seven habits carry most of the weight.
 
 **The rule above the rest — contributor first.** When a choice is ever unclear, pick the version a person will understand and feel respected by.
 
+## Communication interfaces
+
+The [shared engineering principle](../../ZORBA.md#shared-engineering-principles) applies to every artifact: intent, requirements, architecture, design, code, tests, handovers, tasks and PRs. Lead with the outcome, use links to authoritative evidence, and make the next action easy to find. Prefer native Markdown, meaningful headings, simple tables and consistent icons. Keep the facts and limitations intact; visual clarity is not a substitute for evidence.
+
+<img src="../assets/zorba.svg" width="28" height="28" alt=""> **Zorba identity.** Use the [shared Zorba icon](../assets/zorba.svg) for Zorba, not a generic robot or a provider logo. The human contributor, engineering role and actual assistant remain separately identifiable. Use a small image with a visible text label; use plain text where images are unsupported. For GitHub comments and PR descriptions, use an accessible absolute URL to the same repository asset. Do not copy the logo into each document or make provider-specific versions.
+
 One test before you send anything: read it once as that tired reader. If you still know what it means and what to do next, it’s ready.

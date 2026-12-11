@@ -95,7 +95,7 @@ Work with the Designer to prepare the [joint RED commit](../workflow/realization
 
 ## Test case format
 
-**Test ID:** `TC-<requirement>-<NNN>`: three digits, numbered from 001 in the order of the requirement's acceptance rows, e.g. `TC-VOICE-005-001`. A test without a requirement uses its area, e.g. `TC-HEALTH-001` or `TC-MEDIA-001`.
+**Test ID:** `TC-<requirement>-<NNN>`: three digits, numbered from 001 in the order of the requirement's acceptance rows, e.g. `TC-VOICE-005-001`. A test without a requirement uses its area, e.g. `TC-HEALTH-001`.
 
 **Requirements:** Relevant requirement IDs, or `None` with a short explanation when no requirement applies
 

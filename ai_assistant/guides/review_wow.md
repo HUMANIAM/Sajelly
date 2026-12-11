@@ -107,6 +107,9 @@ decisions. The description's "Waiting for" line points to it.
 
 ## Answer so anyone can follow
 
+- **Keep it short and simple.** Reviews, replies and status notes follow the
+  [Writing Guide](writing_guide.md): plain words, short lines and meaningful
+  icons. If the contributor cannot read it at a glance, shorten it.
 - **Verify before answering.** Read the current file, diff or configuration
   that the question concerns. For tool behavior, check the documentation for
   the version in use or run a small experiment. Distinguish what was observed
@@ -135,7 +138,7 @@ decisions. The description's "Waiting for" line points to it.
   difference, then the question.
 - **When a reviewer asks to agree something with the contributor, ask.** Moving
   a concern to its own PR, for example, is the contributor's call.
-- **Explain in plain words when asked.** "What was the issue, originally?"
+- **Explain in plain words.** "What was the issue, originally?"
   deserves two short paragraphs without jargon, not a correct but dense answer.
 - **Review is a collaboration, not a list of orders.** A reviewer explains the
   problem and the promise at risk, not merely a preferred implementation. The

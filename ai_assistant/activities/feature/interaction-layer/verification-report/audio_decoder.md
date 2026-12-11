@@ -4,11 +4,11 @@ The Tester's record of what the recording-rule tests verify, and what they
 found. Each capability of the speech-entry backend has its own report in this
 folder.
 
-**Requirement:** [VOICE-005](../../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information), the recording rules. Today: decodable audio samples in Matroska, including WebM; 1 to 2,000,000 bytes; and up to 180 seconds of captured audio. The contract changed during review. Each section below verifies the contract of its own revision, and [Bounded decoding](#bounded-decoding) verifies the current one.
+**Requirements:** [VOICE-005](../../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information) owns the recording acceptance policy; [AUDIO-001](../../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording) owns audio decoding. Today: decodable audio samples in Matroska, including WebM; 1 to 2,000,000 bytes; and up to 180 seconds of captured audio. The contract changed during review. Each section below verifies the contract of its own revision, and [Bounded decoding](#bounded-decoding) verifies the current one.
 
 **Tests today:**
 - [`test_service.py`](../../../../../backend/test/speech_entry/unit/test_service.py): VOICE-005's rules in `validate_recording`, at unit level.
-- [`test_audio_decoder.py`](../../../../../backend/test/speech_entry/unit/test_audio_decoder.py): the audio decoder's own contract, TC-MEDIA-001 to -017.
+- [`test_audio_decoder.py`](../../../../../backend/test/speech_entry/unit/test_audio_decoder.py): AUDIO-001, TC-AUDIO-001-001 to -017 (formerly TC-MEDIA-001 to -017).
 - [`test_service_media.py`](../../../../../backend/test/speech_entry/integration/test_service_media.py): the service and the real decoder together.
 
 Earlier sections name the files their revisions used:
@@ -259,3 +259,13 @@ At RED, each ❌ failed only because the behavior was missing: `DecodedDurationE
 **Not verified:**
 - **FFmpeg's own memory use:** the tests prove the decoder stops consuming frames at the limit, but they don't measure native memory.
 - **The real WebM with an empty audio track** (TC-MEDIA-010): FFmpeg refuses it before any frame is decoded. So the no-samples check is reached through the controlled frame source in TC-MEDIA-016, not through that recording.
+
+## Requirements traceability refactor
+
+After #131 merged, the decoder's existing behavior received its own requirement [AUDIO-001](../../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording). VOICE-005 remains the service and user-facing recording acceptance policy. Decoder unit tests now carry `requirement("AUDIO-001")` and `TC-AUDIO-001-001` through `TC-AUDIO-001-017`; their previous IDs were `TC-MEDIA-001` through `TC-MEDIA-017`, with the same three-digit suffix for each case. Test inputs, expectations and production behavior are unchanged. Service and integration tests keep their VOICE-005 IDs. The historical results above retain their original revision-specific IDs; this mapping does not claim a new test run.
+
+Three decoder behaviors still lack a dedicated test at this revision:
+
+- Selecting the first audio stream when a recording contains two or more.
+- Classifying a decodable source container as `OTHER`.
+- Rejecting a recording that exceeds the duration limit only when the resampler emits its final samples.

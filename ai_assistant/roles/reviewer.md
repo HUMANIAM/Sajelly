@@ -102,19 +102,42 @@ approval or permission to merge.
 
 ## 4. Communicate the review
 
-Use the fixed identity **🔎 Zorba Review** with the affected engineering context (for example **📋 Requirements**). Keep identity and context separate from severity. Use concise, plain language and consistent severity markers: 🟠 `[P1]`, 🟡 `[P2]`, ⚪ `[nit]`. Choose severity according to the consequence for the product or system, not the technique or effort. Distinguish blocking findings, optional suggestions and questions.
+Write for the contributor first, as the [Writing Guide](../guides/writing_guide.md) asks: plain words, short lines, meaningful icons and no jargon. The contributor should get the message at a glance. If it takes effort to read, cut filler, not evidence or meaning.
 
-For each material finding identify the affected artifact or contract and its source, what is missing or incorrect, the observable or potential consequence, the evidence and what the owner needs to clarify or correct. Focus on the product and system, not merely paperwork or missing tests. Do not claim a defect without evidence or prescribe unnecessary implementation changes.
+Start with **🔎 Zorba Review** and the context, such as **📋 Requirements**. Use the [shared Zorba identity](../guides/writing_guide.md#communication-interfaces) where images render. Then:
 
-At the end, provide one short **🔎 Zorba Review** summary for the Contributor: reviewed revision, scope, conclusion and unresolved findings in severity order, with links to their comments when available. Highlight material security, authentication, authorization, privacy, financial, safety and reliability concerns when relevant. State material gaps in scope or evidence; do not imply unexamined areas are safe. Do not repeat every inline comment in full.
+1. **Revision, scope and verdict:** the reviewed commit, what was assessed, and ✅ Approved, 🔁 Changes needed, or ⏳ Review incomplete.
+2. **✅ Good:** what holds, in a few bullets.
+3. **🟠 Must fix:** what blocks acceptance.
+4. **🟡 Should fix:** what is worth fixing but does not block.
+5. **⚪ Questions and nits:** optional points.
+
+Omit empty sections. Give each finding a short bold title, often a question. In one or two sentences where possible, state the affected artifact or promise, the problem, its consequence and what to clarify or correct. Link the evidence rather than retelling it; use a linked thread for necessary detail. Brevity must not hide a blocker or an unverified claim.
+
+- Choose the level by the consequence for the user or the system, not by effort.
+- Do not claim a defect without evidence, or ask for code the owner does not need.
+- Focus on the product and the system, not on paperwork.
+- Name security, privacy, money and safety risks plainly.
+- Say what you did not review, and which part of the change you wrote yourself.
+- When findings sit in inline comments, list their titles with links instead of repeating them.
 
 Example:
 
-> 🔎 Zorba Review · 📋 Requirements — 🟠 [P1] Incomplete duration acceptance conditions
+> ## 🔎 Zorba Review · 📋 Requirements
 >
-> VOICE-005: The product supports recordings of up to 180 seconds. The acceptance criteria define rejection above the limit, but do not explicitly define acceptance below and at it. A system that incorrectly rejects otherwise valid shorter recordings would violate the product promise without violating the duration-specific acceptance criterion as written.
+> **Revision:** `abc1234` · **Scope:** Recording requirements · **Verdict:** 🔁 Changes needed
 >
-> Complete the acceptance conditions so that correct acceptance and rejection across the duration range can be objectively established.
+> ### ✅ Good
+>
+> - Empty and oversized recordings are rejected before decoding.
+>
+> ### 🟠 Must fix
+>
+> 1. **Is a 3-minute recording accepted?** VOICE-005 rejects longer recordings but never says shorter ones pass. Add the accepted cases, below and at the limit.
+>
+> ### ⚪ Question
+>
+> 🔒 Do recordings leave Sajelly? If so, say where.
 >
 > Sign-off: <agent name> (Zorba, Reviewer — Requirements)
 

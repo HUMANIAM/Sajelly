@@ -1,33 +1,34 @@
 # Speech Model — System Analysis
 
-| Field | Value |
-|---|---|
-| Role | System Analyst — Ibrahim, assisted by ChatGPT |
-| Creation date | 2026-12-11 |
+**Contributor:** Ibrahim · **Role:** System Analyst · **Date:** 2026-12-11
 
 ## 🎯 Contribution
 
-Defined requirements and acceptance criteria for understanding speech and generating speech. No product change.
+Defined [MODEL-001 and MODEL-002](../../../../docs/requirements/speech_model.md), and [privacy requirements](../../../../docs/requirements/privacy.md) following the contributor's new product decision.
+
+## 🎯 Milestone
+
+Follow the [epic scope](../../../../product-backlog/epics/EPIC-002-interaction-layer/README.md#first-slice-product-scope).
+
+| Now | Later |
+|---|---|
+| Interpret one customer's decoded speech; preserve stated details | Full missing/invalid financial detail resolution (SPEECH-004 / VOICE-002, VOICE-004) |
+| Use current note and previous reply for spoken corrections; no proposal when unchanged | Typed correction and cross-session resume |
+| Return review reply and speak supplied text on request | Structured issue list |
+| Report model failures without successful result or note mutation | VOICE-006 retry, preservation and durable recovery |
+| Acknowledge only; no ledger persistence | DRAFT-005 actual confirmation and ledger |
+| Privacy gate before real-data use; synthetic-only configurable bypass | Production rollout only after approved agreement and compliance checks |
 
 ## 🤝 Handover to Architect
 
-Design how these two capabilities fit into Sajelly.
+- Align the existing [Note](../../../../backend/src/speech_entry/proposal.py) and [provider ADR](../../../../docs/architecture/adrs/voice-invocation/single-audio-model.md) with the requirements. The note may contain invalid stated amounts; distinguish those from malformed provider results. Current note and previous reply are context; no proposed note means keep the existing note.
+- Sajelly owns financial validation; the model communicates supplied findings when that workflow is realized. Do not pull full clarification or recovery into this slice.
+- Use **Speech Model** as the capability name. Update implementation/ADR terminology as part of design, not by renaming unrelated code in planning. Define voice/configuration and decoded WAV contract.
+- Design the agreement gate and deployment control before real-data use; final agreement, lawful basis, provider configuration, DPA and transfer safeguards need owner/legal verification. Do not enable real customer processing merely because an agreement is accepted.
+- Tester: approve the four fixtures' expected fields and product comparisons; assess real-model replies and spoken fidelity separately from adapter checks.
 
-- **Information contract:** Revisit the [Note](../../../../backend/src/speech_entry/proposal.py) and [audio-model ADR](../../../../docs/architecture/adrs/voice-invocation/single-audio-model.md). Preserve understood information, even invalid amounts or currencies. Distinguish invalid financial data from technical failures. Align customer fields and stated balances with CUST-001, SALE-002 and SALE-003.
-- **Financial validation:** Design how the model communicates validation results. Sajelly owns the financial rules; the model does not.
-- **Speech:** Define supported voices and the audio contract.
+**Reference:** [Google Conversation Design — Error handling](https://developers.google.com/assistant/conversation-design/errors).
 
-Keep the [approved milestone scope](../../../../product-backlog/epics/EPIC-002-interaction-layer/README.md#first-slice-product-scope). Raise any required scope expansion before implementation. Confirmation remains acknowledgment only.
+## 🔗 Review
 
-**Reference:** [Google Conversation Design — Error handling](https://developers.google.com/assistant/conversation-design/errors). Keep this reference in the design documentation; consider linking it from the Sajelly README.
-
-**For the Tester:** Evaluate real-model behavior separately from adapter tests. Complete the four recording fixtures' expected customer fields and product comparison rules.
-
-## 📦 Engineering artifacts
-
-- [MODEL-001 — Understand Speech](../../../../docs/requirements/speech_model.md#-model-001--understand-speech)
-- [MODEL-002 — Generate Speech](../../../../docs/requirements/speech_model.md#-model-002--generate-speech)
-
-## 🔗 PR
-
-[#135](https://github.com/HUMANIAM/WebAcademy/pull/135) — Contributor approved on 2026-12-11; independent review pending.
+[#135](https://github.com/HUMANIAM/WebAcademy/pull/135) · [Claude's findings](https://github.com/HUMANIAM/WebAcademy/pull/135#issuecomment-7605310744). Corrections submitted for independent rereview; no final approval.

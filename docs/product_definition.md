@@ -48,6 +48,22 @@ The business owner and trusted helpers work with the same business information.
 - **Privacy:** Business and customer information should be protected and accessible only to trusted people.
 
 
+### Privacy and user agreement
+
+Before using Sajelly with real customer data, users must be presented with a clear, accessible, versioned user agreement and privacy notice and explicitly accept the agreement. Provide spoken Egyptian Arabic as well as readable text. Declining must prevent recording or processing real customer data. A material change requires renewed acceptance; record the accepted version and time for each user. Acceptance of terms is not a blanket legal basis for processing other people's information.
+
+For the current Speech Model design, **OpenAI API** is the external provider. Recordings, relevant customer and financial details, previous replies and text to be spoken may be sent to it to perform speech understanding and generation. Disclose the purpose, recipients, retention, transfers, rights and contact details accurately before use. Protect access, minimize what is sent and retained, and never put actual customer data in development fixtures or ordinary logs.
+
+The agreement gate is configurable for development and testing with synthetic data only. It is enabled by default and cannot be bypassed in a real-data deployment. No real-data use until the agreement, lawful processing basis and provider safeguards have been verified.
+
+**Compliance references (applicability to be confirmed before release):**
+
+- [Egypt Personal Data Protection Law No. 151 of 2020 and Executive Regulations No. 816 of 2025](https://pdpc.gov.eg/en/laws-regulations) — confirm controller/processor roles, handling of financial information, permits, cross-border transfers, security and data subject rights with Egyptian counsel.
+- [EU GDPR (Regulation 2016/679)](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/) — assess territorial scope (Art. 3), lawful basis, transparency, security, processor contracts and international transfers (Arts. 5–6, 12–14, 28, 32, 44–49).
+- [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data) and [Data Processing Addendum](https://openai.com/policies/data-processing-addendum/) — API data is not used for training by default; standard abuse-monitoring retention can be up to 30 days, and Chat Completions audio output state is retained for one hour. Verify actual account settings, endpoint, retention, contractual terms and transfer safeguards; do not claim zero retention or product compliance from provider documentation alone.
+
+This is a product requirement and release gate, not a finalized legal agreement or certification. Establish applicable financial record-retention duties and any additional sector rules for the actual operator and deployment; Sajelly is a bookkeeping tool, not a payment processor in this slice.
+
 ## 5. Capabilities
 
 ### Speech Entry

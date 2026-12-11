@@ -14,6 +14,7 @@ Design one **record → process → review → spoken correction → acknowledge
 | --- | --- |
 | One customer voice entry | [VOICE-001](../../../../docs/requirements/voice_interaction.md#voice-001--describe-one-customer) |
 | Recording, processing state, and Cancel/Discard | [VOICE-005](../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information) |
+| Audio decoding and supplied duration enforcement | [AUDIO-001](../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording) |
 | On-screen review and user-triggered short-summary playback | [DRAFT-002](../../../../docs/requirements/drafts.md#draft-002--review-proposed-details), [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) |
 | Spoken correction | [VOICE-003](../../../../docs/requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing), [DRAFT-003](../../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft) |
 | Review-only acknowledgement | [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) for this slice, part of [SPEECH-005](../../../../docs/product_definition.md#speech-005--confirm-customer-details); [DRAFT-005](../../../../docs/requirements/drafts.md#draft-005--confirm-reviewed-draft) is a **deferred persistence boundary**, not in-scope implementation |
