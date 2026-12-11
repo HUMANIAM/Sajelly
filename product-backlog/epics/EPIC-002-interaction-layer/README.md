@@ -27,7 +27,7 @@ The workshop owner can record, send, review, play and correct one customer's ent
 
 The current Speech Model task verifies the service → audio decoder → Speech Model → service response pipeline. Use representative recordings without identifiable customer data; exercise the real provider, not only a stub.
 
-Backend and frontend are realized independently, then integrated using the [realization workflow](../../../ai_assistant/workflow/realization/README.md). No broader clarification or recovery workflow is added by this milestone; model-level failure reporting and financial interpretation boundaries are defined for review in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135).
+Backend and frontend are realized independently, then integrated using the [realization workflow](../../../ai_assistant/workflow/realization/README.md). No broader clarification or recovery workflow is added by this milestone; model-level failure reporting and financial interpretation boundaries are defined in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135).
 
 ## 📋 Tasks
 
@@ -38,7 +38,7 @@ Backend and frontend are realized independently, then integrated using the [real
 | [TASK-016](tasks/TASK-016-backend-red-tests.md) | Backend audio decoder RED tests | [#131](https://github.com/HUMANIAM/WebAcademy/pull/131), [#147](https://github.com/HUMANIAM/WebAcademy/pull/147) | ✅ `done` |
 | [TASK-017](tasks/TASK-017-backend-audio-decoder-green-tests.md) | Backend audio decoder GREEN tests and verification | [#131](https://github.com/HUMANIAM/WebAcademy/pull/131) | ✅ `done` |
 | [TASK-022](tasks/TASK-022-speech-model-planning.md) | Speech Model — intent and product planning | [#153](https://github.com/HUMANIAM/WebAcademy/pull/153), [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) | ✅ `done` |
-| [TASK-025](tasks/TASK-025-speech-model-requirements.md) | Speech Model — requirements and analysis | [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) | 🔎 `in-review` |
+| [TASK-025](tasks/TASK-025-speech-model-requirements.md) | Speech Model — requirements and analysis | [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) | ✅ Accepted; awaiting merge |
 | [TASK-023](tasks/TASK-023-speech-model-design.md) | Speech Model — architecture and low-level design | Not yet created | ⚪ `planned` |
 | [TASK-024](tasks/TASK-024-speech-model-execution.md) | Speech Model — RED, GREEN and verification | Not yet created | ⚪ `planned` |
 | TASK-018 | `frontend-design.md` referencing TASK-015's contract | — | ⚪ `planned` |
@@ -54,7 +54,6 @@ Backend and frontend are realized independently, then integrated using the [real
 
 ## ❓ Open decisions
 
-- **Review:** Ibrahim approved the Speech Model-only scope and privacy deferral on 2026-12-11. Final rereview in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135).
 - **Designer / Tester:** How is the model adapter verified in CI without a live provider or intrusive vendor mocks? (TASK-023 / TASK-024)
 
 Existing decisions: no `issues` list ([#102](https://github.com/HUMANIAM/WebAcademy/pull/102)); Play requests speech from the summary, malformed model call is a provider failure with no stored result ([ADR](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md), [#105](https://github.com/HUMANIAM/WebAcademy/pull/105); subject to current review); tests live outside the shipped package in the documented [test layout](../../../backend/docs/design/README.md#5-verification) ([#105](https://github.com/HUMANIAM/WebAcademy/pull/105), [#142](https://github.com/HUMANIAM/WebAcademy/pull/142)).
