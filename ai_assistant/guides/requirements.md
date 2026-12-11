@@ -16,6 +16,7 @@ This is the authoritative shared engineering knowledge for specifying and assess
 Start at [`docs/requirements/system_requirements.md`](../../docs/requirements/system_requirements.md). It is an **index**. Each system requirement has exactly one authoritative definition in the relevant topic document under `docs/requirements/`:
 
 - [`voice_interaction.md`](../../docs/requirements/voice_interaction.md) — `VOICE-...` recording, spoken feedback, corrections and recovery.
+- [`speech_model.md`](../../docs/requirements/speech_model.md) — `MODEL-...` speech understanding and speech generation.
 - [`drafts.md`](../../docs/requirements/drafts.md) — `DRAFT-...` review, confirmation, persistence and draft lifecycle.
 - [`customers.md`](../../docs/requirements/customers.md) — `CUST-...` customer information and identity.
 - [`sales.md`](../../docs/requirements/sales.md) — `SALE-...` payments and financial rules.

@@ -8,6 +8,7 @@ Each requirement has one authoritative definition. Other requirements reference 
 
 - [Customer Requirements](customers.md)
 - [Voice Interaction Requirements](voice_interaction.md)
+- [Speech Model Requirements](speech_model.md)
 - [Draft Requirements](drafts.md)
 - [Sales Requirements](sales.md)
 - [Access Requirements](access.md)
