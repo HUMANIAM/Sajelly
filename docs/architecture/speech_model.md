@@ -15,7 +15,7 @@ The Speech Model understands spoken information and generates speech from suppli
 
 | Capability | Input | Output |
 | --- | --- | --- |
-| Understand speech | Audio, locale and conversation context. | Reply and optional proposed note. |
+| Understand speech | Audio, locale and conversation context. | Reply and optional whole proposed note. |
 | Generate speech | Text and configured voice. | Spoken audio. |
 
 ## 🔌 Implementations
@@ -32,7 +32,7 @@ Both implementations expose the same component contract.
 
 ## 🛡️ Boundaries
 
-The Speech Model validates the structure of its responses and preserves understood information without applying financial rules. Conversation state is supplied by the caller.
+The Speech Model validates response structure, preserves stated amounts even when financially invalid, and distinguishes technical failure from successful clarification. Speech generation faithfully speaks supplied text without rewriting it. The caller owns conversation state.
 
 ## 📚 References
 

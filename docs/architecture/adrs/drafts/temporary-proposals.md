@@ -12,7 +12,9 @@ In the first slice, cancellation abandons the request and discards its recording
 
 ## Rationale and consequences
 
-The earlier in-memory SQLite proposal specified 100 sessions, least-recently-updated eviction, turn revisions and retained cancelled recordings. Its cancellation behavior conflicts with the current requirements. The proposed amendment replaces that behavior; storage limits, schema, retention and lifecycle must be reconsidered with the Voice Interaction Store.
+The accepted storage baseline remains: in-memory SQLite, at most 100 sessions, least-recently-updated eviction, no time expiry, unknown sessions after eviction or restart (404). Session and turn constraints enforce valid unique revisions, parent session and locale codes; at most one correction is active. Failed corrections release the session without replacing the draft.
+
+VOICE-005 supersedes retaining cancelled recordings and disallowing cancellation of the first request. The remaining storage design and retention of failed recordings will be reviewed with the Voice Interaction Store.
 
 Temporary state is not a solution for the later durable-recovery requirements.
 

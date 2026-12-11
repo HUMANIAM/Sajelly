@@ -25,6 +25,8 @@ Check encoded size before decoding. Pass the duration limit from the recording p
 
 Supply the current note and previous reply when available. A reply without a proposal leaves the current note unchanged. A technical model failure does not replace successful interaction state.
 
+Structured details and spoken feedback refer to the same review revision. Late interpretation or playback results must not replace newer information.
+
 Cancellation abandons the request and discards its recording; late results must not modify state. Review acknowledgement does not save financial records.
 
 ## 📚 References
