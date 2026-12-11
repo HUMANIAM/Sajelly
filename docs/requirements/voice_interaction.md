@@ -2,7 +2,7 @@
 
 These requirements define how Sajelly accepts speech, communicates with users, interprets corrections, resolves unclear information, and recovers from recording or processing failures.
 
-Customer, sales, draft and [audio decoding](audio_decoder.md) rules are defined in their respective requirements. Voice interaction owns the application workflow, recording acceptance policy and user-facing outcomes. Speech understanding uses [MODEL-001](speech_model.md#model-001--understand-speech) and speech generation uses [MODEL-002](speech_model.md#model-002--generate-speech). The term **draft** follows the definition in [Draft Requirements](drafts.md).
+Customer, sales, draft and [audio decoding](audio_decoder.md) rules are defined in their respective requirements. Voice interaction owns the application workflow, recording acceptance policy and user-facing outcomes. Speech understanding uses [SPEECH-MODEL-001](speech_model.md#speech-model-001--understand-speech) and speech generation uses [SPEECH-MODEL-002](speech_model.md#speech-model-002--generate-speech). The term **draft** follows the definition in [Draft Requirements](drafts.md).
 
 ### VOICE-001 — Describe One Customer
 

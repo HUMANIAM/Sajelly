@@ -17,7 +17,7 @@ Start at [`docs/requirements/system_requirements.md`](../../docs/requirements/sy
 
 - [`voice_interaction.md`](../../docs/requirements/voice_interaction.md) — `VOICE-...` recording policy, interaction workflow, spoken feedback, corrections and recovery.
 - [`audio_decoder.md`](../../docs/requirements/audio_decoder.md) — `AUDIO-...` audio decoding behavior, independent of recording acceptance policy.
-- [`speech_model.md`](../../docs/requirements/speech_model.md) — `MODEL-...` speech understanding and generation.
+- [`speech_model.md`](../../docs/requirements/speech_model.md) — `SPEECH-MODEL-...` speech understanding and generation.
 - [`drafts.md`](../../docs/requirements/drafts.md) — `DRAFT-...` review, confirmation, persistence and draft lifecycle.
 - [`customers.md`](../../docs/requirements/customers.md) — `CUST-...` customer information and identity.
 - [`sales.md`](../../docs/requirements/sales.md) — `SALE-...` payments and financial rules.

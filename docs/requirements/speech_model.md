@@ -2,7 +2,7 @@
 
 The Speech Model understands speech and speaks supplied text.
 
-### MODEL-001 — Understand Speech
+### SPEECH-MODEL-001 — Understand Speech
 
 **Product:** [ENTRY-001](../product_definition.md#entry-001), [ENTRY-002](../product_definition.md#entry-002), [ENTRY-003](../product_definition.md#entry-003), [ENTRY-006](../product_definition.md#entry-006).
 
@@ -33,7 +33,7 @@ Follow [VOICE-001](voice_interaction.md#voice-001--describe-one-customer) and [V
 
 Fixture expected outputs must be agreed before claiming accuracy: first/middle/last names, identifying note and permitted product normalization follow [VOICE-001](voice_interaction.md#voice-001--describe-one-customer). The Tester assesses actual model responses separately from adapter correctness.
 
-### MODEL-002 — Generate Speech
+### SPEECH-MODEL-002 — Generate Speech
 
 **Product:** [ENTRY-002](../product_definition.md#entry-002). Supports [VOICE-007](voice_interaction.md#voice-007--spoken-review-and-feedback).
 

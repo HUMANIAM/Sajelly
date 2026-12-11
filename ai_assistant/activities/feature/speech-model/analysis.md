@@ -4,7 +4,7 @@
 
 ## 🎯 Contribution
 
-Defined [MODEL-001 and MODEL-002](../../../../docs/requirements/speech_model.md). Privacy was captured in the [product definition](../../../../docs/product_definition.md#privacy-and-user-agreement); analysis and realization of privacy are deferred.
+Defined [SPEECH-MODEL-001 and SPEECH-MODEL-002](../../../../docs/requirements/speech_model.md). Privacy was captured in the [product definition](../../../../docs/product_definition.md#privacy-and-user-agreement); analysis and realization of privacy are deferred.
 
 ## 🎯 Milestone
 
