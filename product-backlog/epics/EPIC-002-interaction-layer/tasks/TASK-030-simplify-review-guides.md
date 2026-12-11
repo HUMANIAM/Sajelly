@@ -7,7 +7,7 @@
 | 🚦 Status | 🟡 In progress |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
 | 🔗 Depends on | None |
-| 📦 PR | Not yet created |
+| 📦 PR | [#161](https://github.com/HUMANIAM/WebAcademy/pull/161) |
 
 ## 🎯 Outcome
 

@@ -75,7 +75,7 @@ flowchart BT
 | 9 | TASK-027 | Service: start, correct, speak and cancel, with the decoder, Speech Model and store | Not yet created | ⚪ Planned |
 | 10 | TASK-028 | HTTP API: routes, schema and configuration | Not yet created | ⚪ Planned |
 | 11 | [TASK-029](tasks/TASK-029-clean-up-old-prs.md) | Old PRs closed and their branches deleted | No PR needed | ⚪ Planned |
-| Any | [TASK-030](tasks/TASK-030-simplify-review-guides.md) | Each guide on how we work together does one job, each rule said once | Not yet created | 🟡 In progress |
+| Any | [TASK-030](tasks/TASK-030-simplify-review-guides.md) | Each guide on how we work together does one job, each rule said once | [#161](https://github.com/HUMANIAM/WebAcademy/pull/161) | 🟡 In progress |
 
 A task gets its own file when it starts. The task file holds the details.
 
