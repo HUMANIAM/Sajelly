@@ -69,7 +69,7 @@ Update the authoritative system architecture and the affected subsystem/componen
 
 Preserve consistency between architectural levels and maintain traceable links to relevant requirements and decisions.
 
-Communicate the architectural contribution to the receiving engineer using the [Handover Guide](../guides/handover.md).
+Communicate the architectural contribution to the receiving engineer using the [Handover Template](template_handover.md).
 
 ## 5. Architecture artifacts
 

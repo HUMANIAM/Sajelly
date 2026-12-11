@@ -24,7 +24,7 @@ For a feature, role-owned working artifacts can live in `ai_assistant/activities
 | **Designer** | `design.md` (handover) | Low-level design in `<component>/docs/design/` and source contracts: focused structure, interfaces and important behavior without implementing it |
 | **Tester** | **Test source files**, e.g. `tests/unit/test_*.py` or `tests/integration/test_*.py` | Requirement-linked scenarios placed at the appropriate unit, component or integration level in the **intended physical test structure** |
 
-These names describe possible outputs, **not mandatory deliverables**. Use the [Handover Guide](../../guides/handover.md) for role handovers. Each involved specialist first checks what already exists.
+These names describe possible outputs, **not mandatory deliverables**. Use the [Handover Template](../../roles/template_handover.md) for role handovers. Each involved specialist first checks what already exists.
 
 The owner of an authoritative source maintains it: the Product Engineer updates product decisions, the System Analyst updates required behavior, and the Architect updates architectural structure when agreed knowledge changes. Review those changes with the Contributor. Feature artifacts reference these sources; they do not replace or duplicate them. The Designer keeps its design and actual contracts consistent with the approved boundaries.
 

@@ -53,7 +53,7 @@ Run the affected tests and the [quality gates](../guides/quality_gates.md) befor
 
 ### Handover
 
-Commit GREEN in the capability's realization PR, after its RED commit and before its verification report, following the [commit guide](../guides/git_commit_guide.md) and the [PR description guide](../guides/pr_description_guide.md). Use the PR to identify any agreed deviation from the design. Communicate the implementation contribution to the receiving engineer, following the [Handover Guide](../guides/handover.md).
+Commit GREEN in the capability's realization PR, after its RED commit and before its verification report, following the [commit guide](../guides/git_commit_guide.md) and the [PR description guide](../guides/pr_description_guide.md). Use the PR to identify any agreed deviation from the design. Communicate the implementation contribution to the receiving engineer, following the [Handover Template](template_handover.md).
 
 ## 5. Boundaries
 
