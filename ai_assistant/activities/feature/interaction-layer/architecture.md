@@ -6,7 +6,7 @@
 
 ## Contribution
 
-The [system architecture](../../../../docs/architecture/README.md) references the [Interaction Layer component architecture](../../../../docs/architecture/interaction-layer.md). The component document describes the system; this handoff records the scope, rationale, review and remaining work.
+The [system architecture](../../../../docs/architecture/README.md) references the [Interaction Layer component architecture](../../../../docs/architecture/interaction_service.md). The component document describes the system; this handoff records the scope, rationale, review and remaining work.
 
 The workshop owner needs to experience the voice-entry loop before investing in durable records and recovery. During review, the contributor narrowed processing to a blocking wait with Cancel/Discard, excluded VOICE-006 recovery, and clarified that playback is a short spoken summary separate from the structured note. We keep the full target intact rather than weaken its persistence and recovery contracts. The temporary Confirm action must not be confused with saving a record.
 
@@ -16,7 +16,7 @@ The first delivery uses one client and one backend, without a database, authenti
 
 ## Architecture review
 
-The [component architecture](../../../../docs/architecture/interaction-layer.md) was checked against the approved [intent](intent.md), [product scope](product.md), the requirements selected in the [analysis](analysis.md#applicable-requirements), and the decisions already settled for the slice: a single audio model with function calling, and a client–backend contract that carries a proposal identity and revision.
+The [component architecture](../../../../docs/architecture/interaction_service.md) was checked against the approved [intent](intent.md), [product scope](product.md), the requirements selected in the [analysis](analysis.md#applicable-requirements), and the decisions already settled for the slice: a single audio model with function calling, and a client–backend contract that carries a proposal identity and revision.
 
 - **Coverage:** every in-scope requirement has an owning component. Recording limits and Processing ([VOICE-005](../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)) belong to the client and Speech Workflow. Decoder behavior ([AUDIO-001](../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording)) belongs to the audio decoder. Review, Play/Replay, missing details and the review-only Confirm ([VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback), [DRAFT-002](../../../../docs/requirements/drafts.md#draft-002--review-proposed-details)) belong to the client, using the proposal revision. Spoken correction ([VOICE-003](../../../../docs/requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing), [DRAFT-003](../../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft)) belongs to Speech Workflow, the active proposal and the shared rules.
 - **Provider:** one audio model that both interprets and speaks fits the Provider Adapters boundary; the [provider ADR](../../../../docs/architecture/adrs/voice-invocation/provider-boundaries.md) allows one provider to implement several capabilities.
@@ -33,6 +33,6 @@ The [component architecture](../../../../docs/architecture/interaction-layer.md)
 
 ## Next engineer — Designer
 
-Use the [component responsibilities](../../../../docs/architecture/interaction-layer.md#responsibilities) and [component interactions](../../../../docs/architecture/interaction-layer.md#component-interactions) to define implementable contracts and state transitions. Concrete interfaces, temporary state placement, provider selection, summary synthesis timing and audio reuse remain design decisions. Use non-sensitive fixtures until data-handling safeguards are established. Follow the requirements selected in [analysis.md](analysis.md#applicable-requirements); do not design deferred persistence or recovery.
+Use the [component responsibilities](../../../../docs/architecture/interaction_service.md#responsibilities) and [component interactions](../../../../docs/architecture/interaction_service.md#component-interactions) to define implementable contracts and state transitions. Concrete interfaces, temporary state placement, provider selection, summary synthesis timing and audio reuse remain design decisions. Use non-sensitive fixtures until data-handling safeguards are established. Follow the requirements selected in [analysis.md](analysis.md#applicable-requirements); do not design deferred persistence or recovery.
 
 Review the architecture against those inputs and the target architecture. This is documentation work; runtime behavior has not been verified.

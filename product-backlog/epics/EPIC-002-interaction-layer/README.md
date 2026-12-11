@@ -5,7 +5,7 @@
 | 👤 Contributor | Ibrahim |
 | 📅 Created | Not recorded |
 | 🚦 Status | 🟡 In progress |
-| 🚧 Now | Speech Model: requirements approved in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135), design next ([TASK-023](tasks/TASK-023-speech-model-design.md)) · Simplifying the review guides ([TASK-030](tasks/TASK-030-simplify-review-guides.md)) |
+| 🚧 Now | Speech Model: requirements approved in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135), architecture in [#160](https://github.com/HUMANIAM/WebAcademy/pull/160), then a separate low-level design PR ([TASK-023](tasks/TASK-023-speech-model-design.md)) · Simplifying the review guides ([TASK-030](tasks/TASK-030-simplify-review-guides.md)) |
 
 ## 🌍 Product outcome
 
@@ -43,8 +43,8 @@ flowchart BT
   T016["✅ TASK-016<br/>Audio decoder RED"]
   T017["✅ TASK-017<br/>Audio decoder GREEN"]
   T022["✅ TASK-022<br/>Speech Model intent and product"]
-  T025["🔎 TASK-025<br/>Speech Model requirements"]
-  T023["⚪ TASK-023<br/>Speech Model design"]
+  T025["✅ TASK-025<br/>Speech Model requirements"]
+  T023["🔎 TASK-023<br/>Architecture, then low-level design"]
   T024["⚪ TASK-024<br/>Speech Model RED, GREEN, verification"]
   T026["⚪ TASK-026<br/>Session and draft store"]
   T027["⚪ TASK-027<br/>Service: start, correct, speak, cancel"]
@@ -68,8 +68,8 @@ flowchart BT
 | 3 | [TASK-016](tasks/TASK-016-backend-red-tests.md) | Audio decoder RED tests | [#131](https://github.com/HUMANIAM/WebAcademy/pull/131), [#147](https://github.com/HUMANIAM/WebAcademy/pull/147) | ✅ Done |
 | 4 | [TASK-017](tasks/TASK-017-backend-audio-decoder-green-tests.md) | Audio decoder GREEN and verification | [#131](https://github.com/HUMANIAM/WebAcademy/pull/131) | ✅ Done |
 | 5 | [TASK-022](tasks/TASK-022-speech-model-planning.md) | Speech Model intent and product | [#153](https://github.com/HUMANIAM/WebAcademy/pull/153), [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) | ✅ Done |
-| 6 | [TASK-025](tasks/TASK-025-speech-model-requirements.md) | Speech Model requirements and analysis | [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) | 🔎 Approved, awaiting merge |
-| 7 | [TASK-023](tasks/TASK-023-speech-model-design.md) | Speech Model architecture and low-level design | Not yet created | ⚪ Planned |
+| 6 | [TASK-025](tasks/TASK-025-speech-model-requirements.md) | Speech Model requirements and analysis | [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) | ✅ Done |
+| 7 | [TASK-023](tasks/TASK-023-speech-model-design.md) | Speech Model architecture, then separate low-level design PR | [#160](https://github.com/HUMANIAM/WebAcademy/pull/160); LLD pending | 🟡 In progress |
 | 8 | [TASK-024](tasks/TASK-024-speech-model-execution.md) | Speech Model RED, GREEN and verification | Not yet created | ⚪ Planned |
 | 8 | TASK-026 | Voice interaction session and its in-memory draft store | Not yet created | ⚪ Planned |
 | 9 | TASK-027 | Service: start, correct, speak and cancel, with the decoder, Speech Model and store | Not yet created | ⚪ Planned |
@@ -87,7 +87,7 @@ A task gets its own file when it starts. The task file holds the details.
 | The response carries no issues list | [#102](https://github.com/HUMANIAM/WebAcademy/pull/102) |
 | Play speaks the summary; a broken model reply is a provider failure, and nothing is stored | [ADR](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md), [#105](https://github.com/HUMANIAM/WebAcademy/pull/105); TASK-023 aligns it with the requirements |
 | Tests live outside the shipped package | [Test layout](../../../backend/docs/design/README.md#5-verification), [#105](https://github.com/HUMANIAM/WebAcademy/pull/105), [#142](https://github.com/HUMANIAM/WebAcademy/pull/142) |
-| The model is checked two ways. Integration tests use a stub with realistic answers, in every CI run. A small system test calls the real OpenAI provider, in a nightly job. | Ibrahim, 2026-12-11; TASK-023 designs it |
+| The model is checked two ways. Integration tests use a stub with realistic answers, in every CI run. A small system test calls the real OpenAI provider, in a nightly job. | Ibrahim, 2026-12-11; TASK-024 designs the tests |
 
 ## ❓ Open questions
 

@@ -9,7 +9,7 @@ The Designer's handover for the speech-entry backend. The design itself is proje
 - [Intent](intent.md) and [product scope](product.md)
 - [Analysis](analysis.md#applicable-requirements): the in-scope requirements
 - [Architecture handoff](architecture.md#open-items): three design items routed here
-- [Interaction Layer architecture](../../../../docs/architecture/interaction-layer.md)
+- [Interaction Layer architecture](../../../../docs/architecture/interaction_service.md)
 
 ## Downstream
 

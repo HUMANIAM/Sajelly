@@ -36,7 +36,7 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
 ## Acceptance Criteria
 
 - [x] **AC-1: the design is project documentation with a handover**
-  - **Given** the approved inputs ([intent](../../../../ai_assistant/activities/feature/interaction-layer/intent.md), [analysis](../../../../ai_assistant/activities/feature/interaction-layer/analysis.md), [architecture](../../../../docs/architecture/interaction-layer.md))
+  - **Given** the approved inputs ([intent](../../../../ai_assistant/activities/feature/interaction-layer/intent.md), [analysis](../../../../ai_assistant/activities/feature/interaction-layer/analysis.md), [architecture](../../../../docs/architecture/interaction_service.md))
   - **When** a reader opens `backend/docs/design/README.md`
   - **Then** it links the in-scope requirements, gives each planned file one responsibility, and shows the classes and the flows in PlantUML sources beside it
   - **And** the activity's `design.md` links upstream to the approved inputs and downstream to the design.
@@ -68,7 +68,7 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
 
 - **Requirements:** VOICE-001, VOICE-003, VOICE-005, VOICE-007, DRAFT-002 and DRAFT-003 ([voice interaction](../../../../docs/requirements/voice_interaction.md), [drafts](../../../../docs/requirements/drafts.md)); SALE-002 and SALE-003 for the balance ([sales](../../../../docs/requirements/sales.md)).
 - **Affected artifacts:** the [low-level design](../../../../backend/docs/design/README.md) and its diagrams; the activity's `design.md` handover; the epic and this task.
-- **Design references:** [Interaction Layer architecture](../../../../docs/architecture/interaction-layer.md), [provider ADR](../../../../docs/architecture/adrs/voice-invocation/provider-boundaries.md).
+- **Design references:** [Interaction Layer architecture](../../../../docs/architecture/interaction_service.md), [provider ADR](../../../../docs/architecture/adrs/voice-invocation/provider-boundaries.md).
 - **Risks / compatibility considerations:** the native audio model's extraction accuracy has never been measured. The design keeps it visible and does not claim it.
 
 ## Verification Plan

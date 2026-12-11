@@ -4,21 +4,28 @@
 |---|---|
 | 👤 Contributor | Ibrahim |
 | 📅 Created | 2026-12-10 |
-| 🚦 Status | ⚪ `planned` |
+| 🚦 Status | 🟡 `in progress` |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
 | 🔗 Depends on | [TASK-025 — Speech Model Requirements](TASK-025-speech-model-requirements.md) |
-| 📦 PR | Not yet created |
+| 📦 PR | [#160 — Architecture](https://github.com/HUMANIAM/WebAcademy/pull/160); low-level design PR not yet created |
 
 ## 🎯 Outcome
 
-Define the provider-neutral Speech Model architecture and low-level contracts from approved, merged planning and requirements. Privacy agreement, access controls and other capabilities are outside this task.
+Define the provider-neutral Speech Model architecture and low-level contracts from approved requirements. Deliver architecture and low-level design in separate PRs to keep reviews focused. Privacy agreement, access controls and other capabilities are outside this task.
 
 ## ✅ Definition of Done
 
-- [ ] Architecture defines responsibilities and satisfies approved requirements.
-- [ ] Low-level design defines the interfaces, supported provider capabilities and failure behavior without exposing OpenAI's protocol to callers.
-- [ ] Relevant contracts from [#127](https://github.com/HUMANIAM/WebAcademy/pull/127) accounted for.
-- [ ] Verification approach agreed with Tester: fake model checks, real OpenAI checks and service–decoder–model integration.
-- [ ] Design and references verified.
-- [ ] Blocking review findings resolved.
-- [ ] Design contribution accepted.
+### Architecture — PR #160
+
+- [x] Architecture defines component responsibilities and boundaries against approved requirements.
+- [x] Author self-review findings addressed.
+- [ ] Architecture accepted and PR merged.
+
+### Low-level design — next PR
+
+- [ ] Define interfaces, supported provider capabilities and failure behavior without exposing provider protocols.
+- [ ] Account for relevant contracts from [#127](https://github.com/HUMANIAM/WebAcademy/pull/127).
+- [ ] Verify design and references; resolve blocking review findings.
+- [ ] Design accepted and PR merged.
+
+Test design, with the System Analyst and Tester, follows in TASK-024.
