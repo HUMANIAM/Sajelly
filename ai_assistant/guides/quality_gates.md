@@ -9,7 +9,7 @@ A quality gate is an automated check that every proposed revision must pass befo
 | Which gates run, when, and the reports they keep | The backend CI workflow, [`.github/workflows/sajelly-backend-ci.yml`](../../../.github/workflows/sajelly-backend-ci.yml): one job per gate |
 | Each tool's rules and thresholds, such as the coverage minimum | The backend's [`pyproject.toml`](../../backend/pyproject.toml) |
 | Which test level verifies what, and where it lives | The component's low-level design, such as the backend's [verification section](../../backend/docs/design/README.md#5-verification) |
-| The development environment | The [dev container](../../backend/.devcontainer/README.md) |
+| The development environment | The [dev container](../../.devcontainer/README.md) |
 
 When a gate changes, change its configuration. Update this guide only when the way engineers use the gates changes.
 

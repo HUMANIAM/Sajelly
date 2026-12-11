@@ -4,8 +4,27 @@
 
 Welcome to Sajelly ❤️
 
-This README helps engineers understand the repository, find the authoritative
-documents for their work, and begin contributing without duplicating knowledge.
+## Get started
+
+With Docker running and Docker Compose installed, open a terminal in `Sajelly/`:
+
+```sh
+./sajelly-cli setup dev
+```
+
+When you see `Sajelly is ready`, the dev container is running with your checkout mounted.
+
+<a id="2-run-the-tests"></a>
+
+```sh
+./sajelly-cli test
+```
+
+Look for `passed` in the test summary. You can also run `./sajelly-cli test back`
+or `./sajelly-cli test front`. Only the backend has tests today.
+
+If you use `sudo` for Docker, prefix the CLI commands with `sudo`.
+To start the server and check it in your browser, see the [Docker development guide](.devcontainer/README.md#-verify-it-from-your-browser).
 
 Sajelly (Arabic: **سجلى**, meaning “record for me”) is a people-first product.
 Its purpose, users, experience, capabilities, and product boundaries are owned
@@ -20,56 +39,6 @@ The repository also contains the product definition, system requirements,
 architecture drafts, delivery epics, engineering workflow, and an early UI
 reference. The backend currently reports process liveness only; customer,
 financial, authentication, and AI features are not implemented.
-
-## Run the backend
-
-The backend is a Python 3.11 application built on FastAPI and served by
-Uvicorn. The [architecture](docs/architecture/README.md#external-dependencies)
-lists its dependencies and what each one is for.
-
-For container-based development with VS Code or the host terminal, follow the
-[Docker development guide](backend/.devcontainer/README.md).
-
-### 1. Install
-
-From `Sajelly/backend`:
-
-```bash
-python3.11 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip setuptools wheel
-.venv/bin/python -m pip install -r requirements-dev.txt
-```
-
-The [development installation](backend/requirements-dev.txt) uses setuptools'
-strict editable mode: existing source files are linked into the installed
-package. Reinstall after adding, removing or renaming files, changing packaging
-configuration, or replacing a linked file. CI uses a regular installation.
-
-### 2. Run the tests
-
-```bash
-.venv/bin/python -I -m pytest
-```
-
-`-I` runs Python isolated: the backend folder stays off the import path, so the
-tests exercise the installed package rather than importing the checkout directly.
-
-### 3. Start the server
-
-```bash
-.venv/bin/python -I -m uvicorn src.app:app --host 127.0.0.1 --port 8000
-```
-
-### 4. Check that it is up
-
-In a second terminal:
-
-```bash
-curl http://127.0.0.1:8000/api/health
-```
-
-The server answers `{"status":"ok"}`. That confirms the process is running,
-not that a database or product feature is ready.
 
 ## Documentation map
 

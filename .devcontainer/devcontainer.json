@@ -1,0 +1,8 @@
+{
+  "name": "Sajelly",
+  "dockerComposeFile": "compose.yaml",
+  "service": "backend",
+  "workspaceFolder": "/workspaces/Sajelly",
+  "postCreateCommand": "cd /workspaces/Sajelly/backend && python -m pip install --no-build-isolation -r requirements-dev.txt",
+  "remoteUser": "vscode"
+}

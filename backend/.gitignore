@@ -2,8 +2,3 @@
 htmlcov/
 reports/
 build/
-
-# Share the Docker attach configuration and ignore local editor settings.
-!/.vscode/
-/.vscode/*
-!/.vscode/launch.json
