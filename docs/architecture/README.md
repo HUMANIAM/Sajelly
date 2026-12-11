@@ -37,7 +37,7 @@ Sajelly helps workshop users record, review and manage customer and sale informa
 | 🎙️ Recording Object Store | Stores binary audio recordings. |
 | 💰 Financial Store | Stores confirmed customer and sale records through the Confirmation Service. |
 
-The views show the target system. The first voice-interaction slice reviews unconfirmed information without saving financial records.
+The views show the target system. The first voice-interaction slice reviews unconfirmed information without saving financial records. The financial write path is not shown until confirmation is designed.
 
 ## 🔌 External dependencies
 

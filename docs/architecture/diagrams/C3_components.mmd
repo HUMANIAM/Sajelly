@@ -11,8 +11,7 @@ flowchart TB
             DB["SQLite"]
         end
         P["PyAV / FFmpeg"]
-        W["WebM"]
-        T["Matroska"]
+        T["Matroska / WebM, Ogg, WAV, other"]
     end
     C["📱 Client"]
     O["OpenAI"]
@@ -21,10 +20,8 @@ flowchart TB
     I --> M
     I --> V
     I --> R
-    I -->|Via Confirmation Service| F
     A --> P
-    P --> W
-    P --> T
+    P -->|Classifies| T
     M --> O
     R --> FS
     F --> DB

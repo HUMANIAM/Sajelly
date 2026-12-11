@@ -22,10 +22,12 @@ Test design, executable changes, provider evaluation, privacy and access control
 ## 📦 Engineering artifacts
 
 - [System architecture](../../../../docs/architecture/README.md)
-- [Interaction Layer architecture](../../../../docs/architecture/interaction_service.md)
+- [Audio Decoder](../../../../docs/architecture/audio_decoder.md)
+- [Speech Model](../../../../docs/architecture/speech_model.md)
+- [Interaction Service](../../../../docs/architecture/interaction_service.md)
 - [Speech Model ADR](../../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)
 - [Provider boundaries](../../../../docs/architecture/adrs/voice-invocation/provider-boundaries.md)
 
 ## 🔗 PR
 
-Architecture is the first commit in the [TASK-023 design branch](https://github.com/HUMANIAM/WebAcademy/tree/doc/TASK-023-speech-model-design). Awaiting independent review by Claude and contributor approval.
+Architecture refinement is in [PR #160](https://github.com/HUMANIAM/WebAcademy/pull/160). Independent architecture review and low-level design remain open.
