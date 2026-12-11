@@ -6,12 +6,12 @@
 | 📅 Created | 2026-12-10 |
 | 🚦 Status | ⚪ `planned` |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
-| 🔗 Depends on | [TASK-022](TASK-022-speech-model-planning.md) |
-| 📦 PR | [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) — existing working PR; design delivery to determine |
+| 🔗 Depends on | [TASK-025 — Speech Model Requirements](TASK-025-speech-model-requirements.md) |
+| 📦 PR | Not yet created |
 
 ## 🎯 Outcome
 
-Define the provider-neutral Speech Model architecture and low-level contracts from approved planning. Decide the design delivery split when this task starts.
+Define the provider-neutral Speech Model architecture and low-level contracts from approved, merged planning and requirements. Decide the design delivery split when this task starts.
 
 ## ✅ Definition of Done
 
