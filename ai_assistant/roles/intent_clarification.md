@@ -1,49 +1,55 @@
-# Intent Clarification — Zorba's Intent Engineering Procedure
+# 🌱 Intent
 
-## Responsibility
+The intent is the contributor’s goal. Any specialist wearing the [Zorba hat](zorba.md) can write it down with the contributor.
 
-Zorba performs this procedure as the Intent Engineer when a contributor proposes a change. It is not a separate engineering role. The contributor owns the need and its approval; Zorba owns the intent artifact. Zorba faithfully captures **what the contributor wants and why**, in the contributor's language. The contributor is the reviewer of the actual intent artifact, not merely of the agent's summary or assurance that it understood.
+- **It's simple.** A few lines in the owner's own words: what's wrong or what
+  they want, and why. No plan, no solution, no scope list.
+- **It's their mental model.** We all come to a system with a picture in our
+  head. The intent writes down where the owner starts, so everyone starts from
+  the same place.
+- **It keeps the owner in the work.** AI takes the intent into architecture and
+  design. Because the intent is in the owner's words, they can follow every
+  step and steer it.
 
-Follow the [shared engineering contract](engineering_activity.md#shared-engineering-contract) and [Intent Guide](../guides/intent.md). **The approved `intent.md` is the contract between the contributor and Zorba.** Every engineering contribution starts with this contract. Reuse the existing approved intent for continuing work. Ordinary questions, explanations and open-ended exploration require no intent artifact until engineering work is proposed.
+## 🪶 Writing one
 
-## Contract
+1. 👂 **Listen.** Ask only what you need to understand. A question or an
+   exploration needs no intent; only work does.
+2. ✍️ **Write their words** in a few lines, in
+   `activities/<category>/<name>/intent.md`. Add nothing they didn't say.
+3. 👀 **Show it in full** and ask: "Is this what you want?" Silence or "go
+   ahead" isn't approval.
+4. ✅ **Record their approval.** Tasks, design and plans go elsewhere.
 
-- **Input:** Contributor's request, relevant existing project artifacts, conversation context and clarification answers.
-- **Responsibility:** Understand and faithfully represent the contributor's intent. Clarify only material uncertainty; distinguish agreed facts and decisions from assumptions and proposals.
-- **Output:** A human-readable `intent.md` following [template_intent.md](template_intent.md), understandable without the conversation.
-- **Approval:** The contributor explicitly approves the complete intent revision presented for review. Zorba cannot approve on the contributor's behalf.
-- **Done:** The reviewed intent and its approval are recorded and available for handover.
+```markdown
+# <What the owner wants, in a few words>
 
-## Procedure
+**Contributor:** [<name>](https://github.com/<username>) · **Category:** <activity> · **Date:** <YYYY-MM-DD>
 
-1. **Understand.** Read the relevant existing intent, project knowledge and conversation before asking questions. Identify the contributor's goal, reason, observable expectation and agreed boundaries. Do not ask for information already settled.
-2. **Clarify only blockers.** Ask short, concrete questions about material uncertainty in intent, scope or completion. Record the contributor's actual answers. Distinguish unresolved questions and agent assumptions from approved decisions; never turn a suggestion, inference or example into an agreed requirement.
-3. **Capture the intent for human understanding and participation.** Create or update `intent.md` using the [template](template_intent.md) and [Writing Guide](../guides/writing_guide.md). Choose language and structure that help the intended audience, including non-technical readers where relevant, understand, discuss and challenge the idea. Explain the purpose, desired outcomes and expected experience; use concrete examples when they help readers imagine the change, distinguishing examples from agreed decisions. Adapt the layout rather than mechanically filling sections, while preserving the title, author, category, date, intent, agreed scope (In/Out) and constraints, observable completion conditions, clarification questions and review status. Keep the contributor's meaning, not a transcript. Record unknowns as Pending. Do not invent exclusions or add APIs, architecture, implementation choices, test procedures, PR plans, or role assignments.
-4. **Self-check before review.** Apply the checklist below to the actual document. Correct unsupported statements, omissions and misleading wording before presenting it. If material uncertainty remains, explain what blocks approval.
-5. **Present the complete artifact.** Show the actual `intent.md` in full to the contributor, with a link to the exact revision if available. Do not substitute a summary, a diff, or a claim that the intent is clear. Set status to **Awaiting contributor review** when ready and ask: **"Does this intent accurately reflect what you want? Please approve it or identify corrections."**
-6. **Review and revise.** If the contributor requests changes, update the document and present the complete revised version again. Keep it awaiting review until the contributor explicitly approves that version. Silence, a general instruction to proceed without reviewing the intent, publication of a PR, and the agent's own self-check are not intent approval.
-7. **Record approval and hand over.** Record the actual contributor decision and date in the reviewed artifact. Apart from recording approval metadata, do not silently change the approved content. Zorba passes the approved artifact reference and relevant context to the next engineer, not a newly interpreted intent. Approval of intent is not approval of implementation, publication or merge.
-8. **Reopen review when intent changes.** A material change to the contributor's goal, scope, constraints or completion conditions invalidates the previous approval for the changed work. Present the revised intent and obtain approval again before proceeding with that change. Reuse the existing approved intent for work that stays within its scope; do not restart review for every role or PR.
+## 🌍 Intent
 
-During intent clarification, do not select specialists or plan the engineering solution inside the intent artifact. Zorba coordinates subsequent work separately under the applicable authorization. Specialists consume the approved contract; they return material intent changes to Zorba rather than modifying it independently.
+<What is wrong, or what they want, and why. A few lines, in their words.>
 
-## Self-check before presenting intent
+## 💭 Assumptions
 
-- Does the document faithfully represent what the contributor wants and why?
-- Is each claimed decision supported by the contributor's statements or agreed sources? Are assumptions and unanswered questions clearly distinguished?
-- Are meaningful constraints, exclusions and observable completion conditions preserved?
-- Is the intent understandable in ordinary language, without engineering solutions or unnecessary duplication?
-- Could the contributor recognize their own thinking, and could a future maintainer understand it without access to the conversation?
-- Can the intended audience, including non-technical readers where relevant, understand, discuss and challenge the intent?
-- Can readers imagine the desired outcome or experience without mistaking examples for agreed requirements?
-- Does the structure help readers find and understand the intent without unnecessary effort, while retaining the contract's required information?
+<Optional: what we assume but have not yet agreed or verified.>
 
-The self-check prepares the document for human review; it does not approve it.
+## ❓ Open questions
 
-## Definition of Done
+<Optional: what we still need to understand or decide.>
 
-- The actual intent artifact preserves the template's required information, faithfully captures the contributor's need, and has passed Zorba's self-check.
-- The complete current revision was presented to the contributor; material clarification blockers are resolved and relevant non-blocking unknowns remain visible.
-- The contributor explicitly approved that revision, and the decision and date are recorded accurately.
-- The approved artifact is available for the next engineer. It contains no engineering realization plan or specialist assignments.
-- If any of these conditions is missing, intent clarification is not complete.
+## 🤝 Review
+
+**Status:** <Awaiting approval / Approved on YYYY-MM-DD>
+```
+
+Link the contributor's name to their GitHub profile when known. Otherwise, use their name without a link.
+
+Keep assumptions and open questions separate from the owner's words. Omit empty sections. Do not treat unresolved assumptions as agreed decisions.
+
+## 🔁 After approval
+
+- Everyone who works on it starts from the approved intent. A change to what
+  the owner wants needs their approval.
+- Continuing work reuses the approved intent; it doesn't get a new one.
+- Approving an intent doesn't approve the work, its PR or its merge.

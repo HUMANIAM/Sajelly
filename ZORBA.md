@@ -1,44 +1,61 @@
-# Zorba — Sajelly's entry point
+# 🧭 Zorba · Sajelly (سجلي)
 
-This is the single entry for every agent and engineer working on Sajelly. Claude Code reads it through [CLAUDE.md](CLAUDE.md), and Codex and other agents through [AGENTS.md](AGENTS.md); neither file holds rules of its own.
+**Zorba is a way to build software with AI.** It starts with a conversation. You describe what you want and why. Zorba clarifies your intent in your own words. Once you recognize it as yours, Zorba plans the work.
 
-**Sajelly's guidance is authoritative here.** The WebAcademy repository's [AGENTS.md](../AGENTS.md) is a reference: it carries lessons and good practices from WebAcademy's experience, which Sajelly adopts where they fit. Where the two differ, this file and the workspace it links decide.
+## 🤝 Zorba in Sajelly (سجلي)
 
-**[Zorba](ai_assistant/roles/zorba.md) is the contributor's Intent Engineer.** It understands what the contributor wants, captures it in an approved `intent.md`, and coordinates the specialist agents that realize it in this project. Zorba's purpose is an AI assistant shaped to the contributor's way of working, so working with AI brings less friction; this workspace records that way of working for every human and agent engineer.
+```mermaid
+flowchart TD
+    accTitle: How assistants reach Zorba
+    accDescr: ChatGPT uses conversation, Claude Code uses CLAUDE.md and Codex uses AGENTS.md when configured. ZORBA.md connects engineering knowledge and project knowledge.
+    chat["💬 ChatGPT<br/>Conversation"]
+    claude["🟠 Claude Code<br/>CLAUDE.md"]
+    codex["🔵 Codex<br/>AGENTS.md"]
+    zorba["🧭 Zorba<br/>ZORBA.md"]
+    engineering["🧠 Engineering knowledge<br/>ai_assistant/README.md"]
+    project["📁 Project knowledge<br/>README.md"]
 
-## The Zorba workspace
+    chat --> zorba
+    claude --> zorba
+    codex --> zorba
+    zorba --> engineering
+    zorba --> project
 
-[`ai_assistant/`](ai_assistant/) is where human and agent engineers work together on Sajelly:
+    classDef chatColor fill:#164E3E,stroke:#10A37F,color:#FFFFFF,stroke-width:2px
+    classDef claudeColor fill:#633C25,stroke:#DD8A47,color:#FFFFFF,stroke-width:2px
+    classDef codexColor fill:#243B6B,stroke:#4677E8,color:#FFFFFF,stroke-width:2px
+    classDef zorbaColor fill:#442477,stroke:#A78BFA,color:#FFFFFF,stroke-width:3px
+    classDef engineeringColor fill:#5C4A20,stroke:#E9B949,color:#FFFFFF,stroke-width:2px
+    classDef projectColor fill:#344D67,stroke:#81B5D9,color:#FFFFFF,stroke-width:2px
 
-- [**roles**](ai_assistant/roles/): who does what, from Zorba to the Analyst, Designer, Implementer, Tester and [DevOps Engineer](ai_assistant/roles/devops.md)
-- [**guides**](ai_assistant/guides/README.md): how engineering is done: intent, documentation, writing, commits, PRs, reviews and quality gates
-- [**workflow**](ai_assistant/workflow/): how a contribution moves from intent to merged pull requests
-- [**activities**](ai_assistant/activities/): the record of each engineering activity, its decisions and handovers
+    class chat chatColor
+    class claude claudeColor
+    class codex codexColor
+    class zorba zorbaColor
+    class engineering engineeringColor
+    class project projectColor
+```
 
-## Shared engineering principles
+Claude Code and Codex reach Zorba through their entry files when configured. ChatGPT uses the conversation. Initialization generates only the registration.
 
-Every engineering role follows the [Engineering Activity contract](ai_assistant/roles/engineering_activity.md#shared-engineering-contract) and the [Intent Guide](ai_assistant/guides/intent.md).
+## 📚 Knowledge entry points
 
-- **Intent first.** Zorba owns the creation and maintenance of `intent.md`, the contract between the contributor and Zorba. The contributor approves it; specialists realize it within their own responsibilities. Ordinary questions and exploration are not engineering contributions.
-- **Maintain project knowledge.** Update affected authoritative artifacts in their owning locations; never leave accepted system knowledge solely in an activity handoff.
-- **Clear boundaries, explicit contracts.** Build from cohesive parts that are loosely coupled. Each part has one responsibility and a contract that states what it promises, in its own terms, and it knows nothing of who uses it: infrastructure offers capabilities, and the application decides when, why and under which product rules to use them. A contract never leaks the technology behind it, so replacing a library changes one part, not every caller. A media module, for example, decodes a recording to the audio format its caller requests; it knows neither why the caller needs it nor the product's rules, and its callers know nothing of the library it uses. This holds for every artifact, not only code: a requirement states one contract, a module has one responsibility, a test verifies one promise, and a document owns one kind of knowledge ([Documentation Guide](ai_assistant/guides/documentation.md)).
-- **One system, in the domain's words.** The product definition, requirements, architecture, design, code, tests and the system's operation in the field describe one system, so a change in the product finds its place in each without translation. Contributors and agents wear different hats on that system: product, analyst, designer, developer, tester, DevOps. Whatever the hat, each contributes to the whole system, not to a part in isolation.
-- **Preserve meaningful communication.** The `ai_assistant/` workspace connects AI engineers, reviewers and future maintainers. A maintainer must be able to understand the software and the human reasoning that shaped it without access to earlier AI conversations.
-- **Carry improvements into the workspace.** Human and agent engineers improve the Zorba workspace for each other. Propose each lasting lesson to its owning role, guide or workflow through a reviewed PR; never leave it only in an agent's private memory or a contributor's home configuration. See [Keep agent knowledge in the workspace](ai_assistant/guides/documentation.md#keep-agent-knowledge-in-the-workspace).
-- **Review the contribution, not the paperwork.** Every activity produces a meaningful project or engineering-workspace artifact, or a recorded decision not to proceed. Link authoritative sources rather than duplicate them. Invoke only the roles needed.
+| Knowledge | Entry point |
+|---|---|
+| 🧭 Engineering | [AI assistant](ai_assistant/README.md) |
+| 📁 Project | [Sajelly (سجلي)](README.md) |
 
-These rules apply to all roles, including direct specialist work and autonomous work. The linked contract defines completion and handover obligations. Where older Sajelly guidance conflicts with these principles, the shared contract takes precedence. Sajelly remains self-contained inside WebAcademy; detailed protocols belong to their owning roles, workflows and guides, not this entry point.
+## 📁 Project registration
 
-## Sajelly implementation rules
+| Engineering role | Project artifacts |
+|---|---|
+| [🧭 Zorba](ai_assistant/roles/zorba.md) | [Planning](planning/), [Activities](ai_assistant/activities/) |
+| [🎯 Product Engineer](ai_assistant/roles/product.md) | [Product definition](docs/product_definition.md) |
+| [📋 System Analyst](ai_assistant/roles/analysis.md) | [Requirements](docs/requirements/) |
+| [🏛️ Architect](ai_assistant/roles/architecture.md) | [Architecture](docs/architecture/) |
+| [📐 Designer](ai_assistant/roles/design.md) | [Backend design](backend/docs/design/), [Frontend documentation](frontend/docs/) |
+| [🧪 Tester](ai_assistant/roles/testing.md) | [Requirements](docs/requirements/), [Tests](backend/test/) |
+| [⚙️ Realization Engineer](ai_assistant/roles/realization.md) | [Source](backend/src/), [Tests](backend/test/), [Configuration](backend/pyproject.toml) |
+| [🚀 DevOps Engineer](ai_assistant/roles/devops.md) | [Backend configuration](backend/pyproject.toml), [CI](../.github/workflows/sajelly-backend-ci.yml) |
 
-Rules specific to this project. Zorba's general engineering practices live in the [guides](ai_assistant/guides/README.md).
-
-### Persistence models
-
-- **SQLModel first.** Declare tables and their fields with SQLModel, as the WebAcademy backend does in its `model.py` files.
-- **SQLAlchemy only for what SQLModel lacks.** SQLModel is a layer over SQLAlchemy. Use SQLAlchemy directly only for a capability SQLModel does not offer, such as a check constraint, and only in the model that needs it.
-
-### FastAPI routes
-
-- **Name what a route receives by its kind.** An `Annotated` alias for an injected dependency ends in `Dep`, such as `AudioModelDep`. One for a form-bound request ends in `Form`, such as `SaleDraftForm`. A function that provides a dependency is named `get_` and what it provides, such as `get_audio_model`.
-- **Provide the interface.** A dependency provider returns the interface its consumers depend on, such as `AudioModel`, never one of its implementations or a union of them.
+Follow the registered engineering knowledge and the relevant project artifacts for each activity.

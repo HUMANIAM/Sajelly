@@ -1,26 +1,33 @@
 # Writing for people first
 
-> *Raise your words, not your voice. It is rain that grows flowers, not thunder.*  
-> — Jalal al-Din Rumi
+> *Raise your words, not your voice. It is rain that grows flowers, not thunder.*
+>
+> *Attributed to Rumi*
 
-Everything we write in engineering — code and comments, docs and reports, config, commit messages, even the labels on our data — is read by a person in the end. Often a tired one, scanning for a single answer. Write for that person. Not for the machine, and not for show.
+Everything we write in engineering, from code and comments to documentation, reports, configuration, commit messages and even the labels on our data, is read by a person. Write for that person.
 
-Seven habits carry most of the weight.
+AI can generate more than we can read, understand or maintain. Our responsibility is to produce what people need, in a form they can understand.
 
-**Be understood before anything else.** Prefer the plain word to the clever one, and the short sentence to the long. Use the simplest language the idea allows. When a term can’t be avoided, define it once, in passing, and move on.
+**Be understood.** Choose simple words and clear sentences. Use technical terms when they carry meaning, and define unfamiliar terms once.
 
-**Give the writing a shape.** Lead with the point, then support it. One idea to a paragraph. The reader should feel a path under their feet, not a pile of facts to sort out alone.
+**Give writing a shape.** Start with the point. Connect ideas in a natural order. Help the reader follow your thinking.
 
-**Short, but whole.** Cut filler, never meaning. Brevity is respect for the reader’s time — but a sentence that carries real information has earned its place. Trim the words; keep the substance.
+**Keep it short, but whole.** Remove unnecessary words without losing meaning. Every sentence should earn its place.
 
-**Say what you mean, and mean what you say.** Match the words to the facts. Don’t hedge to sound safe or inflate to sound certain. If something is unknown, say so plainly — that is information too.
+**Be precise.** Say what you mean. Distinguish facts, assumptions and decisions. When something is unknown, say so.
 
-**Meet the reader where they are.** A non-technical reader should get the real idea in language they already own: simplified, never hollowed out. A technical reader should get the depth they came for: precise, but suited to the contributor. Never talk down, never perform. Choose words with a little compassion for who is reading them.
+**Know your reader.** Choose the language and level of detail that serve the reader's needs. Simplify without sacrificing meaning.
 
-**Walk them through.** Writing is taking someone’s hand and leading them across unfamiliar ground. Begin where they are standing. Move one step at a time. End somewhere they can act. They should close the page feeling they arrived — not that they were left in a field to find their own way out.
+**Guide the reader.** Begin with what they know. Build understanding one step at a time. Leave them knowing what to do next.
 
-**Make information visually readable.** Use meaningful headings, short paragraphs, examples, icons, emojis and diagrams where they help the reader understand, navigate or imagine an idea. Choose the structure and visual language to suit the reader and the kind of information. Visual elements should carry meaning, not merely decorate; keep text understandable without them. Clarity comes before formality, without sacrificing accuracy or completeness.
+## Writing conventions
 
-**The rule above the rest — contributor first.** When a choice is ever unclear, pick the version a person will understand and feel respected by.
+Use meaningful headings, short paragraphs, examples, icons and diagrams where they help. Keep text understandable without them. Link to authoritative sources and evidence.
 
-One test before you send anything: read it once as that tired reader. If you still know what it means and what to do next, it’s ready.
+Avoid em dashes (U+2014) in all contributor and agent writing. Use a period, comma, colon or parentheses instead. Preserve exact quotations and technical identifiers.
+
+<img src="../assets/zorba.svg" width="28" height="28" alt="🧭"> **Zorba identity.** Use the [shared icon](../assets/zorba.svg) with a text label, not a generic robot or provider logo. Identify the contributor, role and assistant separately. In GitHub comments and PRs, use the repository blob URL with `?raw=true` and 🧭 as alternative text. Use plain text where images are unsupported.
+
+Before publishing, read your work from the reader's perspective. Can they understand it? Can anything be removed without losing knowledge?
+
+**People first. Less is more.**

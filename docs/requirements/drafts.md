@@ -10,6 +10,8 @@ These requirements define how Sajelly reviews, corrects, preserves, and confirms
 
 ### DRAFT-001 — Confirm Replacement of Saved Records
 
+**Product:** [ENTRY-007](../product_definition.md#entry-007).
+
 **Requirement**
 
 When a user intends to replace an existing confirmed business record, Sajelly shall:
@@ -34,6 +36,8 @@ Replacing a customer's details shall preserve their internal identity according 
 
 ### DRAFT-002 — Review Proposed Details
 
+**Product:** [ENTRY-002](../product_definition.md#entry-002).
+
 **Requirement**
 
 Sajelly shall present the current draft for review before confirmation.
@@ -55,6 +59,8 @@ Draft corrections shall follow [DRAFT-003](#draft-003--apply-corrections-to-a-dr
 | Corrected draft presented | **Given** a draft that has been corrected<br>**When** the user reviews it again<br>**Then** the latest corrected information is presented. | — |
 
 ### DRAFT-003 — Apply Corrections to a Draft
+
+**Product:** [ENTRY-003](../product_definition.md#entry-003).
 
 **Requirement**
 
@@ -79,6 +85,8 @@ Corrections shall not automatically confirm a draft, as defined in [DRAFT-005](#
 
 ### DRAFT-004 — Handle Incomplete or Invalid Drafts
 
+**Product:** [ENTRY-006](../product_definition.md#entry-006).
+
 **Requirement**
 
 Sajelly shall preserve partial drafts when required information is missing, unclear, or invalid.
@@ -100,6 +108,8 @@ Sajelly shall preserve partial drafts when required information is missing, uncl
 | All blocking issues resolved | **Given** a draft with all blocking issues resolved<br>**When** validation succeeds<br>**Then** it becomes eligible for confirmation but is not automatically confirmed. | — |
 
 ### DRAFT-005 — Confirm Reviewed Draft
+
+**Product:** [ENTRY-004](../product_definition.md#entry-004), [ENTRY-005](../product_definition.md#entry-005).
 
 **Requirement**
 
@@ -141,6 +151,8 @@ These checks shall apply again to every subsequent confirmation attempt.
 
 ### DRAFT-006 — Resume Unfinished Work
 
+**Product:** [ENTRY-008](../product_definition.md#entry-008).
+
 **Requirement**
 
 Sajelly shall preserve unfinished draft progress across application closures and backend restarts.
@@ -159,11 +171,13 @@ Sajelly shall preserve unfinished draft progress across application closures and
 | Reopen the application | **Given** an unfinished draft with multiple corrections<br>**When** the application is closed and reopened<br>**Then** the latest draft information and unresolved issues remain available. | — |
 | Backend restart | **Given** an unfinished draft<br>**When** the backend restarts<br>**Then** an authorized user can retrieve and resume its latest persisted state. | — |
 | One draft across corrections | **Given** multiple corrections to the same draft<br>**When** unfinished entries are listed<br>**Then** they appear as one unfinished draft rather than separate entries. | — |
-| Another user resumes | **Given** one authorized user starts a draft<br>**When** another authorized user resumes it<br>**Then** the latest information is available according to ACCESS-002. | — |
+| Another user resumes | **Given** one authorized user starts a draft<br>**When** another authorized user resumes it<br>**Then** the latest information is available according to [ACCESS-002](../product_definition.md#access-002). | — |
 | Confirmed draft leaves the list | **Given** a confirmed draft<br>**When** unfinished entries are listed<br>**Then** that draft no longer appears in the list. | — |
 | Resume without confirming | **Given** an unfinished draft is resumed<br>**When** the user continues working<br>**Then** no confirmation occurs automatically. | — |
 
 ### DRAFT-007 — Preserve Record History
+
+**Product:** [ENTRY-009](../product_definition.md#entry-009).
 
 **Requirement**
 

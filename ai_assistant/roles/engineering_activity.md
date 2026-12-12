@@ -1,95 +1,43 @@
-# Engineering Activity
+# 🧭 Engineering Activity
+
+An engineering activity turns an approved intent into an engineering outcome. It can contain several tasks and contributions.
 
 ## Shared engineering contract
 
-**Mandatory for every role and engineering activity.** The repository must enable the contributor, reviewers and future maintainers to understand the software and the human reasoning that shaped it without access to earlier AI conversations.
+Every role follows this contract and the [shared engineering principles](../README.md#shared-engineering-principles).
 
-- **Intent:** The first engineering artifact is `intent.md`, the contract between the contributor and [Zorba, the Intent Engineer](zorba.md). Zorba owns its creation and maintenance using the [intent clarification procedure](intent_clarification.md); the contributor approves its content. Specialists consume the approved contract and realize it through their own engineering responsibilities. They do not create a competing intent or change the agreed scope. Reuse the approved intent for continuing work; ordinary questions and exploration need no activity.
-- **Contribution:** Each activity produces a meaningful change to a project artifact or engineering-process artifact, or records a justified decision not to proceed. Each role maintains the affected authoritative knowledge it owns. Do not change unaffected sources merely to satisfy a checklist.
-- **Communication:** The `ai_assistant/` workspace is a persistent communication channel among AI engineers, reviewers and future maintainers. Preserve useful context, discoveries, rationale (including significant rejected alternatives), scope, assumptions, open questions, evidence and guidance for the next engineer. Use the smallest useful artifact or update an existing one; do not copy transcripts or duplicate authoritative definitions.
-- **Authority:** Project documentation, code, tests and configuration own the knowledge appropriate to their purpose; role, guide and workflow artifacts own engineering-process policy. Activity artifacts link those sources and explain the contribution. A proposed decision must not be presented as accepted or implemented. Significant accepted decisions belong in their authoritative location.
-- **Loose coupling:** Every role must follow the [Documentation Guide](../guides/documentation.md) when creating, updating or reviewing engineering artifacts. Preserve artifact ownership and keep collaboration context separate from system knowledge.
-- **Completion:** Before handover or reporting completion, identify the approved intent, affected authoritative artifacts (or explain why none needs change), meaningful communication/evidence, unresolved blockers and next owner when applicable. The receiving engineer and reviewer must be able to proceed using the repository alone. Zorba checks these obligations without substituting its judgment for specialist or human approval.
-
-The [Intent Guide](../guides/intent.md) governs communication and intent capture. This contract takes precedence over older Sajelly role/workflow wording that conflicts with intent ownership, mandatory intent or authoritative knowledge maintenance.
-
-## Responsibility
-
-An Engineering Activity connects an approved [intent](template_intent.md) to its realization, verification and review. The [activity contract](#activity-contract) guides engineering planning and communication after intent approval; it is not a second intent template.
-It supports feature implementation, bug fixes, quality setup, documentation,
-refactoring, operations, and other engineering work.
-
-Any engineering specialist can describe and carry forward an activity.
-Tasks, commits, and PRs realize its outcome; one activity can require several
-focused changesets. An activity category does not force every commit to use the
-same intention: feature implementation can produce doc, feature, and test commits,
-as defined in the [activity categories](#activity-categories).
-
-## Activity categories
-
-Use one of these categories to describe an engineering activity.
-
-| Category | Intention |
-| --- | --- |
-| **`host_fix`** | Correct a problem in hosting, deployment, infrastructure, a runtime environment, or environment-specific configuration without changing the intended product behavior. |
-| **`bug_fix`** | Correct observable software behavior that does not meet its accepted requirement or intended outcome. |
-| **`feature`** | Add or intentionally change a user-facing or system capability. |
-| **`doc`** | Add, correct, or clarify documentation or durable project knowledge without changing executable behavior. |
-| **`refactor`** | Improve internal structure or maintainability without intentionally changing observable behavior. |
-| **`chore`** | Perform repository or engineering maintenance that does not fit another intention, such as dependency, tooling, or housekeeping work. |
-| **`test`** | Add or improve tests, fixtures, test tooling, or verification evidence without intentionally changing production behavior. |
+| Step | Artifact |
+|---|---|
+| 🌱 Agree on the goal | [Intent](intent_clarification.md) |
+| 📋 Plan the work | [Task and Definition of Done](../../planning/task_template.md) |
+| ⚙️ Carry out the work | [Workflow and roles](../workflow/README.md) |
+| 🤝 Share the contribution | [Handover](../contribution/handover.md) |
+| 🔍 Assess the outcome | [Review](reviewer.md) |
 
 ## Activity contract
 
-Use this contract to guide engineering work and handovers. Reuse the approved intent by reference; keep planning details in the appropriate activity communication or delivery plan, not in intent.md. Required information may already exist in linked artifacts; do not force separate files or repeated sections. Keep unknown facts explicit. The example illustrates the information, not a mandatory document format.
+Keep the activity under `activities/<category>/<name>/`.
 
-| Field | What it tells the reader | Required | Generation guidance |
-| --- | --- | --- | --- |
-| **Intent** | Who is asking for what, and why it matters. | Yes | Preserve the initiating request and its reason. Describe the need without inventing a solution. |
-| **Category** | The kind of engineering activity. | Yes | Select exactly one value from the finite set of [activity categories](#activity-categories). Classify the requested activity; individual commits use the intention matching their own outcome. |
-| **Expected outcome** | What should be different when the activity is finished. | Yes | State the observable result of the requested activity. |
-| **Scope** | What this activity includes and excludes. | When boundaries need clarification | Name the included work and relevant exclusions. Preserve unresolved boundaries as open questions. |
-| **Completion conditions** | What observable result would demonstrate completion. | Yes | Describe the evidence needed to establish the expected outcome. Keep future checks distinct from executed results. |
-| **Open questions** | Missing information that needs investigation or clarification. | When unknowns remain | State the unknown and what must be established. Do not silently convert an assumption into a fact. |
-| **References** | Supporting project context. | When sources are available | Link relevant supplied or verified issues, documentation, code, tests, or discussions. Do not fabricate links. |
-| **Changeset intentions** | The activity's intended repository changes. | Yes | State the intended change scope, or that no repository change is expected. Reference a delivery plan when applicable. |
+- Reuse the approved intent. Define the outcome, scope and completion conditions in the task or activity.
+- Update the artifacts that own the knowledge, following the [documentation guide](../guides/documentation.md).
+- Every contributing role persists its handover in the activity folder. The published review presents that document with current verification evidence.
+- Authors self-review against the same assessment standard as reviewers. Report gaps and blockers before requesting independent review.
 
-Engineers plan and deliver the activity's changes under the
-[commit guide](../guides/git_commit_guide.md#changeset-intentions) and
-[PR guide](../guides/pr_description_guide.md#reviewable-changesets).
+An activity may also record a justified decision not to proceed.
 
-## Example — Duplicate payment
+## Activity categories
 
-*Illustrative example, not an approved Sajelly activity.*
+| Category | Purpose |
+|---|---|
+| `feature` | Add or change a capability. |
+| `bug_fix` | Correct unintended behavior. |
+| `host_fix` | Correct hosting or environment issues. |
+| `refactor` | Improve structure without changing behavior. |
+| `doc` | Improve documentation or durable knowledge. |
+| `test` | Improve tests or verification evidence. |
+| `chore` | Maintain tooling, dependencies or the repository. |
+| `review` | Assess a contribution and agree on findings. |
+| `release` | Prepare and publish a version of the software. |
+| `deploy` | Install or update a version in a target environment. |
 
-### Intent
-
-A seller using Sajelly has reported that one confirmed payment sometimes appears twice. Incorrect balances make the ledger unreliable.
-
-### Category
-
-`bug_fix`
-
-### Expected outcome
-
-A single confirmed payment is recorded once, including when a request is retried.
-
-### Scope
-
-Investigate the payment confirmation and recording path. Do not redesign unrelated customer features.
-
-### Completion conditions
-
-Demonstrate the duplicate-payment failure, implement a correction, add a regression test, and record the verification result.
-
-### Open questions
-
-What action triggers duplication? Unknown; investigation required.
-
-### References
-
-The triggering issue and relevant implementation/tests have not been supplied. Obtain these sources during investigation.
-
-### Changeset intentions
-
-A focused payment-recording correction and regression test; exclude unrelated customer-management changes.
+Choose the category that matches the activity. Classify each commit by its own purpose using the [commit guide](../contribution/git.md#-commit).

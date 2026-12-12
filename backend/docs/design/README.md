@@ -1,172 +1,37 @@
-# Sajelly Backend — Low-Level Design
+# 🧩 Backend Design
 
-**Implementation status:** the modules exist as documented contracts; their behavior is not yet implemented.
+The backend connects voice interaction, audio decoding, speech interpretation and storage. See the [architecture](../../../docs/architecture/README.md#4-components-and-responsibilities) for the system view.
 
-**Decisions:**
-- [One audio model understands and speaks](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)
-- [The backend checks every recording before the model hears it](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)
-- [Temporary proposals in a bounded store](../../../docs/architecture/adrs/drafts/temporary-proposals.md)
+## 📐 Components
 
-## 1. Component
+<a id="bounded-recording-decoding"></a>
 
-The `speech_entry` package realizes the [Interaction Layer](../../../docs/architecture/interaction-layer.md)'s **Speech Workflow**, **Provider Adapters**, **Active proposal** and the balance part of **Customer and Sale Rules**. It runs a voice interaction session that drafts a sale, through three operations:
-- **start** the session with a recording
-- **correct** the draft with another recording
-- **speak** a report on request
-
-The session is a list of turns: each keeps the user's recording, its language and currency, and the audio model's answer, and every turn is the session's next revision. Each turn has a state: a correction is ongoing while the model works, then becomes the draft, and the draft it replaces becomes corrected; a cancelled correction stays cancelled, and a correction the model cannot answer becomes failed. Neither replaces the draft. A session always has exactly one draft; on confirmation it is copied to the ledger (its own slice).
-
-Requirements realized:
-- [VOICE-001](../../../docs/requirements/voice_interaction.md#voice-001--describe-one-customer): one customer
-- [VOICE-003](../../../docs/requirements/voice_interaction.md#voice-003--correct-through-voice-or-typing) and [DRAFT-003](../../../docs/requirements/drafts.md#draft-003--apply-corrections-to-a-draft): spoken correction
-- the recording rules of [VOICE-005](../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)
-- the backend side of [VOICE-007](../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback) and [DRAFT-002](../../../docs/requirements/drafts.md#draft-002--review-proposed-details): the note, its summary, and failures with a code the client maps and an explanation in the user's language
-
-The component does not:
-- store anything durably, authenticate, or save on Confirm
-- recover from failures
-- validate amounts or report inconsistencies
-
-Confirm, in this slice, sends no request. Cancel names the session; its ongoing correction is cancelled and the draft stays as it was ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)).
-
-**Language and currency:** each recording names the language it is spoken in and the currency of its amounts, so the user can switch either mid-conversation. The first release supports Egyptian Arabic (`ar-EG`) and Egyptian pounds (`EGP`), listed in [`schema.py`](../../src/speech_entry/schema.py); the rest of the component takes them as values.
-
-**Example:** طارق حسين bought an عجانة حلة صغيرة for 15,000 EGP and paid 3,000 EGP.
-1. The recording goes to `POST /voice-interaction/draft` with `language` `ar-EG` and `currency` `EGP`. The model returns the whole note and a summary, and the backend calculates remaining 12,000 and stores revision 1.
-2. The user taps Play; the client sends the reply to `POST /speak`.
-3. The user says «هو دفع ٤ آلاف مش ٣». The recording goes to `POST /voice-interaction/draft/correction` with the session's id, `language` `ar-EG` and `currency` `EGP`. The model returns the whole corrected note, and the backend recalculates remaining 11,000 and returns revision 2.
-
-## 2. Physical structure
-
-Each module documents its own contracts in code.
-
-| Path (`Sajelly/backend/`) | Responsibility |
+| Component | Design and contracts |
 | --- | --- |
-| [`pyproject.toml`](../../pyproject.toml) | Declares the [dependencies](#dependencies) and finds the packages under `src`. |
-| [`src/app.py`](../../src/app.py) | Assembles the application and includes the speech-entry routers. Each time it starts, it reads its configuration and builds what every request shares: the audio model the configuration selects and one empty voice interaction store. |
-| [`src/config.py`](../../src/config.py) | Sajelly's configuration, read once from the environment; it builds the audio model settings. |
-| [`src/speech_entry/route.py`](../../src/speech_entry/route.py) | The endpoints of the [HTTP contract](#4-http-contract), the wiring of configuration, model and service, and the status for each failure. No rules. |
-| [`src/speech_entry/schema.py`](../../src/speech_entry/schema.py) | What the endpoints receive and send, the supported languages and currencies, and `SajellyRequestValidationError` for a request that does not match its model. |
-| [`src/speech_entry/errors.py`](../../src/speech_entry/errors.py) | `SajellyError`, the shape every failure shares: a stable code, the values that explain it, and a message per language. Each layer defines its failures beside the rule that raises them. |
-| [`src/speech_entry/media.py`](../../src/speech_entry/media.py) | `VoiceRecording`, a submitted recording with its locale, as a value the voice turn keeps, and the audio the model hears (`AudioInput`, WAV) and speaks (`SpokenAudio`, MP3). Checks a recording against the limits, decodes it, and defines the error for each refused recording. |
-| [`src/speech_entry/sale_model.py`](../../src/speech_entry/sale_model.py) | The customer and sale drafts, with the balance rule, and the confirmed ledger records. |
-| [`src/speech_entry/voice_interaction_model.py`](../../src/speech_entry/voice_interaction_model.py) | The voice interaction session and its turns, the `Locale` each turn is spoken in, the audio model's answer (`TurnAnswer`) and the draft it carries (`SaleNoteDraft`), with the constraints the database enforces. |
-| [`src/speech_entry/voice_interaction_store.py`](../../src/speech_entry/voice_interaction_store.py) | The store's interface, `VoiceInteractionStore`: only what the service needs (open, begin, complete, fail or cancel a correction, get the draft), its errors, and its bound, `MAX_VOICE_INTERACTIONS`. |
-| [`src/speech_entry/sqlite_voice_interaction_store.py`](../../src/speech_entry/sqlite_voice_interaction_store.py) | The store backed by an in-memory SQLite database through SQLModel. |
-| [`src/speech_entry/audio_model.py`](../../src/speech_entry/audio_model.py) | Defines the audio-model interface, the provider-neutral settings an audio model is constructed with, and its error. It answers in the `TurnAnswer` a turn keeps. |
-| [`src/speech_entry/openai_audio_model.py`](../../src/speech_entry/openai_audio_model.py) | The audio model backed by OpenAI. |
-| [`src/speech_entry/stub_audio_model.py`](../../src/speech_entry/stub_audio_model.py) | A scripted audio model, for running the backend without a provider. It starts with no answers; whoever runs it, such as a test, scripts them and reads what it was asked. |
-| [`src/speech_entry/service.py`](../../src/speech_entry/service.py) | Coordinates each request: checks the business rules, delegates to the audio model and the voice interaction store, and returns the outcome. Both collaborators are injected, so tests can replace them. |
+| 🎵 Audio Decoder | [Design](../../../docs/architecture/audio_decoder.md) · [Public contract](../../src/speech_entry/audio_decoder.py) |
+| 🧠 Speech Model | [Component and design references](../../../docs/architecture/speech_model.md) |
+| ⚙️ Interaction Service | [Component](../../../docs/architecture/interaction_service.md) |
+| 🗂️ Voice Interaction Store | [Storage decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md) |
+| 🌐 HTTP interface | [Existing route](../../src/speech_entry/route.py) · [Request contracts](../../src/speech_entry/schema.py) |
 
-### Dependencies
+## 🧪 Verification
 
-The [architecture](../../../docs/architecture/README.md#external-dependencies) lists the system's external dependencies. This is where the component relies on them, and why.
+<a id="5-verification"></a>
 
-| Dependency | Relied on by | Why |
-| --- | --- | --- |
-| OpenAI API (`gpt-audio-1.5`) | `openai_audio_model.py` | One model understands recordings and speaks summaries ([decision](../../../docs/architecture/adrs/voice-invocation/single-audio-model.md)). |
-| FastAPI and Uvicorn | `app.py`, `route.py` | The backend's HTTP framework and server. Code that uses FastAPI follows the agent skill bundled with the installed version, at `fastapi/.agents/skills/fastapi/SKILL.md` in the environment's `site-packages`, for example `.venv/lib/python3.11/site-packages/fastapi/.agents/skills/fastapi/SKILL.md`. |
-| SQLModel (SQLite, in memory) | `sale_model.py`, `voice_interaction_model.py`, `sqlite_voice_interaction_store.py` | Tables whose constraints guard every change, without persistence ([decision](../../../docs/architecture/adrs/drafts/temporary-proposals.md)). |
-| pydantic-settings | `config.py` | Reads and checks the configuration from the environment once, when the server starts. |
-| python-multipart | `route.py` | FastAPI needs it to read `multipart/form-data`, the format recordings arrive in. |
-| PyAV (`av`) | `media.py` | Decodes WebM for the model ([decision](../../../docs/architecture/adrs/voice-invocation/server-side-recording-checks.md)). |
-| httpx2 | `openai_audio_model.py` | An async HTTP client for the provider, so no provider SDK is added. |
+[Backend tests](../../test/) · [Quality gates](../../../ai_assistant/guides/quality_gates.md)
 
-## 3. Logical structure
+## Implementation conventions
 
-| View | Shows | Review question |
-| --- | --- | --- |
-| [Classes](diagrams/speech-entry-classes.puml) | The modules' classes and how they collaborate | Does each class own one responsibility, and does the audio model know nothing about its consumers? |
-| [Sequence](diagrams/speech-entry-sequence.puml) | Create, correct and speak, with where each failure arises | Is every recording problem reported before the model is called, and does the draft change only after the model answers? |
+### Persistence models
 
-The Contributor renders the images.
+- **SQLModel first.** Declare tables and their fields with SQLModel, as the WebAcademy backend does in its `model.py` files.
+- **SQLAlchemy only for what SQLModel lacks.** SQLModel is a layer over SQLAlchemy. Use SQLAlchemy directly only for a capability SQLModel does not offer, such as a check constraint, and only in the model that needs it.
 
-## 4. HTTP contract
+### FastAPI routes
 
-```
-/api/sales
-├── voice-interaction
-│   └── draft
-│       └── correction
-│           ├── cancel
-│           └── confirm        (ledger slice, not designed here)
-├── speak
-└── form
-    └── submit                 (form slice, not designed here)
-```
+- **Name what a route receives by its kind.** An `Annotated` alias for an injected dependency ends in `Dep`, such as `AudioModelDep`. One for a form-bound request ends in `Form`, such as `SaleDraftForm`. A function that provides a dependency is named `get_` and what it provides, such as `get_audio_model`.
+- **Provide the interface.** A dependency provider returns the interface its consumers depend on, such as `AudioModel`, never one of its implementations or a union of them.
 
-| Endpoint | Request | Response |
-| --- | --- | --- |
-| `POST /voice-interaction/draft` | `multipart/form-data`: `audio` (WebM), `language` (`ar-EG`), `currency` (`EGP`) | 200 `SaleDraftResponse` |
-| `POST /voice-interaction/draft/correction` | `multipart/form-data`: `audio` (WebM), `voice_interaction_id`, `language` (`ar-EG`), `currency` (`EGP`) | 200 `SaleDraftCorrectionResponse` (the shape of `SaleDraftResponse`) |
-| `POST /voice-interaction/draft/correction/cancel` | JSON `{"voice_interaction_id": string}` | 204, no body |
-| `POST /speak` | JSON `{"report": string}` | 200 `audio/mpeg`: the report, spoken |
-| `POST /voice-interaction/draft/correction/confirm` | JSON `{"voice_interaction_id": string, "revision": int}` | ledger slice |
-| `POST /form/submit` | manually entered or edited details; for an agent draft, its `voice_interaction_id` and `revision` | form slice |
+## 📚 Previous design
 
-```
-SaleDraftResponse                   the session's latest turn
-{ "voice_interaction_id": string, "revision": int,
-  "language": string,               this turn's language
-  "currency": string,               this turn's currency
-  "draft": null | {                 the draft the model understands
-     "customer":   null | { "customer_id", "first_name", "middle_name",
-                            "last_name", "identifying_note": string|null },
-     "sale_order": null | { "products": string[], "total": int|null,
-                            "paid": int|null, "remaining": int|null } },
-  "reply": string }                 what the model said; it can ask a question
-
-errors  { "error": string,       a stable code the client maps to its own words
-          "detail": string,      the failure explained to the user
-          "context": { string: number | string } }   the values the explanation uses
-```
-
-- **Requests are validated** by Pydantic models in [`schema.py`](../../src/speech_entry/schema.py), which all inherit `SajellyRequest`, so a rejected request raises `SajellyRequestValidationError`; responses carry the voice interaction's meaning, following the storage model.
-- **No sale understood:** `draft` is `null`, and the model's `reply` says what it could not understand and which details a sale requires. The turn is still the session's draft, so the user corrects it.
-- **`null`** means the user did not give that detail; the client shows «غير محدد». `products` is `[]` when none were given.
-- **Revision:** every turn is the session's next revision, from 1, with no special case for a reply that only asks. A correction always applies to the draft, so it names no revision; at most one correction is ongoing.
-- **Speak** speaks any report the client sends; it needs no session. The language it speaks in is fixed for now, in `openai_audio_model.py`.
-- **Cancel:** names only the session. If a correction is ongoing, its turn becomes cancelled: when the model answers, the answer is kept on that turn, the request is answered 499, and the draft stays as it was. Without an ongoing correction, the cancel is answered 409 `no_ongoing_correction`; the first draft can never be cancelled.
-
-| Status | `error` | When | `context` |
-| --- | --- | --- | --- |
-| 400 | `malformed_request` | The request does not match its model in `schema.py`: for example, no `audio`, no `voice_interaction_id`, or a `language` or `currency` that is missing or not supported. A rule beyond the model is its owner's failure, below | `field`, `expected`: the first field that failed |
-| 413 | `recording_too_large` | `audio` is larger than `MAX_RECORDING_BYTES` | `size_mb`, `limit_mb` |
-| 415 | `unsupported_recording` | `audio` is not a decodable WebM recording, including an empty file | none |
-| 404 | `voice_interaction_not_found` | The session is not in the store: never started, pushed out by newer sessions, or lost in a restart | none |
-| 409 | `ongoing_correction` | A correction arrives while the session has one ongoing | none |
-| 409 | `no_ongoing_correction` | A cancel arrives while the session has no ongoing correction | none |
-| 502 | `audio_model_failed` | The provider is unreachable, returns an error, or replies in an unusable shape. A correction is kept as failed, the draft stays as it was, and the session takes the next correction | none |
-| 499 | `correction_cancelled` | The correction was cancelled while it was ongoing; its answer is kept, and the draft stays as it was | none |
-
-**Order:** checks run in the table's order, from 400 down to 502. Every recording problem is reported before the session is looked up. A cancel is noticed when the model's answer is kept, so 499 comes last.
-
-**Startup:** the server reads its configuration when it starts. If the real model is selected without a `SAJELLY_AUDIO_MODEL_API_KEY`, or the model choice is unknown, it refuses to start and logs why. A misconfigured deployment is an operational failure to investigate, never an answer to a request. With `SAJELLY_AUDIO_MODEL=stub` it starts without a key, with an audio model that answers only what is scripted. Each start begins with an empty store.
-
-**Messages:** the client maps each `error` to its own words; `detail` is the backend's explanation for the person.
-- **Owned by the error:** each failure is a `SajellyError` and explains itself in a supported language, filled in with its `context`. No model is called for it. The route only gives each one its status.
-- **Language:** the first supported language the request's `Accept-Language` names, or Egyptian Arabic.
-- **Logs:** a separate technical English line, never shown to the user.
-- **Spoken version:** the client gives each `error` a fixed, pre-voiced clip.
-
-In Egyptian Arabic, the first release's language:
-
-| `error` | `detail` |
-| --- | --- |
-| `malformed_request` | «الطلب فيه مشكلة في {field}: المتوقع {expected}. صحّح الطلب وابعته تاني.» |
-| `recording_too_large` | «حجم التسجيل {size_mb} ميجا، والحد {limit_mb} ميجا. سجّل تاني وخليه أقصر.» |
-| `unsupported_recording` | «مقدرناش نسمع التسجيل ده. سجّل تاني من التطبيق.» |
-| `voice_interaction_not_found` | «الملاحظة دي مبقتش موجودة. ابدأ تسجيل جديد.» |
-| `ongoing_correction` | «لسه بنفهم التصحيح اللي فات. استنى شوية أو ألغيه.» |
-| `no_ongoing_correction` | «مفيش تصحيح شغال دلوقتي، والملاحظة زي ما هي.» |
-| `audio_model_failed` | «حصلت مشكلة واحنا بنفهم التسجيل، ومفيش حاجة اتغيرت في الملاحظة. جرّب تاني بعد شوية.» |
-| `correction_cancelled` | «تم إلغاء الطلب» |
-
-## 5. Verification
-
-| Level | Location | Verifies | Model |
-| --- | --- | --- | --- |
-| **Unit** | `src/speech_entry/test/unit/` | One rule each: balance, the turn lifecycle and eviction, the size limit, each failure's code and explanation. `VoiceInteractionService` with both collaborators injected: the order of its calls, each failure it passes on, a failed and a cancelled correction, and speak | none, or test doubles of both collaborators |
-| **Component** | `src/speech_entry/test/component/` | `VoiceInteractionService` with the real `SqliteVoiceInteractionStore`: start, correct, clarification, unusable reply, an ongoing correction and its cancel, speak and its failure | `StubAudioModel` |
-| **Integration** | `test/integration/` | The OpenAI model against the real provider with the four [voice-entry fixtures](../../../product-backlog/data/voice_entry/audio_transcript.json), including a correction that must keep every other detail; skipped without `SAJELLY_AUDIO_MODEL_API_KEY` | real |
-| **System** | `test/system/` | The assembled app over HTTP: the endpoints, every status with its code and explanation, the language and currency of each turn, and the health endpoint | `StubAudioModel`, as the app runs with `SAJELLY_AUDIO_MODEL=stub` |
+[Earlier combined backend design](https://github.com/HUMANIAM/WebAcademy/blob/bfdd7338c29a8ba74119ebf906296bdff38882b7/Sajelly/backend/docs/design/README.md) preserves the previous HTTP, storage and interaction proposals and diagrams. Use it as historical reference, not as the current contract. The owning requirements and component designs take precedence.

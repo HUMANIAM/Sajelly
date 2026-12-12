@@ -10,7 +10,7 @@ title Sale draft by voice — start, correct, speak
 participant Client
 participant "route" as Route
 participant "VoiceInteractionService" as Service
-participant "media" as Media
+participant "audio decoder" as Media
 participant "VoiceInteractionStore" as Store
 participant "AudioModel" as Model
 
@@ -20,10 +20,29 @@ alt malformed request
   Route --> Client : 400
 end
 Route -> Service : start(recording)\nor correct(id, recording)
-Service -> Media : validate_recording(recording.webm)
-alt too large / not WebM
-  Service --> Client : 413 / 415 (model not called)
+Service -> Service : validate_recording: encoded size first
+break empty or oversized recording
+  Service --> Route : EmptyRecording / RecordingTooLarge
+  Route --> Client : 422 / 413
 end
+Service -> Media : decode_to(recording.webm, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)
+note right of Media : Consume normalized frames incrementally.\nReject before accumulating a frame beyond the duration limit.
+break duration exceeded
+  Media --> Service : DecodedDurationExceeded
+  Service --> Route : RecordingTooLong(limit_minutes=MAX_RECORDING_SECONDS / 60)
+  Route --> Client : 422 recording_too_long\ncontext: limit_minutes
+end
+break audio cannot be decoded
+  Media --> Service : UndecodableRecording
+  Service --> Route : UnsupportedRecording
+  Route --> Client : 415
+end
+Media --> Service : DecodedRecording (container, audio)
+break unsupported container
+  Service --> Route : UnsupportedRecording
+  Route --> Client : 415
+end
+Service -> Service : return AudioInput
 opt correct
   Service -> Store : get_draft(id)
   alt not in the store

@@ -1,0 +1,30 @@
+# 🤖 AI assistant
+
+Every contributor and AI assistant starts here. Read the shared principles, then open the [role](roles/README.md) responsible for your task.
+
+## Shared engineering principles
+
+- **Clarify intent.** Answer questions directly. Start changes from the contributor’s approved intent. [Intent](roles/intent_clarification.md)
+- **Use the customer’s words.** Describe the same behavior consistently in the product, requirements, design, code, and tests.
+- **Keep it simple.** Reuse what fits. Add only what the agreed outcome needs.
+- **Keep decisions with their owner.** Record each decision and its reason in the document that owns it. Link to it from elsewhere.
+- **Resolve contradictions.** Check the owning source. If the answer is still unclear, ask the person or role responsible. [Engineering questions](guides/engineering_questions.md)
+- **Verify the result.** Show the contributor evidence that the change meets the agreed intent.
+- **Learn from corrections.** When a mistake repeats, fix the guidance or check that allowed it. Verify the fix on the next contribution.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| [`zorba init`](skills/zorba-init/SKILL.md) | Register the current project, or use `-p` / `--project` to select another directory. |
+
+## Find your next step
+
+Follow the [workflow](workflow/README.md) to see how roles work together. Use the [engineering activity contract](roles/engineering_activity.md#shared-engineering-contract) for completion and handover.
+
+| Where to go | What you’ll find |
+| --- | --- |
+| [Roles](roles/README.md) | Who owns each engineering decision. |
+| [Guides](guides/README.md) | How to write, build, and verify a contribution. |
+| [Contribution](contribution/README.md) | The review loop and the Git and GitHub tools. |
+| [Activities](activities/) | The intent, decisions, and handovers for a piece of work. |

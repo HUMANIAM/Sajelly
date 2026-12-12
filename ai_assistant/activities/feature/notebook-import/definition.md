@@ -18,7 +18,7 @@ between design and implementation, and approval before merge, still apply.
 
 ## Sources and current state
 
-The [epic](../../../product-backlog/epics/EPIC-001-notebook-import/README.md)
+The [epic](../../../../planning/epics/EPIC-001-notebook-import/README.md)
 indexes the exact supplied sources. Source baseline: parent commit
 `8c232cea9fdb5978073740f03664ba0ec2771624`. Legacy `EP-05` is mapped to the
 existing directory ID `EPIC-001`; its original feature file described epic-wide
@@ -31,7 +31,7 @@ retaining their current document status labels. No new approval is inferred.
 Sajelly still has no implementation. The now-authorized runtime/access and
 customer/ledger foundation will be delivered as explicit prerequisite PRs;
 sample/provider evidence remains a separate acceptance gate described in
-[tasks](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md).
+[tasks](../../../../planning/epics/EPIC-001-notebook-import/tasks.md).
 
 ## Scope and constraints
 
@@ -66,9 +66,9 @@ or PR approval is fabricated; the design PR must be reviewed before code begins.
 
 ## Artifact map
 
-- [Epic and feature records](../../../product-backlog/epics/EPIC-001-notebook-import/README.md)
-- [Tasks and prerequisites](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md)
-- [Requirement/verification traceability](../../../product-backlog/epics/EPIC-001-notebook-import/traceability.md)
+- [Epic and feature records](../../../../planning/epics/EPIC-001-notebook-import/README.md)
+- [Tasks and prerequisites](../../../../planning/epics/EPIC-001-notebook-import/tasks.md)
+- [Requirement/verification traceability](../../../../planning/epics/EPIC-001-notebook-import/traceability.md)
 - [Planning contract](feature-contract.md)
 - [Approved decisions and remaining gates](decisions.md)
 - Low-level design — introduced by the dependent design slices

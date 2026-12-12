@@ -21,24 +21,51 @@ package "service.py" {
     +speak(report: str): SpokenAudio
     +cancel_correction(voice_interaction_id: str)
   }
+  class "validate_recording()" as Policy {
+    Sajelly's recording rules
+    MAX_RECORDING_BYTES = 2000000
+    MAX_RECORDING_SECONDS = 180
+    empty → 422
+    encoded size exceeded → 413
+    undecodable or unsupported container → 415
+    RecordingTooLong → 422
+    returns AudioInput
+  }
+  class RecordingTooLong <<SajellyError>> {
+    limit_minutes: float
+  }
 }
 
-package "media.py" {
-  class AudioInput <<value>> {
-    wav: bytes  (WAV, for the model)
+package "audio_decoder.py" {
+  enum DecodeFormat {
+    WAV_PCM16
   }
-  class SpokenAudio <<value>> {
-    mp3: bytes  (MP3, from the model)
+  class DecodeTarget <<value>> {
+    format: DecodeFormat
+    channels: int
+    sample_rate: int
   }
-  class VoiceRecording <<value>> {
-    webm: bytes
-    locale: Locale
+  enum Container {
+    MATROSKA  (WebM included)
+    OGG
+    WAV
+    OTHER
   }
-  class "validate_recording()" as Media {
-    max MAX_RECORDING_BYTES → 413
-    WebM, decodable → 415
-    returns AudioInput (WAV)
+  class "_decode_frames()" as FrameDecoder
+  class "decode_to()" as Media {
+    recording: bytes
+    target: DecodeTarget
+    max_seconds: float
+    derives and enforces output bound
+    returns DecodedRecording
+    UndecodableRecording if no audio decodes
+    DecodedDurationExceeded if duration exceeded
   }
+  class DecodedRecording <<value>> {
+    container: Container
+    audio: bytes
+  }
+  class DecodedDurationExceeded <<Exception>>
 }
 
 package "voice_interaction_store.py" {
@@ -58,6 +85,10 @@ package "voice_interaction_model.py" {
   class Locale <<value>> {
     language: str
     currency: str
+  }
+  class VoiceRecording <<value>> {
+    webm: bytes
+    locale: Locale
   }
   class VoiceInteraction <<table voice_interaction>> {
     id: str
@@ -92,6 +123,12 @@ package "sale_model.py" {
 }
 
 package "audio_model.py" {
+  class AudioInput <<value>> {
+    wav: bytes  (WAV in MODEL_AUDIO_FORMAT)
+  }
+  class SpokenAudio <<value>> {
+    mp3: bytes  (MP3)
+  }
   interface AudioModel {
     +propose(audio: AudioInput, locale: Locale): TurnAnswer
     +correct(audio: AudioInput, current: SaleNoteDraft | None, locale: Locale): TurnAnswer
@@ -104,7 +141,14 @@ class SqliteVoiceInteractionStore <<sqlite_voice_interaction_store.py>>
 class StubAudioModel <<stub_audio_model.py>>
 
 Route --> VoiceInteractionService : calls
-VoiceInteractionService --> Media : 1. validate
+VoiceInteractionService --> Policy : 1. validate
+Policy --> Media : decode with target and duration
+Media ..> FrameDecoder : consumes normalized frames
+Media ..> DecodeTarget : accepts
+DecodeTarget --> DecodeFormat
+Media ..> DecodedRecording : returns
+Media ..> DecodedDurationExceeded : raises
+Policy ..> RecordingTooLong : translates duration violation
 VoiceRecording --> Locale
 VoiceTurn ..> VoiceRecording : keeps as columns
 VoiceInteractionService --> VoiceInteractionStore : open / get draft / begin, complete, fail, cancel a correction

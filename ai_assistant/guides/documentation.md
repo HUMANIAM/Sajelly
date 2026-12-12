@@ -6,7 +6,7 @@
 
 An engineering artifact describes its own responsibilities, contracts, constraints and guarantees. It must not depend unnecessarily on the internal mechanics of its consumers.
 
-Apply the same principle to documentation as to software: a provider defines what it provides, not how a particular caller uses it. A requirement describes expected behavior, not its implementation. An architecture describes the system or component, not how the receiving engineer performs their work.
+Apply the same principle to documentation as to software: a provider defines what it provides, not how a particular caller uses it. A requirement describes expected behavior, not its implementation. An architecture describes the system or component, not how the receiving engineer performs their work. **A role should know its contribution, not how its consumers perform their work.** Define the responsibilities and interfaces needed for collaboration; leave work sequencing to workflows and the receiving role's internal process to its own charter.
 
 Reference other artifacts through their defined boundaries. Do not copy their authoritative definitions. Document actual dependencies and interaction contracts when they are necessary to understand the system.
 
@@ -16,18 +16,18 @@ Project documentation describes the system. It explains its structure, behavior,
 
 Do not put PR review or approval status, delivery-slice plans, agent instructions, role handovers, conversation history or temporary review findings into project documentation or source-code comments. Git and the PR establish whether a proposed change has been integrated; do not add a transient review status to the artifact itself. Do not claim implementation or verification that has not occurred.
 
-Zorba's roles, guides and workflows are guidance, not history. State each rule so it holds on its own, and tell an example as a self-contained case; do not cite PRs, commits, review comments or CI runs, which tie the guidance to one project's past. That history belongs in the activity that produced the lesson.
+Zorba's roles, guides and workflows are guidance, not history. State each rule so it holds on its own, and tell an example as a self-contained case; do not cite PRs, commits, review comments or CI runs, which tie the guidance to one project's past. That history belongs in Git and the relevant PR or verification record.
 
-The engineering activity is the persistent communication channel between contributors, agents, reviewers and future maintainers. Preserve the relevant intent, scope, reasoning, review decisions, unresolved questions and evidence there, linking to the authoritative project artifacts. Engineering-process instructions belong in their owning role, guide or workflow.
+Engineering activity artifacts communicate the work across roles. Follow the [Handover](../contribution/handover.md) for role handovers. Engineering-process instructions belong in their owning role, guide or workflow.
 
 ## Document code as a contract
 
 Documentation is a contract, not commentary. Code tells the story of the business system's behavior: names say what each thing means where it is used, boundaries keep every abstraction in its own language, knowledge belongs to its owner, and simplicity does not mean less meaning.
 
 **Contracts live once, in the code.** A component's modules, classes and public APIs carry its contracts in their documentation. The component's low-level design in `<component>/docs/design/` gives the higher view (responsibilities, collaboration and diagrams) and links down to that code instead of repeating it.
-- **Designer:** writes the physical structure in the design phase: the modules and classes with their documented contracts and no behavior.
-- **Implementer:** realizes the behavior without changing a documented contract unless the Designer agrees.
-- **Tester:** tests through those public contracts.
+- **Designer:** defines the physical structure and contracts in the low-level design.
+- **Realization Engineer:** realizes production contracts, executable tests and behavior without changing agreed contracts or expectations.
+- **Tester:** specifies and verifies observable behavior through those contracts.
 
 **Document every public API, even one with a one-line body:**
 - **What it does:** one sentence, in domain language.
@@ -35,7 +35,7 @@ Documentation is a contract, not commentary. Code tells the story of the busines
 - **Guarantees:** the guarantees and constraints that hold for every caller, never how one particular caller uses it.
 - **Module docstrings:** a module docstring explains the module's responsibility. Mention transport, framework or other implementation details only when they are essential to that responsibility.
 
-**Documentation stays true as the code changes.** This rule is strict: the Implementer and the Tester must follow it. A comment or docstring states what the code means, what it guarantees and how to change it, never the current values or state the code already shows. Restated values go stale with the next change, and documentation that disagrees with the code surprises its reader.
+**Document meaning, constraints and guarantees.** Do not repeat information already expressed by names, types, signatures or code. Reference the owning definition instead. Give non-obvious calculations a name that explains the resulting value's purpose; use a short comment to explain the underlying relationship when the calculation alone does not communicate it.
 
 ```python
 # Yes: stays true when a language is added.
@@ -63,6 +63,10 @@ async def correct(self, audio: AudioInput, current: Note) -> Interpretation:
     """
 ```
 
+**Prefer composition.** Build specialized capabilities from shared operations rather than combining different responsibilities into one function controlled by flags and optional arguments.
+
+For example, a media test-data generator mixed audio and video generation in one function, with branches for track setup and encoding. Separate audio and video generators can reuse container creation, frame generation and encoding. Each reads as a short sequence of operations that realizes its own purpose.
+
 Each principle is a question the author asks before review and the reviewer asks during it:
 
 | Principle | Review question |
@@ -85,8 +89,12 @@ A fact repeated as a literal breaks silently when its source changes. An audio f
 The Zorba workspace (`ai_assistant/`) is where human and agent engineers work together and improve it for those who come next. An agent's private memory and a contributor's home configuration, such as `~/.claude/`, are not reviewed and other engineers cannot see them. They also stay behind when Zorba is hosted in another environment.
 
 - **Treat private memory as an inbox.** When an agent learns a lasting lesson, such as a contributor's correction or a working habit that proved useful, it proposes the lesson to the owning role, guide or workflow in a PR. It moves a fact that holds for only one machine or one contributor to the git-ignored `ai_assistant/user_config.md`. It removes the memory entry once the PR is merged or declined, or once the fact has moved.
-- **Point agent entry files to the project's Zorba entry.** A project has one entry, `ZORBA.md`, that holds its agent guidance and coordinates Zorba's agents for that project. Each tool's entry file (`AGENTS.md` for Codex and other agents, `CLAUDE.md` for Claude Code) only imports or links it and holds no rules. An entry file can stop a tool from reading other instruction files, as a `CLAUDE.md` does in Claude Code, so `ZORBA.md` links every repository contract that applies.
+- **Point agent entry files to the project's Zorba entry.** A project has one entry, `ZORBA.md`, that links the AI assistant workspace and the project README. Each tool's entry file (`AGENTS.md` for Codex and other agents, `CLAUDE.md` for Claude Code) only imports or links it and holds no rules. An entry file can stop a tool from reading other instruction files, as a `CLAUDE.md` does in Claude Code, so `ZORBA.md` links every repository contract that applies.
 - **Link from the home folder into the workspace.** A contributor who wants workspace content available across their machine links it from their home configuration. Shared artifacts stay valid in every environment: never commit a link or a path that points into a home folder. On Windows, link a folder with a directory junction (`mklink /J`), which needs no administrator rights.
+
+## Name review activity folders
+
+Place a review activity under `ai_assistant/activities/review/<contribution-branch-name>/`, using the descriptive part of the branch name after its activity prefix. Record the full reviewed and contribution branch references, and their PR links when available, in the activity's `intent.md` metadata. The folder identifies the contribution carrying the review work, not the original branch being reviewed. Keep related role handovers in that same activity folder.
 
 ## Name frontend activity artifacts
 
@@ -99,7 +107,7 @@ An activity folder can hold work for both the backend and the frontend. Start th
 | Requirements | Expected system behavior and acceptance conditions | Components or implementation choices |
 | Component architecture | Responsibilities, dependencies, interactions and state ownership | Instructions to the Designer or delivery-slice commentary |
 | Interface and code comments | Inputs, outputs, guarantees and relevant invariants | Unnecessary caller-specific assumptions or review history |
-| Activity handoff | Why the work matters, decisions, evidence, open questions and next action | Repeating authoritative definitions |
+| Activity handoff | See the [Handover](../contribution/handover.md) | Repeating another artifact's knowledge |
 
 For example, instead of "The receiving designer defines the schemas and reviews the proposed architectural decisions before implementation", link the architectural decisions directly: "Architectural decisions are indexed in [the ADR index]."
 

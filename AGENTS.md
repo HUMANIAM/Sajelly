@@ -1,3 +1,3 @@
 # Sajelly — Agent Entry Point
 
-Read and follow [ZORBA.md](ZORBA.md) before any work in Sajelly. It is the project's single entry: Zorba's role, the `ai_assistant/` workspace, the shared engineering principles and Sajelly's implementation rules. Do not add rules here.
+Read and follow [ZORBA.md](ZORBA.md) before any work in Sajelly. Follow its links to the AI assistant and project READMEs for the guidance that applies to your work. Do not add rules here.
