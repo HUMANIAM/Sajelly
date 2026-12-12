@@ -83,7 +83,7 @@ With the probe running, use another terminal in this folder:
 ```
 
 The evaluator uploads the four original recordings referenced by the existing
-[ground truth](../../../../../product-backlog/data/voice_entry/audio_transcript.json)
+[ground truth](../../../../../backend/test/data/voice_entry/audio_transcript.json)
 and scores the original `/turn` pipeline. Expected values go only to the scorer,
 not the models. Comparison is exact, including name spelling, product ordering,
 whitespace, and dimension notation. No expected fields or normalization rules
