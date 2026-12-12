@@ -79,7 +79,7 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 - **Other evidence:**
   - each acceptance criterion checked against the merged text, with links
   - relative links resolve
-  - every PR body matches the [PR guide](../../../../ai_assistant/guides/pr_description_guide.md)
+  - every PR body matches the [PR guide](https://github.com/HUMANIAM/WebAcademy/blob/af36021cea9d55f74cab288d1ba93d96d1c10f9f/Sajelly/ai_assistant/guides/pr_description_guide.md)
 
 ## Definition of Done
 
@@ -97,4 +97,4 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
   - Confirm acceptance condition and the `issues` answer: [#102](https://github.com/HUMANIAM/WebAcademy/pull/102). Both are in [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback); `drafts.md` is unchanged.
   - Architecture review: [#103](https://github.com/HUMANIAM/WebAcademy/pull/103). The review found no architectural change and routes three design items to TASK-015. The Contributor signed off the architecture on 2026-11-30 ([PR conversation](https://github.com/HUMANIAM/WebAcademy/pull/103)).
 - **Verification evidence:** documentation only. Each PR records its link checks and a passing `sajelly-backend-ci` run: [#102](https://github.com/HUMANIAM/WebAcademy/actions/runs/46403652957), [#103](https://github.com/HUMANIAM/WebAcademy/actions/runs/46405276597).
-- **Notes / decisions:** Your review of #102 moved the slice exclusion out of VOICE-007 and into the analysis, and added review-cycle logging and the Role line to the [PR guide](../../../../ai_assistant/guides/pr_description_guide.md). Done on 2026-11-30.
+- **Notes / decisions:** Your review of #102 moved the slice exclusion out of VOICE-007 and into the analysis, and added review-cycle logging and the Role line to the [PR guide](https://github.com/HUMANIAM/WebAcademy/blob/af36021cea9d55f74cab288d1ba93d96d1c10f9f/Sajelly/ai_assistant/guides/pr_description_guide.md). Done on 2026-11-30.
