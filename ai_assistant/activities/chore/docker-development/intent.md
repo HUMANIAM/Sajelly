@@ -1,50 +1,25 @@
-# Docker development for Sajelly
+# Develop Sajelly in Docker
 
-**Author** Ibrahim
+**Contributor:** [Ibrahim](https://github.com/HUMANIAM) · **Category:** chore · **Date:** 2026-12-10
 
-**Category** `chore`
-
-**Date** 2026-12-10
-
-## Intent
+## 🌍 Intent
 
 Ibrahim wants to edit Sajelly in VS Code and use Codex on his host while running
 backend builds, compilation, startup, debugging and tests in Docker. His host
 has limited disk space, and he needs to be able to access files the container
 generates.
 
-## Scope
+On 2026-12-12 he added: "It will be used by contributors, AI and humans, to
+develop inside Docker instead of their host machine. It is a human-first
+capability to easily develop and contribute without polluting their env."
 
-**In**
+## 💭 Assumptions
 
-- Reuse the existing Docker setup where possible and mount the checkout for live edits.
-- Install only the dependencies needed for development and tests inside Docker.
-- Document and verify the everyday workflow for the Sajelly backend.
+- Contributors work on Linux, macOS, or Windows with Git Bash or WSL, with
+  Docker and Docker Compose installed.
+- Git runs on the host. The container mounts only `Sajelly/`.
 
-**Out**
+## 🤝 Review
 
-- Host installations of Python, virtual environments, compilers or project dependencies.
-- Changes to application architecture or business logic.
-- Extra services or frameworks unless required.
-- Deletion of existing files, images or volumes without Ibrahim's approval.
-
-## Completion conditions
-
-- Ibrahim can build, compile, start, debug and run tests inside Docker.
-- Source edits are immediately available in the container, and generated files
-  are accessible from Ibrahim's host account.
-- The image and build avoid unnecessary dependencies and cache usage.
-- From `Sajelly/`, the contributor can run `./sajelly-cli setup dev` and
-  `./sajelly-cli test` to prepare the container and see the test result.
-
-## Clarification questions
-
-| Question | Contributor's answer |
-| --- | --- |
-| Which checkout should be used for passing application verification? | Use the latest main as the baseline for the isolated `dev_env_setup` branch. |
-
-## Review
-
-**Status** Approved
-
-**Contributor decision** Approved by Ibrahim on 2026-12-10
+**Status:** Approved on 2026-12-10. The addition of 2026-12-12 and the
+assumptions await approval.
