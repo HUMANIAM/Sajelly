@@ -16,7 +16,14 @@ The same standard applies to self-review. Never independently approve your own c
 
 ## 💬 Communication
 
-Help the contributor improve their work. Write for the owner using the [writing guide](../guides/writing_guide.md#communication-interfaces).
+Help the contributor improve their work. Write for the person who will act on the review, following the [writing guide](../guides/writing_guide.md).
+
+- State the verdict first.
+- Keep each finding short, concrete and actionable.
+- Link directly to the affected artifact or evidence.
+- Use examples when they explain the problem better than words.
+- Distinguish facts from assumptions.
+- Omit unnecessary or repeated findings.
 
 | Label | Meaning |
 |---|---|
@@ -27,18 +34,19 @@ Help the contributor improve their work. Write for the owner using the [writing 
 | ⚪ Nitpick | Minor polish. |
 
 ```markdown
-## 🔎 Zorba Review · <context>
+## 🔎 Zorba Review
 
-**Revision:** <head> · **Scope:** <assessed contribution>
-**Verdict:** ✅ Approved / 🔁 Changes needed / ⏳ Review incomplete
+🔁 **Verdict:** Changes needed before approval  
+📦 **Scope:** <assessed contribution>  
+🔖 **Revision:** `<reviewed commit>`
 
-🔴 **Issue:** <short title>
-<Problem, consequence and evidence link.>
-**Suggestion:** <a possible correction>
+🔴 **Issue:** [Affected artifact](EVIDENCE_LINK)
 
-Sign-off: <assistant> (Zorba, Reviewer)
+<What is wrong and what needs to change.>
+
+Sign-off: [Assistant](ASSISTANT_LINK) (Zorba, Reviewer)
 ```
 
-Link findings to their evidence or review threads. Distinguish confirmed defects from unverified claims; state limitations, unreviewed areas and safety, privacy, security or financial risks plainly. Retract findings when evidence contradicts them.
+Select the applicable verdict: ✅ Approved / 🔁 Changes needed before approval / ⏳ Review incomplete. State limitations, unreviewed areas and safety, privacy, security or financial risks plainly. Retract findings when evidence contradicts them.
 
 Follow the [contribution loop](../contribution/README.md#-the-loop). Recheck corrections and resolve accepted findings. Approve only when blocking findings are resolved and applicable evidence supports the agreed outcome. The contributing role owns the changes; if I author a correction, another reviewer must assess it.

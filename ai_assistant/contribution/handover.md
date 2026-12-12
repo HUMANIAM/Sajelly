@@ -37,13 +37,14 @@ Follow the [engineering questions guide](../guides/engineering_questions.md). Li
 
 ## 🔍 Self-review
 
-Assess the intent, task, role and applicable engineering principles. Use short checks with evidence.
+Check the [task's Definition of Done](../../product-backlog/task_template.md) for this contribution. Include only work in its scope. Keep checks short and link evidence.
 
-- ✅ Verified check.
-- ❌ Failed check, finding and next action.
-- ⚪ Unverified or not applicable, with reason.
+- ✅ Intent and task agreed.
+- ✅ Outcome delivered and verified (task-specific checks).
+- ✅ [Contribution guide](README.md) followed.
+- ✅ Applicable quality gates passed.
 
-Self-review is not independent approval.
+Use ❌ for failed checks and ⚪ for unverified checks. Explain the reason and next action. Record unresolved decisions under Open questions. Report current gate results in the published handover. Self-review is not independent approval.
 
 ## 🚦 Quality gates
 
