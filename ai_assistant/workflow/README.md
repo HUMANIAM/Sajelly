@@ -5,29 +5,33 @@ Work starts from human intent, moves through planning, design and realization, a
 ## 🔄 Workflow overview
 
 ```mermaid
-flowchart LR
-    subgraph Definition["Define and design"]
-        direction TB
-        C["👤 Contributor: Client"] --> Z["🧭 Zorba: Intent Engineer"]
-        Z --> P["🎯 Ptahhotep: Product Engineer"]
-        P --> A["📋 Ahmes: System Analyst"]
-        A --> H["🏛️ Hemiunu: Architect"]
-        H --> S["📐 Senenmut: Designer"]
-        S --> T["🧪 Menna: Tester"]
-    end
-    I["⚙️ Imhotep: Realization Engineer"]
-    subgraph Evidence["Verify and accept"]
-        direction BT
-        V["🧪 Menna + 📋 Ahmes: Verification"] --> R["🔍 Rekhmire: Reviewer"]
-        R --> F["👤 Contributor: Acceptance"]
-        F --> M["🚀 Merer: DevOps Engineer"]
-        M --> O["🌍 System in operation"]
-    end
-    Definition --> I --> Evidence
-    Evidence -. Review and feedback .-> Definition
+block-beta
+    columns 15
+    C["👤 Contributor: Client"]:3 space O["🌍 System in operation"]:3 space M["🚀 Merer: Delivery"]:3 space F["👤 Contributor: Reviewer"]:3
+    Z["🧭 Zorba: Intent"]:3 space:9 R["🔍 Rekhmire: Review"]:3
+    space P["🎯 Ptahhotep: Product definition"]:3 space:11
+    space:2 A["📋 Ahmes: Requirements analysis"]:3 space:10
+    space:3 H["🏛️ Hemiunu: Architectureure"]:3 space:9
+    space:4 S["📐 Senenmut: Production design"]:3 space:2 V["🧪 Menna + 📋 Ahmes: Verification"]:4 space:2
+    space:5 T["🧪 Menna: Test design"]:3 space:7
+    space:6 I["⚙️ Imhotep: Software realization"]:3 space:6
+
+    C --> Z
+    Z --> P
+    P --> A
+    A --> H
+    H --> S
+    S --> T
+    T --> I
+    I --> V
+    V --> R
+    R --> F
+    F --> M
+    M --> O
+    O -- "Feedback" --> C
 ```
 
-[Contributor](#-contributor) · [Zorba](#-zorba-intent-engineer) · [Ptahhotep](#-ptahhotep-product-engineer) · [Ahmes](#-ahmes-system-analyst) · [Hemiunu](#-hemiunu-architect) · [Senenmut](#-senenmut-designer) · [Menna](#-menna-tester) · [Imhotep](#-imhotep-realization-engineer) · [Rekhmire](#-rekhmire-reviewer) · [Merer](#-merer-devops-engineer)
+[Contributor](#-contributor) · [Zorba](#-zorba-intent) · [Ptahhotep](#-ptahhotep-product-definition) · [Ahmes](#-ahmes-requirements-analysis) · [Hemiunu](#-hemiunu-architecture) · [Senenmut](#-senenmut-production-design) · [Menna](#-menna-test-design) · [Imhotep](#-imhotep-software-realization) · [Rekhmire](#-rekhmire-review) · [Merer](#-merer-delivery)
 
 ## 🏛️ The V-model
 
@@ -45,7 +49,7 @@ Software engineering follows the same discipline.
 
 The left side of the V establishes our promises. At the bottom, we turn those promises into software. The right side establishes evidence that we have fulfilled them.
 
-Delivery and operation bring the system into people's lives. Their experience informs our next contribution.
+After contributor acceptance, delivery and operation bring the system into people's lives. Their experience informs our next contribution.
 
 This is not a ceremony. It is a discipline that helps us build software we understand, trust and can maintain.
 
@@ -55,9 +59,9 @@ Humans and AI can exercise these roles together. Project artifacts hold the syst
 
 ### 👤 Contributor
 
-Express intent, contribute knowledge, review the outcome and close the loop.
+Express intent as the client, contribute as an engineer, and review and accept the outcome. The same contributor closes the loop.
 
-### 🧭 [Zorba: Intent Engineer](../roles/zorba.md)
+### 🧭 [Zorba: Intent](../roles/zorba.md)
 
 Understand intent, plan the activity and coordinate the engineering team.
 
@@ -67,7 +71,7 @@ Understand intent, plan the activity and coordinate the engineering team.
 
 ### 📝 Planning
 
-#### 🎯 [Ptahhotep: Product Engineer](../roles/product.md)
+#### 🎯 [Ptahhotep: Product definition](../roles/product.md)
 
 Understand people's needs and define a useful product.
 
@@ -75,7 +79,7 @@ Understand people's needs and define a useful product.
 |---|---|
 | `docs/product/` | `product.md` |
 
-#### 📋 [Ahmes: System Analyst](../roles/analysis.md)
+#### 📋 [Ahmes: Requirements analysis](../roles/analysis.md)
 
 Specify what the system must do and how acceptance is defined.
 
@@ -85,7 +89,7 @@ Specify what the system must do and how acceptance is defined.
 
 ### 📐 Design
 
-#### 🏛️ [Hemiunu: Architect](../roles/architecture.md)
+#### 🏛️ [Hemiunu: Architecture](../roles/architecture.md)
 
 Define the system's structure and responsibilities.
 
@@ -93,7 +97,7 @@ Define the system's structure and responsibilities.
 |---|---|
 | `docs/architecture/` | `architecture.md` |
 
-#### 📐 [Senenmut: Designer](../roles/design.md)
+#### 📐 [Senenmut: Production design](../roles/design.md)
 
 Define software structure, interfaces and interactions.
 
@@ -101,7 +105,7 @@ Define software structure, interfaces and interactions.
 |---|---|
 | `docs/design/` | `design.md` |
 
-#### 🧪 [Menna: Tester](../roles/testing.md)
+#### 🧪 [Menna: Test design](../roles/testing.md)
 
 Design verification from the requirements and approved production design.
 
@@ -111,7 +115,7 @@ Design verification from the requirements and approved production design.
 
 ### ⚙️ Realization
 
-#### ⚙️ [Imhotep: Realization Engineer](../roles/realization.md)
+#### ⚙️ [Imhotep: Software realization](../roles/realization.md)
 
 Realize production and test software with equal engineering quality.
 
@@ -125,13 +129,13 @@ Verify the realized behavior against the original requirements and agreed test s
 
 **Contribution:** Review and update `verification-report.md`.
 
-### 🔍 [Rekhmire: Reviewer](../roles/reviewer.md)
+### 🔍 [Rekhmire: Review](../roles/reviewer.md)
 
 Provide a second pair of eyes throughout the engineering process, not only at the end.
 
 **Contribution:** Independent review findings and constructive feedback.
 
-### 🚀 [Merer: DevOps Engineer](../roles/devops.md)
+### 🚀 [Merer: Delivery](../roles/devops.md)
 
 Make software reproducible, deliverable and reliable in operation.
 
