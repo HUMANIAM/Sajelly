@@ -11,7 +11,15 @@
 
 ## 🎯 Outcome
 
-Realize and verify the approved Speech Model contract. Other backend capabilities, frontend, financial persistence and privacy agreement/access realization remain outside this task.
+Implement the Speech Model to understand speech and generate spoken replies according to the agreed engineering contracts.
+
+| Engineering artifact | Reference |
+|---|---|
+| 📋 Requirements | [Speech Model Requirements](../../../../docs/requirements/speech_model.md) |
+| 📐 Low-level design | [Speech Model Design](../../../../backend/docs/design/speech_model.md) |
+| 🧪 Test cases | [Verification Report](../../../../ai_assistant/activities/feature/speech-model/verification-report.md) |
+
+Other backend capabilities, frontend, financial persistence and privacy agreement/access realization remain outside this task.
 
 ## ✅ Definition of Done
 

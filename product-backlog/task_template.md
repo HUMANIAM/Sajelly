@@ -11,7 +11,13 @@
 
 ## 🎯 Outcome
 
-What must this task achieve?
+Describe the expected outcome clearly and concisely.
+
+Reference the relevant engineering artifacts that define what needs to be done. Link directly to the applicable sections instead of repeating their content.
+
+Include only what is relevant to the task.
+
+**Example:** Implement and verify the Speech Model according to its [requirements](../docs/requirements/speech_model.md), [low-level design](../backend/docs/design/speech_model.md) and [test cases](../ai_assistant/activities/feature/speech-model/verification-report.md).
 
 ## ✅ Definition of Done
 
