@@ -43,7 +43,7 @@ Write for people. Use text and visuals only where they communicate knowledge. Li
 
 ## 📖 Learn by example
 
-Use the [project context](../../ZORBA.md#project-context) as your map. Explore [existing designs](../../backend/docs/design/README.md) for relevant examples.
+Use the [project context](../../README.md#documentation-map) as your map. Explore [existing designs](../../backend/docs/design/README.md) for relevant examples.
 
 Read what helps the problem at hand, not everything.
 
