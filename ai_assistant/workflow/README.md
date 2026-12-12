@@ -5,59 +5,80 @@ Work starts from human intent, moves through planning, design and realization, a
 ## 🔄 Workflow overview
 
 ```mermaid
-flowchart LR
-    subgraph Definition["Define and design"]
-        direction TB
-        C["👤 Contributor: Client"] --> Z["🧭 Zorba: Intent Engineer"]
-        Z --> P["🎯 Ptahhotep: Product Engineer"]
-        P --> A["📋 Ahmes: System Analyst"]
-        A --> H["🏛️ Hemiunu: Architect"]
-        H --> S["📐 Senenmut: Designer"]
-        S --> T["🧪 Menna: Tester"]
-    end
-    I["⚙️ Imhotep: Realization Engineer"]
-    subgraph Evidence["Verify and accept"]
-        direction BT
-        V["🧪 Menna + 📋 Ahmes: Verification"] --> R["🔍 Rekhmire: Reviewer"]
-        R --> F["👤 Contributor: Acceptance"]
-        F --> M["🚀 Merer: DevOps Engineer"]
-        M --> O["🌍 System in operation"]
-    end
-    Definition --> I --> Evidence
-    Evidence -. Review and feedback .-> Definition
+block-beta
+    columns 15
+    C["👤 Contributor: Client"]:3 space O["🌍 System in operation"]:3 space M["🚀 Merer: Delivery"]:3 space F["👤 Contributor: Reviewer"]:3
+    Z["🧭 Zorba: Intent"]:3 space:9 R["🔍 Rekhmire: Review"]:3
+    space P["🎯 Ptahhotep: Product definition"]:3 space:11
+    space:2 A["📋 Ahmes: Requirements analysis"]:3 space:10
+    space:3 H["🏛️ Hemiunu: Architecture"]:3 space:9
+    space:4 S["📐 Senenmut: Production design"]:3 space:2 V["🧪 Menna + 📋 Ahmes: Verification"]:4 space:2
+    space:5 T["🧪 Menna: Test design"]:3 space:7
+    space:6 I["⚙️ Imhotep: Software realization"]:3 space:6
+
+    C --> Z
+    Z --> P
+    P --> A
+    A --> H
+    H --> S
+    S --> T
+    T --> I
+    I --> V
+    V --> R
+    R --> F
+    F --> M
+    M --> O
+    O -- "Feedback" --> C
 ```
 
-[Contributor](#-contributor) · [Zorba](#-zorba-intent-engineer) · [Ptahhotep](#-ptahhotep-product-engineer) · [Ahmes](#-ahmes-system-analyst) · [Hemiunu](#-hemiunu-architect) · [Senenmut](#-senenmut-designer) · [Menna](#-menna-tester) · [Imhotep](#-imhotep-realization-engineer) · [Rekhmire](#-rekhmire-reviewer) · [Merer](#-merer-devops-engineer)
+[Contributor](#-contributor) · [Zorba](#-zorba-intent) · [Ptahhotep](#-ptahhotep-product-definition) · [Ahmes](#-ahmes-requirements-analysis) · [Hemiunu](#-hemiunu-architecture) · [Senenmut](#-senenmut-production-design) · [Menna](#-menna-test-design) · [Imhotep](#-imhotep-software-realization) · [Rekhmire](#-rekhmire-review) · [Merer](#-merer-delivery)
 
 ## 🏛️ The V-model
 
 From an idea in someone's mind to a working system in the real world.
 
-Imagine building a bridge. Before construction begins, we need to understand why people need it, what it must withstand, how to build it and how to verify that it is safe.
+### 🌉 From human intent to a safe bridge
 
-Software engineering follows the same discipline.
+> I live on one side of a river. Every day, I need to reach the other side. I want a safe and reliable way to cross.
+
+This is the intent. Now the team works together to turn it into reality.
+
+| Who | Contribution |
+|---|---|
+| 👤 **Contributor** | Expresses the need to cross the river. |
+| 🧭 **Zorba** | Understands the intent and coordinates the team. |
+| 🎯 **Ptahhotep** | Defines who will use the bridge and for what purpose. |
+| 📋 **Ahmes** | Establishes what the bridge must withstand and guarantee. |
+| 🏛️ **Hemiunu** | Defines the structure of the bridge. |
+| 📐 **Senenmut** | Designs its individual parts and their connections. |
+| 🧪 **Menna** | Defines how its safety will be verified. |
+| ⚙️ **Imhotep** | Realizes the approved designs. |
+| 🧪 **Menna & Ahmes** | Verify that the bridge fulfils its promises. |
+| 🔍 **Rekhmire** | Independently assesses the work and evidence. |
+| 🚀 **Merer** | Brings the accepted bridge into service and supports its operation. |
+| 👤 **Contributor** | Safely crosses the river. |
+
+The bridge is no longer an idea. It is part of people's lives.
 
 | Workflow | Purpose |
 |---|---|
-| 📝 [Planning](#-planning) | Understand the problem and decide what we need. |
-| 📐 [Design](#-design) | Decide how to build and verify the system. |
-| ⚙️ [Realization](#-realization) | Build the system, verify its behavior and establish confidence in it. |
+| 📝 [Planning](#-planning) | Understand the need and what we must guarantee. |
+| 📐 [Design](#-design) | Decide how to build and verify it. |
+| ⚙️ [Realization](#-realization) | Build it and gather evidence that it fulfils its promises. |
 
-The left side of the V establishes our promises. At the bottom, we turn those promises into software. The right side establishes evidence that we have fulfilled them.
+The left side of the V establishes our promises. At the bottom, we realize them. The right side establishes evidence that we have fulfilled them. After acceptance and authorized delivery, people can use the system; their experience informs our next contribution.
 
-Delivery and operation bring the system into people's lives. Their experience informs our next contribution.
-
-This is not a ceremony. It is a discipline that helps us build software we understand, trust and can maintain.
+Software engineering follows the same discipline. This is not a ceremony.
 
 ## 🤝 Roles and contributions
 
-Humans and AI can exercise these roles together. Project artifacts hold the system's knowledge; Zorba artifacts communicate the activity and its contributions. The paths below illustrate a project layout, not a required directory structure. Keep each fact with its owner.
+Humans and AI can exercise these roles together. The Egyptian names symbolize modern engineering responsibilities. Project artifacts hold the system's knowledge; Zorba artifacts communicate the activity and its contributions. The paths below illustrate a project layout, not a required directory structure. Keep each fact with its owner.
 
 ### 👤 Contributor
 
-Express intent, contribute knowledge, review the outcome and close the loop.
+Express intent as the client, contribute as an engineer, and review and accept the outcome. The same contributor closes the loop. [How to contribute](#-how-to-contribute).
 
-### 🧭 [Zorba: Intent Engineer](../roles/zorba.md)
+### 🧭 [Zorba: Intent](../roles/zorba.md)
 
 Understand intent, plan the activity and coordinate the engineering team.
 
@@ -67,7 +88,7 @@ Understand intent, plan the activity and coordinate the engineering team.
 
 ### 📝 Planning
 
-#### 🎯 [Ptahhotep: Product Engineer](../roles/product.md)
+#### 🎯 [Ptahhotep: Product definition](../roles/product.md)
 
 Understand people's needs and define a useful product.
 
@@ -75,7 +96,7 @@ Understand people's needs and define a useful product.
 |---|---|
 | `docs/product/` | `product.md` |
 
-#### 📋 [Ahmes: System Analyst](../roles/analysis.md)
+#### 📋 [Ahmes: Requirements analysis](../roles/analysis.md)
 
 Specify what the system must do and how acceptance is defined.
 
@@ -85,7 +106,7 @@ Specify what the system must do and how acceptance is defined.
 
 ### 📐 Design
 
-#### 🏛️ [Hemiunu: Architect](../roles/architecture.md)
+#### 🏛️ [Hemiunu: Architecture](../roles/architecture.md)
 
 Define the system's structure and responsibilities.
 
@@ -93,7 +114,7 @@ Define the system's structure and responsibilities.
 |---|---|
 | `docs/architecture/` | `architecture.md` |
 
-#### 📐 [Senenmut: Designer](../roles/design.md)
+#### 📐 [Senenmut: Production design](../roles/design.md)
 
 Define software structure, interfaces and interactions.
 
@@ -101,7 +122,7 @@ Define software structure, interfaces and interactions.
 |---|---|
 | `docs/design/` | `design.md` |
 
-#### 🧪 [Menna: Tester](../roles/testing.md)
+#### 🧪 [Menna: Test design](../roles/testing.md)
 
 Design verification from the requirements and approved production design.
 
@@ -111,7 +132,7 @@ Design verification from the requirements and approved production design.
 
 ### ⚙️ Realization
 
-#### ⚙️ [Imhotep: Realization Engineer](../roles/realization.md)
+#### ⚙️ [Imhotep: Software realization](../roles/realization.md)
 
 Realize production and test software with equal engineering quality.
 
@@ -125,36 +146,62 @@ Verify the realized behavior against the original requirements and agreed test s
 
 **Contribution:** Review and update `verification-report.md`.
 
-### 🔍 [Rekhmire: Reviewer](../roles/reviewer.md)
+### 🔍 [Rekhmire: Review](../roles/reviewer.md)
 
 Provide a second pair of eyes throughout the engineering process, not only at the end.
 
 **Contribution:** Independent review findings and constructive feedback.
 
-### 🚀 [Merer: DevOps Engineer](../roles/devops.md)
+### 🚀 [Merer: Delivery](../roles/devops.md)
 
 Make software reproducible, deliverable and reliable in operation.
 
 **Contribution:** Build, verification and deployment infrastructure.
 
-## 🧭 Choose the route
+## 🤝 How we work
 
-- Start from approved intent. Invoke only the roles and workflows needed; questions and exploration need no activity artifacts.
-- Reuse approved knowledge. Realization requires the relevant approved requirements, architecture, low-level design and test specification. Review and merge each changed design before realizing it. Use [one phase per review](../guides/README.md#one-phase-per-review) and the [handover template](../roles/template_handover.md) where applicable.
-- Realize one capability per PR. Demonstrate missing behavior (RED), then implement the behavior until the tests pass (GREEN). Push RED and GREEN separately and update the same report with evidence. The Tester and System Analyst assess the results before contributor acceptance.
-- Independent subsystem paths may proceed against agreed contracts; verify their real collaboration in an integration PR. For independent frontend work use its own `frontend-verification-report.md`. Historical reports remain where they are.
-- Return unresolved decisions to their [owners](../guides/engineering_questions.md). Follow the [review loop](../contribution/README.md); self-review is not independent approval. Delivery requires contributor authorization.
+We build software together, one reviewed contribution at a time. Zorba starts from the approved intent, reuses existing knowledge and involves only the roles needed. Each role hands over its contribution to the next, using the [handover template](../roles/template_handover.md) where applicable.
 
-## 🌱 Why Zorba?
+### 📝 Planning: agree on the promise
 
-The ancient builders of Egypt created structures that have survived for thousands of years. Their work inspires us to build with care and preserve knowledge for those who come after us.
+Ptahhotep and Ahmes turn the intent into an agreed product definition and software requirements. Review and approve the changed artifacts in focused PRs before dependent work begins.
 
-AI gives us a new opportunity to build together. People bring their experiences, imagination and understanding of real problems. AI helps us explore ideas, challenge decisions and turn knowledge into working systems.
+### 📐 Design: prepare to build and verify
 
-Engineering should be accessible to everyone.
+Hemiunu defines the architecture, Senenmut designs the production software, and Menna designs the tests against the requirements and approved production design. Review and merge each needed design PR before writing the software. Test design produces the verification report with planned test scenarios, not executable tests.
 
-We share our knowledge, review each other's contributions and improve both the software and the way we build it.
+### ⚙️ Realization: build and verify
 
-Start with a problem you care about. Bring your intent to Zorba.
+Imhotep realizes one software capability per PR, using the approved requirements, architecture, production design and test design.
 
-**Different responsibilities. One team. Building something useful together.**
+- 🔴 **RED:** Write the software contracts and executable tests. Run them to demonstrate the missing behavior; existing working behavior should still pass.
+- 🟢 **GREEN:** Implement the behavior and run the tests and quality gates. Push RED and GREEN separately and update the same verification report with actual results.
+- ✅ **Verification:** Menna and Ahmes assess the tests and evidence against the agreed requirements. The contributor reviews and accepts the contribution or returns feedback.
+
+Independent subsystem paths can proceed against agreed contracts. Verify their collaboration in an integration PR. Independent frontend work uses its own `frontend-verification-report.md`; historical reports remain where they are.
+
+### 🚀 Delivery and operation
+
+After contributor acceptance and authorization, Merer enables delivery and operation. Feedback from real use becomes the next intent.
+
+Follow [one phase per review](../guides/README.md#one-phase-per-review) and the [review loop](../contribution/README.md). Rekhmire can independently assess work throughout; self-review is not approval. Return unresolved decisions to their [owners](../guides/engineering_questions.md). Questions and exploration need no activity artifacts.
+
+## 🙋 How to contribute
+
+You are a contributor whenever you bring a problem, an idea, a question or a piece of engineering knowledge. You can contribute once or keep building with us.
+
+1. Start with [Zorba](../../ZORBA.md). Explain what you want and why, in your own words.
+2. Agree on the intent and use the roles and workflows that help you realize it.
+3. Share your contribution for [review](../guides/review_wow.md). Help others understand it, learn from feedback and carry the knowledge forward.
+
+You do not need to be an expert in every engineering role. We learn and build together.
+
+## 🏛️ Building to last
+
+The ancient builders of Egypt inspire us through structures that have survived thousands of years. Their achievements remind us of the value of mathematics, careful engineering and shared knowledge.
+
+We follow the same spirit when building software.
+
+**We do not simply build something that works today. We build something people can trust, understand, maintain and improve tomorrow.**
+
+AI amplifies our ability to do this together.

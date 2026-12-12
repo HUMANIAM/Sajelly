@@ -16,7 +16,7 @@
 
 **Why is this task needed?**
 
-Realization starts only from approved inputs ([realization workflow](../../../../ai_assistant/workflow/README.md#-choose-the-route)). Two of those inputs are not yet approved:
+Realization starts only from approved inputs ([realization workflow](../../../../ai_assistant/workflow/README.md#-how-we-work)). Two of those inputs are not yet approved:
 
 - The [intent](../../../../ai_assistant/activities/feature/interaction-layer/intent.md) still awaits review and predates the approved [product scope](../../../../ai_assistant/activities/feature/interaction-layer/product.md).
 - The [architecture](../../../../ai_assistant/activities/feature/interaction-layer/architecture.md) is still proposed.
