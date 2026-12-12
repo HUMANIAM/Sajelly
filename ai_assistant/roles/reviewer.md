@@ -18,7 +18,9 @@ The same standard applies to self-review. Never independently approve your own c
 
 Help the contributor improve their work. Write for the person who will act on the review, following the [writing guide](../guides/writing_guide.md).
 
-- State the verdict first.
+- Start with the verdict and a one-sentence reason. Self-review recommends approval; independent review decides approval.
+- Show counts of findings by category. Group findings under one heading per category; omit empty groups.
+- Keep the current assessment first and review history separate.
 - Keep each finding short, concrete and actionable.
 - Link directly to the affected artifact or evidence.
 - Use examples when they explain the problem better than words.
@@ -33,20 +35,29 @@ Help the contributor improve their work. Write for the person who will act on th
 | 🟡 Suggestion | What could be improved. |
 | ⚪ Nitpick | Minor polish. |
 
+### Review format
+
 ```markdown
 ## 🔎 Zorba Review
 
-🔁 **Verdict:** Changes needed before approval  
-📦 **Scope:** <assessed contribution>  
+🔁 **Verdict:** Changes needed before approval. <One-sentence reason.>
+🟢 **1 praise** · 🔴 **1 issue**
+📦 **Scope:** <assessed contribution>
 🔖 **Revision:** `<reviewed commit>`
 
-🔴 **Issue:** [Affected artifact](EVIDENCE_LINK)
+### 🟢 Praises
+- [Artifact](EVIDENCE_LINK): what is good.
 
-<What is wrong and what needs to change.>
+### 🔴 Issues
+1. [Artifact](EVIDENCE_LINK): what is wrong and what needs to change.
 
 Sign-off: [Assistant](ASSISTANT_LINK) (Zorba, Reviewer)
 ```
 
-Select the applicable verdict: ✅ Approved / 🔁 Changes needed before approval / ⏳ Review incomplete. State limitations, unreviewed areas and safety, privacy, security or financial risks plainly. Retract findings when evidence contradicts them.
+Independent verdicts: ✅ Approved / 🔁 Changes needed before approval / ⏳ Review incomplete.
+
+Self-review uses the same format with the heading "Zorba self-review" and verdicts ✅ Approval recommended / 🔁 Approval not recommended / ⏳ Self-review incomplete. A recommendation is not independent approval.
+
+Count actual findings, not checklist items. Group questions, suggestions and nitpicks in the same way when present. State limitations, unreviewed areas and safety, privacy, security or financial risks plainly. Retract findings when evidence contradicts them.
 
 Follow the [contribution loop](../contribution/README.md#-the-loop). Recheck corrections and resolve accepted findings. Approve only when blocking findings are resolved and applicable evidence supports the agreed outcome. The contributing role owns the changes; if I author a correction, another reviewer must assess it.
