@@ -16,9 +16,7 @@ in, and delete what you don't use.
 ```markdown
 ## 🤝 Contribution
 
-👤 **Owner:** <name>
-
-📅 **Date:** <YYYY-MM-DD>
+👤 **Author:** <name>
 
 🤖 **Agent:** [Zorba](https://github.com/HUMANIAM/WebAcademy/tree/main/Sajelly/ai_assistant)
 
