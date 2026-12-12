@@ -192,7 +192,7 @@ You are a contributor whenever you bring a problem, an idea, a question or a pie
 
 1. Start with [Zorba](../../ZORBA.md). Explain what you want and why, in your own words.
 2. Agree on the intent and use the roles and workflows that help you realize it.
-3. Share your contribution for [review](../guides/review_wow.md). Help others understand it, learn from feedback and carry the knowledge forward.
+3. Share your contribution for [review](../contribution/README.md). Help others understand it, learn from feedback and carry the knowledge forward.
 
 You do not need to be an expert in every engineering role. We learn and build together.
 
