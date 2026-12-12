@@ -33,30 +33,47 @@
 
 ## ✅ Verification
 
-*Show evidence for the current revision. Report actual results, not expected passes. Replace these examples with the applicable checks; remove unused entries.*
+*Report actual results for the current revision. Group all expected CI jobs by status, give each group its count, and link each job directly. If a job does not exist yet, link the run or workflow. Explain skipped or cancelled checks under Pending; never count them as passed.*
 
-**CI:** *Link the run for this revision.* · *Passed count of total checks passed* · *Failed count failed, if any*
-
-- ✅ *Passed job name and link*
-- ⏳ *Pending job name and link, or reason no run exists*
-- ⏭️ *Skipped or unperformed check and reason*
+**CI:** *N of M checks passed · link to live checks · revision*
 
 <details>
-<summary>❌ Failed job name: short failure</summary>
+<summary>⚪ Pending (N)</summary>
 
-**Finding:** *What failed and why, if known.*
+- *Job name and link*
 
-**Evidence:** *Link the failed CI job or report.*
-
-**Next action:** *What needs investigation or correction.*
+</details>
 
 <details>
-<summary>Technical details (when useful)</summary>
+<summary>🔵 Running (N)</summary>
 
-*Relevant output or evidence needed to understand the failure.*
+- *Job name and link*
+
+</details>
+
+<details>
+<summary>🟢 Passed (N)</summary>
+
+- *Job name and link*
+
+</details>
+
+<details>
+<summary>🔴 Failed (N)</summary>
+
+<details>
+<summary>Job name: short failure description</summary>
+
+*Link to the failed CI job.*
+
+**Finding:** *What failed, or what is not yet known.*
+
+**Evidence:** *Link to the supporting report or log.*
+
+**Next action:** *What to investigate or correct.*
 
 </details>
 
 </details>
 
-*List each passed job separately. Use one expandable section per failed job, with optional nested details. Include other verification evidence when applicable. Never count failed, pending, skipped, missing or cancelled checks as passed.*
+*Keep all four groups, including zero counts. Repeat the inner details for each failed job. Report other verification results and gaps separately, with evidence or reasons.*
