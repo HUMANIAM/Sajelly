@@ -14,6 +14,8 @@ in, and delete what you don't use.
 ## 📋 Template
 
 ```markdown
+## 🤝 Contribution
+
 👤 **Owner:** <name>
 
 📅 **Date:** <YYYY-MM-DD>
