@@ -1,23 +1,61 @@
-# Docker development delivery
+# Docker development handover
 
-[Approved intent](intent.md)
+| Field | Value |
+|---|---|
+| Role | 🚀 [Merer · DevOps Engineer](../../../roles/devops.md) |
+| Creation date | 2026-12-10 |
 
-| Slice | Vertical outcome | Dependency | Reviewer focus |
-| --- | --- | --- | --- |
-| Backend Docker development | Use the existing Compose service to build, run, debug and test the backend with a live checkout and host-owned outputs. | none | Verify dependency reuse, host ownership, installed-package tests, and local-only port exposure. |
+## 🎯 Contribution
 
-This tooling change uses Sajelly's existing packaging and HTTP contracts. It
-adds no application API or acceptance scenarios. The existing health and
-installed-package tests exercise the backend through its normal boundaries.
+Contributors, human or AI agent, develop Sajelly in Docker with one command,
+`./sajelly-cli`, run from `Sajelly/`. Nothing but Docker is installed on the
+host. See the [approved intent](intent.md) and its assumptions.
 
-Setup builds the image and starts the Compose service. Both setup and testing
-install the mounted backend from `requirements-dev.txt`. This refreshes links
-to Python modules and lets pip reuse dependencies that still meet the current
-requirements. CI checks a regular package installation.
+| A contributor can | With |
+| --- | --- |
+| Build the image, start the container and install the backend | `./sajelly-cli setup dev` |
+| Run the tests, after a pull too | `./sajelly-cli test` |
+| Start the server, which reloads on edits | `./sajelly-cli run` |
+| Debug the server from VS Code | `./sajelly-cli debug` and **Attach to Sajelly in Docker** |
+| Remove the container and image | `./sajelly-cli down` |
 
-## Verification
+Source edits reach the container immediately through the mount, and files the
+container writes belong to the contributor. The image installs only the
+backend's runtime and test dependencies and debugpy, without a pip cache, and
+its build context holds only the Dockerfile and `pyproject.toml`.
 
-### Regression check after a pull
+The container serves one checkout at a time. Each command checks that the
+container sees a file it has just created in this checkout, and stops otherwise.
+
+## 🧪 Verification
+
+### Review cycle 1 (2026-12-12)
+
+| Check | Where | Result |
+| --- | --- | --- |
+| `./sajelly-cli setup dev` passes its arguments through the root script when Git checks symlinks out as text | Windows 11, Git Bash, `core.symlinks=false`, no Docker | ✅ `--help` exits 0; `test front` and `setup dev` reach their commands |
+| The checkout guard, against a fake `docker` that mounts a chosen folder | Windows 11, Git Bash | ✅ This checkout: tests run. Another checkout: `test` and `debug` stop with exit 1. Stopped container: setup hint, exit 1. No marker file left |
+| Setup, tests, file ownership, the guard with a second clone, `run` with live reload, a breakpoint hit through the `launch.json` mapping, and `down` | Linux with Docker, in the [experiment run](https://github.com/HUMANIAM/WebAcademy/actions/runs/48980875136) | ⏳ Not run: GitHub Actions refused to start jobs because of the account's billing |
+| The same flow on every PR | The `Sajelly dev container` CI job | ⏳ Waiting for GitHub Actions |
+
+**Gaps.** The cycle 1 changes have not yet run with Docker. Docker Desktop on
+macOS and Windows is not verified: GitHub has no runner for it. The macOS
+bash 3.2 check is in the same experiment run.
+
+**Rerun.** Once Actions can start jobs, rerun the experiment with
+`gh run rerun 48980875136` and record its results here. To check by hand on a
+host with Docker, from `Sajelly/`:
+
+```sh
+./sajelly-cli setup dev && ./sajelly-cli test   # expect "passed"
+cp -a .. /tmp/second && /tmp/second/Sajelly/sajelly-cli test; echo $?   # expect 1
+./sajelly-cli debug   # attach from VS Code and stop at backend/src/app.py:18
+./sajelly-cli down
+```
+
+### Before review (2026-12-10)
+
+#### Regression check after a pull
 
 The same regression check ran twice, once with Docker Engine and once
 with rootless Podman. Both runs used Docker Compose and temporary host ports.
@@ -32,7 +70,7 @@ The Podman run also confirmed the container ID stayed the same throughout
 the upgrade. The CLI refreshed the editable installation and installed PyAV
 without rebuilding the image.
 
-### Other checks
+#### Other checks
 
 - `./sajelly-cli test back` also passed all 42 tests with 97.99% coverage.
 - A missing requirements file stopped the CLI before pytest started. A
@@ -41,41 +79,12 @@ without rebuilding the image.
 - The host user owned the coverage file. Earlier checks also verified HTTP 200
   at `/api/health`, live reload and a debugger breakpoint.
 
-## Internal review
+## 🤝 Handover to the Reviewer
 
-The mounted checkout owns the current source and dependency metadata.
-The running container can still have links from an older checkout. A clean
-build missed this failure, so verification now includes an upgrade in place.
-The package tests check the app's import location and the absence of tests
-in the installed package.
+Start with the intent's assumptions about supported hosts and Git. Then check
+that a second checkout can't borrow another checkout's container, and that the
+debug path works on your host.
 
-Compose supplies UID/GID to the image build and publishes the app and debugger
-on host loopback only. The default UID/GID matched the verification host.
-Different non-root IDs are selected through the documented environment
-variables. Host-mounted build and test outputs were checked independently of
-the container's account name. Startup success was checked with an HTTP request,
-and debugger success with a verified breakpoint hit.
+## 🔗 PR
 
-## Reviewer handoff
-
-The existing Dev Container required manual dependency installation. This
-changeset provides a reusable image and preserves both the host CLI and
-VS Code Dev Containers entry points. Review how the CLI refreshes the installed
-package after a pull, handles installation failures and preserves file ownership.
-
-Depends On: none
-
-| File | Review note |
-| --- | --- |
-| `.devcontainer/Dockerfile` | Builds the image from the backend's dependency metadata and maps the development user to the host UID/GID. |
-| `.devcontainer/compose.yaml` | Mounts the Sajelly project and runs backend commands from its backend folder. Both published ports bind to host loopback. |
-| `.devcontainer/devcontainer.json` | Opens the mounted Sajelly project as the VS Code workspace. |
-| `.devcontainer/sajelly-cli` and `sajelly-cli` | Provide the Docker setup and test commands through a project-root symlink. |
-| `.dockerignore` | Limits the project build context to backend dependency metadata and the Dockerfile. |
-| `.gitignore` | Keeps nested contributor worktrees local. |
-| `backend/.devcontainer/` | Retires the old backend-only entry point after moving the workspace to the project root. |
-| `ai_assistant/guides/quality_gates.md` | Points engineers to the relocated Docker guide. |
-| `.devcontainer/README.md` | Guides contributors from the Sajelly folder through setup and a host-browser health check. |
-| `README.md` | Introduces the CLI and shows the expected setup and test output. |
-| `ai_assistant/activities/chore/docker-development/intent.md` | Preserves Ibrahim's approved intent and the scope Zorba handed to implementation. |
-| `ai_assistant/activities/chore/docker-development/delivery.md` | Records the upgrade regression check and reviewer handoff. |
+[#150 Run Sajelly development in Docker](https://github.com/HUMANIAM/WebAcademy/pull/150)
