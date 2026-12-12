@@ -13,14 +13,14 @@ Give the reviewer one clear path through a contribution, independent of GitHub.
 
 ## 📦 What
 
-Start with the new handover, then the shared engineering contract. Individual roles retain only their specialist responsibilities.
+Start with the new handover, then the simplified engineering activity contract. Individual roles retain only their specialist responsibilities.
 
 🟢 Introduced · 🟡 Updated · 🔴 Removed
 
 | Capability | Change |
 |---|---|
 | 🤝 Handover | **🤖 AI assistant**<br>One source for contribution and review.<br>🟢 [contribution/handover.md](../../../contribution/handover.md)<br>🔴 [contribution/pull_request_template.md](https://github.com/HUMANIAM/WebAcademy/blob/1bcab6f9ea34e98baddca1789ceecef109b3ee91/Sajelly/ai_assistant/contribution/pull_request_template.md)<br>🔴 [roles/template_handover.md](https://github.com/HUMANIAM/WebAcademy/blob/1bcab6f9ea34e98baddca1789ceecef109b3ee91/Sajelly/ai_assistant/roles/template_handover.md) |
-| 🧭 Guidance | **🤖 AI assistant**<br>Apply the handover once through the shared engineering contract. Remove repeated role-level handover instructions.<br>🟡 [contribution/README.md](../../../contribution/README.md) · [contribution/github.md](../../../contribution/github.md)<br>🟡 [roles/engineering_activity.md](../../../roles/engineering_activity.md) · [product.md](../../../roles/product.md) · [analysis.md](../../../roles/analysis.md) · [architecture.md](../../../roles/architecture.md) · [design.md](../../../roles/design.md) · [testing.md](../../../roles/testing.md) · [realization.md](../../../roles/realization.md) · [devops.md](../../../roles/devops.md)<br>🟡 [guides/README.md](../../../guides/README.md) · [documentation.md](../../../guides/documentation.md) · [engineering_questions.md](../../../guides/engineering_questions.md) · [workflow/README.md](../../../workflow/README.md) |
+| 🧭 Guidance | **🤖 AI assistant**<br>Simplify the activity contract and remove repeated role-level handover instructions.<br>🟡 [contribution/README.md](../../../contribution/README.md) · [contribution/github.md](../../../contribution/github.md)<br>🟡 [roles/engineering_activity.md](../../../roles/engineering_activity.md) · [product.md](../../../roles/product.md) · [analysis.md](../../../roles/analysis.md) · [architecture.md](../../../roles/architecture.md) · [design.md](../../../roles/design.md) · [testing.md](../../../roles/testing.md) · [realization.md](../../../roles/realization.md) · [devops.md](../../../roles/devops.md)<br>🟡 [guides/README.md](../../../guides/README.md) · [documentation.md](../../../guides/documentation.md) · [engineering_questions.md](../../../guides/engineering_questions.md) · [workflow/README.md](../../../workflow/README.md) |
 | 📤 Publication | **📁 Project**<br>GitHub points to the shared contract.<br>🟡 [AGENTS.md](../../../../../AGENTS.md) · [.github/pull_request_template.md](../../../../../.github/pull_request_template.md) |
 | 🌱 Activity | **🤖 AI assistant**<br>Record the goal and handover.<br>🟢 [intent.md](intent.md) · [handover.md](handover.md) |
 
@@ -30,6 +30,7 @@ Start with the new handover, then the shared engineering contract. Individual ro
 
 - ✅ One authoritative handover template; both old templates removed.
 - ✅ Shared engineering contract owns the handover rule; seven specialist charters no longer repeat it.
+- ✅ Activity contract reduced to intent, task, contribution and review. All eight categories and referenced section anchors preserved.
 - ✅ Self-review uses checks; open questions remain in the handover.
 - ✅ No software changes or team guide redesign.
 - ⚪ Independent review and live CI pending.
