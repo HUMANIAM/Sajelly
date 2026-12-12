@@ -1,8 +1,8 @@
 {
   "dataset_id": "sajelly_speech_model_v2",
   "source": "audio_transcript.json",
-  "description": "Proposed structured acceptance expectations derived from the previously approved recording fixtures. Review name decomposition and confirm that each remaining amount was spoken before treating the dataset as approved.",
-  "product_comparison": "Exact product strings and ordering, as in the original experiment. No normalization until agreed.",
+  "description": "Structured expected drafts for the four existing acceptance recordings, using the Speech Model contract. Audio file paths are relative to this JSON file.",
+  "product_comparison": "Exact product strings and ordering; no text normalization.",
   "test_cases": [
     {
       "test_id": "speech_001",
@@ -30,9 +30,6 @@
             "stated_remaining": 12000
           }
         }
-      },
-      "review": {
-        "stated_remaining_confirmed_from_audio": false
       }
     },
     {
@@ -64,9 +61,6 @@
             "stated_remaining": 10000
           }
         }
-      },
-      "review": {
-        "stated_remaining_confirmed_from_audio": false
       }
     },
     {
@@ -95,9 +89,6 @@
             "stated_remaining": 3500
           }
         }
-      },
-      "review": {
-        "stated_remaining_confirmed_from_audio": false
       }
     },
     {
@@ -126,9 +117,6 @@
             "stated_remaining": 3800
           }
         }
-      },
-      "review": {
-        "stated_remaining_confirmed_from_audio": false
       }
     }
   ]

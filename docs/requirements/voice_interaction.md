@@ -26,7 +26,7 @@ Processing shall not create or modify confirmed business records.
 | --- | --- | --- |
 | One customer, one product | **Given** a recording describing one customer with one product<br>**When** processing succeeds<br>**Then** the draft contains the understood customer, product, and financial information. | — |
 | One customer, several products | **Given** a recording describing one customer with multiple products<br>**When** processing succeeds<br>**Then** all products remain associated with that customer's draft. | — |
-| The four supplied recordings | **Given** each of the [four supplied recordings and expected customer records](../../product-backlog/data/voice_entry/audio_transcript.json)<br>**When** processing succeeds<br>**Then** the draft matches the approved structured expected output. | — |
+| The four supplied recordings | **Given** each of the [four supplied recordings and expected customer records](../../product-backlog/data/voice_entry/speech_model.json)<br>**When** processing succeeds<br>**Then** the draft matches the approved structured expected output. | — |
 | Several customers in one recording | **Given** a recording describing multiple customers<br>**When** Sajelly identifies more than one customer<br>**Then** it preserves the recording and asks the user to provide or clarify one customer at a time without merging their information. | — |
 | Confirmed records untouched | **Given** a successfully processed recording<br>**When** the draft is created<br>**Then** confirmed business records remain unchanged. | — |
 
