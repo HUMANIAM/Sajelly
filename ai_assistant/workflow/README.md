@@ -8,7 +8,7 @@ Work starts from human intent, moves through planning, design and realization, a
 block-beta
     columns 15
     C["👤 Contributor: Client"]:3 space O["🌍 System in operation"]:3 space M["🚀 Merer: Delivery"]:3 space F["👤 Contributor: Reviewer"]:3
-    Z["🧭 Zorba: Intent"]:3 space:9 R["🔍 Rekhmire: Review"]:3
+    Z["🧭 Zorba: Goal and plan"]:3 space:9 R["🔍 Rekhmire: Review"]:3
     space P["🎯 Ptahhotep: Product definition"]:3 space:11
     space:2 A["📋 Ahmes: Requirements analysis"]:3 space:10
     space:3 H["🏛️ Hemiunu: Architecture"]:3 space:9
@@ -31,7 +31,7 @@ block-beta
     O -- "Feedback" --> C
 ```
 
-[Contributor](#-contributor) · [Zorba](#-zorba-intent) · [Ptahhotep](#-ptahhotep-product-definition) · [Ahmes](#-ahmes-requirements-analysis) · [Hemiunu](#-hemiunu-architecture) · [Senenmut](#-senenmut-production-design) · [Menna](#-menna-test-design) · [Imhotep](#-imhotep-software-realization) · [Rekhmire](#-rekhmire-review) · [Merer](#-merer-delivery)
+[Contributor](#-contributor) · [Zorba](#-zorba-goal-and-plan) · [Ptahhotep](#-ptahhotep-product-definition) · [Ahmes](#-ahmes-requirements-analysis) · [Hemiunu](#-hemiunu-architecture) · [Senenmut](#-senenmut-production-design) · [Menna](#-menna-test-design) · [Imhotep](#-imhotep-software-realization) · [Rekhmire](#-rekhmire-review) · [Merer](#-merer-delivery)
 
 ## 🏛️ The V-model
 
@@ -46,7 +46,7 @@ This is the intent. Now the team works together to turn it into reality.
 | Who | Contribution |
 |---|---|
 | 👤 **Contributor** | Expresses the need to cross the river. |
-| 🧭 **Zorba** | Understands the intent and coordinates the team. |
+| 🧭 **Zorba** | Clarifies the goal and breaks the work into steps. |
 | 🎯 **Ptahhotep** | Defines who will use the bridge and for what purpose. |
 | 📋 **Ahmes** | Establishes what the bridge must withstand and guarantee. |
 | 🏛️ **Hemiunu** | Defines the structure of the bridge. |
@@ -78,9 +78,9 @@ Humans and AI can exercise these roles together. The Egyptian names symbolize mo
 
 Express intent as the client, contribute as an engineer, and review and accept the outcome. The same contributor closes the loop. [How to contribute](#-how-to-contribute).
 
-### 🧭 [Zorba: Intent](../roles/zorba.md)
+### 🧭 [Zorba: Goal and plan](../roles/zorba.md)
 
-Understand intent, plan the activity and coordinate the engineering team.
+Any specialist can use this role to clarify the contributor’s goal and break the work into steps.
 
 | Project artifacts | Zorba artifacts |
 |---|---|
@@ -160,7 +160,7 @@ Make software reproducible, deliverable and reliable in operation.
 
 ## 🤝 How we work
 
-We build software together, one reviewed contribution at a time. Zorba starts from the approved intent, reuses existing knowledge and involves only the roles needed. Each role hands over its contribution to the next, using the [handover template](../roles/template_handover.md) where applicable.
+We build software together, one reviewed contribution at a time. Start from the approved intent, reuse existing knowledge and involve only the roles needed. Each role hands over its contribution to the next, using the [handover template](../roles/template_handover.md) where applicable.
 
 ### 📝 Planning: agree on the promise
 

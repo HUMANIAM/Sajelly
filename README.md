@@ -196,5 +196,5 @@ Verify changes against its own product definition, requirements, and architectur
   records, recordings, credentials, or other private information.
 
 See the [engineering guides](ai_assistant/guides/README.md) for collaboration
-and review guidance, and the [Intent Engineer](ai_assistant/roles/intent_clarification.md)
-for clarifying requests and preparing a specialist handover.
+and review guidance, and the [Zorba role](ai_assistant/roles/zorba.md)
+for clarifying the goal and planning the work.

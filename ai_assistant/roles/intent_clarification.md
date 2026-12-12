@@ -1,8 +1,6 @@
 # 🌱 Intent
 
-Every piece of work starts with a person and what they want. That's the intent:
-the first step in Zorba, and the most human one. Zorba, the
-[Intent Engineer](zorba.md), writes it down with the owner.
+The intent is the contributor’s goal. Any specialist wearing the [Zorba hat](zorba.md) can write it down with the contributor.
 
 - **It's simple.** A few lines in the owner's own words: what's wrong or what
   they want, and why. No plan, no solution, no scope list.
@@ -50,6 +48,6 @@ Keep assumptions and open questions separate from the owner's words. Omit empty 
 ## 🔁 After approval
 
 - Everyone who works on it starts from the approved intent. A change to what
-  the owner wants goes back to Zorba and the owner.
+  the owner wants needs their approval.
 - Continuing work reuses the approved intent; it doesn't get a new one.
 - Approving an intent doesn't approve the work, its PR or its merge.
