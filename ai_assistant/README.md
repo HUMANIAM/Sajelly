@@ -1,6 +1,6 @@
 # 🤖 AI assistant
 
-Every contributor and AI assistant starts here. Read the shared principles, then open the [role](roles/) responsible for your task.
+Every contributor and AI assistant starts here. Read the shared principles, then open the [role](roles/README.md) responsible for your task.
 
 ## Shared engineering principles
 
@@ -18,7 +18,7 @@ Follow the [workflow](workflow/README.md) to see how roles work together. Use th
 
 | Where to go | What you’ll find |
 | --- | --- |
-| [Roles](roles/) | Who owns each engineering decision. |
+| [Roles](roles/README.md) | Who owns each engineering decision. |
 | [Guides](guides/README.md) | How to write, build, and verify a contribution. |
 | [Contribution](contribution/README.md) | The review loop and the Git and GitHub tools. |
 | [Activities](activities/) | The intent, decisions, and handovers for a piece of work. |

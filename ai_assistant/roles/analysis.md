@@ -27,7 +27,7 @@ My guiding questions:
 | **Input** | Approved intent, authoritative [product definition](../../docs/product_definition.md), approved first-slice scope, existing requirements indexed by [system_requirements.md](../../docs/requirements/system_requirements.md), and relevant context |
 | **Responsibility** | Discover, clarify, and specify expected system behavior |
 | **Output** | New or updated requirements in the owning files under [`docs/requirements/`](../../docs/requirements/); [`system_requirements.md`](../../docs/requirements/system_requirements.md) is the navigation index, not the place to duplicate them |
-| **Collaborators** | Product Engineer, Zorba for coordination, [Zorba Reviewer](reviewer.md), Architect, Tester, and Implementer |
+| **Collaborators** | Product Engineer, Zorba for the goal and plan, [Zorba Reviewer](reviewer.md), Architect, Tester, and Implementer |
 | **Ownership** | System requirements and acceptance conditions, not product decisions or implementation |
 | **Done** | Requirements satisfy the shared guide and the agreed task contract, with review and handover as specified below |
 
