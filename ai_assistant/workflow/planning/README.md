@@ -22,30 +22,17 @@ For a feature, role-owned working artifacts can live in `ai_assistant/activities
 | **System Analyst** | `analysis.md` | [System requirements](../../../docs/requirements/system_requirements.md) and relevant [requirements](../../../docs/requirements/): exact behavior and acceptance-condition IDs |
 | **Architect** | `architecture.md` | [System architecture](../../../docs/architecture/README.md), affected subsystem documentation and ADRs: boundaries, responsibilities and decisions |
 | **Designer** | `design.md` (handover) | Low-level design in `<component>/docs/design/` and source contracts: focused structure, interfaces and important behavior without implementing it |
-| **Tester** | **Test source files**, e.g. `tests/unit/test_*.py` or `tests/integration/test_*.py` | Requirement-linked scenarios placed at the appropriate unit, component or integration level in the **intended physical test structure** |
+| **Tester** | `testing.md` and `verification-report.md` | Requirement-linked test specification and concise handover |
 
 These names describe possible outputs, **not mandatory deliverables**. Use the [Handover Template](../../roles/template_handover.md) for role handovers. Each involved specialist first checks what already exists.
 
 The owner of an authoritative source maintains it: the Product Engineer updates product decisions, the System Analyst updates required behavior, and the Architect updates architectural structure when agreed knowledge changes. Review those changes with the Contributor. Feature artifacts reference these sources; they do not replace or duplicate them. The Designer keeps its design and actual contracts consistent with the approved boundaries.
 
-## Human-readable scenarios in test source files
+## Test specification
 
-When the selected work needs verification—particularly when changing product behavior—the Tester derives test scenarios **from approved requirements and acceptance conditions**, using the design to select meaningful test boundaries. Favor focused unit tests where they demonstrate the behavior; use component or integration tests for boundaries or collaboration that unit tests cannot establish. Even a small behavior change may deserve a unit test.
+The [Tester](../../roles/testing.md) derives concrete Given, When and Then scenarios from approved requirements and low-level design, using domain language rather than code or API calls. The verification report starts with unexecuted RED and GREEN results. Reuse existing tests and evidence where sufficient. Route missing expected behavior to the System Analyst and missing contracts to the Designer.
 
-**Do not create `test_cases.md`.** Put the stable test-case ID, clear name, relevant requirement ID(s), and **Given / When / Then** expected behavior directly in the intended test source file. During Planning these are **comment-only scenario declarations**, not test implementations. For example:
-
-```python
-# Test ID: TC-VOICE-003-01
-# Requirement: VOICE-003
-# Name: Correcting a sale preserves unrelated values
-# Given a draft with a product and an amount
-# When the user corrects only the amount
-# Then the product remains unchanged and the corrected amount is shown
-```
-
-Use real, approved requirement IDs for the actual feature; the above is illustrative. **No executable test bodies, fake passing tests, imports, dependencies, fixtures, mocks or API calls** at this stage. A comment-only file is not an executed or passing test. In [Realization](../realization/README.md), these **same files** become the executable tests. This avoids copying scenarios between Markdown and code.
-
-If the requirements or chosen work do not need new scenarios, reuse the existing tests and references rather than creating files. The Tester raises missing or untestable expected behavior with the System Analyst instead of inventing it.
+Review and approve the specification before realization. Do not create executable or comment-only test source files during test design.
 
 ## Execution and review
 
@@ -55,7 +42,7 @@ Zorba coordinates only the stages needed for the authorized scope. When multiple
 2. **Requirements** (when needed): specify or reference observable behavior and acceptance conditions.
 3. **Architecture** (when needed): establish or reference the system and subsystem boundaries.
 4. **Design** (when needed): establish or reference the detailed physical structure and contracts.
-5. **Tester** (when needed): review requirement-based scenarios **directly in test source files**, without making them executable.
+5. **Tester** (when needed): review requirement-based scenarios in the verification report.
 
 A specialist may proceed directly when its authoritative inputs already exist and are approved. When a stage produces or changes an artifact, Zorba presents its **focused PR** for Contributor review before starting work that depends on that change. If nothing changed, point to the existing source or decision; **do not require a PR for a no-op stage**. Follow [one phase per review](../../guides/README.md#one-phase-per-review) and the [review process](../../guides/review_wow.md).
 
@@ -63,6 +50,6 @@ Resolve unclear information through the [Engineering Questions Guide](../../guid
 
 ## Handover to Realization
 
-Planning ends when **the selected planning work** has been reviewed, its important decisions and open questions are visible, and any needed human-readable scenarios are approved in their intended test files. A complete five-role run is **not** a prerequisite.
+Planning ends when **the selected planning work** has been reviewed, its important decisions and open questions are visible, and any needed test specification is approved. A complete five-role run is **not** a prerequisite.
 
-With separate Contributor authorization, Zorba passes the agreed outcome, exact authoritative references, relevant design contracts and existing scenario files to [Realization](../realization/README.md). Realization proceeds as its workflow describes. Realization can also be invoked directly when sufficient approved inputs already exist. Missing prerequisites are routed to the relevant owner; they do not trigger an automatic full Planning run.
+With separate Contributor authorization, Zorba passes the agreed outcome, exact authoritative references, relevant design contracts and approved verification report to [Realization](../realization/README.md). Realization proceeds as its workflow describes. Realization can also be invoked directly when sufficient approved inputs already exist. Missing prerequisites are routed to the relevant owner; they do not trigger an automatic full Planning run.
