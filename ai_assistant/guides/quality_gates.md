@@ -31,4 +31,4 @@ Open the failed job in the workflow run. Each job prints its tool's own output; 
 
 ## Running the gates locally
 
-Not yet available. A local pipeline that runs the same gates before a contributor publishes is planned, so a failure can be understood with full local context. Until then, CI is the runner of record: say so in the PR when a check could not run locally.
+Run the tests in Docker with `./sajelly-cli test` from `Sajelly/`, as the [README](../../README.md#get-started) shows. Human and AI contributors both use it, and it installs nothing on the host. The other gates are not yet available locally. A local pipeline that runs them before a contributor publishes is planned, so a failure can be understood with full local context. Until then, CI is the runner of record for them: say so in the PR when a check could not run locally.

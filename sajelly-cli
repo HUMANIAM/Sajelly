@@ -1,1 +1,4 @@
-.devcontainer/sajelly-cli
+#!/usr/bin/env bash
+# Run the Sajelly CLI from the project root. A script rather than a symlink,
+# so it also works where Git checks symlinks out as text, as on Windows.
+exec "$(dirname "$0")/.devcontainer/sajelly-cli" "$@"

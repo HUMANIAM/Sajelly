@@ -7,16 +7,16 @@ business owners track purchases, payments, and what customers owe by voice.
 
 ## Get started
 
-Start Docker and open a terminal in `Sajelly/`. You’ll need Docker Compose.
-If you use `sudo` for Docker, put `sudo` before both commands.
+Sajelly runs in Docker, so you don't install Python or its packages on your
+machine. You need Docker with Docker Compose and a Bash terminal: Git Bash or
+WSL on Windows. Open it in `Sajelly/`. If you use `sudo` for Docker, put `sudo`
+before each command.
 
 **Set up the dev container** and wait for `Sajelly is ready`.
 
 ```sh
 ./sajelly-cli setup dev
 ```
-
-<a id="2-run-the-tests"></a>
 
 **Run the tests** and look for `passed` in the summary.
 
@@ -30,7 +30,10 @@ and any missing dependencies in the running container before testing.
 Use `./sajelly-cli test back` for the backend only. `./sajelly-cli test front`
 reports that the frontend has no tests yet.
 
-To start the server and check it in your browser, see the [Docker development guide](.devcontainer/README.md#-verify-it-from-your-browser).
+To start the server, debug it or clean up, see the [Docker development guide](.devcontainer/README.md).
+
+🤖 **AI agents:** use these commands too, and never install Python or project
+dependencies on the host.
 
 ## Project status
 
