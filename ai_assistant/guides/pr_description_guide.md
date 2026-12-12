@@ -35,5 +35,7 @@ then say how the change serves the PR. If a change is mechanical, say so.
 
 ## 🔄 Keeping it current
 
-After each push, update ✅ Verification and pin the links to the new head. Then
-read the description back on GitHub and check it against the template.
+After each push, pin the links to the new head and refresh ✅ Verification from
+GitHub CI. Refresh again before requesting final review. The description is a
+snapshot; the linked checks remain the source of truth. Read the description
+back on GitHub and check it against the template.
