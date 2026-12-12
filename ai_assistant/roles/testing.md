@@ -62,7 +62,7 @@ A broken test is not RED. An expected RED failure demonstrates missing required 
 - Explain unexpected failures, skipped or cancelled checks, and unverified behavior.
 - Preserve agreed expectations and revision-specific evidence as realization progresses.
 
-The Realization Engineer records actual results throughout realization. The Tester checks their meaning and sufficiency with the System Analyst. Use the [PR template](../contribution/pull_request_template.md) for CI status; do not copy the job list into the report.
+The Realization Engineer records actual results throughout realization. The Tester checks their meaning and sufficiency with the System Analyst. Use the [handover](../contribution/handover.md) for CI status; do not copy the job list into the report.
 
 ## 📖 Learn by example
 
@@ -72,7 +72,7 @@ Carry lasting lessons from testing and reviews back into this role.
 
 ## 🤝 Handover
 
-Deliver the test specification and a concise `testing.md` following the [handover template](template_handover.md). Obtain contributor approval before realization.
+Deliver the test specification and a concise `testing.md` following the [handover](../contribution/handover.md). Obtain contributor approval before realization.
 
 The [Realization Engineer](realization.md) implements both production and test software against the approved contracts and scenarios. Work with the System Analyst to verify the realized behavior and update the report.
 

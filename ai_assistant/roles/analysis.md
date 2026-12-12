@@ -39,7 +39,7 @@ Before handover, assess the actual changeset using the [shared review standard](
 
 ## 5. Handover
 
-Communicate the requirements contribution to the receiving engineer, following the [Handover Template](template_handover.md).
+Communicate the requirements contribution to the receiving engineer, following the [Handover](../contribution/handover.md).
 
 ## 6. Definition of Done
 

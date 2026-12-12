@@ -11,7 +11,7 @@ gh auth status                   # check which account I am using
 
 ## 📤 Publish
 
-After publishing the branch with [Git](git.md#-publish), prepare `pr.md` from the [template](pull_request_template.md).
+Prepare the activity's persisted [handover](handover.md). After publishing the branch with [Git](git.md#-publish), render the handover into `pr.md` for GitHub: resolve relative links against the published revision, add the source handover link and current CI evidence. Do not write a second handover.
 
 ```bash
 gh pr create --draft --base main --title "$title" --body-file pr.md
@@ -48,7 +48,7 @@ gh pr edit --add-reviewer "$reviewer"
 
 ```bash
 gh pr comment --body-file comment.md # post a message or start the tracker
-gh pr edit --body-file pr.md         # refresh the description
+gh pr edit --body-file pr.md         # refresh the rendered handover
 ```
 
 Update an existing tracker comment using its numeric comment ID:
