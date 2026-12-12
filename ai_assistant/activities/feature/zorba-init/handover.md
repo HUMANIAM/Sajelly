@@ -24,9 +24,9 @@ Register any project with Zorba so each specialist can find its artifacts.
 
 ## 🔍 Self-review
 
-🔁 **Approval not recommended yet.** The registration and review-format changes are complete; verification remains open.
+🔁 **Merge not recommended yet.** Contributor approved the changes; verification remains open.
 
-🟢 **3 praises** · 🔴 **2 issues** · 🔵 **1 question**
+🟢 **3 praises** · 🔴 **2 issues**
 
 ### 🟢 Praises
 
@@ -39,16 +39,12 @@ Register any project with Zorba so each specialist can find its artifacts.
 1. [Verification](../../../../product-backlog/tasks/TASK-031-zorba-init.md#-definition-of-done): fresh-agent scenarios and actual Mermaid rendering remain unverified. Run the scenarios and inspect the rendered diagram.
 2. [Quality gates](https://github.com/HUMANIAM/WebAcademy/pull/180/checks): previous revision had five failures; current revision evidence appears in the published PR.
 
-### 🔵 Questions
-
-- [Intent](intent.md) and [task](../../../../product-backlog/tasks/TASK-031-zorba-init.md): contributor confirmation of the recorded wording remains open.
-
 ## 🚦 Quality gates
 
 [Quality gate contract](../../../guides/quality_gates.md). Current CI evidence is reported in the published PR.
 
 ## 🔗 Review
 
-[PR #180](https://github.com/HUMANIAM/WebAcademy/pull/180) · Independent review required.
+[PR #180](https://github.com/HUMANIAM/WebAcademy/pull/180) · Contributor approved the delivered changes on 2026-12-12 at [`c6852c5`](https://github.com/HUMANIAM/WebAcademy/commit/c6852c51c8332b43f31222e0337c1801dbae830a). Verification and integration remain open. This subsequent commit records the decision only.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, contributor)
