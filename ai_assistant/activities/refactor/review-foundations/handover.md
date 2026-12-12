@@ -26,7 +26,8 @@ Integrate reusable improvements separately from Speech Model test design.
 - ✅ Eight existing data files preserved byte for byte; source folder removed.
 - ✅ Existing data references updated; no new Speech Model test cases or contract changes included.
 - ✅ Reusable guidance extracted from the reviewed contribution. The example links to PR #174 while its test design is pending.
-- ⚪ Independent review and quality gates pending.
+- ✅ Assignee, labels and milestone set; handover persisted.
+- ⚪ Quality gates pending for the published revision.
 
 ## 🚦 Quality gates
 
@@ -34,6 +35,6 @@ Integrate reusable improvements separately from Speech Model test design.
 
 ## 🔗 Review
 
-Extracted from [PR #174](https://github.com/HUMANIAM/WebAcademy/pull/174).
+[PR #178](https://github.com/HUMANIAM/WebAcademy/pull/178). Extracted from [PR #174](https://github.com/HUMANIAM/WebAcademy/pull/174).
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, contributor)
