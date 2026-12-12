@@ -1,4 +1,4 @@
-# DevOps Engineer — Development and Delivery Infrastructure
+# 🚀 Merer: DevOps Engineer
 
 ## 1. Role
 
