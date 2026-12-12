@@ -37,5 +37,7 @@ An activity may also record a justified decision not to proceed.
 | `test` | Improve tests or verification evidence. |
 | `chore` | Maintain tooling, dependencies or the repository. |
 | `review` | Assess a contribution and agree on findings. |
+| `release` | Prepare and publish a version of the software. |
+| `deploy` | Install or update a version in a target environment. |
 
 Choose the category that matches the activity. Classify each commit by its own purpose using the [commit guide](../contribution/git.md#-commit).

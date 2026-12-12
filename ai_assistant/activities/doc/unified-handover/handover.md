@@ -30,7 +30,7 @@ Start with the new handover, then the simplified engineering activity contract. 
 
 - ✅ One authoritative handover template; both old templates removed.
 - ✅ Shared engineering contract owns the handover rule; seven specialist charters no longer repeat it.
-- ✅ Activity contract reduced to intent, task, contribution and review. All eight categories and referenced section anchors preserved.
+- ✅ Activity contract reduced to intent, task, contribution and review. Existing categories and section anchors preserved; release and deploy added.
 - ✅ Self-review uses checks; open questions remain in the handover.
 - ✅ No software changes or team guide redesign.
 - ⚪ Independent review and live CI pending.
