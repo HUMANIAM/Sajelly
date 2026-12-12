@@ -19,6 +19,12 @@ compose() {
     docker compose -f "$compose_file" "$@"
 }
 
+# Strict editable installs need fresh links when a pull adds or removes modules.
+install_backend() {
+    compose exec -T backend python -m pip install \
+        --quiet --disable-pip-version-check --no-build-isolation -r requirements-dev.txt
+}
+
 setup_dev() {
     # Under sudo, generated files should still belong to the contributor.
     if [[ $(uname -s) == Linux ]]; then
@@ -31,8 +37,7 @@ setup_dev() {
 
     compose up -d --build backend
 
-    # Install the mounted source and verify it imports from the container's venv.
-    compose exec -T backend python -m pip install --no-build-isolation -r requirements-dev.txt
+    install_backend
     compose exec -T backend python -m compileall -q src
     compose exec -T backend python -I -c 'from src.app import app'
     echo 'Sajelly is ready. Run ./sajelly-cli test.'
@@ -45,6 +50,7 @@ test_backend() {
         echo 'Start the dev container with ./sajelly-cli setup dev.' >&2
         exit 1
     fi
+    install_backend
     compose exec -T backend python -I -m pytest
 }
 
