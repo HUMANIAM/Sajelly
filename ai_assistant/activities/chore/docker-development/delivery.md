@@ -19,48 +19,27 @@ requirements. CI checks a regular package installation.
 
 ### Regression check after a pull
 
-1. Start with the seven-test checkout at `b663b2f` and run setup once.
-2. Update the mounted backend to `c2d7783` and use the revised CLI. The old
-   installation lacks both the new decoder link and PyAV.
-3. Run `./sajelly-cli test`, then `./sajelly-cli test back`. Check that both
-   runs include the speech tests and that the container ID stays the same.
+The same regression check ran twice, once with Docker Engine and once
+with rootless Podman. Both runs used Docker Compose and temporary host ports.
 
-Both runs passed all 42 tests with 97.99% coverage in the original container
-using Docker Compose with rootless Podman. The decoder imported with PyAV
-18.1.1 and the removed media module was absent. A separate run with a missing
-requirements file exited nonzero before pytest started.
-
-### Earlier checks
-
-On Linux, Docker Compose built and started a clean copy of the PR branch
-through a private rootless Podman socket. Both `./sajelly-cli test` and
-`./sajelly-cli test back` passed all seven tests with 96.50% coverage,
-including after a second setup. The coverage file belonged to the host user.
-A temporary failing test returned exit status 1. After stopping the service,
-the CLI printed the setup command. Docker Engine required a sudo password
-on the verification host.
-
-In the updated rootless Podman image, one editable installation with networking
-disabled supported two consecutive `python -I -m pytest` runs. All 42 tests
-passed both times with 97.99% coverage.
-
-After the move to `Sajelly/.devcontainer/`, Docker Compose resolved the project
-root as both the build context and the mounted workspace. Rootless Podman built
-the image there. Running `sh .devcontainer/check-package.sh` from the mounted
-project root passed all 42 tests with 97.99% coverage. A host request to
-`/api/health` on a temporary loopback port returned `{"status":"ok"}`.
-
-The original backend-folder setup was verified as follows.
-
-| Check | Result |
+| Step | Result in each run |
 | --- | --- |
-| Compose configuration | Docker Compose resolved one service, the checkout mount, UID/GID build arguments and both loopback bindings. |
-| Image and package build | The Dockerfile built using rootless Podman. The resulting image was about 196 MB, and the mounted checkout produced an installable wheel. |
-| Compilation and ownership | Bytecode compilation succeeded. The wheel and JUnit report were accessible on the host as UID/GID 1000:1000. |
-| Startup and live reload | The container returned HTTP 200 with `{"status":"ok"}`. Updating the host source timestamp triggered a reload and successful restart. |
-| Debugging | A Debug Adapter Protocol client attached to debugpy, stopped at the health handler breakpoint, and resumed the request successfully. The VS Code launch JSON parsed. The VS Code UI was not exercised. |
-| Existing backend suite | All seven tests passed against a freshly installed wheel. Coverage reached 96.50%. |
-| Docker Engine runtime | Passed. Ibrahim ran Docker Compose with sudo. The Docker Engine built the image and started the container, then built the wheel, compiled the source and tests, and ran all seven tests with 96.50% coverage. Zorba independently confirmed HTTP 200, the JUnit totals, and host ownership (1000:1000) of the wheel and report. |
+| In a temporary checkout, use the current CLI to set up the backend from `b663b2f`. Run `./sajelly-cli test`. | 7 tests passed with 96.50% coverage. |
+| Update the mounted backend to `c2d7783`. Temporarily comment out only the `install_backend` call inside `test_backend` and rerun the tests. | Collection failed in five modules. Four could not import `src.speech_entry.audio_decoder` and one could not import `av`. |
+| Restore that call and rerun `./sajelly-cli test` in the same container. | All 42 tests passed with 97.99% coverage. |
+
+The Podman run also confirmed the container ID stayed the same throughout
+the upgrade. The CLI refreshed the editable installation and installed PyAV
+without rebuilding the image.
+
+### Other checks
+
+- `./sajelly-cli test back` also passed all 42 tests with 97.99% coverage.
+- A missing requirements file stopped the CLI before pytest started. A
+  deliberately failing test returned exit status 1. With the service stopped,
+  the CLI printed the setup command.
+- The host user owned the coverage file. Earlier checks also verified HTTP 200
+  at `/api/health`, live reload and a debugger breakpoint.
 
 ## Internal review
 
@@ -99,4 +78,4 @@ Depends On: none
 | `.devcontainer/README.md` | Guides contributors from the Sajelly folder through setup and a host-browser health check. |
 | `README.md` | Introduces the CLI and shows the expected setup and test output. |
 | `ai_assistant/activities/chore/docker-development/intent.md` | Preserves Ibrahim's approved intent and the scope Zorba handed to implementation. |
-| `ai_assistant/activities/chore/docker-development/delivery.md` | Records the slice, review focus, evidence and Docker Engine verification limit for maintainers. |
+| `ai_assistant/activities/chore/docker-development/delivery.md` | Records the upgrade regression check and reviewer handoff. |
