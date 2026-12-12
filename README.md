@@ -1,34 +1,36 @@
 <h1 align="center">Sajelly</h1>
 
-<p align="center"><strong>Technical entry point for contributors</strong></p>
-
 Welcome to Sajelly ❤️
+
+Sajelly (سجلى) means “record for me” in Arabic. We’re building it to help small
+business owners track purchases, payments, and what customers owe by voice.
 
 ## Get started
 
-With Docker running and Docker Compose installed, open a terminal in `Sajelly/`:
+Start Docker and open a terminal in `Sajelly/`. You’ll need Docker Compose.
+If you use `sudo` for Docker, put `sudo` before both commands.
+
+**Set up the dev container** and wait for `Sajelly is ready`.
 
 ```sh
 ./sajelly-cli setup dev
 ```
 
-When you see `Sajelly is ready`, the dev container is running with your checkout mounted.
-
 <a id="2-run-the-tests"></a>
+
+**Run the tests** and look for `passed` in the summary.
 
 ```sh
 ./sajelly-cli test
 ```
 
-Look for `passed` in the test summary. You can also run `./sajelly-cli test back`
-or `./sajelly-cli test front`. Only the backend has tests today.
+After a pull, just run `./sajelly-cli test` again. It installs your current code
+and any missing dependencies in the running container before testing.
 
-If you use `sudo` for Docker, prefix the CLI commands with `sudo`.
+Use `./sajelly-cli test back` for the backend only. `./sajelly-cli test front`
+reports that the frontend has no tests yet.
+
 To start the server and check it in your browser, see the [Docker development guide](.devcontainer/README.md#-verify-it-from-your-browser).
-
-Sajelly (Arabic: **سجلى**, meaning “record for me”) is a people-first product.
-Its purpose, users, experience, capabilities, and product boundaries are owned
-by the [product definition](docs/product_definition.md).
 
 ## Project status
 

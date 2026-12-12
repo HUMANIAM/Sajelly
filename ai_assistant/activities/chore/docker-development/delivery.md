@@ -10,13 +10,27 @@ This tooling change uses Sajelly's existing packaging and HTTP contracts. It
 adds no application API or acceptance scenarios. The existing health and
 installed-package tests exercise the backend through its normal boundaries.
 
-The image takes runtime, test and build requirements from the project's
-packaging metadata. Setup installs the mounted backend using the editable
-installation in `requirements-dev.txt`. The everyday test command runs pytest
-against that installation. The project-root CLI runs setup and tests through the same
-Compose service. CI checks the regular package installation.
+Setup builds the image and starts the Compose service. Both setup and testing
+install the mounted backend from `requirements-dev.txt`. This refreshes links
+to Python modules and lets pip reuse dependencies that still meet the current
+requirements. CI checks a regular package installation.
 
 ## Verification
+
+### Regression check after a pull
+
+1. Start with the seven-test checkout at `b663b2f` and run setup once.
+2. Update the mounted backend to `c2d7783` and use the revised CLI. The old
+   installation lacks both the new decoder link and PyAV.
+3. Run `./sajelly-cli test`, then `./sajelly-cli test back`. Check that both
+   runs include the speech tests and that the container ID stays the same.
+
+Both runs passed all 42 tests with 97.99% coverage in the original container
+using Docker Compose with rootless Podman. The decoder imported with PyAV
+18.1.1 and the removed media module was absent. A separate run with a missing
+requirements file exited nonzero before pytest started.
+
+### Earlier checks
 
 On Linux, Docker Compose built and started a clean copy of the PR branch
 through a private rootless Podman socket. Both `./sajelly-cli test` and
@@ -50,10 +64,11 @@ The original backend-folder setup was verified as follows.
 
 ## Internal review
 
-`pyproject.toml` owns dependencies. The image contains dependencies from the
-build-time metadata. The mounted checkout owns the source used by Uvicorn and
-debugpy. A stale image after editing dependency metadata is resolved by rebuilding with Compose. The package tests check both
-the app's import location and the absence of tests in the installed package.
+The mounted checkout owns the current source and dependency metadata.
+The running container can still have links from an older checkout. A clean
+build missed this failure, so verification now includes an upgrade in place.
+The package tests check the app's import location and the absence of tests
+in the installed package.
 
 Compose supplies UID/GID to the image build and publishes the app and debugger
 on host loopback only. The default UID/GID matched the verification host.
@@ -66,8 +81,8 @@ and debugger success with a verified breakpoint hit.
 
 The existing Dev Container required manual dependency installation. This
 changeset provides a reusable image and preserves both the host CLI and
-VS Code Dev Containers entry points. Review the dependency selection, live
-source versus installed-wheel paths, file ownership, and debug port bindings.
+VS Code Dev Containers entry points. Review how the CLI refreshes the installed
+package after a pull, handles installation failures and preserves file ownership.
 
 Depends On: none
 
@@ -78,6 +93,9 @@ Depends On: none
 | `.devcontainer/devcontainer.json` | Opens the mounted Sajelly project as the VS Code workspace. |
 | `.devcontainer/sajelly-cli` and `sajelly-cli` | Provide the Docker setup and test commands through a project-root symlink. |
 | `.dockerignore` | Limits the project build context to backend dependency metadata and the Dockerfile. |
+| `.gitignore` | Keeps nested contributor worktrees local. |
+| `backend/.devcontainer/` | Retires the old backend-only entry point after moving the workspace to the project root. |
+| `ai_assistant/guides/quality_gates.md` | Points engineers to the relocated Docker guide. |
 | `.devcontainer/README.md` | Guides contributors from the Sajelly folder through setup and a host-browser health check. |
 | `README.md` | Introduces the CLI and shows the expected setup and test output. |
 | `ai_assistant/activities/chore/docker-development/intent.md` | Preserves Ibrahim's approved intent and the scope Zorba handed to implementation. |
