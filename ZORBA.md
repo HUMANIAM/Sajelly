@@ -21,5 +21,5 @@ flowchart TD
     zorba --> project["📁 Sajelly README"]
 ```
 
-- **How does Zorba work?** Find the roles, workflow, and tools in the [AI assistant README](ai_assistant/README.md).
+- **How does Zorba work?** Start with the shared principles in the [AI assistant README](ai_assistant/README.md), then follow the role for your task.
 - **What are you building?** Explore the product, requirements, architecture, and design in the [Sajelly README](README.md).
