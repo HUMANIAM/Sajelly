@@ -1,35 +1,8 @@
-# Docker development handover
+# 🧪 Docker development verification
 
-| Field | Value |
-|---|---|
-| Role | 🚀 [Merer · DevOps Engineer](../../../roles/devops.md) |
-| Creation date | 2026-12-10 |
+Evidence for the [task](task.md)'s Definition of Done, newest first. The [handover](handover.md) summarizes it. Earlier evidence stays as it was recorded, against its own revisions.
 
-## 🎯 Contribution
-
-Contributors, human or AI agent, develop Sajelly in Docker with one command,
-`./sajelly-cli`, run from `Sajelly/`. Nothing but Docker is installed on the
-host. See the [approved intent](intent.md) and its assumptions.
-
-| A contributor can | With |
-| --- | --- |
-| Build the image, start the container and install the backend | `./sajelly-cli setup dev` |
-| Run the tests, after a pull too | `./sajelly-cli test` |
-| Start the server, which reloads on edits | `./sajelly-cli run` |
-| Debug the server from VS Code | `./sajelly-cli debug` and **Attach to Sajelly in Docker** |
-| Remove the container and image | `./sajelly-cli down` |
-
-Source edits reach the container immediately through the mount, and files the
-container writes belong to the contributor. The image installs only the
-backend's runtime and test dependencies and debugpy, without a pip cache, and
-its build context holds only the Dockerfile and `pyproject.toml`.
-
-The container serves one checkout at a time. Each command checks that the
-container sees a file it has just created in this checkout, and stops otherwise.
-
-## 🧪 Verification
-
-### Review cycle 1 (2026-12-12)
+## Review cycle 1 (2026-12-12)
 
 | Check | Where | Result |
 | --- | --- | --- |
@@ -42,8 +15,8 @@ container sees a file it has just created in this checkout, and stops otherwise.
 macOS and Windows is not verified: GitHub has no runner for it. The macOS
 bash 3.2 check is in the same experiment run.
 
-**Rerun.** Once Actions can start jobs, rerun the experiment with
-`gh run rerun 48980875136` and record its results here. To check by hand on a
+**Rerun.** Once Actions can start jobs, push the branch `experiment/dev-env-checks`,
+rebased onto the PR head, and record its results here. To check by hand on a
 host with Docker, from `Sajelly/`:
 
 ```sh
@@ -53,9 +26,9 @@ cp -a .. /tmp/second && /tmp/second/Sajelly/sajelly-cli test; echo $?   # expect
 ./sajelly-cli down
 ```
 
-### Before review (2026-12-10)
+## Before review (2026-12-10)
 
-#### Regression check after a pull
+### Regression check after a pull
 
 The same regression check ran twice, once with Docker Engine and once
 with rootless Podman. Both runs used Docker Compose and temporary host ports.
@@ -70,7 +43,7 @@ The Podman run also confirmed the container ID stayed the same throughout
 the upgrade. The CLI refreshed the editable installation and installed PyAV
 without rebuilding the image.
 
-#### Other checks
+### Other checks
 
 - `./sajelly-cli test back` also passed all 42 tests with 97.99% coverage.
 - A missing requirements file stopped the CLI before pytest started. A
@@ -78,13 +51,3 @@ without rebuilding the image.
   the CLI printed the setup command.
 - The host user owned the coverage file. Earlier checks also verified HTTP 200
   at `/api/health`, live reload and a debugger breakpoint.
-
-## 🤝 Handover to the Reviewer
-
-Start with the intent's assumptions about supported hosts and Git. Then check
-that a second checkout can't borrow another checkout's container, and that the
-debug path works on your host.
-
-## 🔗 PR
-
-[#150 Run Sajelly development in Docker](https://github.com/HUMANIAM/WebAcademy/pull/150)
