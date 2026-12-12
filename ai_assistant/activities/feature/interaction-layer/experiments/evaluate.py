@@ -14,7 +14,7 @@ import httpx2 as httpx
 
 GROUND_TRUTH = (
     Path(__file__).resolve().parents[5]
-    / "product-backlog/data/voice_entry/audio_transcript.json"
+    / "backend/test/data/voice_entry/audio_transcript.json"
 )
 CORRECTED_PAID = 1225
 CORRECTION = (
