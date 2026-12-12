@@ -1,5 +1,5 @@
 # Zorba tools
 
-Tools that support human and AI contributors in the Zorba engineering workflow.
+Tools that support human and AI contributors.
 
-- [Telegram Bot](telegram_bot/README.md) — communication and explicit agent execution control.
+- [Telegram engineering communication](telegram_bot/README.md): independent communication library and Zorba daemon.

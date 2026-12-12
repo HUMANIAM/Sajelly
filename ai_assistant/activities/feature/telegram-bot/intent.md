@@ -59,4 +59,4 @@ scenarios and delivery scope will be agreed during product definition.
 **Status:** Approved  
 **Contributor decision:** Approved on 2026-12-09 ([approval record](https://github.com/HUMANIAM/WebAcademy/pull/149#issuecomment-7551184811))
 
-This revision replaces the earlier personal-assistant intent. Product-definition discussion is authorized; implementation and merge are not.
+This revision replaces the earlier personal-assistant intent. On 2026-12-12 Ibrahim authorized autonomous execution of this activity through delivery for review, including implementation and publication. Merge and deployment remain separate decisions.

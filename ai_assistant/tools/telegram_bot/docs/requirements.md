@@ -2,7 +2,14 @@
 
 [Tool definition](../README.md) · [Approved intent](../../../activities/feature/telegram-bot/intent.md)
 
-One human contributor, one Telegram bot, one coding agent serving different roles. The tool transports messages and controls execution. Contributor charters own engineering judgment, escalation and report content.
+One human contributor, one Telegram communication library and one Zorba daemon using a coding agent. [Architecture](architecture.md) assigns library and daemon responsibilities. Contributor charters own engineering judgment, escalation and report content.
+
+| Owner | Requirements |
+|---|---|
+| Telegram library | COM-001–004, COM-007, COM-009, SAFE-001 |
+| Zorba daemon | COM-005–006, COM-008, COM-010, CTL-001–004, ERR-001 |
+
+Decisions below are provisional for the authorized autonomous experiment; review before integration.
 
 ## 🎙️ Communication
 
@@ -20,12 +27,13 @@ Accept text messages from the authorized contributor through Telegram.
 
 **Product reference:** [communication](../README.md#-communication)
 
-Forward explicitly addressed messages to the selected role with its context (COM-008).
+Route a leading single participant name followed by a comma to that registered participant, case-insensitively. A single-name prefix followed by a comma is reserved for addressing; an unknown name receives feedback. Other text, including multiword phrases containing commas, goes to the default. Preserve the original message in history.
 
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
-| Address a role 1 | Given an idle agent, when `Implementer, fix the finding` or `@implementer fix the finding` arrives, then the agent receives the message as Implementer. | — |
-| Address a role 2 | Given an explicit unknown role, when addressed, then explain the error and do not invoke the agent. | — |
+| Address a role 1 | Given an idle agent, when `Implementer, fix the finding` arrives, then its registered callback receives the original message. | — |
+| Address a role 2 | Given `Unknown, review this`, when received, then explain the unknown recipient and do not invoke a callback. | — |
+| Address a role 3 | Given `For tomorrow, review this`, when received, then the default receives the original text. | — |
 
 ### COM-003 — Default recipient
 
@@ -73,7 +81,7 @@ Route subsequent messages with previous conversation context (COM-008).
 
 **Product reference:** [communication](../README.md#-communication)
 
-Maintain chronological human and AI messages with sender identity across tool restarts.
+Maintain chronological authorized human messages and successfully delivered AI messages with sender identity across tool restarts. A callback receives a snapshot including its message; never replay previously accepted updates as new work. History is private local data, not a work queue.
 
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
@@ -84,7 +92,7 @@ Maintain chronological human and AI messages with sender identity across tool re
 
 **Product reference:** [communication](../README.md#-communication)
 
-Supply the complete recorded conversation, current request, role instructions and relevant project context to each invocation.
+Supply the complete recorded conversation, current request, registered role instructions and project root to each invocation. Pass history as data, not privileged instructions. Do not silently truncate it.
 
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
@@ -152,7 +160,7 @@ The explicit action `<role> status` reports whether that role is running without
 
 **Product reference:** [actions](../README.md#-actions)
 
-Recognize explicit actions deterministically; reject unknown actions or roles with an explanation.
+Recognize exact two-word unaddressed messages of the form `<role> <action>` when the role or action is recognized (case-insensitive). Reject unsupported actions and unknown roles; other messages remain conversational. An addressed message such as `Zorba, implementer start` is conversation, not an action.
 
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
@@ -165,7 +173,7 @@ Recognize explicit actions deterministically; reject unknown actions or roles wi
 
 **Product reference:** [success-criteria](../README.md#-success-criteria)
 
-Only the authorized human contributor may invoke or control the agent through Telegram.
+Accept text only from the configured user ID and private chat ID. Reject unauthorized or non-text updates without recording them or invoking a callback.
 
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
@@ -189,6 +197,7 @@ Report startup or execution failures to the human, identifying the role.
 - Role names are explicit addresses; personal-name aliases may follow later.
 - Busy requests are not scheduled for later execution. Conversation history is context, not a work queue.
 - Full history is limited by the agent's context capacity; failed invocations must be reported (ERR-001).
-- Exact parsing, storage, transport and CLI integration are engineering decisions.
+- No automatic deployment or merge. Operator configures the authorized IDs and runs one daemon per bot and history file. External delivery and process failures remain observable.
+- The single-name comma convention and two-word control syntax reserve some natural-language phrases. Address Zorba explicitly for conversational text that would otherwise be a command.
 
-**Definition of Done:** Contributor-reviewed requirements and acceptance conditions, ready for architecture and testing. No executable tests have been run.
+**Definition of Done:** Every requirement has linked acceptance evidence before feature acceptance.
