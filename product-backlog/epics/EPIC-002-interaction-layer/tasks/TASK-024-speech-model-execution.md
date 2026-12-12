@@ -27,9 +27,13 @@ Other backend capabilities, frontend, financial persistence and privacy agreemen
 - [ ] Relevant earlier stub work from [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) accounted for without merging implementation during planning.
 - [ ] Minimal GREEN implementation satisfies unchanged RED expectations.
 - [ ] Behavior-changing review fixes are test first.
-- [ ] Applicable CI and coverage gates pass.
 - [ ] Real OpenAI model behavior verified with representative recordings without identifiable customer data.
 - [ ] Integration test verifies service → audio decoder → Speech Model → service response.
 - [ ] Verification report records RED/GREEN and review evidence; adapter correctness distinguished from real-provider effectiveness and any unverified accuracy.
+- [ ] Intent and task agreed.
+- [ ] Expected outcome delivered and verified.
+- [ ] Self-review completed.
+- [ ] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
+- [ ] Applicable [quality gates](../../../../ai_assistant/guides/quality_gates.md) passed, including coverage.
 - [ ] Blocking review findings resolved.
 - [ ] Contribution accepted and delivery PR merged.

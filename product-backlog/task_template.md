@@ -21,9 +21,14 @@ Include only what is relevant to the task.
 
 ## ✅ Definition of Done
 
-- [ ] Task-specific outcome or activity.
-- [ ] Applicable verification completed and evidence linked in the PR.
-- [ ] Blocking review findings resolved.
+Add task-specific completion conditions, followed by these common checks:
+
+- [ ] Intent and task agreed.
+- [ ] Expected outcome delivered and verified.
+- [ ] Self-review completed.
+- [ ] [Contribution guide](../ai_assistant/contribution/README.md) followed.
+- [ ] Applicable [quality gates](../ai_assistant/guides/quality_gates.md) passed.
+- [ ] Review findings resolved.
 - [ ] Contribution accepted.
 
 Keep the checklist current; link the PR instead of repeating its changeset. Apply the [shared engineering contract](../ai_assistant/roles/engineering_activity.md#shared-engineering-contract).
