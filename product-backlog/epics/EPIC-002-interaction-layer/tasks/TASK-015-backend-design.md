@@ -78,7 +78,7 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
   - every acceptance criterion checked against the text
   - relative links resolve
   - PlantUML sources reviewed by the Contributor, who renders the images
-  - the PR body matches the [PR guide](../../../../ai_assistant/guides/pr_description_guide.md)
+  - the PR body matches the [PR guide](https://github.com/HUMANIAM/WebAcademy/blob/af36021cea9d55f74cab288d1ba93d96d1c10f9f/Sajelly/ai_assistant/guides/pr_description_guide.md)
 
 ## Definition of Done
 
