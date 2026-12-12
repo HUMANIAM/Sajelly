@@ -25,6 +25,7 @@ Register any project with Zorba so each specialist can find its artifacts.
 - ✅ Agreed initialization scope recorded.
 - ✅ Sajelly registration rendered from the template; all 24 relative references checked against the repository tree.
 - ✅ No project code or existing agent entry files changed.
+- ✅ Assignee and labels set; no epic applies to this Zorba activity.
 - ⚪ Fresh agent execution and repeat initialization not exercised. Test the skill in a new session before acceptance.
 - ⚪ Quality gates pending for the published revision.
 
@@ -34,6 +35,6 @@ Register any project with Zorba so each specialist can find its artifacts.
 
 ## 🔗 Review
 
-Independent review required.
+[PR #180](https://github.com/HUMANIAM/WebAcademy/pull/180) · Independent review required.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, contributor)
