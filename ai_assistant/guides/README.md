@@ -42,7 +42,7 @@ agreed package. Target an unmerged parent's branch and state the dependency so
 each review remains focused. Publishing a slice does not approve the next package.
 
 Keep execution planning in the delivered epic under
-[`product-backlog/epics/`](../../product-backlog/epics/), when that planning is
+[`planning/epics/`](../../planning/epics/), when that planning is
 requested. All contributors must use PlantUML sources for class and sequence
 diagrams. Only the architect may author custom SVG for more advanced
 architectural diagrams; generated SVG exports from PlantUML remain allowed.

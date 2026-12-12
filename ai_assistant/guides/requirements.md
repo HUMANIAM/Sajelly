@@ -57,7 +57,7 @@ When a constraint or expected behavior changes, assess the whole affected contra
 
 ## Acceptance and Definition of Done
 
-Both the author and reviewer use the same agreed [activity contract](../roles/engineering_activity.md#activity-contract) and applicable [task acceptance criteria and Definition of Done](../../product-backlog/task_template.md). Task acceptance criteria specify what this particular contribution achieves; system acceptance conditions specify the system's behavior. Do not confuse the two or duplicate their authoritative definitions.
+Both the author and reviewer use the same agreed [activity contract](../roles/engineering_activity.md#activity-contract) and applicable [task acceptance criteria and Definition of Done](../../planning/task_template.md). Task acceptance criteria specify what this particular contribution achieves; system acceptance conditions specify the system's behavior. Do not confuse the two or duplicate their authoritative definitions.
 
 A requirements contribution is ready for independent review when:
 

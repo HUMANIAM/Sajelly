@@ -23,6 +23,7 @@ The generated `ZORBA.md` connects engineering and project knowledge and maps eac
 - [x] Provide a reusable template and generate the Sajelly registration with valid role-to-artifact links.
 - [x] Restore the colored bridge diagram in the template and Sajelly registration; preserve the role mapping.
 - [x] Define the shared review summary and use it in the PR handover and tracker.
+- [x] Rename the project planning directory to `planning/`, preserving tasks and epics and updating references.
 - [ ] Verify a fresh agent invocation with the default directory and an explicit project directory, missing knowledge reported as a gap, and unchanged repeat initialization. Only the target registration file may be created or updated.
 - [x] Intent and task agreed.
 - [ ] Expected outcome delivered and verified.
@@ -32,4 +33,4 @@ The generated `ZORBA.md` connects engineering and project knowledge and maps eac
 - [ ] Review findings resolved.
 - [x] Contribution accepted by the contributor (changes reviewed).
 
-Contributor approved the delivered changes on 2026-12-12 at [`c6852c5`](https://github.com/HUMANIAM/WebAcademy/commit/c6852c51c8332b43f31222e0337c1801dbae830a). Verification and integration remain open.
+Contributor approved the delivered changes on 2026-12-12 at [`c6852c5`](https://github.com/HUMANIAM/WebAcademy/commit/c6852c51c8332b43f31222e0337c1801dbae830a). The contributor subsequently requested renaming the planning directory. Verification and integration remain open.

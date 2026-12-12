@@ -1,7 +1,7 @@
 # Notebook Import — planning contract
 
 Status: Phase 2 design proposal; not yet a frozen implementation contract.
-Scope owner: [EPIC-001](../../../product-backlog/epics/EPIC-001-notebook-import/README.md).
+Scope owner: [EPIC-001](../../../../planning/epics/EPIC-001-notebook-import/README.md).
 
 ## Goal and boundary
 
@@ -62,5 +62,5 @@ requests requirement-labelled tests in those future PRs; none are added or
 claimed by this design change.
 
 Acceptance criteria and DoD live once in the epic, feature records, and
-[tasks](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md).
-Evidence obligations live in [traceability](../../../product-backlog/epics/EPIC-001-notebook-import/traceability.md).
+[tasks](../../../../planning/epics/EPIC-001-notebook-import/tasks.md).
+Evidence obligations live in [traceability](../../../../planning/epics/EPIC-001-notebook-import/traceability.md).

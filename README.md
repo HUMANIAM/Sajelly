@@ -113,7 +113,7 @@ those documents into an implementation note.
 2. Read the [system requirements](docs/requirements/system_requirements.md).
 3. Review the [backend architecture](docs/architecture/README.md) and
    its [diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4).
-4. Choose the relevant [delivery epic](product-backlog/epics).
+4. Choose the relevant [delivery epic](planning/epics).
 5. Read the [engineering workspace guide](ai_assistant/guides/README.md) before
    creating feature artifacts or invoking a Zorba specialist.
 
@@ -150,7 +150,7 @@ their owning deployment artifacts.
 | EP-02: Speech Processing (not yet documented) | Speech-to-text and text-to-speech integration. |
 | EP-03: Conversation & Agent (not yet documented) | Intent, conversation context, and ledger-tool coordination. |
 | EP-04: Customers, Ledger & Safety (not yet documented) | Customer records, financial history, validation, and confirmation safeguards. |
-| [EP-05: Notebook Image Import](product-backlog/epics/EPIC-001-notebook-import/README.md) | Image extraction and review-before-save workflow. |
+| [EP-05: Notebook Image Import](planning/epics/EPIC-001-notebook-import/README.md) | Image extraction and review-before-save workflow. |
 | EP-06: Deployment, Access & Diagnostics (not yet documented) | Hosting, access, persistence, observability, and operational safety. |
 
 The first runnable slice and its acceptance criteria are defined in the
@@ -167,7 +167,7 @@ Sajelly/
 │   ├── guides/               # Reusable engineering guidance
 │   ├── roles/                # Engineering responsibilities and contracts
 │   └── features/             # Activity working artifacts
-├── product-backlog/epics/     # Documented delivery epics
+├── planning/                   # Delivery epics and tasks
 ├── backend/                  # Backend application, integration tests, and design contracts
 ├── frontend/
 │   └── docs/                 # Early UI reference
