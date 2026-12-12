@@ -21,6 +21,8 @@ The generated `ZORBA.md` connects engineering and project knowledge and maps eac
 
 - [x] Document the command, both project options and the default directory.
 - [x] Provide a reusable template and generate the Sajelly registration with valid role-to-artifact links.
+- [x] Restore the colored bridge diagram in the template and Sajelly registration; preserve the role mapping.
+- [x] Define the shared review summary and use it in the PR handover and tracker.
 - [ ] Verify a fresh agent invocation with the default directory and an explicit project directory, missing knowledge reported as a gap, and unchanged repeat initialization. Only the target registration file may be created or updated.
 - [ ] Intent and task agreed.
 - [ ] Expected outcome delivered and verified.

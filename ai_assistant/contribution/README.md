@@ -31,7 +31,7 @@ The human contributor authorizes publication and integration. A request to revie
 
 ## 🔁 Review tracker
 
-Keep one PR comment tracking review cycles. Link findings, update their status as threads resolve and record the independently approved head.
+Keep one PR comment tracking review cycles. Start with the current assessment using the [review format](../roles/reviewer.md#review-format). Below it, keep the review history, link findings, update their status as threads resolve and record the independently approved head. Do not repeat resolved findings in the current assessment.
 
 ```markdown
 ## 🔁 Review tracker
