@@ -1,43 +1,33 @@
 # 🤝 Contribution
 
-A contribution starts in a personal workspace and becomes shared engineering knowledge through review.
-
-```mermaid
-flowchart TD
-    subgraph Local["Personal workspace · Git"]
-        A["👤 Owner: build, verify, self-review"] --> B["📝 Record focused commits"]
-    end
-    subgraph Shared["Collaborative workspace · GitHub"]
-        C["📤 Publish and invite review"] --> D["🔍 Reviewer: understand and assess"]
-        D --> E{"Accepted?"}
-        E -->|Feedback| F["👤 Owner: answer and correct"]
-        E -->|Approved| G["✅ Owner: fold fixes and merge"]
-    end
-    B --> C
-    F --> A
-    G -. Shared knowledge .-> A
-```
-
-| Actor | Responsibility |
-|---|---|
-| 👤 [Owner](owner.md) | Own the change, communicate it, answer for it and integrate it. |
-| 🔍 [Reviewer](reviewer.md) | Independently assess the change and help the owner get it right. |
-
-Both may work with AI. The human remains responsible for their contribution. An assistant signs its communication: `Sign-off: <assistant> (Zorba, <role>)`. Self-review is not independent approval.
+Every engineering role owns its contribution. [Rekhmire](../roles/reviewer.md) independently assesses it. Together we turn personal work into shared engineering knowledge.
 
 ## 🧰 Tools
 
 | Tool | Purpose |
 |---|---|
-| [Git](git.md) | Track changes and preserve history. |
+| [Git](git.md) | Track and inspect local changes; preserve history. |
 | [GitHub](github.md) | Publish, discuss, review and integrate work. |
-| [Pull request template](pull_request_template.md) | Welcome the reviewer and guide them through the contribution. |
+| [Pull request template](pull_request_template.md) | Give the reviewer a map of the contribution and its evidence. |
 
 ## 🔁 The loop
 
-The owner prepares the contribution and invites review. The reviewer provides findings; the owner answers, corrects and invites the next review until approval. The owner then folds review fixes and merges.
+1. **Prepare locally.** Follow the [engineering workflow](../workflow/README.md). Inspect your changes, verify and self-review before publication. Record focused commits with [Git](git.md).
+2. **Publish.** Use [GitHub](github.md) and the [PR template](pull_request_template.md). Link intent, handover, assumptions, questions and the changed files. Fill the self-review and CI sections from actual evidence; use the [quality gates](../guides/quality_gates.md) and applicable verification report. Read the published description back.
+3. **Review.** Invite independent [assessment](../roles/reviewer.md). Open the review tracker. The contributing role answers each finding, records fixes, pushes them and requests another review. The reviewer checks corrections and resolves accepted findings. Refresh links and CI results after every push.
+4. **Integrate.** After independent approval and applicable gates pass, [fold review fixes](git.md#-fold-review-fixes) and [merge](github.md#-integrate) using the reviewed content. Return to review if that content changes.
 
-Follow the [engineering workflow](../workflow/README.md) for what to build and verify. Follow the [writing guide](../guides/writing_guide.md) for communication. The owner authorizes publication and integration; green CI alone is not approval.
+The human contributor authorizes publication and integration. A request to review is not permission to publish. Self-review and green CI are not independent approval. Discuss disagreements with the owner, one question at a time; unresolved blocking findings remain visible.
+
+## 🏷️ PR metadata
+
+| Field | Value |
+|---|---|
+| Branch | `<activity>/<component>/<short-name>` |
+| Title | Main commit headline |
+| Labels | Kinds of change |
+| Assignee | The contributing owner |
+| Milestone | The epic, when applicable |
 
 ## 🔁 Review tracker
 
@@ -52,3 +42,5 @@ Keep one PR comment tracking review cycles. Link findings, update their status a
 
 ✅ **Approved** · <reviewer> · <date> · head `<hash>`
 ```
+
+Follow the [writing guide](../guides/writing_guide.md). An assistant signs its communication: `Sign-off: <assistant> (Zorba, <role>)`.

@@ -35,7 +35,7 @@ My guiding questions:
 
 Follow the [Requirements Engineering Guide](../guides/requirements.md) as the authoritative standard for requirements structure, acceptance conditions, quality, change impact and readiness. Use the approved activity/task contract to determine the contribution's scope and acceptance criteria. The System Analyst owns the requirements and acceptance conditions; the Tester maintains the Verification column, whose links the System Analyst reviews.
 
-Before handover, assess the actual changeset using the [shared review standard](reviewer.md#3-assessment) and the requirements guide. Correct gaps in your own work; raise decisions outside your authority.
+Before handover, assess the actual changeset using the [shared review standard](reviewer.md#-assessment) and the requirements guide. Correct gaps in your own work; raise decisions outside your authority.
 
 ## 5. Handover
 
