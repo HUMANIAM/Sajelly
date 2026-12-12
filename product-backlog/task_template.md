@@ -17,7 +17,7 @@ Reference the relevant engineering artifacts that define what needs to be done. 
 
 Include only what is relevant to the task.
 
-**Example:** Implement and verify the Speech Model according to its [requirements](../docs/requirements/speech_model.md), [low-level design](../backend/docs/design/speech_model.md) and [test cases](../ai_assistant/activities/feature/speech-model/verification-report.md).
+**Example:** Implement and verify the Speech Model according to its [requirements](../docs/requirements/speech_model.md), [low-level design](../backend/docs/design/speech_model.md) and [test design (PR #174)](https://github.com/HUMANIAM/WebAcademy/pull/174).
 
 ## ✅ Definition of Done
 
