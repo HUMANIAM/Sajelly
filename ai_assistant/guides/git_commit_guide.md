@@ -18,7 +18,7 @@ of it. The [Git tools](git_tool_guide.md) give the commands.
   on first.
 - Before you commit, look for secrets, accidental deletions, generated files
   and work that isn't yours. Leave them out.
-- In the [realization workflow](../workflow/realization/README.md), design,
+- In the [realization workflow](../workflow/README.md#-realization), design,
   RED tests, GREEN code and verification are separate commits.
 
 ## 💬 The message

@@ -85,7 +85,7 @@ A broken test is not RED. A test that already passes needs no artificial failure
 
 For review findings, establish evidence before changing behavior. If a regression test already passes, retain it without introducing unnecessary production logic. An uncovered branch alone does not establish that it is unreachable. Preserve tests for still-relevant promises when simplifying.
 
-Follow the [realization workflow](../workflow/realization/README.md).
+Follow the [realization workflow](../workflow/README.md#-realization).
 
 ## 🔍 Verify and improve
 
