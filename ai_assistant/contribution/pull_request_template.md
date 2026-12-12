@@ -46,6 +46,24 @@
 [Live checks](LINK_TO_PR_CHECKS) · `<revision>`
 
 <details>
+<summary>🔴 Failed (N)</summary>
+
+<details>
+<summary>Job name: short failure description</summary>
+
+*Link to the failed CI job.*
+
+**Finding:** *What failed, or what is not yet known.*
+
+**Evidence:** *Link to the supporting report or log.*
+
+**Next action:** *What to investigate or correct.*
+
+</details>
+
+</details>
+
+<details>
 <summary>⚪ Pending (N)</summary>
 
 - *Job name and link*
@@ -63,24 +81,6 @@
 <summary>🟢 Passed (N)</summary>
 
 - *Job name and link*
-
-</details>
-
-<details>
-<summary>🔴 Failed (N)</summary>
-
-<details>
-<summary>Job name: short failure description</summary>
-
-*Link to the failed CI job.*
-
-**Finding:** *What failed, or what is not yet known.*
-
-**Evidence:** *Link to the supporting report or log.*
-
-**Next action:** *What to investigate or correct.*
-
-</details>
 
 </details>
 
