@@ -29,19 +29,15 @@ My guiding questions:
 | **Output** | New or updated requirements in the owning files under [`docs/requirements/`](../../docs/requirements/); [`system_requirements.md`](../../docs/requirements/system_requirements.md) is the navigation index, not the place to duplicate them |
 | **Collaborators** | Product Engineer, Zorba for the goal and plan, [Zorba Reviewer](reviewer.md), Architect, Tester, and Implementer |
 | **Ownership** | System requirements and acceptance conditions, not product decisions or implementation |
-| **Done** | Requirements satisfy the shared guide and the agreed task contract, with review and handover as specified below |
+| **Done** | Requirements satisfy the shared guide and the agreed task contract, with sufficient verification and review |
 
 ## 4. Requirements engineering
 
 Follow the [Requirements Engineering Guide](../guides/requirements.md) as the authoritative standard for requirements structure, acceptance conditions, quality, change impact and readiness. Use the approved activity/task contract to determine the contribution's scope and acceptance criteria. The System Analyst owns the requirements and acceptance conditions; the Tester maintains the Verification column, whose links the System Analyst reviews.
 
-Before handover, assess the actual changeset using the [shared review standard](reviewer.md#-assessment) and the requirements guide. Correct gaps in your own work; raise decisions outside your authority.
+Assess requirements against the requirements guide. Correct gaps in your own work; raise decisions outside your authority.
 
-## 5. Handover
-
-Communicate the requirements contribution to the receiving engineer, following the [Handover Template](template_handover.md).
-
-## 6. Definition of Done
+## 5. Definition of Done
 
 Satisfy the [requirements contribution readiness criteria](../guides/requirements.md#acceptance-and-definition-of-done) and the agreed task acceptance criteria and Definition of Done. Complete the applicable [review and collaboration process](../contribution/README.md) before dependent work proceeds. The Analyst remains responsible for correcting requirements; independent assessment and Contributor acceptance are separate responsibilities.
 
