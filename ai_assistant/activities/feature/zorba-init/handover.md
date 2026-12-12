@@ -9,25 +9,27 @@
 Register any project with Zorba so each specialist can find its artifacts.
 
 **Intent:** [Project registration](intent.md)  
-**Task:** [Outcome and Definition of Done](task.md)
+**Task:** [TASK-031: Initialize Zorba](../../../../product-backlog/tasks/TASK-031-zorba-init.md)
 
 ## 📦 What
 
 | Capability | Change |
 |---|---|
 | 🧭 Initialization | **🤖 AI assistant**<br>🟢 [Skill](../../../skills/zorba-init/SKILL.md) and [template](../../../skills/zorba-init/templates/ZORBA.md)<br>🟡 [Command index](../../../README.md#commands) |
+| 📋 Planning | **📁 Project**<br>🟢 [TASK-031](../../../../product-backlog/tasks/TASK-031-zorba-init.md) follows the [task template](../../../../product-backlog/task_template.md). |
 | 📁 Registration | **📁 Project**<br>🟡 [Sajelly/ZORBA.md](../../../../ZORBA.md) maps roles to actual project paths. Existing agent entry files remain unchanged. |
 
 **Depends On:** none.
 
 ## 🔍 Self-review
 
-- ✅ Agreed initialization scope recorded.
+- ✅ Task has a unique ID, follows the backlog template and records the outcome and completion conditions.
+- ⚪ Intent wording and task await contributor confirmation.
 - ✅ Sajelly registration rendered from the template; all 24 relative references checked against the repository tree.
 - ✅ No project code or existing agent entry files changed.
-- ✅ Assignee and labels set; no epic applies to this Zorba activity.
+- ✅ Assignee and labels set. TASK-031 is a standalone backlog task, not part of the voice interaction epic.
 - ⚪ Fresh agent execution and repeat initialization not exercised. Test the skill in a new session before acceptance.
-- ⚪ Quality gates pending for the published revision.
+- ⚪ Previous revision had five failed CI gates. Verify the corrected revision in the published PR.
 
 ## 🚦 Quality gates
 
