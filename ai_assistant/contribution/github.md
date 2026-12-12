@@ -37,17 +37,6 @@ gh pr checks                     # inspect verification results
 gh pr view --web                 # open the PR in the browser
 ```
 
-## 📎 Annotate
-
-```bash
-pr=$(gh pr view --json number -q .number)
-head=$(gh pr view --json headRefOid -q .headRefOid)
-gh api "repos/{owner}/{repo}/pulls/$pr/comments" \
-  -f body="$note" -f path="$file" -f commit_id="$head" -f subject_type=file
-```
-
-Use a repository-relative file path and a short explanatory note.
-
 ## 🙋 Invite review
 
 ```bash
@@ -76,7 +65,7 @@ gh api "repos/{owner}/{repo}/pulls/$pr/comments/$comment_id/replies" \
   -f body="$(cat reply.md)"
 ```
 
-Use the browser to inspect and resolve specific review threads after the correction is published. Do not mark unrelated threads resolved.
+The reviewer uses the browser to inspect and resolve accepted review threads after corrections are published. Do not mark unrelated threads resolved.
 
 ## 🔎 Review
 

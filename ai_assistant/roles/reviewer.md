@@ -94,9 +94,7 @@ approval or permission to merge.
   [PR description template](../contribution/pull_request_template.md).
   Show dependencies, review order, and each direct parent, distinguishing
   planned slices from published PRs.
-- Give each changed file a short
-  [file note](../contribution/owner.md#-file-notes) saying how it serves
-  the PR.
+- Check that the [review guidance](../contribution/pull_request_template.md#-review-guidance) covers the actual changeset, groups files by capability and explains their purpose. Do not require introductory file comments.
 - Review code, interfaces and their documentation against
   [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract).
 

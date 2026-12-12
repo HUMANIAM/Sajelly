@@ -32,10 +32,20 @@ the first step in Zorba, and the most human one. Zorba, the
 
 <What is wrong, or what they want, and why. A few lines, in their words.>
 
+## 💭 Assumptions
+
+<Optional: what we assume but have not yet agreed or verified.>
+
+## ❓ Open questions
+
+<Optional: what we still need to understand or decide.>
+
 ## 🤝 Review
 
 **Status:** <Awaiting approval / Approved on YYYY-MM-DD>
 ```
+
+Keep assumptions and open questions separate from the owner's words. Omit empty sections. Do not treat unresolved assumptions as agreed decisions.
 
 ## 🔁 After approval
 
