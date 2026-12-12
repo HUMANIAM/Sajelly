@@ -34,7 +34,7 @@ Each review has one coherent outcome that a reviewer can follow end to end, with
 one or two responsibilities. Coherence, not a file count, sets the boundary;
 many changed files is a signal to check that the change is still one outcome.
 Split work into smaller review slices when needed rather than expanding the
-review. Split implementation into small PRs with clear
+review. Notice improvements while working: include closely related corrections in the current contribution; record unrelated improvements as separate focused activities. Split implementation into small PRs with clear
 responsibilities that deliver the agreed requirements and architecture.
 For work spanning several PRs, create branches in dependency order and publish
 each finished slice as a draft PR before continuing with the next slice in the
@@ -65,7 +65,6 @@ project boundaries and points to these guides.
 | Communicate a role's contribution | [Handover Template](../roles/template_handover.md) |
 | Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
 | Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
-| Prepare and publish a contribution | [Owner](../contribution/owner.md) |
 | Track changes and record commits | [Git](../contribution/git.md) |
 | Publish and communicate on GitHub | [GitHub](../contribution/github.md) |
 | Specify and assess system requirements | [Requirements Engineering](requirements.md) |

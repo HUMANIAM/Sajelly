@@ -83,7 +83,7 @@ Keep IDs in metadata, not repeated in docstrings. Metadata enables traceability;
 
 A broken test is not RED. A test that already passes needs no artificial failure.
 
-For review findings, establish evidence before changing behavior. If a regression test already passes, retain it without introducing unnecessary production logic. An uncovered branch alone does not establish that it is unreachable. Preserve tests for still-relevant promises when simplifying.
+For review findings, establish evidence before changing behavior. Each production behavior change needs a relevant executable test; a build, lint or type check alone does not demonstrate that behavior. Check the actual state and mutation inputs, not only rendered or transported snapshots. Consider missing, empty, stale, partial or conflicting inputs and failure paths where relevant. If a regression test already passes, retain it without introducing unnecessary production logic. An uncovered branch alone does not establish that it is unreachable. Preserve tests for still-relevant promises when simplifying.
 
 Follow the [realization workflow](../workflow/README.md#-realization).
 
