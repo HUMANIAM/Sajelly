@@ -11,7 +11,7 @@ block-beta
     Z["🧭 Zorba: Intent"]:3 space:9 R["🔍 Rekhmire: Review"]:3
     space P["🎯 Ptahhotep: Product definition"]:3 space:11
     space:2 A["📋 Ahmes: Requirements analysis"]:3 space:10
-    space:3 H["🏛️ Hemiunu: Architectureure"]:3 space:9
+    space:3 H["🏛️ Hemiunu: Architecture"]:3 space:9
     space:4 S["📐 Senenmut: Production design"]:3 space:2 V["🧪 Menna + 📋 Ahmes: Verification"]:4 space:2
     space:5 T["🧪 Menna: Test design"]:3 space:7
     space:6 I["⚙️ Imhotep: Software realization"]:3 space:6
@@ -37,25 +37,42 @@ block-beta
 
 From an idea in someone's mind to a working system in the real world.
 
-Imagine building a bridge. Before construction begins, we need to understand why people need it, what it must withstand, how to build it and how to verify that it is safe.
+### 🌉 From human intent to a safe bridge
 
-Software engineering follows the same discipline.
+> I live on one side of a river. Every day, I need to reach the other side. I want a safe and reliable way to cross.
+
+This is the intent. Now the team works together to turn it into reality.
+
+| Who | Contribution |
+|---|---|
+| 👤 **Contributor** | Expresses the need to cross the river. |
+| 🧭 **Zorba** | Understands the intent and coordinates the team. |
+| 🎯 **Ptahhotep** | Defines who will use the bridge and for what purpose. |
+| 📋 **Ahmes** | Establishes what the bridge must withstand and guarantee. |
+| 🏛️ **Hemiunu** | Defines the structure of the bridge. |
+| 📐 **Senenmut** | Designs its individual parts and their connections. |
+| 🧪 **Menna** | Defines how its safety will be verified. |
+| ⚙️ **Imhotep** | Realizes the approved designs. |
+| 🧪 **Menna & Ahmes** | Verify that the bridge fulfils its promises. |
+| 🔍 **Rekhmire** | Independently assesses the work and evidence. |
+| 🚀 **Merer** | Brings the accepted bridge into service and supports its operation. |
+| 👤 **Contributor** | Safely crosses the river. |
+
+The bridge is no longer an idea. It is part of people's lives.
 
 | Workflow | Purpose |
 |---|---|
-| 📝 [Planning](#-planning) | Understand the problem and decide what we need. |
-| 📐 [Design](#-design) | Decide how to build and verify the system. |
-| ⚙️ [Realization](#-realization) | Build the system, verify its behavior and establish confidence in it. |
+| 📝 [Planning](#-planning) | Understand the need and what we must guarantee. |
+| 📐 [Design](#-design) | Decide how to build and verify it. |
+| ⚙️ [Realization](#-realization) | Build it and gather evidence that it fulfils its promises. |
 
-The left side of the V establishes our promises. At the bottom, we turn those promises into software. The right side establishes evidence that we have fulfilled them.
+The left side of the V establishes our promises. At the bottom, we realize them. The right side establishes evidence that we have fulfilled them. After acceptance and authorized delivery, people can use the system; their experience informs our next contribution.
 
-After contributor acceptance, delivery and operation bring the system into people's lives. Their experience informs our next contribution.
-
-This is not a ceremony. It is a discipline that helps us build software we understand, trust and can maintain.
+Software engineering follows the same discipline. This is not a ceremony.
 
 ## 🤝 Roles and contributions
 
-Humans and AI can exercise these roles together. Project artifacts hold the system's knowledge; Zorba artifacts communicate the activity and its contributions. The paths below illustrate a project layout, not a required directory structure. Keep each fact with its owner.
+Humans and AI can exercise these roles together. The Egyptian names symbolize modern engineering responsibilities. Project artifacts hold the system's knowledge; Zorba artifacts communicate the activity and its contributions. The paths below illustrate a project layout, not a required directory structure. Keep each fact with its owner.
 
 ### 👤 Contributor
 
@@ -149,16 +166,12 @@ Make software reproducible, deliverable and reliable in operation.
 - Independent subsystem paths may proceed against agreed contracts; verify their real collaboration in an integration PR. For independent frontend work use its own `frontend-verification-report.md`. Historical reports remain where they are.
 - Return unresolved decisions to their [owners](../guides/engineering_questions.md). Follow the [review loop](../guides/review_wow.md); self-review is not independent approval. Delivery requires contributor authorization.
 
-## 🌱 Why Zorba?
+## 🏛️ Building to last
 
-The ancient builders of Egypt created structures that have survived for thousands of years. Their work inspires us to build with care and preserve knowledge for those who come after us.
+The ancient builders of Egypt inspire us through structures that have survived thousands of years. Their achievements remind us of the value of mathematics, careful engineering and shared knowledge.
 
-AI gives us a new opportunity to build together. People bring their experiences, imagination and understanding of real problems. AI helps us explore ideas, challenge decisions and turn knowledge into working systems.
+We follow the same spirit when building software.
 
-Engineering should be accessible to everyone.
+**We do not simply build something that works today. We build something people can trust, understand, maintain and improve tomorrow.**
 
-We share our knowledge, review each other's contributions and improve both the software and the way we build it.
-
-Start with a problem you care about. Bring your intent to Zorba.
-
-**Different responsibilities. One team. Building something useful together.**
+AI amplifies our ability to do this together.
