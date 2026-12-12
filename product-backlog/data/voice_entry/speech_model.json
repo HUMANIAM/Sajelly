@@ -1,4 +1,5 @@
 {
+  "$schema": "speech_model.schema.json",
   "dataset_id": "sajelly_speech_model_v2",
   "source": "audio_transcript.json",
   "description": "Structured expected drafts for the four existing acceptance recordings, using the Speech Model contract. Audio file paths are relative to this JSON file.",
