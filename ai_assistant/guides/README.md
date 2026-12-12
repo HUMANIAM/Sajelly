@@ -21,7 +21,7 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
   when the need justifies it, and explain the tradeoff.
 - **Agree on the next step.** Identify the responsible contributor and the decisions or prerequisites needed to begin. Choose the depth of analysis and design that fits the activity.
 - **Deliver small changes.** Keep each PR focused on a clear outcome, with understandable commits and visible dependencies when several PRs are needed.
-- **Verify and review.** Follow [the loop](review_wow.md#-the-loop) in How we work together: ask for review, answer every finding, then fold and merge. Make evidence and gaps clear.
+- **Verify and review.** Follow [the contribution loop](../contribution/README.md#-the-loop): ask for review, answer every finding, then fold and merge. Make evidence and gaps clear.
 
 ### One phase per review
 
@@ -65,19 +65,19 @@ project boundaries and points to these guides.
 | Communicate a role's contribution | [Handover Template](../roles/template_handover.md) |
 | Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
 | Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
-| Run the Git steps of our way of working | [Git tools](git_tool_guide.md) |
-| Write a commit, and a fix during review | [Commit guide](git_commit_guide.md) |
-| Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
+| Prepare and publish a contribution | [Owner](../contribution/owner.md) |
+| Track changes and record commits | [Git](../contribution/git.md) |
+| Publish and communicate on GitHub | [GitHub](../contribution/github.md) |
 | Specify and assess system requirements | [Requirements Engineering](requirements.md) |
 | Assess a changeset, including self-review | [Zorba Reviewer](../roles/reviewer.md) |
-| Work together on a change, from review to merge | [How we work together](review_wow.md) |
+| Work together on a change, from review to merge | [Contribution](../contribution/README.md) |
 | Structure and review low-level design | [Designer](../roles/design.md) |
 | Route unclear or conflicting decisions | [Engineering questions](engineering_questions.md) |
 
 Use the written commit guide's activity names and `Task:` footer. The image's
 commit and PR examples illustrate traceability; they do not introduce a second
 naming convention. Follow [Sajelly's engineering workflow](../../ZORBA.md)
-and its locally owned commit and review guides.
+and its [contribution guides](../contribution/README.md).
 
 ## Plan verification alongside the work
 

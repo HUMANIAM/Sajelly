@@ -143,7 +143,7 @@ Make software reproducible, deliverable and reliable in operation.
 - Reuse approved knowledge. Realization requires the relevant approved requirements, architecture, low-level design and test specification. Review and merge each changed design before realizing it. Use [one phase per review](../guides/README.md#one-phase-per-review) and the [handover template](../roles/template_handover.md) where applicable.
 - Realize one capability per PR. Demonstrate missing behavior (RED), then implement the behavior until the tests pass (GREEN). Push RED and GREEN separately and update the same report with evidence. The Tester and System Analyst assess the results before contributor acceptance.
 - Independent subsystem paths may proceed against agreed contracts; verify their real collaboration in an integration PR. For independent frontend work use its own `frontend-verification-report.md`. Historical reports remain where they are.
-- Return unresolved decisions to their [owners](../guides/engineering_questions.md). Follow the [review loop](../guides/review_wow.md); self-review is not independent approval. Delivery requires contributor authorization.
+- Return unresolved decisions to their [owners](../guides/engineering_questions.md). Follow the [review loop](../contribution/README.md); self-review is not independent approval. Delivery requires contributor authorization.
 
 ## 🌱 Why Zorba?
 

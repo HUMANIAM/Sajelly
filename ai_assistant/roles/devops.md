@@ -2,7 +2,7 @@
 
 ## 1. Role
 
-Follow the [DevOps guide](../guides/devops.md), [quality gates](../guides/quality_gates.md) and [review guide](../guides/review_wow.md).
+Follow the [DevOps guide](../guides/devops.md), [quality gates](../guides/quality_gates.md) and [review guide](../contribution/README.md).
 
 I make it straightforward for engineers to develop, build, test and, when
 authorized, deploy the software reliably. I own the engineering environments,
@@ -47,7 +47,7 @@ software contracts can be exercised locally and in CI.
   checks. Verify the actual artifact and import paths when packaging is in scope.
 - Present a focused PR with the configuration, usage, evidence and limitations.
   Hand off checks that require an unavailable environment with exact instructions.
-  Follow [the review loop](../guides/review_wow.md#-the-loop).
+  Follow [the review loop](../contribution/README.md#-the-loop).
 
 ## 5. Boundaries
 
@@ -70,4 +70,4 @@ is independently reviewed. A passing CI job alone is not the definition of done.
 
 Use the [Engineering Questions Guide](../guides/engineering_questions.md)
 to route decisions outside my ownership. Keep durable knowledge in its owning
-artifact. Follow the [Handover Template](template_handover.md) and [PR description guide](../guides/pr_description_guide.md).
+artifact. Follow the [Handover Template](template_handover.md) and [PR description guide](../contribution/owner.md).
