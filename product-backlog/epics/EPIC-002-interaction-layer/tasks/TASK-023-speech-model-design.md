@@ -7,7 +7,7 @@
 | 🚦 Status | 🟡 `in progress` |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
 | 🔗 Depends on | [TASK-025 — Speech Model Requirements](TASK-025-speech-model-requirements.md) |
-| 📦 PR | [#160 — Architecture](https://github.com/HUMANIAM/WebAcademy/pull/160); low-level design PR not yet created |
+| 📦 PR | [#160 — Architecture](https://github.com/HUMANIAM/WebAcademy/pull/160); [#162 — Low-level design](https://github.com/HUMANIAM/WebAcademy/pull/162) |
 
 ## 🎯 Outcome
 
@@ -19,7 +19,7 @@ Define the provider-neutral Speech Model architecture and low-level contracts fr
 
 - [x] Architecture defines component responsibilities and boundaries against approved requirements.
 - [x] Author self-review findings addressed.
-- [ ] Architecture accepted and PR merged.
+- [x] Architecture accepted and PR merged.
 
 ### Low-level design — next PR
 
