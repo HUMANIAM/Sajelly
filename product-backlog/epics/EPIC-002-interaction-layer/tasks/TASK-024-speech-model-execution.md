@@ -7,7 +7,7 @@
 | 🚦 Status | ⚪ `planned` |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
 | 🔗 Depends on | [TASK-023](TASK-023-speech-model-design.md) |
-| 📦 PR | Not yet created — RED/GREEN delivery split to confirm |
+| 📦 PR | [#174 — Test design](https://github.com/HUMANIAM/WebAcademy/pull/174) |
 
 ## 🎯 Outcome
 
