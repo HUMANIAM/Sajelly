@@ -27,7 +27,7 @@ flowchart LR
     Evidence -. Review and feedback .-> Definition
 ```
 
-[Contributor](#-contributor) · [Zorba](#-zorba-intent-engineer) · [Planning](#-planning) · [Design](#-design) · [Realization](#-realization) · [Reviewer](#-rekhmire-reviewer) · [DevOps](#-merer-devops-engineer)
+[Contributor](#-contributor) · [Zorba](#-zorba-intent-engineer) · [Ptahhotep](#-ptahhotep-product-engineer) · [Ahmes](#-ahmes-system-analyst) · [Hemiunu](#-hemiunu-architect) · [Senenmut](#-senenmut-designer) · [Menna](#-menna-tester) · [Imhotep](#-imhotep-realization-engineer) · [Rekhmire](#-rekhmire-reviewer) · [Merer](#-merer-devops-engineer)
 
 ## 🏛️ The V-model
 
@@ -140,9 +140,9 @@ Make software reproducible, deliverable and reliable in operation.
 ## 🧭 Choose the route
 
 - Start from approved intent. Invoke only the roles and workflows needed; questions and exploration need no activity artifacts.
-- Reuse approved knowledge. Review and merge each changed design before realizing it. Use [one phase per review](../guides/README.md#one-phase-per-review) and the [handover template](../roles/template_handover.md) where applicable.
-- Realize one capability per PR. Push RED and GREEN separately and update the same report with evidence. The Tester and System Analyst assess the results before contributor acceptance.
-- Independent subsystem paths may proceed against agreed contracts; verify their real collaboration in an integration PR. For independent frontend work use its own `frontend-verification-report.md`.
+- Reuse approved knowledge. Realization requires the relevant approved requirements, architecture, low-level design and test specification. Review and merge each changed design before realizing it. Use [one phase per review](../guides/README.md#one-phase-per-review) and the [handover template](../roles/template_handover.md) where applicable.
+- Realize one capability per PR. Demonstrate missing behavior (RED), then implement the behavior until the tests pass (GREEN). Push RED and GREEN separately and update the same report with evidence. The Tester and System Analyst assess the results before contributor acceptance.
+- Independent subsystem paths may proceed against agreed contracts; verify their real collaboration in an integration PR. For independent frontend work use its own `frontend-verification-report.md`. Historical reports remain where they are.
 - Return unresolved decisions to their [owners](../guides/engineering_questions.md). Follow the [review loop](../guides/review_wow.md); self-review is not independent approval. Delivery requires contributor authorization.
 
 ## 🌱 Why Zorba?
