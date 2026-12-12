@@ -61,6 +61,4 @@ Deliver and self-review the design as documentation only. Follow the [realizatio
 
 Obtain contributor approval and merge before changing code contracts.
 
-In RED, work with the Tester to provide callable production interfaces, types and [documented contracts](../guides/documentation.md#document-code-as-a-contract) while preserving existing behavior. Do not implement new behavior.
-
-The Implementer owns the implementation. Significant contract changes return to the Designer for review.
+In RED, support the [Realization Engineer](realization.md) in realizing callable interfaces, types and [documented contracts](../guides/documentation.md#document-code-as-a-contract) while preserving existing behavior. Significant contract changes return to the Designer for review.

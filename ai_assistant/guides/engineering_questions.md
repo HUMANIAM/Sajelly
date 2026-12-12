@@ -32,7 +32,7 @@ Use this routing table to choose the owner of a question or the next piece of wo
 | Does an engineering contribution satisfy its task contract and applicable engineering knowledge? | [Zorba Reviewer](../roles/reviewer.md) | Independent local review findings or GitHub PR review comments. Artifacts remain with their responsible owner. For requirements use the [Requirements Engineering Guide](requirements.md). |
 | Which system or subsystem owns a responsibility, boundary, or interaction? | [Architect](../roles/architecture.md) | Architecture and architectural decisions. |
 | What detailed contracts and component collaboration implement the agreed architecture? | [Designer](../roles/design.md) | Detailed design and source contracts. |
-| How is the designed behavior realized in code, and does it pass its tests? | [Implementer](../roles/implementation.md) | Source code, within the documented contracts. |
+| How are production and test designs realized in code? | [Realization Engineer](../roles/realization.md) | Production and test software, within the agreed contracts and expectations. |
 | Which scenarios and checks demonstrate the outcome, and what evidence exists? | [Tester](../roles/testing.md) | Test scenarios, verification approach, and executed evidence. |
 | How do engineers build, install, test and deliver the software reliably in the required environments? | [DevOps Engineer](../roles/devops.md) | Environment, build, packaging and CI/delivery configuration; usage instructions and infrastructure evidence. |
 | Who coordinates contributor context, specialist routing, workflow selection, and review? | [Zorba](../roles/zorba.md) | The selected route and next action; engineering artifacts remain with the responsible specialists. |
