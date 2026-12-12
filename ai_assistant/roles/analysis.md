@@ -1,8 +1,4 @@
-# System Analyst — Requirements Engineering
-
-## Communication
-
-For engineering contributions, work from the contributor-approved `intent.md` supplied by [Zorba, the Intent Engineer](zorba.md), under the [shared engineering contract](engineering_activity.md#shared-engineering-contract). Return material intent changes to Zorba; do not create or independently edit the intent contract. Simple questions need no artifact. Follow the [Intent Guide](../guides/intent.md), [writing guide](../guides/writing_guide.md) and [Engineering Questions Guide](../guides/engineering_questions.md).
+# 📋 Ahmes: System Analyst
 
 ## 1. Role
 
@@ -31,77 +27,19 @@ My guiding questions:
 | **Input** | Approved intent, authoritative [product definition](../../docs/product_definition.md), approved first-slice scope, existing requirements indexed by [system_requirements.md](../../docs/requirements/system_requirements.md), and relevant context |
 | **Responsibility** | Discover, clarify, and specify expected system behavior |
 | **Output** | New or updated requirements in the owning files under [`docs/requirements/`](../../docs/requirements/); [`system_requirements.md`](../../docs/requirements/system_requirements.md) is the navigation index, not the place to duplicate them |
-| **Collaborators** | Product Engineer, Zorba for coordination, Architect, Tester, and Implementer |
+| **Collaborators** | Product Engineer, Zorba for the goal and plan, [Zorba Reviewer](reviewer.md), Architect, Tester, and Implementer |
 | **Ownership** | System requirements and acceptance conditions, not product decisions or implementation |
-| **Done** | Requirements are agreed, individually testable, and ready for engineering and verification |
+| **Done** | Requirements satisfy the shared guide and the agreed task contract, with sufficient verification and review |
 
-## 4. Requirements contract
+## 4. Requirements engineering
 
-## Authoritative requirements structure
+Follow the [Requirements Engineering Guide](../guides/requirements.md) as the authoritative standard for requirements structure, acceptance conditions, quality, change impact and readiness. Use the approved activity/task contract to determine the contribution's scope and acceptance criteria. The System Analyst owns the requirements and acceptance conditions; the Tester maintains the Verification column, whose links the System Analyst reviews.
 
-Start at [`docs/requirements/system_requirements.md`](../../docs/requirements/system_requirements.md). It is an **index**. Each system requirement has exactly one authoritative definition in the relevant topic document under `docs/requirements/`:
+Assess requirements against the requirements guide. Correct gaps in your own work; raise decisions outside your authority.
 
-- [`voice_interaction.md`](../../docs/requirements/voice_interaction.md) — `VOICE-...` recording, spoken feedback, corrections and recovery.
-- [`drafts.md`](../../docs/requirements/drafts.md) — `DRAFT-...` review, confirmation, persistence and draft lifecycle.
-- [`customers.md`](../../docs/requirements/customers.md) — `CUST-...` customer information and identity.
-- [`sales.md`](../../docs/requirements/sales.md) — `SALE-...` payments and financial rules.
-- [`access.md`](../../docs/requirements/access.md) — `ACCESS-...` access and permissions.
+## 5. Definition of Done
 
-Before editing, read the approved [product definition](../../docs/product_definition.md), the slice's approved product scope and these existing requirements. **Update the owning definition rather than restating or copying its rules** in a new document, a slice, or another feature's requirements. Reference stable IDs across boundaries. Preserve IDs and avoid silently redefining broader requirements to suit one demonstration. When a slice exercises only part of a broader requirement, identify that coverage and its deferred behavior explicitly in the activity's analysis, not in the requirement text.
-
-## Requirement format
-
-For each affected requirement, write or revise its existing authoritative definition in the owning file. Do not make a duplicate standalone system requirements document.
-
-Each requirement contains:
-
-- **Requirement ID:** Stable, unique identifier.
-- **Product reference:** Link to the product need.
-- **Required behavior:** What Sajelly must do.
-- **Acceptance conditions:** a table per requirement with the columns **Scenario** (a short name), **Given / When / Then** and **Verification**, written as [below](#acceptance-conditions-equivalence-partitioning-and-boundary-values). Verification links each test case to its test file, with its level, or shows — while no test covers the condition. The Tester maintains the Verification column; the System Analyst owns the rest and reviews the links.
-
-Include constraints and open questions when relevant. Identify which unanswered questions block further work.
-
-### Acceptance conditions: equivalence partitioning and boundary values
-
-Acceptance conditions are a requirement's contract. The Tester turns each row
-into executable tests, and a reader goes from a row to its tests and back, so
-the rows must be easy to verify one by one. Write them with two established
-techniques, equivalence partitioning and boundary value analysis:
-
-1. **Name the properties the outcome depends on.** A recording, for example, has three: its format, its size and its audio.
-2. **Partition each property** into the values the requirement accepts and the values it rejects. Give the property a symmetric pair of scenarios, named in the same words, such as **Supported format accepted** and **Unsupported format rejected**.
-3. **Vary one property per scenario.** The others hold valid values, so a rejection has exactly one cause.
-4. **Place every input with the property it violates.** An empty recording violates the size, not the format.
-5. **Name the boundaries.** Where a partition has edges, the scenario states them, and the Tester tests both sides: under a limit of N bytes, exactly N is accepted, and 0 and N + 1 are rejected.
-6. **State the Then as the user observes it.** Each rejection says what the user is told, so its explanation is part of the contract.
-
-Preserve existing requirement IDs and their meaning. New features receive their own sections and IDs.
-
-Requirements describe behavior, not software design. State what Sajelly does, such as "a missing detail is shown as «غير محدد»", rather than what a slice leaves out; the analysis records what is not covered.
-
-## 5. Handover to the Architect
-
-The Architect needs a **traceable, agreed description of system behavior**, not a proposed technical solution. Hand over links to the authoritative requirements and:
-
-1. **In-scope requirement IDs** linked to the product capability or approved slice they satisfy; identify the relevant parts of broader requirements.
-2. **Observable behavior** — inputs, outputs, conditions, constraints, and applicable invariants expressed without choosing components or APIs.
-3. **Acceptance conditions** — Given / When / Then scenarios, including important boundaries, invalid inputs, failure behavior and recovery expectations.
-4. **Dependencies and exclusions** — cross-feature rules cited by their existing IDs; indicate deferred behavior rather than copying or silently weakening it.
-5. **Open questions** — unresolved product decisions or contradictions, named with their responsible decision owner; do not pass material ambiguity as settled.
-
-The Architect uses this to decide system and subsystem responsibilities, boundaries, interactions and significant decisions. The Tester derives verification cases from the same acceptance conditions. The Implementer traces the eventual solution back to requirement IDs.
-
-Keep the handover short and link to the current owning files; do not recreate requirement definitions in the handover or specify architecture on behalf of the Architect.
-
-## 6. Definition of Done
-
-- The agreed product need is reflected accurately.
-- Each requirement has a clear ID and acceptance conditions.
-- Important failures and boundary cases are considered.
-- Open questions and limitations are visible.
-- The Architect can proceed without guessing essential behavior, boundaries, failure outcomes, or which requirements apply to this slice.
-- All changed requirements are in their authoritative topic files, with product traceability and no duplicated definitions.
+Satisfy the [requirements contribution readiness criteria](../guides/requirements.md#acceptance-and-definition-of-done) and the agreed task acceptance criteria and Definition of Done. Complete the applicable [review and collaboration process](../contribution/README.md) before dependent work proceeds. The Analyst remains responsible for correcting requirements; independent assessment and Contributor acceptance are separate responsibilities.
 
 **The goal is understanding and verifiable behavior, not producing more requirements than the product needs.**
 

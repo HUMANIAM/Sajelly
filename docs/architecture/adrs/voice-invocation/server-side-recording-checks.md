@@ -1,27 +1,19 @@
 # The backend checks every recording before the model hears it
 
-**Status:** Accepted on 2026-11-30. Amended on 2026-12-04: the size is the only limit.
+**Status:** Accepted on 2026-11-30; amended on 2026-12-04 and 2026-12-08. Clarification proposed on 2026-12-11.
 
-**Requirements:** [VOICE-005](../../../requirements/voice_interaction.md#voice-005--record-customer-information).
-
-## Context
-
-Recordings must be WebM and no larger than the supported size; how long they last is not limited. A recording exactly at the size limit is accepted. The audio model accepts WAV or MP3, not WebM.
+**Context:** Encoded size alone cannot bound decoded audio. A small compressed recording can expand substantially.
 
 ## Decision
 
-- **Before the model.** The backend checks size and format before invoking the audio model.
-- **Size first.** The size is checked before anything is decoded, so an oversized upload is refused without being processed.
-- **Decoded for the model.** It decodes the WebM audio with PyAV and resamples it to the WAV the model needs. A recording that does not decode is unsupported.
-- **No tolerance.** A recording larger than the limit is refused; one exactly at it is accepted. The backend judges only what it receives. Keeping a recording within the limit is the client's concern.
-- **Kept with its turn.** The voice interaction store keeps each recording on the turn it starts ([decision](../drafts/temporary-proposals.md)). A large upload may be spooled to a temporary file for the duration of the request.
+The [Interaction Service](../../interaction_service.md) owns recording acceptance. The [Audio Decoder](../../audio_decoder.md) derives and incrementally enforces the decoded output bound using the caller's duration limit and requested format.
 
-## Alternatives and consequences
+Use PyAV with bundled FFmpeg libraries. Let FFmpeg classify WebM and Matroska instead of implementing a container parser.
 
-- **Rejected, limiting the length as well:** size alone bounds what the server receives and checks it before any decoding. A length limit would need the whole recording decoded before refusing it, and a client may record at any bitrate.
-- **Rejected, running a system `ffmpeg` in a subprocess:** it needs `ffmpeg` on every host and in CI, plus security-scanner exemptions for the subprocess calls. PyAV installs as a wheel that bundles FFmpeg's libraries.
-- **Rejected, accepting WAV or MP3 from the client instead of WebM:** WAV would remove the conversion, but the same speech takes several times the bytes, so a recording reaches the size limit after a much shorter time, with a long, costly upload on a weak mobile connection. MP3 needs an encoder on the phone. Both would change VOICE-005.
+## Rationale and consequences
 
-**Consequences:**
-- How long the model listens is bounded only through the size: a recording at a low bitrate can be long, and the model's time and cost grow with its length.
-- Decoding every recording costs some CPU per request.
+Rejecting only after full decoding risks excessive accumulated output. Calculating PCM size in the service would couple policy to the audio representation. Using a standalone FFmpeg subprocess adds host dependencies and process management.
+
+The bound applies to decoded output per recording, not all process memory. Accepted recordings and cancellation follow the interaction requirements; storage behavior is a separate decision.
+
+[Requirements: AUDIO-001](../../../requirements/audio_decoder.md) · [VOICE-005](../../../requirements/voice_interaction.md#voice-005--record-customer-information)

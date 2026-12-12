@@ -5,17 +5,17 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, FastAPI, File, Form, Response, UploadFile
 
 from src.speech_entry.audio_model import AudioModel, AudioModelError
-from src.speech_entry.errors import (
-    ProposalNotFound,
-    RecordingTooLarge,
-    RecordingTooLong,
-    StaleRevision,
-    UnsupportedRecording,
-)
+from src.speech_entry.errors import ProposalNotFound, StaleRevision
 from src.speech_entry.fake_audio_model import FakeAudioModel
 from src.speech_entry.openai_audio_model import OpenAIAudioModel
 from src.speech_entry.schema import ProposalResponse, SpeakRequest
-from src.speech_entry.service import ProposalService
+from src.speech_entry.service import (
+    EmptyRecording,
+    ProposalService,
+    RecordingTooLarge,
+    RecordingTooLong,
+    UnsupportedRecording,
+)
 from src.speech_entry.settings import AudioModelSettings
 
 router = APIRouter(prefix="/api/speech-entry/proposals", tags=["speech-entry"])
@@ -24,6 +24,7 @@ router = APIRouter(prefix="/api/speech-entry/proposals", tags=["speech-entry"])
 FAILURE_STATUSES: dict[type[Exception], int] = {
     RecordingTooLarge: 413,
     UnsupportedRecording: 415,
+    EmptyRecording: 422,
     RecordingTooLong: 422,
     ProposalNotFound: 404,
     StaleRevision: 409,

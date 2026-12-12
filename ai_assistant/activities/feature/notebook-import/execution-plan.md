@@ -3,8 +3,8 @@
 Status: Phase 2 design proposal. P1 is submitted; P2 begins with readiness in
 [PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12) following
 the engineer's instruction to implement and the [approved scope decisions](decisions.md).
-See [task definitions](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md)
-for acceptance criteria and DoD, and the [epic](../../../product-backlog/epics/EPIC-001-notebook-import/README.md)
+See [task definitions](../../../../planning/epics/EPIC-001-notebook-import/tasks.md)
+for acceptance criteria and DoD, and the [epic](../../../../planning/epics/EPIC-001-notebook-import/README.md)
 for the intended user outcome.
 
 ## Review the published PRs
@@ -122,7 +122,7 @@ Phase 2 assigns exact test and class/source locations after planning approval.
 
 Access/privacy, durability/provenance, usability, and sample-derived quality and
 latency criteria apply at the relevant levels. Their owners and open decisions
-remain in the [traceability matrix](../../../product-backlog/epics/EPIC-001-notebook-import/traceability.md),
+remain in the [traceability matrix](../../../../planning/epics/EPIC-001-notebook-import/traceability.md),
 not in newly invented thresholds. Tests must identify their requirement IDs and
 planned scenario; passing lower-level checks cannot establish system acceptance.
 

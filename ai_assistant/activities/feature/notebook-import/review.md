@@ -41,13 +41,13 @@ remain visible for the contributor reviewer; they are not approvals or waived fi
   click-only exemption nor an invented voice interaction. Resolve this through
   `TASK-002` before freezing authorization design.
 - **Implementation gate — missing services:**
-  [tasks.md:32](../../../product-backlog/epics/EPIC-001-notebook-import/tasks.md#dep-001--sajelly-runtime-access-and-first-release-readiness)
+  [tasks.md:32](../../../../planning/epics/EPIC-001-notebook-import/tasks.md#dep-001--sajelly-runtime-access-and-first-release-readiness)
   and its `DEP-003` record expose the absent runtime/access/customer/ledger
   capabilities. Named delivery PRs and real evidence are still unassigned.
   They require separately approved delivery; import work cannot silently build
   them or use mocks to satisfy final acceptance.
 - **Design/verification gate — measured quality and operating limits:**
-  [traceability.md:96](../../../product-backlog/epics/EPIC-001-notebook-import/traceability.md#nonfunctional-acceptance-planning)
+  [traceability.md:96](../../../../planning/epics/EPIC-001-notebook-import/traceability.md#nonfunctional-acceptance-planning)
   requires sample-derived acceptance targets, access/retention decisions,
   supported devices, and provider/recovery criteria. No numerical SLA or measured
   extraction quality is claimed. Owners must agree measurable criteria before

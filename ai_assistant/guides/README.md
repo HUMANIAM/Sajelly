@@ -21,7 +21,7 @@ bug fixes, refactoring, quality setup, infrastructure, and documentation.
   when the need justifies it, and explain the tradeoff.
 - **Agree on the next step.** Identify the responsible contributor and the decisions or prerequisites needed to begin. Choose the depth of analysis and design that fits the activity.
 - **Deliver small changes.** Keep each PR focused on a clear outcome, with understandable commits and visible dependencies when several PRs are needed.
-- **Verify and review.** Follow the shared [review loop](reviewing.md): publish focused changes, work through feedback together, reply to findings, and resolve addressed threads. Make evidence and gaps clear. Publish and merge within the agreed authorization.
+- **Verify and review.** Follow [the contribution loop](../contribution/README.md#-the-loop): ask for review, answer every finding, then fold and merge. Make evidence and gaps clear.
 
 ### One phase per review
 
@@ -34,7 +34,7 @@ Each review has one coherent outcome that a reviewer can follow end to end, with
 one or two responsibilities. Coherence, not a file count, sets the boundary;
 many changed files is a signal to check that the change is still one outcome.
 Split work into smaller review slices when needed rather than expanding the
-review. Split implementation into small PRs with clear
+review. Notice improvements while working: include closely related corrections in the current contribution; record unrelated improvements as separate focused activities. Split implementation into small PRs with clear
 responsibilities that deliver the agreed requirements and architecture.
 For work spanning several PRs, create branches in dependency order and publish
 each finished slice as a draft PR before continuing with the next slice in the
@@ -42,18 +42,16 @@ agreed package. Target an unmerged parent's branch and state the dependency so
 each review remains focused. Publishing a slice does not approve the next package.
 
 Keep execution planning in the delivered epic under
-[`product-backlog/epics/`](../../product-backlog/epics/), when that planning is
+[`planning/epics/`](../../planning/epics/), when that planning is
 requested. All contributors must use PlantUML sources for class and sequence
 diagrams. Only the architect may author custom SVG for more advanced
 architectural diagrams; generated SVG exports from PlantUML remain allowed.
 Choose views for understanding and readability rather than a fixed diagram count.
 Documentation reviews need content and link checks, not a separate verification
-report unless requested. Record review decisions in the relevant artifacts.
+report unless requested. Record review decisions in the PR and update authoritative artifacts when decisions change engineering knowledge.
 
-Keep reusable guidance here, with one authoritative guide per subject. Activity
-artifacts, decisions, progress, and delivery evidence belong in the relevant
-activity workspace. [Sajelly's engineering workflow](../../ZORBA.md) defines the
-project boundaries and points to these guides.
+Keep reusable guidance here, with one authoritative guide per subject. Use the
+[Handover](../contribution/handover.md) for role handovers and Git/PRs for change and review history. Dedicated verification reports follow their own contract. [Zorba in Sajelly](../../ZORBA.md) connects this workspace to the project.
 
 ![Feature-based development with the V-model: connect requirements and design to unit, component, integration, and system verification](wow.png)
 
@@ -61,21 +59,23 @@ project boundaries and points to these guides.
 
 | Work | Guide |
 | --- | --- |
+| Start from what the owner wants | [Intent](../roles/intent_clarification.md) |
 | Explain a change clearly | [Writing guide](writing_guide.md) |
+| Communicate a role's contribution | [Handover](../contribution/handover.md) |
 | Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
 | Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
-| Inspect branches, diffs, and staged scope | [Git commands](git_tool_guide.md) |
-| Plan, record, and verify commits | [Commit guide](git_commit_guide.md) |
-| Explain the goal, solution, review focus, and evidence | [PR description guide](pr_description_guide.md) |
-| Review a changeset, work through feedback, and resolve findings | [Reviewing Sajelly changes](reviewing.md) |
-| Collaborate on a review as a team of contributor and agents | [How we review together](review_wow.md) |
-| Structure and review low-level design | [Low-level design and review](design_review_guide.md) |
+| Track changes and record commits | [Git](../contribution/git.md) |
+| Publish and communicate on GitHub | [GitHub](../contribution/github.md) |
+| Specify and assess system requirements | [Requirements Engineering](requirements.md) |
+| Assess a changeset, including self-review | [Zorba Reviewer](../roles/reviewer.md) |
+| Work together on a change, from review to merge | [Contribution](../contribution/README.md) |
+| Structure and review low-level design | [Designer](../roles/design.md) |
 | Route unclear or conflicting decisions | [Engineering questions](engineering_questions.md) |
 
 Use the written commit guide's activity names and `Task:` footer. The image's
 commit and PR examples illustrate traceability; they do not introduce a second
-naming convention. Follow [Sajelly's engineering workflow](../../ZORBA.md)
-and its locally owned commit and review guides.
+naming convention. Follow [Sajelly's engineering workflow](../workflow/README.md)
+and its [contribution guides](../contribution/README.md).
 
 ## Plan verification alongside the work
 
