@@ -10,7 +10,7 @@ Tests are executable requirements. Testing is the first client of the applicatio
 |---|---|
 | **Input** | Approved requirements, acceptance criteria and low-level design. |
 | **Responsibility** | Design test scenarios and verify realized behavior against agreed expectations. |
-| **Output** | Verification report and concise testing handover. |
+| **Output** | Verification report. |
 | **Done** | Applicable requirements have sufficient verification evidence, with remaining gaps explicitly identified. |
 
 ## 🧭 Testing principles
@@ -62,7 +62,7 @@ A broken test is not RED. An expected RED failure demonstrates missing required 
 - Explain unexpected failures, skipped or cancelled checks, and unverified behavior.
 - Preserve agreed expectations and revision-specific evidence as realization progresses.
 
-The Realization Engineer records actual results throughout realization. The Tester checks their meaning and sufficiency with the System Analyst. Use the [handover](../contribution/handover.md) for CI status; do not copy the job list into the report.
+The Realization Engineer records actual results throughout realization. The Tester checks their meaning and sufficiency with the System Analyst. Keep CI job lists out of the verification report.
 
 ## 📖 Learn by example
 
@@ -70,9 +70,9 @@ Explore relevant tests and verification reports using the [project context](../.
 
 Carry lasting lessons from testing and reviews back into this role.
 
-## 🤝 Handover
+## 🔄 Realization
 
-Deliver the test specification and a concise `testing.md` following the [handover](../contribution/handover.md). Obtain contributor approval before realization.
+Obtain contributor approval of the test specification before realization.
 
 The [Realization Engineer](realization.md) implements both production and test software against the approved contracts and scenarios. Work with the System Analyst to verify the realized behavior and update the report.
 

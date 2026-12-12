@@ -97,10 +97,6 @@ Review production and test software against the same engineering principles. Car
 
 Return contract or expectation changes to their [owners](../guides/engineering_questions.md).
 
-## 🤝 Handover
-
 Deliver RED and GREEN commits and the updated verification report. Identify agreed deviations and unresolved gaps.
-
-Persist the contribution using the [handover](../contribution/handover.md).
 
 The Tester and System Analyst assess the realization and its evidence before contributor acceptance.
