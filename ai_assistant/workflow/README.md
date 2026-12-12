@@ -158,13 +158,33 @@ Make software reproducible, deliverable and reliable in operation.
 
 **Contribution:** Build, verification and deployment infrastructure.
 
-## 🧭 Choose the route
+## 🤝 How we work
 
-- Start from approved intent. Invoke only the roles and workflows needed; questions and exploration need no activity artifacts.
-- Reuse approved knowledge. Realization requires the relevant approved requirements, architecture, low-level design and test specification. Review and merge each changed design before realizing it. Use [one phase per review](../guides/README.md#one-phase-per-review) and the [handover template](../roles/template_handover.md) where applicable.
-- Realize one capability per PR. Demonstrate missing behavior (RED), then implement the behavior until the tests pass (GREEN). Push RED and GREEN separately and update the same report with evidence. The Tester and System Analyst assess the results before contributor acceptance.
-- Independent subsystem paths may proceed against agreed contracts; verify their real collaboration in an integration PR. For independent frontend work use its own `frontend-verification-report.md`. Historical reports remain where they are.
-- Return unresolved decisions to their [owners](../guides/engineering_questions.md). Follow the [review loop](../guides/review_wow.md); self-review is not independent approval. Delivery requires contributor authorization.
+We build software together, one reviewed contribution at a time. Zorba starts from the approved intent, reuses existing knowledge and involves only the roles needed. Each role hands over its contribution to the next, using the [handover template](../roles/template_handover.md) where applicable.
+
+### 📝 Planning: agree on the promise
+
+Ptahhotep and Ahmes turn the intent into an agreed product definition and software requirements. Review and approve the changed artifacts in focused PRs before dependent work begins.
+
+### 📐 Design: prepare to build and verify
+
+Hemiunu defines the architecture, Senenmut designs the production software, and Menna designs the tests against the requirements and approved production design. Review and merge each needed design PR before writing the software. Test design produces the verification report with planned test scenarios, not executable tests.
+
+### ⚙️ Realization: build and verify
+
+Imhotep realizes one software capability per PR, using the approved requirements, architecture, production design and test design.
+
+- 🔴 **RED:** Write the software contracts and executable tests. Run them to demonstrate the missing behavior; existing working behavior should still pass.
+- 🟢 **GREEN:** Implement the behavior and run the tests and quality gates. Push RED and GREEN separately and update the same verification report with actual results.
+- ✅ **Verification:** Menna and Ahmes assess the tests and evidence against the agreed requirements. The contributor reviews and accepts the contribution or returns feedback.
+
+Independent subsystem paths can proceed against agreed contracts. Verify their collaboration in an integration PR. Independent frontend work uses its own `frontend-verification-report.md`; historical reports remain where they are.
+
+### 🚀 Delivery and operation
+
+After contributor acceptance and authorization, Merer enables delivery and operation. Feedback from real use becomes the next intent.
+
+Follow [one phase per review](../guides/README.md#one-phase-per-review) and the [review loop](../guides/review_wow.md). Rekhmire can independently assess work throughout; self-review is not approval. Return unresolved decisions to their [owners](../guides/engineering_questions.md). Questions and exploration need no activity artifacts.
 
 ## 🏛️ Building to last
 
