@@ -140,6 +140,8 @@ product or system requirements.
 ~~~text
 Sajelly/
 ├── README.md                 # Technical contributor entry point
+├── sajelly-cli                # Set up, test, run and debug Sajelly in Docker
+├── .devcontainer/            # The dev container behind sajelly-cli, and its guide
 ├── ai_assistant/
 │   ├── guides/               # Reusable engineering guidance
 │   ├── roles/                # Engineering responsibilities and contracts
