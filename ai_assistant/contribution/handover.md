@@ -37,7 +37,7 @@ Follow the [engineering questions guide](../guides/engineering_questions.md). Li
 
 ## 🔍 Self-review
 
-Check the [task's Definition of Done](../../product-backlog/task_template.md) and report the current assessment using the [review format](../roles/reviewer.md#review-format). Include only findings in this contribution's scope. Recommend approval only when the outcome and applicable evidence support it. Record unresolved decisions under Open questions and link to current gate results. Self-review is not independent approval.
+Check the [task's Definition of Done](../../planning/task_template.md) and report the current assessment using the [review format](../roles/reviewer.md#review-format). Include only findings in this contribution's scope. Recommend approval only when the outcome and applicable evidence support it. Record unresolved decisions under Open questions and link to current gate results. Self-review is not independent approval.
 
 ## 🚦 Quality gates
 

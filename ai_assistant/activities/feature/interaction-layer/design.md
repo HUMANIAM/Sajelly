@@ -1,6 +1,6 @@
 # Interaction Layer — Backend Design Handover
 
-**Task:** [TASK-015](../../../../product-backlog/epics/EPIC-002-interaction-layer/tasks/TASK-015-backend-design.md)
+**Task:** [TASK-015](../../../../planning/epics/EPIC-002-interaction-layer/tasks/TASK-015-backend-design.md)
 
 The Designer's handover for the speech-entry backend. The design itself is project documentation; this file links it to the activity and records how it was reached.
 

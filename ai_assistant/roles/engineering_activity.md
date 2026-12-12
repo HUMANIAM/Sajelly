@@ -9,7 +9,7 @@ Every role follows this contract and the [shared engineering principles](../READ
 | Step | Artifact |
 |---|---|
 | 🌱 Agree on the goal | [Intent](intent_clarification.md) |
-| 📋 Plan the work | [Task and Definition of Done](../../product-backlog/task_template.md) |
+| 📋 Plan the work | [Task and Definition of Done](../../planning/task_template.md) |
 | ⚙️ Carry out the work | [Workflow and roles](../workflow/README.md) |
 | 🤝 Share the contribution | [Handover](../contribution/handover.md) |
 | 🔍 Assess the outcome | [Review](reviewer.md) |
