@@ -41,15 +41,20 @@ Read from the contributor's first command down to the evidence.
 
 ## 🔍 Self-review
 
+I assessed the whole changeset against main, depth first: intent and task, then the evidence, the image and service, the CLI, and last the guides and their effect on unchanged files.
+
 - ⚪ Intent and task agreed: the intent was approved on 2026-12-10; its addition, its assumptions and the task await approval.
-- ✅ Human and AI contributors are told to use the CLI and install nothing on the host.
+- ✅ Human and AI contributors are told to use the CLI and install nothing on the host. No other document tells them to install on the host.
 - ✅ The image installs only runtime and test dependencies and debugpy, without a pip cache, from a two-file build context.
+- ⚪ debugpy has no version bound and isn't declared in `pyproject.toml`, so the dependency audit doesn't see it.
 - ✅ The root script passes its arguments on Windows with symlinks checked out as text ([evidence](verification.md#review-cycle-1-2026-12-12)).
 - ✅ The checkout check allows this checkout and refuses another, against a fake `docker` ([evidence](verification.md#review-cycle-1-2026-12-12)).
 - ⚪ Setup, tests, `run`, `debug`, `down`, file ownership and the second-clone check have not run with Docker in this revision: GitHub Actions is blocked. [Rerun steps](verification.md#review-cycle-1-2026-12-12).
-- ⚪ Docker Desktop on macOS and Windows is unverified: no runner has it.
+- ⚪ Unverified risks: Ctrl+C may not stop `run` or `debug` in the default Git Bash window on Windows; Docker Desktop on macOS and Windows has no runner; a Dev Containers window needs the Python extension installed by hand before debugging.
+- ✅ The `Sajelly dev container` job runs the tests a second time on purpose: it proves the contributor's commands, while `Sajelly tests` proves the installed package.
 - ✅ All nine findings of review cycle 1 answered in their threads.
-- ⚪ Contribution guide followed, except the branch name (open question).
+- ⚪ Contribution guide followed, with two exceptions: the branch name (open question), and a rebase under review at the contributor's request, where the [Git guide](../../../contribution/git.md#-update-the-base) says to merge. Links were refreshed after the push.
+- ⚪ Scope: the commit that ignores local worktrees is a separate small outcome, and milestone EPIC-002 is the voice-entry backend. Both are open to your call.
 - ⚪ Quality gates pending for the published revision.
 
 ## 🚦 Quality gates
