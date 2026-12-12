@@ -1,6 +1,6 @@
 # Speech Model — Intent
 
-**Contributor:** Ibrahim  
+**Contributor:** [Ibrahim](https://github.com/HUMANIAM)  
 **Category:** `feature`  
 **Creation date:** 2026-12-10
 

@@ -10,7 +10,7 @@ Design makes software understandable before it is implemented.
 | --- | --- |
 | **Input** | Approved component architecture, applicable requirements and existing public contracts. For a design-specific change, the agreed design intent. |
 | **Responsibility** | Define interfaces, data models, interactions, behavior, failures and observability within architectural boundaries. |
-| **Output** | Low-level design in its owning project location and a concise handover. |
+| **Output** | Low-level design in its owning project location. |
 | **Done** | Engineers can implement and verify the design without guessing essential decisions. |
 
 ## 🧭 Design principles
@@ -55,9 +55,9 @@ Resolve design questions within the architectural boundaries. Return other quest
 
 Apply the same principles when designing and reviewing. Carry lasting lessons from reviews back into this document.
 
-## 🤝 Handover
+## 🔄 Realization
 
-Deliver and self-review the design as documentation only. Follow the [realization workflow](../workflow/README.md#-realization) and [handover template](template_handover.md).
+Deliver the design as documentation only. Follow the [realization workflow](../workflow/README.md#-realization).
 
 Obtain contributor approval and merge before changing code contracts.
 

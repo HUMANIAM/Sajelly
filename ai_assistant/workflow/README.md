@@ -160,7 +160,7 @@ Make software reproducible, deliverable and reliable in operation.
 
 ## 🤝 How we work
 
-We build software together, one reviewed contribution at a time. Start from the approved intent, reuse existing knowledge and involve only the roles needed. Each role hands over its contribution to the next, using the [handover template](../roles/template_handover.md) where applicable.
+We build software together, one reviewed contribution at a time. Start from the approved intent, reuse existing knowledge and involve only the roles needed. Each role hands over its contribution to the next, using the [handover](../contribution/handover.md) where applicable.
 
 ### 📝 Planning: agree on the promise
 

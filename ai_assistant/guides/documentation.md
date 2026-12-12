@@ -18,7 +18,7 @@ Do not put PR review or approval status, delivery-slice plans, agent instruction
 
 Zorba's roles, guides and workflows are guidance, not history. State each rule so it holds on its own, and tell an example as a self-contained case; do not cite PRs, commits, review comments or CI runs, which tie the guidance to one project's past. That history belongs in Git and the relevant PR or verification record.
 
-Engineering activity artifacts communicate the work across roles. Follow the [Handover Template](../roles/template_handover.md) for role handovers. Engineering-process instructions belong in their owning role, guide or workflow.
+Engineering activity artifacts communicate the work across roles. Follow the [Handover](../contribution/handover.md) for role handovers. Engineering-process instructions belong in their owning role, guide or workflow.
 
 ## Document code as a contract
 
@@ -107,7 +107,7 @@ An activity folder can hold work for both the backend and the frontend. Start th
 | Requirements | Expected system behavior and acceptance conditions | Components or implementation choices |
 | Component architecture | Responsibilities, dependencies, interactions and state ownership | Instructions to the Designer or delivery-slice commentary |
 | Interface and code comments | Inputs, outputs, guarantees and relevant invariants | Unnecessary caller-specific assumptions or review history |
-| Activity handoff | See the [Handover Template](../roles/template_handover.md) | Repeating another artifact's knowledge |
+| Activity handoff | See the [Handover](../contribution/handover.md) | Repeating another artifact's knowledge |
 
 For example, instead of "The receiving designer defines the schemas and reviews the proposed architectural decisions before implementation", link the architectural decisions directly: "Architectural decisions are indexed in [the ADR index]."
 

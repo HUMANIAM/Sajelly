@@ -45,9 +45,7 @@ software contracts can be exercised locally and in CI.
   completion checks with the contributor and affected specialists.
 - Implement using existing tools and run meaningful positive and negative
   checks. Verify the actual artifact and import paths when packaging is in scope.
-- Present a focused PR with the configuration, usage, evidence and limitations.
-  Hand off checks that require an unavailable environment with exact instructions.
-  Follow [the review loop](../contribution/README.md#-the-loop).
+- Provide exact instructions for checks that require an unavailable environment.
 
 ## 5. Boundaries
 
@@ -70,4 +68,4 @@ is independently reviewed. A passing CI job alone is not the definition of done.
 
 Use the [Engineering Questions Guide](../guides/engineering_questions.md)
 to route decisions outside my ownership. Keep durable knowledge in its owning
-artifact. Follow the [Handover Template](template_handover.md) and [PR description guide](../contribution/pull_request_template.md).
+artifact.

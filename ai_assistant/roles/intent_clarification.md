@@ -24,7 +24,7 @@ The intent is the contributor’s goal. Any specialist wearing the [Zorba hat](z
 ```markdown
 # <What the owner wants, in a few words>
 
-**Author:** <name> · **Category:** <activity> · **Date:** <YYYY-MM-DD>
+**Contributor:** [<name>](https://github.com/<username>) · **Category:** <activity> · **Date:** <YYYY-MM-DD>
 
 ## 🌍 Intent
 
@@ -42,6 +42,8 @@ The intent is the contributor’s goal. Any specialist wearing the [Zorba hat](z
 
 **Status:** <Awaiting approval / Approved on YYYY-MM-DD>
 ```
+
+Link the contributor's name to their GitHub profile when known. Otherwise, use their name without a link.
 
 Keep assumptions and open questions separate from the owner's words. Omit empty sections. Do not treat unresolved assumptions as agreed decisions.
 
