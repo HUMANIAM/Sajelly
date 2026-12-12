@@ -51,7 +51,7 @@ Documentation reviews need content and link checks, not a separate verification
 report unless requested. Record review decisions in the PR and update authoritative artifacts when decisions change engineering knowledge.
 
 Keep reusable guidance here, with one authoritative guide per subject. Use the
-[Handover Template](../roles/template_handover.md) for role handovers and Git/PRs for change and review history. Dedicated verification reports follow their own contract. [Zorba in Sajelly](../../ZORBA.md) connects this workspace to the project.
+[Handover](../contribution/handover.md) for role handovers and Git/PRs for change and review history. Dedicated verification reports follow their own contract. [Zorba in Sajelly](../../ZORBA.md) connects this workspace to the project.
 
 ![Feature-based development with the V-model: connect requirements and design to unit, component, integration, and system verification](wow.png)
 
@@ -61,7 +61,7 @@ Keep reusable guidance here, with one authoritative guide per subject. Use the
 | --- | --- |
 | Start from what the owner wants | [Intent](../roles/intent_clarification.md) |
 | Explain a change clearly | [Writing guide](writing_guide.md) |
-| Communicate a role's contribution | [Handover Template](../roles/template_handover.md) |
+| Communicate a role's contribution | [Handover](../contribution/handover.md) |
 | Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
 | Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
 | Track changes and record commits | [Git](../contribution/git.md) |

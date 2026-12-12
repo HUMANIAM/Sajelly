@@ -22,7 +22,7 @@ A blank **Answer** means the question is open. A short answer with a link means 
 
 ## Current team — whom to ask
 
-Use this routing table to choose the owner of a question or the next piece of work. When passing work to another role, share the relevant context using the [Handover Template](../roles/template_handover.md). Every role starts from the owner's [intent](../roles/intent_clarification.md); a question or an exploration needs no intent.
+Use this routing table to choose the owner of a question or the next piece of work. When passing work to another role, share the relevant context using the [Handover](../contribution/handover.md). Every role starts from the owner's [intent](../roles/intent_clarification.md); a question or an exploration needs no intent.
 
 | Question or work | Responsible role | Where the answer belongs |
 | --- | --- | --- |

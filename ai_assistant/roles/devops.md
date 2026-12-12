@@ -70,4 +70,4 @@ is independently reviewed. A passing CI job alone is not the definition of done.
 
 Use the [Engineering Questions Guide](../guides/engineering_questions.md)
 to route decisions outside my ownership. Keep durable knowledge in its owning
-artifact. Follow the [Handover Template](template_handover.md) and [PR description guide](../contribution/pull_request_template.md).
+artifact. Follow the [handover](../contribution/handover.md).

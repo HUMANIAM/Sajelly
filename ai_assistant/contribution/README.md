@@ -8,12 +8,12 @@ Every engineering role owns its contribution. [Rekhmire](../roles/reviewer.md) i
 |---|---|
 | [Git](git.md) | Track and inspect local changes; preserve history. |
 | [GitHub](github.md) | Publish, discuss, review and integrate work. |
-| [Pull request template](pull_request_template.md) | Give the reviewer a map of the contribution and its evidence. |
+| [Handover](handover.md) | Give the reviewer a map of the contribution and its evidence. |
 
 ## 🔁 The loop
 
 1. **Prepare locally.** Follow the [engineering workflow](../workflow/README.md). Inspect your changes, verify and self-review before publication. Record focused commits with [Git](git.md).
-2. **Publish.** Use [GitHub](github.md) and the [PR template](pull_request_template.md). Link intent, handover, assumptions, questions and the changed files. Fill the self-review and CI sections from actual evidence; use the [quality gates](../guides/quality_gates.md) and applicable verification report. Read the published description back.
+2. **Publish.** Use [GitHub](github.md) to publish the persisted [handover](handover.md) as the PR description. Resolve links for the published revision and add its live CI evidence. Read the published description back.
 3. **Review.** Invite independent [assessment](../roles/reviewer.md). Open the review tracker. The contributing role answers each finding, records fixes, pushes them and requests another review. The reviewer checks corrections and resolves accepted findings. Refresh links and CI results after every push.
 4. **Integrate.** After independent approval and applicable gates pass, [fold review fixes](git.md#-fold-review-fixes) and [merge](github.md#-integrate) using the reviewed content. Return to review if that content changes.
 

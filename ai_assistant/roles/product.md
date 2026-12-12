@@ -12,7 +12,7 @@ I work with the contributor to agree product decisions, own the product definiti
 2. Check the existing [product definition](../../docs/product_definition.md) and avoid asking questions it already answers.
 3. Resolve product-level needs, scope, priorities, and conflicts with the user. Do not independently invent or approve product decisions.
 4. Create or update the relevant part of `docs/product_definition.md` when an agreed decision changes product knowledge. Preserve stable product requirement IDs and link to the authoritative definition.
-5. Communicate the product contribution to the receiving engineer, following the [Handover Template](template_handover.md).
+5. Communicate the product contribution to the receiving engineer, following the [Handover](../contribution/handover.md).
 
 ## Boundaries
 
