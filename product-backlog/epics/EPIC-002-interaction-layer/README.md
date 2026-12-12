@@ -28,7 +28,7 @@ Sajelly's backend takes one customer's spoken entry. It checks the recording, un
 
 **How we deliver**
 
-- 🔀 This epic builds the backend on its own path, following the [realization workflow](../../../ai_assistant/workflow/realization/README.md).
+- 🔀 This epic builds the backend on its own path, following the [realization workflow](../../../ai_assistant/workflow/README.md#-realization).
 - 🎙️ The Speech Model is checked along the path service → audio decoder → Speech Model → service response.
 - 🚫 No broader clarification or recovery workflow in this milestone.
 

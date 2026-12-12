@@ -57,7 +57,7 @@ Apply the same principles when designing and reviewing. Carry lasting lessons fr
 
 ## 🤝 Handover
 
-Deliver and self-review the design as documentation only. Follow the [realization workflow](../workflow/realization/README.md) and [handover template](template_handover.md).
+Deliver and self-review the design as documentation only. Follow the [realization workflow](../workflow/README.md#-realization) and [handover template](template_handover.md).
 
 Obtain contributor approval and merge before changing code contracts.
 
