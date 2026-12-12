@@ -19,21 +19,20 @@ Review the requirements, follow each test ID to its case, and use the acceptance
 |---|---|
 | 🧪 Test design | **🤖 AI assistant**<br>18 behavior cases and 6 component and integration cases; partial information verifies missing fields remain unspecified.<br>🟢 [verification-report.md](verification-report.md) |
 | 📋 Requirement coverage | **📁 Project**<br>Link acceptance conditions to test cases and structured fixtures.<br>🟡 [docs/requirements/speech_model.md](../../../../docs/requirements/speech_model.md)<br>🟡 [docs/requirements/voice_interaction.md](../../../../docs/requirements/voice_interaction.md) |
-| 🎙️ Acceptance data | **📁 Project**<br>Move all test data from the product backlog to the shared backend test data folder. Preserve the recordings and original experiment data.<br>🟢 [speech_model.json](../../../../backend/test/data/voice_entry/speech_model.json)<br>🟢 [speech_model.schema.json](../../../../backend/test/data/voice_entry/speech_model.schema.json)<br>🟡 [Shared test data](../../../../backend/test/data/) (moved from product backlog)<br>🟡 [Experiment guide](../interaction-layer/experiments/README.md) and [evaluator](../interaction-layer/experiments/evaluate.py) (updated data path) |
-| 📋 Task clarity | **📁 Project**<br>Link the task outcome to its contracts; establish common completion checks.<br>🟡 [TASK-024](../../../../product-backlog/epics/EPIC-002-interaction-layer/tasks/TASK-024-speech-model-execution.md)<br>🟡 [Task template](../../../../product-backlog/task_template.md)<br>🟡 [Handover template](../../../contribution/handover.md#-self-review) |
-| 🔎 Review communication | **🤖 AI assistant**<br>Put the verdict first and make findings concrete and actionable.<br>🟡 [Reviewer role](../../../roles/reviewer.md) |
+| 🎙️ Acceptance data | **📁 Project**<br>Represent the four existing acceptance recordings in the agreed typed draft contract.<br>🟢 [speech_model.json](../../../../backend/test/data/voice_entry/speech_model.json)<br>🟢 [speech_model.schema.json](../../../../backend/test/data/voice_entry/speech_model.schema.json) |
+| 📋 Task clarity | **📁 Project**<br>Link the task outcome to its requirements, design and verification report.<br>🟡 [TASK-024](../../../../product-backlog/epics/EPIC-002-interaction-layer/tasks/TASK-024-speech-model-execution.md) |
 | 📐 Typed contract | **📁 Project**<br>Validate JSON at the adapter boundary using the agreed data contract.<br>🟡 [backend/docs/design/speech_model.md](../../../../backend/docs/design/speech_model.md#json-contract) |
 
 **Review path:** [Understand speech](../../../../docs/requirements/speech_model.md#speech-model-001--understand-speech) · [Generate speech](../../../../docs/requirements/speech_model.md#speech-model-002--generate-speech) · [Component contracts](verification-report.md#component-and-integration-checks)
 
-**Depends On:** [#162: Speech Model design](https://github.com/HUMANIAM/WebAcademy/pull/162) (merged).
+**Depends On:** [#162: Speech Model design](https://github.com/HUMANIAM/WebAcademy/pull/162) (merged), [#178: Shared test data and Zorba improvements](https://github.com/HUMANIAM/WebAcademy/pull/178) (merge first).
 
 ## 🔍 Self-review
 
 - ✅ [Intent](intent.md) and [task](../../../../product-backlog/epics/EPIC-002-interaction-layer/tasks/TASK-024-speech-model-execution.md) captured.
 - ✅ [Test design](verification-report.md) covers all 16 acceptance conditions, with 18 behavior cases and 6 component and integration cases. Financial clarification [deferred as agreed](analysis.md).
 - ✅ All four [acceptance fixtures](../../../../backend/test/data/voice_entry/speech_model.json) follow the agreed contract and pass [JSON Schema](../../../../backend/test/data/voice_entry/speech_model.schema.json) validation.
-- ✅ [Test data](../../../../backend/test/data/) relocated without data loss.
+- ✅ Original recordings reused from the shared test data in #178.
 - ✅ [Contribution guide](../../../contribution/README.md) followed: handover, assignee, labels, milestone and review tracker.
 - ❌ Quality gates failed. Billing issue reported; resolve and rerun.
 
@@ -43,7 +42,7 @@ Review the requirements, follow each test ID to its case, and use the acceptance
 
 [Quality gate contract](../../../guides/quality_gates.md) · [Live checks](https://github.com/HUMANIAM/WebAcademy/pull/174/checks)
 
-Last observed evidence: [5 failed jobs](https://github.com/HUMANIAM/WebAcademy/actions/runs/49008384744) on `f5125f9`. Contributor reports a billing issue; job logs unavailable, cause not independently verified. Rerun after resolution. The published review shows current results.
+Last observed evidence: [5 failed jobs](https://github.com/HUMANIAM/WebAcademy/actions/runs/49015692696) on `82c5224`. Contributor reports a billing issue; job logs unavailable, cause not independently verified. Rerun after resolution. The published review shows current results.
 
 ## 🔗 Review
 

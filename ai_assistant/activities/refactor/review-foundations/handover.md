@@ -1,0 +1,40 @@
+## 🤝 Contribution
+
+👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
+<img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Zorba](../../../roles/zorba.md)  
+⚙️ **Assistant:** [ChatGPT](https://chatgpt.com/)
+
+## 🎯 Why
+
+Integrate reusable improvements separately from Speech Model test design.
+
+**Intent:** [Separate reusable improvements](intent.md)  
+**Task:** [Outcome and Definition of Done](task.md)
+
+## 📦 What
+
+| Capability | Change |
+|---|---|
+| 📁 Shared test data | **📁 Project**<br>Move eight existing files without changing contents. Update existing references.<br>🟡 [backend/test/data](../../../../backend/test/data/)<br>🟡 [Speech Model requirements](../../../../docs/requirements/speech_model.md), [voice interaction requirements](../../../../docs/requirements/voice_interaction.md)<br>🟡 [Experiment guide](../../feature/interaction-layer/experiments/README.md), [evaluator](../../feature/interaction-layer/experiments/evaluate.py) |
+| 🔎 Review communication | **🤖 AI assistant**<br>Verdict first; concise, actionable findings.<br>🟡 [Reviewer](../../../roles/reviewer.md) |
+| 📋 Completion checks | **🤖 AI assistant**<br>Clear task outcomes, common Definition of Done, scope-specific self-review.<br>🟡 [Task template](../../../../product-backlog/task_template.md), [Handover](../../../contribution/handover.md) |
+
+**Depends On:** none.
+
+## 🔍 Self-review
+
+- ✅ Eight existing data files preserved byte for byte; source folder removed.
+- ✅ Existing data references updated; no new Speech Model test cases or contract changes included.
+- ✅ Reusable guidance extracted from the reviewed contribution. The example links to PR #174 while its test design is pending.
+- ✅ Assignee, labels and milestone set; handover persisted.
+- ⚪ Quality gates pending for the published revision.
+
+## 🚦 Quality gates
+
+[Quality gate contract](../../../guides/quality_gates.md). Last observed parent contribution: five failed gates; contributor reports billing issue, cause not independently verified. Current gates appear in the published PR.
+
+## 🔗 Review
+
+[PR #178](https://github.com/HUMANIAM/WebAcademy/pull/178). Extracted from [PR #174](https://github.com/HUMANIAM/WebAcademy/pull/174).
+
+Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, contributor)
