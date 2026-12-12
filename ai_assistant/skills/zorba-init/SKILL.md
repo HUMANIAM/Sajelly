@@ -1,0 +1,30 @@
+---
+name: zorba-init
+description: Register a software project with Zorba using zorba init.
+---
+
+# 🧭 Initialize Zorba
+
+## Command
+
+`zorba init [-p | --project <directory>]`
+
+Use the current working directory when the project argument is omitted. Resolve relative paths from that directory. If the working directory is unavailable, ask for the target instead of guessing.
+
+## Workflow
+
+1. Inspect the target project's physical structure and engineering artifacts.
+2. Locate its project entry point and the engineering entry point of the Zorba knowledge containing this skill.
+3. Read the engineering roles and map their responsibilities to existing project artifacts, including planning, source, tests and configuration. Use the actual project paths, not a prescribed layout.
+4. Fill the [registration template](templates/ZORBA.md) and write `ZORBA.md` at the project root. Resolve links from that root.
+
+Reuse the existing registration if it is correct. Update it when paths change; preserve unrelated contributor instructions. Report missing knowledge as a gap instead of inventing files or paths.
+
+Only create or update the registration file in the target project. Do not copy engineering knowledge, change agent entry files or implement project features.
+
+## Definition of Done
+
+- Both knowledge entry points are registered.
+- Each applicable role can locate its project artifacts; missing knowledge is explicit.
+- All introduced references are valid.
+- Repeating initialization with unchanged inputs leaves the registration unchanged.

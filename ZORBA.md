@@ -1,25 +1,23 @@
-# <img src="ai_assistant/assets/zorba.svg" width="32" height="32" alt=""> Zorba
+# 🧭 Zorba · Sajelly (سجلي)
 
-**Zorba is a way to build software with AI.** It starts with a conversation. You describe what you want and why. Zorba clarifies your intent in your own words. Once you recognize it as yours, Zorba plans the work.
+## Knowledge entry points
 
-## 📁 Zorba in Sajelly
+| Knowledge | Entry point |
+|---|---|
+| 🧭 Engineering | [AI assistant](ai_assistant/README.md) |
+| 📁 Project | [Sajelly (سجلي)](README.md) |
 
-You can start here directly or bring this page into a conversation with your assistant. Claude Code reaches it through [CLAUDE.md](CLAUDE.md), and Codex through [AGENTS.md](AGENTS.md).
+## Project registration
 
-```mermaid
-flowchart TD
-    accTitle: How a contributor reaches Zorba in Sajelly
-    accDescr: You can use Claude Code, ChatGPT or Codex to reach Zorba. Zorba connects you to the AI assistant README for engineering knowledge and the Sajelly README for project artifacts.
-    you(["👤 You · contributor"])
-    you --> claude["Claude Code"]
-    you --> chat["ChatGPT"]
-    you --> codex["Codex"]
-    claude -->|CLAUDE.md| zorba(["🧭 Zorba"])
-    chat -->|conversation| zorba
-    codex -->|AGENTS.md| zorba
-    zorba --> assistant["🤖 AI assistant README"]
-    zorba --> project["📁 Sajelly README"]
-```
+| Engineering role | Project artifacts |
+|---|---|
+| [🧭 Zorba](ai_assistant/roles/zorba.md) | [Backlog](product-backlog/), [Activities](ai_assistant/activities/) |
+| [🎯 Product Engineer](ai_assistant/roles/product.md) | [Product definition](docs/product_definition.md) |
+| [📋 System Analyst](ai_assistant/roles/analysis.md) | [Requirements](docs/requirements/) |
+| [🏛️ Architect](ai_assistant/roles/architecture.md) | [Architecture](docs/architecture/) |
+| [📐 Designer](ai_assistant/roles/design.md) | [Backend design](backend/docs/design/), [Frontend documentation](frontend/docs/) |
+| [🧪 Tester](ai_assistant/roles/testing.md) | [Requirements](docs/requirements/), [Tests](backend/test/) |
+| [⚙️ Realization Engineer](ai_assistant/roles/realization.md) | [Source](backend/src/), [Tests](backend/test/), [Configuration](backend/pyproject.toml) |
+| [🚀 DevOps Engineer](ai_assistant/roles/devops.md) | [Backend configuration](backend/pyproject.toml), [CI](../.github/workflows/sajelly-backend-ci.yml) |
 
-- **How does Zorba work?** Start with the shared principles in the [AI assistant README](ai_assistant/README.md), then follow the role for your task.
-- **What are you building?** Explore the product, requirements, architecture, and design in the [Sajelly README](README.md).
+Follow the registered engineering knowledge and the relevant project artifacts for each activity.

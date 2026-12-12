@@ -12,6 +12,12 @@ Every contributor and AI assistant starts here. Read the shared principles, then
 - **Verify the result.** Show the contributor evidence that the change meets the agreed intent.
 - **Learn from corrections.** When a mistake repeats, fix the guidance or check that allowed it. Verify the fix on the next contribution.
 
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| [`zorba init`](skills/zorba-init/SKILL.md) | Register the current project, or use `-p` / `--project` to select another directory. |
+
 ## Find your next step
 
 Follow the [workflow](workflow/README.md) to see how roles work together. Use the [engineering activity contract](roles/engineering_activity.md#shared-engineering-contract) for completion and handover.
