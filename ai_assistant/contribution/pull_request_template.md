@@ -2,7 +2,7 @@
 
 👤 **Author:** *Contributor name*
 
-🤖 **Zorba:** *Name and responsibility, linked to the role*
+<img src="https://github.com/HUMANIAM/WebAcademy/blob/main/Sajelly/ai_assistant/assets/zorba.svg?raw=true" width="20" height="20" alt="🧭"> **Zorba:** *Name and responsibility, linked to the role*
 
 ⚙️ **Assistant:** *Name, linked to its documentation (ChatGPT, Codex, Claude Code, etc.)*
 
