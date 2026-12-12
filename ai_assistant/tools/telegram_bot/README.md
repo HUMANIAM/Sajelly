@@ -1,4 +1,4 @@
-# Telegram Bot — Engineering Communication Tool
+# 💬 Telegram engineering communication
 
 ## 🌍 Purpose
 
@@ -12,11 +12,11 @@ Human contributors communicate, review work and make engineering decisions. AI c
 
 Contributors can send and receive messages and address one another by name or role. Telegram is the first communication channel.
 
-For example, `@implementer what are you working on?` addresses the Implementer. An AI contributor can also initiate a message to a human contributor.
+For example, `Implementer, what are you working on?` addresses the Implementer. Unaddressed conversation reaches Zorba. An AI contributor can also initiate a message to a human contributor.
 
 ## ⚡ Actions
 
-Authorized contributors can control agent execution using explicit commands. Actions are deterministic and do not require AI reasoning.
+Authorized contributors can control agent execution using explicit commands. The Zorba daemon owns these actions; the communication library only transports and routes messages. Actions are deterministic and do not require AI reasoning.
 
 | Action | Example | Outcome |
 |---|---|---|
@@ -71,3 +71,5 @@ The roles are hats worn by the same coding agent, not separate running processes
 The contributor can communicate with the AI engineer through Telegram, control its execution, and receive engineering messages without interacting directly with the terminal.
 
 The tool is useful in real engineering work from its first release.
+
+[Requirements](docs/requirements.md) · [Architecture](docs/architecture.md) · [Design](docs/design.md)
