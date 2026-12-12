@@ -35,9 +35,15 @@ to you.
 | `./sajelly-cli debug` | Starts the server for a debugger. |
 | `./sajelly-cli down` | Removes the container and its image when you're done. Your checkout stays as it is. |
 
-Each command uses the container of the checkout you run it from. The container
-serves one checkout at a time: if it runs another one, such as a second clone or
-a worktree, the command stops and asks you to run `setup dev` here.
+There is one dev container, and it serves one checkout at a time. Each command
+first checks that it serves the checkout you run it from. If it serves another
+one, such as a second clone or a worktree, the command stops and asks you to run
+`setup dev` here.
+
+A server started without a terminal, for example by an AI agent, keeps running
+after its command stops. `./sajelly-cli down` stops it. `down` keeps Docker's
+build cache, which speeds up the next setup; `docker builder prune` frees that
+space too, for all your projects.
 
 ## ✅ Check it from your browser
 

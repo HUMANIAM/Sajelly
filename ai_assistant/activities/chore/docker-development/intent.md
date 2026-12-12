@@ -9,7 +9,7 @@ backend builds, compilation, startup, debugging and tests in Docker. His host
 has limited disk space, and he needs to be able to access files the container
 generates.
 
-On 2026-12-12 he added: "It will be used by contributors, AI and humans, to
+On 2026-12-12 he added, lightly edited from speech-to-text: "It will be used by contributors, AI and humans, to
 develop inside Docker instead of their host machine. It is a human-first
 capability to easily develop and contribute without polluting their env."
 
