@@ -1,43 +1,62 @@
 ## 🤝 Contribution
 
-👤 **Author:** <name>
+👤 **Author:** *Contributor name*
 
-🤖 **Agent:** [Zorba](https://github.com/HUMANIAM/WebAcademy/tree/main/Sajelly/ai_assistant)
+🤖 **Zorba Agent:** *Name (Engineering role), with role link*
 
-🎭 **Role:** [<role>](<role link>)
-
-⚙️ **Assistant:** <Claude Code, ChatGPT or Codex>
+⚙️ **Assistant:** *ChatGPT, Claude Code, Codex, etc.*
 
 ## 🎯 Why
 
-<The need, and how this change meets it.>
+*Explain the problem, why the change is needed and what it achieves.*
 
-**Intent:** [<intent title>](<intent link>)
+**Intent:** *Link the agreed intent, or say if no separate intent exists.*
 
 ## 📦 Changeset
 
+*Show what changed and why. Use one row per engineering artifact, not per file.*
+
 | Engineering artifact | Change |
-|---|---|
-| [<artifact>](<link>) | 🟢 Introduced / 🟡 Updated / 🔴 Removed: <short purpose> |
+| --- | --- |
+| *Artifact name and link* | 🟢 Introduced / 🟡 Updated / 🔴 Removed: *Purpose of the change* |
 
 ### 🧭 How to review
 
-1. [<first artifact>](<link>): <the question to answer>
-2. [<next artifact>](<link>): <the question to answer>
+*Walk the reviewer through the contribution. Link each artifact in reading order and say what to look at and assess.*
 
-**Assumptions:** <what you assumed that the reviewer should check>
+1. *First artifact, link and what to assess.*
+2. *Next artifact, link and what to assess.*
 
-Depends On: none
+**Assumptions:** *Decisions made without explicit agreement that the reviewer should validate.*
+
+**Depends On:** *Link prerequisite PRs, or write "none".*
 
 ## ✅ Verification
 
-- ✅ [<check that passed>](<evidence link>)
-- ⏭️ <check not run>: <why>
-- ✅ CI: [run](<run link>), <passed> of <total> jobs passed
+*Show evidence for the current revision. Report actual results, not expected passes. Replace these examples with the applicable checks; remove unused entries.*
+
+**CI:** *Link the run for this revision.* · *Passed count of total checks passed* · *Failed count failed, if any*
+
+- ✅ *Passed job name and link*
+- ⏳ *Pending job name and link, or reason no run exists*
+- ⏭️ *Skipped or unperformed check and reason*
 
 <details>
-<summary>❌ <failed job>: <short failure></summary>
+<summary>❌ Failed job name: short failure</summary>
 
-<What failed.> [Job log](<job link>)
+**Finding:** *What failed and why, if known.*
+
+**Evidence:** *Link the failed CI job or report.*
+
+**Next action:** *What needs investigation or correction.*
+
+<details>
+<summary>Technical details (when useful)</summary>
+
+*Relevant output or evidence needed to understand the failure.*
 
 </details>
+
+</details>
+
+*List each passed job separately. Use one expandable section per failed job, with optional nested details. Include other verification evidence when applicable. Never count failed, pending, skipped, missing or cancelled checks as passed.*

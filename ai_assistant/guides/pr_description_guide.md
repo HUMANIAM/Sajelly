@@ -2,7 +2,7 @@
 
 A PR description walks the reviewer through your change: why it exists, what
 changed, how to review it and what proves it works. Copy the template, fill it
-in, and delete what you don't use.
+in, replace its italic guidance with actual content, and delete what you don't use.
 
 | Part | What it says |
 |---|---|
@@ -24,13 +24,6 @@ Use the [pull request template](pull_request_template.md).
   of change, such as `documentation` or `feature`; 👤 assignee: the owner.
 - **Links:** pin them to the head commit (`blob/<hash>/…`), so the reviewer
   reads what you pushed.
-- **Intent:** link the approved intent. If there's none, say so.
-- **Changeset:** one row per artifact the reviewer should open, not one per
-  file.
-- **How to review:** the order to read in, each with the question to answer.
-- **Depends On:** the PR this one builds on, or `none`.
-- **Verification:** only checks that ran, each with its evidence. A check that
-  didn't run gets ⏭️ and the reason. Failures stay visible.
 
 ## 📎 File notes
 
