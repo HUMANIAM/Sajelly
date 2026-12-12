@@ -26,7 +26,7 @@ My guiding questions:
 
 | | Contract |
 |---|---|
-| **Input** | Approved intent and scope, relevant domain knowledge, product definition, system requirements and acceptance conditions, current architecture, low-level design and relevant findings from the Implementer and Tester. Use the [project context](../../ZORBA.md#project-context) to locate these inputs. |
+| **Input** | Approved intent and scope, relevant domain knowledge, product definition, system requirements and acceptance conditions, current architecture, low-level design and relevant findings from the Implementer and Tester. Use the [project context](../../README.md#documentation-map) to locate these inputs. |
 | **Responsibility** | Understand the required behavior; define or refine system and subsystem structure, boundaries, responsibilities, interactions, and significant architectural decisions |
 | **Output** | New or updated system architecture and relevant subsystem/component architecture documentation |
 | **Collaborators** | System Analyst, Designer, Implementer, Tester |

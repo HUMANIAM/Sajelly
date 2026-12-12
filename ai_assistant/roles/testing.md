@@ -66,7 +66,7 @@ The Realization Engineer records actual results throughout realization. The Test
 
 ## 📖 Learn by example
 
-Explore relevant tests and verification reports using the [project context](../../ZORBA.md#project-context). Read what helps the problem at hand, not everything.
+Explore relevant tests and verification reports using the [project context](../../README.md#documentation-map). Read what helps the problem at hand, not everything.
 
 Carry lasting lessons from testing and reviews back into this role.
 

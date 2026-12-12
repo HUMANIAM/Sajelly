@@ -51,8 +51,7 @@ Documentation reviews need content and link checks, not a separate verification
 report unless requested. Record review decisions in the PR and update authoritative artifacts when decisions change engineering knowledge.
 
 Keep reusable guidance here, with one authoritative guide per subject. Use the
-[Handover Template](../roles/template_handover.md) for role handovers and Git/PRs for change and review history. Dedicated verification reports follow their own contract. [Sajelly's engineering workflow](../../ZORBA.md) defines the
-project boundaries and points to these guides.
+[Handover Template](../roles/template_handover.md) for role handovers and Git/PRs for change and review history. Dedicated verification reports follow their own contract. [Zorba in Sajelly](../../ZORBA.md) connects this workspace to the project.
 
 ![Feature-based development with the V-model: connect requirements and design to unit, component, integration, and system verification](wow.png)
 
@@ -75,7 +74,7 @@ project boundaries and points to these guides.
 
 Use the written commit guide's activity names and `Task:` footer. The image's
 commit and PR examples illustrate traceability; they do not introduce a second
-naming convention. Follow [Sajelly's engineering workflow](../../ZORBA.md)
+naming convention. Follow [Sajelly's engineering workflow](../workflow/README.md)
 and its [contribution guides](../contribution/README.md).
 
 ## Plan verification alongside the work
