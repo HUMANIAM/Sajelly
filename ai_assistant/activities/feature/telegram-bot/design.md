@@ -4,22 +4,21 @@
 
 ## 🎯 Contribution
 
-[Telegram Bot design](../../../tools/telegram_bot/docs/design.md) defines the
-public communication contract and one interaction view. Zorba registers
-participants and their callbacks, including itself as the default. One
-Python daemon hosts the library; engineering work stays in the client.
+[Design](../../../tools/telegram_bot/docs/design.md) defines the client contract:
+registration, callbacks, receiving and sending. Zorba registers its roles and
+itself as default in one daemon. No engineering orchestration in the library.
 
 ## 🤝 Handover
 
-Before realization, System Analysis must align the [existing requirements](../../../tools/telegram_bot/docs/requirements.md)
-and [tool definition](../../../tools/telegram_bot/README.md) with the agreed
-boundary: COM-008's engineering context and COM-010/CTL-001–004 execution
-control belong to Zorba, not the Telegram library. COM-002 must reflect
-name-comma addressing. Clarify ordinary messages containing a comma.
+Product and System Analysis must align the [tool definition](../../../tools/telegram_bot/README.md)
+and [requirements](../../../tools/telegram_bot/docs/requirements.md) before realization.
+Engineering context (COM-008) and execution control (COM-010, CTL-001–004)
+belong to Zorba. COM-002 must reflect name-comma addressing; ordinary text
+containing a comma still needs an unambiguous routing rule.
 
-After alignment and design approval, the Tester can derive scenarios from the
-communication requirements. Verify callback responsiveness and durable history.
-No executable changes; Mermaid rendering and runtime behavior are unverified.
+Tester: after alignment and approval, verify routing, durable history and
+communication during callbacks. No executable changes or runtime verification.
+Mermaid rendering has not been verified.
 
 ## 🔗 PR
 
