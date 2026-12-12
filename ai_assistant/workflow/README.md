@@ -76,7 +76,7 @@ Humans and AI can exercise these roles together. The Egyptian names symbolize mo
 
 ### 👤 Contributor
 
-Express intent as the client, contribute as an engineer, and review and accept the outcome. The same contributor closes the loop.
+Express intent as the client, contribute as an engineer, and review and accept the outcome. The same contributor closes the loop. [How to contribute](#-how-to-contribute).
 
 ### 🧭 [Zorba: Intent](../roles/zorba.md)
 
@@ -185,6 +185,16 @@ Independent subsystem paths can proceed against agreed contracts. Verify their c
 After contributor acceptance and authorization, Merer enables delivery and operation. Feedback from real use becomes the next intent.
 
 Follow [one phase per review](../guides/README.md#one-phase-per-review) and the [review loop](../guides/review_wow.md). Rekhmire can independently assess work throughout; self-review is not approval. Return unresolved decisions to their [owners](../guides/engineering_questions.md). Questions and exploration need no activity artifacts.
+
+## 🙋 How to contribute
+
+You are a contributor whenever you bring a problem, an idea, a question or a piece of engineering knowledge. You can contribute once or keep building with us.
+
+1. Start with [Zorba](../../ZORBA.md). Explain what you want and why, in your own words.
+2. Agree on the intent and use the roles and workflows that help you realize it.
+3. Share your contribution for [review](../guides/review_wow.md). Help others understand it, learn from feedback and carry the knowledge forward.
+
+You do not need to be an expert in every engineering role. We learn and build together.
 
 ## 🏛️ Building to last
 
