@@ -13,13 +13,13 @@ Agree on how to verify the Speech Model before realization.
 
 ## 📦 What
 
-Review the requirements, follow each test ID to its case, and use the acceptance condition link to return. The [acceptance JSON](../../../../product-backlog/data/voice_entry/speech_model.json) mirrors the agreed [draft contract](../../../../backend/docs/design/speech_model.md#data-model-relationships).
+Review the requirements, follow each test ID to its case, and use the acceptance condition link to return. The [acceptance JSON](../../../../backend/test/data/voice_entry/speech_model.json) mirrors the agreed [draft contract](../../../../backend/docs/design/speech_model.md#data-model-relationships).
 
 | Capability | Change |
 |---|---|
 | 🧪 Test design | **🤖 AI assistant**<br>18 behavior cases and 6 component and integration cases.<br>🟢 [verification-report.md](verification-report.md) |
 | 📋 Requirement coverage | **📁 Project**<br>Link acceptance conditions to test cases and structured fixtures.<br>🟡 [docs/requirements/speech_model.md](../../../../docs/requirements/speech_model.md)<br>🟡 [docs/requirements/voice_interaction.md](../../../../docs/requirements/voice_interaction.md) |
-| 🎙️ Acceptance data | **📁 Project**<br>Represent existing acceptance expectations in the agreed draft schema; preserve the original experiment data.<br>🟢 [speech_model.json](../../../../product-backlog/data/voice_entry/speech_model.json)<br>🟢 [speech_model.schema.json](../../../../product-backlog/data/voice_entry/speech_model.schema.json) |
+| 🎙️ Acceptance data | **📁 Project**<br>Move all test data from the product backlog to the shared backend test data folder. Preserve the recordings and original experiment data.<br>🟢 [speech_model.json](../../../../backend/test/data/voice_entry/speech_model.json)<br>🟢 [speech_model.schema.json](../../../../backend/test/data/voice_entry/speech_model.schema.json)<br>🟡 [Shared test data](../../../../backend/test/data/) (moved from product backlog) |
 | 📐 Typed contract | **📁 Project**<br>Validate JSON at the adapter boundary using the agreed data contract.<br>🟡 [backend/docs/design/speech_model.md](../../../../backend/docs/design/speech_model.md#json-contract) |
 
 **Review path:** [Understand speech](../../../../docs/requirements/speech_model.md#speech-model-001--understand-speech) · [Generate speech](../../../../docs/requirements/speech_model.md#speech-model-002--generate-speech) · [Component contracts](verification-report.md#component-and-integration-checks)
@@ -32,6 +32,7 @@ Review the requirements, follow each test ID to its case, and use the acceptance
 - ✅ All 16 acceptance conditions link to their 18 behavior cases; every behavior case links back.
 - ✅ All 23 existing case IDs preserved; added one JSON validation case.
 - ✅ Four fixtures mirror the draft schema; original recordings, product strings and numeric values preserved.
+- ✅ Entire test data folder moved to `backend/test/data/`; existing fixture references updated.
 - ✅ JSON Schema validated with Draft 2020-12: all four fixtures pass; seven valid replies accepted, six invalid replies rejected; malformed JSON rejected by the parser. Checked exact schema and fixture blobs.
 - ⚪ Runtime schema enforcement and adapter rejection tests planned; not implemented.
 - ⚪ Fixture accuracy (including stated amounts) awaits execution; no recording was rechecked in this revision.
