@@ -17,9 +17,10 @@ Review the requirements, follow each test ID to its case, and use the acceptance
 
 | Capability | Change |
 |---|---|
-| 🧪 Test design | **🤖 AI assistant**<br>18 behavior cases and 5 component and integration cases.<br>🟢 [verification-report.md](verification-report.md) |
+| 🧪 Test design | **🤖 AI assistant**<br>18 behavior cases and 6 component and integration cases.<br>🟢 [verification-report.md](verification-report.md) |
 | 📋 Requirement coverage | **📁 Project**<br>Link acceptance conditions to test cases and structured fixtures.<br>🟡 [docs/requirements/speech_model.md](../../../../docs/requirements/speech_model.md)<br>🟡 [docs/requirements/voice_interaction.md](../../../../docs/requirements/voice_interaction.md) |
-| 🎙️ Acceptance data | **📁 Project**<br>Represent existing acceptance expectations in the agreed draft schema; preserve the original experiment data.<br>🟢 [speech_model.json](../../../../product-backlog/data/voice_entry/speech_model.json) |
+| 🎙️ Acceptance data | **📁 Project**<br>Represent existing acceptance expectations in the agreed draft schema; preserve the original experiment data.<br>🟢 [speech_model.json](../../../../product-backlog/data/voice_entry/speech_model.json)<br>🟢 [speech_model.schema.json](../../../../product-backlog/data/voice_entry/speech_model.schema.json) |
+| 📐 Typed contract | **📁 Project**<br>Validate JSON at the adapter boundary using the agreed data contract.<br>🟡 [backend/docs/design/speech_model.md](../../../../backend/docs/design/speech_model.md#json-contract) |
 
 **Review path:** [Understand speech](../../../../docs/requirements/speech_model.md#speech-model-001--understand-speech) · [Generate speech](../../../../docs/requirements/speech_model.md#speech-model-002--generate-speech) · [Component contracts](verification-report.md#component-and-integration-checks)
 
@@ -29,8 +30,10 @@ Review the requirements, follow each test ID to its case, and use the acceptance
 
 - ✅ [Intent](intent.md) and [task](../../../../product-backlog/epics/EPIC-002-interaction-layer/tasks/TASK-024-speech-model-execution.md) linked; this PR covers test design only.
 - ✅ All 16 acceptance conditions link to their 18 behavior cases; every behavior case links back.
-- ✅ All 23 case IDs and requirement behavior preserved.
+- ✅ All 23 existing case IDs preserved; added one JSON validation case.
 - ✅ Four fixtures mirror the draft schema; original recordings, product strings and numeric values preserved.
+- ✅ JSON Schema validated with Draft 2020-12: all four fixtures pass; seven valid replies accepted, six invalid replies rejected; malformed JSON rejected by the parser. Checked exact schema and fixture blobs.
+- ⚪ Runtime schema enforcement and adapter rejection tests planned; not implemented.
 - ⚪ Fixture accuracy (including stated amounts) awaits execution; no recording was rechecked in this revision.
 - ⚪ Independent assessment and execution not completed. Financial clarification is [deferred](analysis.md); the selected model and voice are specified in [design](../../../../backend/docs/design/speech_model.md#-configuration).
 - ⚪ Actual model accuracy, speech fidelity and failure behavior remain unverified.

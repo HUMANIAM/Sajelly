@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Speech Model acceptance fixtures",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "const": "speech_model.schema.json"
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "product_comparison": {
+      "type": "string"
+    },
+    "test_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "test_id": {
+            "type": "string"
+          },
+          "input": {
+            "type": "object",
+            "properties": {
+              "audio_file": {
+                "type": "string"
+              },
+              "locale": {
+                "$ref": "#/$defs/Locale"
+              }
+            },
+            "required": [
+              "audio_file",
+              "locale"
+            ],
+            "additionalProperties": false
+          },
+          "expected_output": {
+            "type": "object",
+            "properties": {
+              "draft": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/SaleNoteDraft"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "draft"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "test_id",
+          "input",
+          "expected_output"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "$schema",
+    "dataset_id",
+    "source",
+    "description",
+    "product_comparison",
+    "test_cases"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Locale": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "CustomerDraft": {
+      "type": "object",
+      "properties": {
+        "first_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "middle_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "identifying_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "first_name",
+        "middle_name",
+        "last_name",
+        "identifying_note"
+      ],
+      "additionalProperties": false
+    },
+    "SaleOrderDraft": {
+      "type": "object",
+      "properties": {
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "total": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "paid": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "stated_remaining": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "products",
+        "total",
+        "paid",
+        "stated_remaining"
+      ],
+      "additionalProperties": false
+    },
+    "SaleNoteDraft": {
+      "type": "object",
+      "properties": {
+        "customer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CustomerDraft"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sale_order": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SaleOrderDraft"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "customer",
+        "sale_order"
+      ],
+      "additionalProperties": false
+    },
+    "TurnAnswer": {
+      "type": "object",
+      "properties": {
+        "draft": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SaleNoteDraft"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reply": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "draft",
+        "reply"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
