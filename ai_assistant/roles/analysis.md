@@ -43,7 +43,7 @@ Communicate the requirements contribution to the receiving engineer, following t
 
 ## 6. Definition of Done
 
-Satisfy the [requirements contribution readiness criteria](../guides/requirements.md#acceptance-and-definition-of-done) and the agreed task acceptance criteria and Definition of Done. Complete the applicable [review and collaboration process](../guides/review_wow.md) before dependent work proceeds. The Analyst remains responsible for correcting requirements; independent assessment and Contributor acceptance are separate responsibilities.
+Satisfy the [requirements contribution readiness criteria](../guides/requirements.md#acceptance-and-definition-of-done) and the agreed task acceptance criteria and Definition of Done. Complete the applicable [review and collaboration process](../contribution/README.md) before dependent work proceeds. The Analyst remains responsible for correcting requirements; independent assessment and Contributor acceptance are separate responsibilities.
 
 **The goal is understanding and verifiable behavior, not producing more requirements than the product needs.**
 

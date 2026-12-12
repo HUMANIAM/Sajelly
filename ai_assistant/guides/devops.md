@@ -73,4 +73,4 @@ A minimal-package experiment is not a full-project run. A green CI regular
 install is not evidence that local editable installation works. If one
 contributor cannot execute a check, hand it to another with the environment;
 record the gap rather than claim a result. Follow the
-[review assessment](../roles/reviewer.md) and [review collaboration rules](review_wow.md) for independent review and contributor authority.
+[review assessment](../roles/reviewer.md) and [review collaboration rules](../contribution/README.md) for independent review and contributor authority.

@@ -25,7 +25,7 @@ The author performs self-review before presenting work; an independent reviewer 
 2. Establish the actual changeset and base, including affected context. Reason from the original inputs before relying on the author's explanation. Independently identify expected outcomes, relevant constraints and risks using the applicable guide.
 3. Examine the actual output against the agreed task contract and engineering standards. Assess correctness, completeness, consistency and objective evidence appropriate to the artifact. Review the impact of the change, including affected unchanged artifacts and behavior; do not limit assessment to changed lines.
 4. Challenge unsupported claims and verify material findings against the actual artifact and available evidence. Distinguish an incomplete promise, an unverified claim, and a confirmed defect. Report limitations and open decisions explicitly.
-5. Communicate the result and recheck corrections against the new revision. The owner corrects the work; the Contributor retains final acceptance. Follow [How we work together](../guides/review_wow.md) for the review loop.
+5. Communicate the result and recheck corrections against the new revision. The owner corrects the work; the Contributor retains final acceptance. Follow [How we work together](../contribution/README.md) for the review loop.
 
 ## Review depth first
 
@@ -90,12 +90,12 @@ approval or permission to merge.
   honestly. Failed, missing, cancelled, skipped, or pending checks are not
   passing evidence. Applicable CI must pass before reporting delivery complete;
   say when no workflow covers a change instead of claiming CI passed.
-- Follow the [commit guide](../guides/git_commit_guide.md) and the exact
-  [PR description template](../guides/pr_description_guide.md#-template).
+- Follow the [commit guide](../contribution/git.md) and the exact
+  [PR description template](../contribution/pull_request_template.md).
   Show dependencies, review order, and each direct parent, distinguishing
   planned slices from published PRs.
 - Give each changed file a short
-  [file note](../guides/pr_description_guide.md#-file-notes) saying how it serves
+  [file note](../contribution/owner.md#-file-notes) saying how it serves
   the PR.
 - Review code, interfaces and their documentation against
   [documenting code as a contract](../guides/documentation.md#document-code-as-a-contract).
@@ -107,7 +107,7 @@ Write for the owner first, as the [Writing Guide](../guides/writing_guide.md) as
 Start with **🔎 Zorba Review** and the context, such as **📋 Requirements**. Use the [shared Zorba identity](../guides/writing_guide.md#communication-interfaces) where images render. Then:
 
 1. **Revision, scope and verdict:** the reviewed commit, what was assessed, and ✅ Approved, 🔁 Changes needed, or ⏳ Review incomplete.
-2. **Findings:** each with its [label](../guides/review_wow.md#-2-reviewing), a short bold title, often a question, and a suggestion.
+2. **Findings:** each with its [label](../contribution/reviewer.md#-give-feedback), a short bold title, often a question, and a suggestion.
 
 In one or two sentences where possible, state the affected artifact or promise, the problem and its consequence. Link the evidence rather than retelling it; use a linked thread for necessary detail. Brevity must not hide a blocker or an unverified claim.
 
@@ -141,4 +141,4 @@ Use the same assessment standard locally, on GitHub and in CI. The environment c
 - **Local:** inspect actual working changes or the selected commit range against its intended base. Report findings with file and relevant requirement/contract/line anchors. Do not publish without authorization.
 - **GitHub / CI:** inspect the current PR head against its actual base and affected context. Where the integration permits, leave concise inline review comments or a summary for findings without a changed-line anchor. Identify the reviewed head, reviewer and unresolved blockers. Do not claim publication when unavailable.
 
-Follow the [review collaboration and sign-off rules](../guides/review_wow.md). Do not silently rewrite an owner's artifacts, change the PR description, approve your own work or merge. No separate review document or new publication workflow is required.
+Follow the [review collaboration and sign-off rules](../contribution/README.md). Do not silently rewrite an owner's artifacts, change the PR description, approve your own work or merge. No separate review document or new publication workflow is required.

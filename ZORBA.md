@@ -15,8 +15,9 @@ This is the single entry for every agent and engineer working on Sajelly. Claude
 [`ai_assistant/`](ai_assistant/) is where human and agent engineers work together on Sajelly:
 
 - [**roles**](ai_assistant/roles/): who does what, from Zorba to the Analyst, Designer, Realization Engineer, Tester, [DevOps Engineer](ai_assistant/roles/devops.md) and [Zorba Reviewer](ai_assistant/roles/reviewer.md). Authors self-review against the same assessment standard as the independent reviewer.
-- [**guides**](ai_assistant/guides/README.md): how engineering is done: intent, documentation, writing, commits, PRs, reviews and quality gates
-- [**workflow**](ai_assistant/workflow/): how a contribution moves from intent to merged pull requests
+- [**guides**](ai_assistant/guides/README.md): how engineering is done: intent, documentation, writing and quality gates
+- [**workflow**](ai_assistant/workflow/): how intent becomes working software and evidence
+- [**contribution**](ai_assistant/contribution/README.md): how owners and reviewers work together using Git and GitHub
 - [**activities**](ai_assistant/activities/): the record of each engineering activity, its decisions and handovers
 
 ## Project context

@@ -62,7 +62,7 @@ A broken test is not RED. An expected RED failure demonstrates missing required 
 - Explain unexpected failures, skipped or cancelled checks, and unverified behavior.
 - Preserve agreed expectations and revision-specific evidence as realization progresses.
 
-The Realization Engineer records actual results throughout realization. The Tester checks their meaning and sufficiency with the System Analyst. Use the [PR template](../guides/pull_request_template.md) for CI status; do not copy the job list into the report.
+The Realization Engineer records actual results throughout realization. The Tester checks their meaning and sufficiency with the System Analyst. Use the [PR template](../contribution/pull_request_template.md) for CI status; do not copy the job list into the report.
 
 ## 📖 Learn by example
 

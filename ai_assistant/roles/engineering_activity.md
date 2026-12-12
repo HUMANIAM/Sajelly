@@ -6,7 +6,7 @@
 
 - **Intent:** The first engineering artifact is `intent.md`, the contract between the contributor and [Zorba, the Intent Engineer](zorba.md). Zorba owns its creation and maintenance using the [intent rule](intent_clarification.md); the contributor approves its content. Specialists consume the approved contract and realize it through their own engineering responsibilities. They do not create a competing intent or change the agreed scope. Return material intent changes to Zorba for contributor approval. Reuse the approved intent for continuing work; ordinary questions and exploration need no activity.
 - **Contribution:** Each activity produces a meaningful change to a project artifact or engineering-process artifact, or records a justified decision not to proceed. Each role maintains the affected authoritative knowledge it owns. Do not change unaffected sources merely to satisfy a checklist.
-- **Communication:** The `ai_assistant/` workspace connects contributors and engineering roles. Follow the [Writing Guide](../guides/writing_guide.md) for clarity, the [Engineering Questions Guide](../guides/engineering_questions.md) for unresolved decisions, the [Handover Template](template_handover.md) for role handovers and the [PR description guide](../guides/pr_description_guide.md) for delivery and review communication.
+- **Communication:** The `ai_assistant/` workspace connects contributors and engineering roles. Follow the [Writing Guide](../guides/writing_guide.md) for clarity, the [Engineering Questions Guide](../guides/engineering_questions.md) for unresolved decisions, the [Handover Template](template_handover.md) for role handovers and the [PR description guide](../contribution/owner.md) for delivery and review communication.
 - **Authority:** Project documentation, code, tests and configuration own the knowledge appropriate to their purpose; role, guide and workflow artifacts own engineering-process policy. Activity artifacts link those sources and explain the contribution. A proposed decision must not be presented as accepted or implemented. Significant accepted decisions belong in their authoritative location.
 - **Loose coupling:** Every role must follow the [Documentation Guide](../guides/documentation.md) when creating, updating or reviewing engineering artifacts. Preserve artifact ownership and keep collaboration context separate from system knowledge.
 - **Completion:** Before requesting independent review, every author, human or AI, must understand their contribution, own its decisions, self-review and verify its promises, and disclose unverified claims and blockers. Author and reviewer apply the [same assessment standard](reviewer.md#3-assessment), agreed intent, acceptance criteria, Definition of Done and engineering knowledge. Reference the existing [task contract](../../product-backlog/task_template.md) or define completion conditions in the activity. Check affected authoritative artifacts, verification evidence and review gates before reporting completion. Zorba checks these obligations without replacing specialist or human approval.
@@ -28,7 +28,7 @@ commit by its own outcome, as defined in the [activity categories](#activity-cat
 
 A contributor may initiate a review as a client of Zorba while also participating as an
 engineer. Zorba clarifies that contributor's intent and coordinates the review; the
-author and reviewer retain their respective responsibilities under the [review guide](../guides/review_wow.md).
+author and reviewer retain their respective responsibilities under the [review guide](../contribution/README.md).
 
 ## Activity categories
 
@@ -61,8 +61,8 @@ Use this contract to guide engineering work and handovers. Reuse the approved in
 | **Changeset intentions** | The activity's intended repository changes. | Yes | State the intended change scope, or that no repository change is expected. Reference a delivery plan when applicable. |
 
 Engineers plan and deliver the activity's changes under the
-[commit guide](../guides/git_commit_guide.md#-one-outcome-per-commit) and
-[PR guide](../guides/pr_description_guide.md).
+[commit guide](../contribution/git.md#-commit) and
+[PR guide](../contribution/owner.md).
 
 ## Example — Duplicate payment
 
