@@ -2,40 +2,48 @@
 
 👤 **Author:** *Contributor name*
 
-🤖 **Zorba Agent:** *Name (Engineering role), with role link*
+🤖 **Zorba:** *Name and responsibility, linked to the role*
 
-⚙️ **Assistant:** *ChatGPT, Claude Code, Codex, etc.*
+⚙️ **Assistant:** *Name, linked to its documentation (ChatGPT, Codex, Claude Code, etc.)*
 
 ## 🎯 Why
 
-*Explain the problem, why the change is needed and what it achieves.*
+*Explain the need in a few words.*
 
-**Intent:** *Link the agreed intent, or say if no separate intent exists.*
+**Intent:** *Link the agreed intent.*
 
-## 📦 Changeset
+**Handover:** *Link the contributing role's activity handover, or explain its absence.*
 
-*Show what changed and why. Use one row per engineering artifact, not per file.*
+## 📦 What
 
-| Engineering artifact | Change |
-| --- | --- |
-| *Artifact name and link* | 🟢 Introduced / 🟡 Updated / 🔴 Removed: *Purpose of the change* |
+*Describe the contribution in one or two sentences.*
 
-### 🧭 How to review
+### 🧭 Review guidance
 
-*Walk the reviewer through the contribution. Link each artifact in reading order and say what to look at and assess.*
-
-1. *First artifact, link and what to assess.*
-2. *Next artifact, link and what to assess.*
-
-**Assumptions:** *Decisions made without explicit agreement that the reviewer should validate.*
+**Start here:** *Link to assumptions and open questions in the intent or relevant handover, when present. Resolve questions that block review.*
 
 **Depends On:** *Link prerequisite PRs, or write "none".*
 
-## ✅ Verification
+*Provide a semantic index of the contribution: one row per capability, AI assistant artifacts first, then project artifacts. Order capabilities and their files top-down so the reviewer can navigate freely. State the path root for each type. In each Change cell, put the type, one short description, and each linked relative file path on separate lines. Use literal HTML line breaks within a single Markdown table row. Cover the actual changeset; use the previous revision for removed files. Do not duplicate this index in introductory file comments.*
 
-*Report actual results for the current revision. Group all expected CI jobs by status, give each group its count, and link each job directly. If a job does not exist yet, link the run or workflow. Explain skipped or cancelled checks under Pending; never count them as passed.*
+🟢 Introduced · 🟡 Updated · 🔴 Removed
 
-**CI:** *N of M checks passed · link to live checks · revision*
+| Capability | Change |
+|---|---|
+| *Intent* | **🤖 AI assistant**<br>*Capture the agreed intent and open questions.*<br><br>🟢 [activities/feature/example/intent.md](LINK_TO_FILE) |
+| *Software capability* | **📁 Project**<br>*Describe what the capability does.*<br><br>🟡 [source/service.py](LINK_TO_FILE)<br>🟢 [tests/test_service.py](LINK_TO_FILE) |
+
+## 🔍 Self-review
+
+*State what the owner assessed, what was verified, findings and remaining gaps. Link evidence. Self-review is not independent approval.*
+
+## 🚦 CI status
+
+*Summarize the current revision's CI gates in one sentence.*
+
+### 📊 Report
+
+[Live checks](LINK_TO_PR_CHECKS) · `<revision>`
 
 <details>
 <summary>⚪ Pending (N)</summary>
@@ -76,4 +84,4 @@
 
 </details>
 
-*Keep all four groups, including zero counts. Repeat the inner details for each failed job. Report other verification results and gaps separately, with evidence or reasons.*
+*Keep all four groups, including zero counts. Link each expected job directly, or its run/workflow if unavailable. Explain skipped or cancelled jobs under Pending; never count them as passed. Repeat the inner details for each failed job.*

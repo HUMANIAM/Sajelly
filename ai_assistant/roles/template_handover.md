@@ -11,7 +11,7 @@
 
 ## 🤝 Handover to [Receiving role]
 
-[What does the receiving engineer need from you, including relevant open questions?]
+[What does the receiving engineer need from you? Link assumptions and open questions in the intent, and state any role-specific ones not recorded there.]
 
 ## 📦 Engineering artifacts
 

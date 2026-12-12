@@ -13,21 +13,19 @@ Use [GitHub](github.md) to publish a draft PR. Follow the [pull request template
 - Title: headline of the main commit.
 - Branch: `<activity>/<component>/<short-name>`.
 - Labels: the kinds of change; milestone: the epic when applicable; assignee: yourself, the owner.
-- Pin artifact links to the published head. Describe dependencies, assumptions and actual verification evidence.
+- Pin artifact links to the published head (base revision for removed files). Link the intent and role handover, including assumptions and open questions. Report actual self-review and CI results.
 
-### 📎 File notes
+### 🧭 Review guidance
 
-Give each changed file one short note on the PR. Start with a meaningful icon; explain how the change serves the contribution. Say when a change is mechanical.
-
-> 🔗 Mechanical: redirect the link to the new contribution guide.
+Use the [PR template](pull_request_template.md#-review-guidance) to make a map of the contribution. Give each capability its purpose and ordered file links; let the reviewer choose their route. This replaces introductory file comments.
 
 ## 🙋 Invite review
 
-Read the published description as the reviewer would. Check it against the template, annotate files, open the [review tracker](README.md#-review-tracker), mark the PR ready and invite the reviewer when authorized.
+Read the published description as the reviewer would. Check it against the template and actual changeset, open the [review tracker](README.md#-review-tracker), mark the PR ready and invite the reviewer when authorized.
 
 ## 💬 Answer and refine
 
-Check each finding before acting. Answer with evidence: what changed, why no change is needed, or why it belongs to another contribution. When correcting a reviewed commit, use [fixup commits](git.md#-address-review-findings). Push the corrections before resolving threads. Update the tracker and ask for the next review.
+Check each finding before acting. Answer with evidence: what changed, why no change is needed, or why it belongs to another contribution. When correcting a reviewed commit, use [fixup commits](git.md#-address-review-findings). Push corrections, answer the findings and ask for the next review. The reviewer checks the corrections and resolves the threads they accept. Update the tracker as findings are resolved.
 
 Refresh the PR description, pinned links and CI snapshot after each push and before final review. The linked CI checks are the source of truth.
 

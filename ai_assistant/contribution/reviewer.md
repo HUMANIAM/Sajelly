@@ -4,7 +4,7 @@ Help the owner deliver a contribution they and the next engineer can trust.
 
 ## 🔎 Understand and assess
 
-Read the PR description, intent, relevant contracts and actual changeset. Use the [Reviewer role](../roles/reviewer.md) for the engineering assessment; use [Git](git.md) locally or [GitHub](github.md) in the shared workspace. Assess the actual revision, not the author's claims alone.
+Start with the PR review guidance, assumptions and open questions. Resolve blocking questions first. Use the capability index to navigate in the order that helps your assessment. Read the intent, relevant contracts and actual changeset. Use the [Reviewer role](../roles/reviewer.md) for the engineering assessment; use [Git](git.md) locally or [GitHub](github.md) in the shared workspace. Assess the actual revision, not the author's claims alone.
 
 ## 💬 Give feedback
 
@@ -24,7 +24,7 @@ Inspired by [Conventional Comments](https://conventionalcomments.org/).
 >
 > **Suggestion:** Check for fixup commits before pushing.
 
-Record the cycle in the [review tracker](README.md#-review-tracker). Recheck corrections against the new revision. Retract or refine a finding when evidence contradicts it.
+Record the cycle in the [review tracker](README.md#-review-tracker). Recheck corrections against the new revision. Resolve accepted findings yourself and continue the conversation for unresolved ones. Retract or refine a finding when evidence contradicts it.
 
 ## ✅ Approve
 
