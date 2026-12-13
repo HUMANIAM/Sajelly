@@ -8,6 +8,8 @@ Write one handover in the activity folder. The published review, including a Git
 🧭 **Zorba:** [Role](ROLE_LINK)  
 ⚙️ **Assistant:** [Assistant](ASSISTANT_LINK)
 
+The author is the human owner. Link Zorba to the actual engineering role exercised and identify the assistant separately.
+
 ## 🎯 Why
 
 Explain the goal in one sentence.
@@ -29,11 +31,11 @@ Walk the reviewer through the contribution. Link the changed artifacts in readin
 
 ## ❓ Open questions
 
-Follow the [engineering questions guide](../guides/engineering_questions.md). Record unresolved decisions and assumptions requiring confirmation. Include evidence and a recommendation. Omit this section when nothing is open.
+Follow the [engineering questions guide](../guides/engineering_questions.md). Ask for confirmation of unresolved decisions, including assumptions acted on in auto mode. Say what you assumed, what you did and ask whether that is what the owner wants. Include relevant evidence and omit this section when nothing is open.
 
 | Question | Ask whom? | Answer |
 |---|---|---|
-| Question with context | Responsible role | |
+| I assumed … and did … . Is this what you want? | Author or responsible role | |
 
 ## ✅ Definition of Done
 
