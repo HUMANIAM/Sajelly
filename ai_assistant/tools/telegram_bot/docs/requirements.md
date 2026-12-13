@@ -7,62 +7,56 @@
 
 **Requirement**
 
-The client supplies a message and a destination. The library sends it through the configured bot, preserving its content, layout and buttons within Telegram's [formats and limits](https://core.telegram.org/bots/api#available-methods).
+The client provides a message and a destination. The library sends the message to Telegram, preserving its content, formatting and buttons within [Telegram's supported formats and limits](https://core.telegram.org/bots/api#available-methods).
 
-When Telegram accepts it, the client receives success and the message identity, not proof that the user has read or played it. Failures follow TG-003.
+The library reports the result to the client.
 
 **Acceptance criteria**
 
 | Scenario | Given / When / Then | Verification |
 |---|---|---|
-| Text | **Given** valid text and a destination<br>**When** the client sends it<br>**Then** Telegram accepts the original text and formatting. | |
-| Audio | **Given** supported audio and a destination<br>**When** the client sends it<br>**Then** Telegram accepts playable audio with the original content. | |
-| Buttons | **Given** a message with supported interactive buttons<br>**When** the client sends it<br>**Then** Telegram accepts the supplied labels, order and action data. | |
-| Rich message | **Given** a supported [rich message](https://core.telegram.org/bots/api#rich-messages) with text, icons, a table and buttons<br>**When** the client sends it<br>**Then** Telegram accepts one card with the supplied content, layout and actions. | |
-| Success | **Given** Telegram accepts a message<br>**When** sending completes<br>**Then** the client receives success and the message identity. | |
-| Rejection | **Given** Telegram rejects the content or destination<br>**When** the client sends the message<br>**Then** the client receives the failure without silent changes to the message. | |
+| 💬 Message | **Given** the client provides a valid text or audio message and a destination<br>**When** the client asks the library to send the message<br>**Then** Telegram accepts the original content, preserving text formatting or playable audio as applicable. | |
+| 👆 Buttons | **Given** the client provides a valid message with buttons and a destination<br>**When** the client asks the library to send the message<br>**Then** Telegram accepts the message with the supplied button labels, order and action data. | |
+| ✅ Success | **Given** Telegram accepts the message<br>**When** the library receives Telegram's reply<br>**Then** the client receives success and the message ID. | |
 
-### TG-002: 📥 Receive messages and actions
+### TG-002: 📥 Receive messages and button clicks
 
 **Requirement**
 
-The library polls Telegram for new messages and button clicks. It passes their original content and identifying information (event, sender, chat and message) to the client when available.
+When the client asks for new messages and button clicks, the library polls Telegram.
 
-The library handles Telegram's reception and acknowledgement mechanisms. The client decides how to respond.
-
-Communication failures follow TG-003.
+The library passes their original content to the client with the available sender, chat, message and button click IDs. The client decides how to respond.
 
 **Acceptance criteria**
 
 | Scenario | Given / When / Then | Verification |
 |---|---|---|
-| Text | **Given** a text message arrives<br>**When** the library receives it<br>**Then** the client receives the original text and available identities. | |
-| Audio | **Given** a supported audio or voice message arrives<br>**When** the library receives it<br>**Then** the client receives the complete original audio and available identities. | |
-| Button click | **Given** a user presses a callback button<br>**When** the library receives the click<br>**Then** the client receives its action data and available identities; Telegram's click indicator clears. | |
-| No messages | **Given** no supported events arrive<br>**When** reception completes normally<br>**Then** the client receives no events, not an error. | |
-| Unsupported event | **Given** an unsupported event arrives<br>**When** the library receives it<br>**Then** the event is ignored and supported events remain receivable. | |
-| Repeated event | **Given** an event has already been handed to the client<br>**When** normal reception continues in the same running instance<br>**Then** the event is not delivered again. | |
-| Audio unavailable | **Given** audio cannot be retrieved within the configured timeout<br>**When** reception fails<br>**Then** the client receives a failure, not incomplete audio; the undelivered event is not marked received. | |
+| 💬 Message | **Given** a user sends a text or audio message<br>**When** the client asks the library for new messages and button clicks<br>**Then** the client receives the complete original message and its identifying information. | |
+| 👆 Button click | **Given** a user clicks a button<br>**When** the client asks the library for new messages and button clicks<br>**Then** the client receives the button's action data and its identifying information. | |
+| 📭 Nothing new | **Given** there are no new messages or button clicks<br>**When** the client asks the library for new messages and button clicks<br>**Then** the client receives an empty result without an error. | |
+| 🔁 Receive once | **Given** a user sends a message or clicks a button once<br>**When** the client repeatedly asks the library for new messages and button clicks and the requests succeed<br>**Then** the client receives that message or button click once. | |
 
-### TG-003: 🔄 Recover and report failures
+### TG-003: 🔄 Communication failures and recovery
 
 **Requirement**
 
-When communication fails, the library attempts safe recovery within the configured timeout, following Telegram's [retry rules](https://core.telegram.org/bots/api#responseparameters).
+When sending or receiving fails, the library retries when safe within the configured finite timeout, following [Telegram's retry rules](https://core.telegram.org/bots/api#responseparameters).
 
-If recovery fails, the library reports the failure to the client without exposing credentials.
+If the library cannot complete the request, it tells the client why. The client decides what to do next.
 
-Communication and recovery do not block other client work. The client decides what to do next.
+Sending, receiving and recovery do not block other client work.
 
 **Acceptance criteria**
 
 | Scenario | Given / When / Then | Verification |
 |---|---|---|
-| Non-blocking communication | **Given** a communication operation is waiting for Telegram<br>**When** the client performs unrelated work<br>**Then** that work can proceed while communication is pending. | |
-| Temporary failure | **Given** a safely repeatable operation fails temporarily<br>**When** communication recovers within the timeout<br>**Then** the operation succeeds and the client receives its result. | |
-| Rate limit | **Given** Telegram requests a retry delay<br>**When** the library retries<br>**Then** it waits at least that delay and stays within the configured timeout. | |
-| Timeout | **Given** a temporary failure persists<br>**When** the configured timeout expires<br>**Then** the client receives a timeout, not success. | |
-| Permanent failure | **Given** Telegram definitively rejects a request<br>**When** the library receives the rejection<br>**Then** the client receives the failure without retries. | |
-| Uncertain send | **Given** Telegram may have accepted a message<br>**When** its response is lost<br>**Then** the client receives an uncertain outcome and the message is not automatically resent. | |
-| Unusable response | **Given** Telegram returns an unusable result<br>**When** the operation completes<br>**Then** the client receives failure or an uncertain outcome, not success. | |
-| Credentials | **Given** communication fails<br>**When** the library reports the failure<br>**Then** errors and diagnostic output do not expose bot credentials. | |
+| 🔌 Connection failure | **Given** Telegram is unreachable before a request is sent<br>**When** the client asks the library to send a message or receive new messages<br>**Then** the library retries until the connection is restored or the configured timeout expires. | |
+| 🔄 Recovery | **Given** a failed send or receive request can be retried safely<br>**When** Telegram becomes reachable and accepts the retried request within the timeout<br>**Then** the library returns the result to the client. | |
+| ⏳ Retry delay | **Given** Telegram asks the library to wait before retrying a send or receive request<br>**When** the library handles Telegram's reply<br>**Then** the library waits at least as long as Telegram requested and retries only if time remains within the timeout. | |
+| ⌛ Timeout | **Given** Telegram remains unreachable<br>**When** the client asks the library to send or receive messages<br>**Then** the client receives a timeout failure when the configured timeout expires. | |
+| ❌ Rejection | **Given** Telegram permanently rejects the supplied message or destination, or a receive request<br>**When** the library receives Telegram's reply<br>**Then** the library reports why Telegram rejected the request, without retrying or silently changing the message. | |
+| ❔ Unknown result | **Given** the library has sent a message to Telegram but cannot tell whether Telegram accepted it<br>**When** the library cannot obtain Telegram's reply<br>**Then** the client is told that acceptance is unknown. The library does not resend the message automatically. | |
+| 🎙️ Audio unavailable | **Given** a user sends an audio message<br>**When** the client asks the library for new messages but the library cannot download the complete audio within the timeout<br>**Then** the client receives a failure instead of incomplete audio. | |
+| ⚠️ Unusable reply | **Given** the client asks the library to send or receive messages<br>**When** Telegram returns a reply from which the library cannot obtain the required result<br>**Then** the library reports failure or unknown acceptance, not success. | |
+| ⚡ Independent work | **Given** the library is waiting for Telegram while sending, receiving or retrying<br>**When** the client performs other work<br>**Then** the client can continue that work without waiting for Telegram. | |
+| 🔒 Security | **Given** sending or receiving messages fails<br>**When** the library reports or logs the failure<br>**Then** the bot token is not exposed. | |

@@ -14,7 +14,7 @@
 
 Agree on the product definition and verifiable system requirements for the client-independent Telegram Bot library described in the [intent](../../ai_assistant/activities/feature/telegram-bot/intent.md).
 
-Sajelly and Zorba are clients, not part of this planning scope. Architecture, design, test design, realization and delivery are deferred.
+Sajelly and Zorba are clients, not part of the Telegram integration scope. At the contributor's request, this PR also refines the shared Analyst charter and Speech Model requirements using the lessons from the Telegram review. Architecture, design, test design, realization and delivery are deferred.
 
 ## 📋 Plan
 
@@ -23,6 +23,7 @@ Sajelly and Zorba are clients, not part of this planning scope. Architecture, de
 | ✅ Zorba | Revised intent and task agreed. |
 | ✅ Ptahhotep | [Component README](../../ai_assistant/tools/telegram_bot/README.md) approved. |
 | 🟡 Ahmes | [Requirements and acceptance conditions](../../ai_assistant/tools/telegram_bot/docs/requirements.md) refined for contributor review; confirm feasibility using TASK-034 results. |
+| 🟡 Ahmes | [Analyst charter](../../ai_assistant/roles/analysis.md) and [Speech Model requirements](../../docs/requirements/speech_model.md) refined for contributor review. |
 | Rekhmire | Independently assess the planning contribution before contributor acceptance. |
 
 ## ✅ Definition of Done
@@ -33,6 +34,7 @@ Sajelly and Zorba are clients, not part of this planning scope. Architecture, de
 - [x] Intent and task agreed.
 - [x] Product definition agreed; the library is independent of its clients.
 - [ ] System requirements and acceptance conditions agreed; cover the agreed capabilities without client-specific behavior.
+- [ ] Analyst charter and Speech Model requirements refined, with behavior changes and open questions reviewed.
 - [ ] Expected outcome delivered and verified.
 - [ ] Self-review completed.
 - [ ] Review findings resolved.
