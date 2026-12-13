@@ -1,16 +1,16 @@
-name: sajelly-backend-dev
+# Run the Sajelly dev container with the project bind-mounted.
+name: sajelly-dev
 
 services:
-  backend:
+  sajelly-dev:
     build:
       context: ..
       dockerfile: .devcontainer/Dockerfile
       args:
-        HOST_UID: ${HOST_UID:-1000}
-        HOST_GID: ${HOST_GID:-1000}
+        - HOST_UID
+        - HOST_GID
     init: true
     command: sleep infinity
-    working_dir: /workspaces/Sajelly/backend
     volumes:
       - ..:/workspaces/Sajelly
     ports:

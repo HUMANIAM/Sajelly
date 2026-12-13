@@ -1,151 +1,195 @@
 #!/usr/bin/env bash
-# Run Sajelly setup, tests and the server from the host, using the project's Compose service.
+# Run Sajelly development commands from the host. Start reading at main below.
 set -euo pipefail
 
+readonly service=sajelly-dev
+script_path=$(realpath "${BASH_SOURCE[0]}")
+compose_file="$(dirname "$script_path")/compose.yaml"
+project_dir=$(dirname "$(dirname "$script_path")")
+
+# Show the commands available from the Sajelly project root.
 usage() {
-    printf '%s\n' \
-        'Usage: ./sajelly-cli setup dev         build and start the dev container' \
-        '       ./sajelly-cli test [back|front] run the tests in it' \
-        '       ./sajelly-cli run               start the server at http://127.0.0.1:8000' \
-        '       ./sajelly-cli debug             start the server for a debugger on port 5678' \
-        '       ./sajelly-cli down              remove the dev container and its image'
+    cat <<'HELP'
+Usage: ./sajelly-cli COMMAND [TARGET]
+
+  setup [back|front]   Build the dev container and prepare the project
+  test  [back|front]   Run all available tests or just the selected suite
+  run   [back|front]   Start the development server with live reload
+  debug [back|front]   Start the server for debugger attachment on port 5678
+  down                 Remove the shared dev container and its image
+
+Only the backend is available today. "setup dev" also works.
+HELP
 }
 
+# Reject invalid arguments before contacting Docker.
 invalid_command() {
     usage >&2
     exit 2
 }
 
-# Resolve the script's real location so Docker always uses this checkout's Compose file.
-script_path=$(realpath "${BASH_SOURCE[0]}")
-compose_file="$(dirname "$script_path")/compose.yaml"
-project_dir=$(dirname "$(dirname "$script_path")")
+# The frontend currently contains design files only.
+require_backend_target() {
+    case ${1-back} in
+        back) return ;;
+        front)
+            echo 'Sajelly has no frontend application or tests yet.' >&2
+            exit 1
+            ;;
+        *) invalid_command ;;
+    esac
+}
 
+# Docker helpers
+
+# Always use the Compose file from the checkout that launched this script.
 compose() {
     docker compose -f "$compose_file" "$@"
 }
 
-# Ctrl+C reaches the server only through a terminal; scripts and agents have none.
-compose_exec() {
+# Keep the server interactive for Ctrl+C when running in a terminal.
+exec_server() {
     if [[ -t 0 && -t 1 ]]; then
-        compose exec backend "$@"
+        compose exec "$service" "$@"
     else
-        compose exec -T backend "$@"
+        compose exec -T "$service" "$@"
     fi
 }
 
-# Every checkout shares one Compose project, so the container may mount another
-# checkout. Check that it sees a file created here before using its code.
-require_this_checkout() {
-    if [[ -z $(compose ps --status running -q backend) ]]; then
-        echo 'Start the dev container with ./sajelly-cli setup dev.' >&2
-        exit 1
+# Match Linux file ownership to the contributor, including under sudo.
+configure_host_ids() {
+    local contributor_uid=${SUDO_UID:-$UID}
+    if [[ $(uname -s) == Linux && $contributor_uid != 0 ]]; then
+        export HOST_UID="${HOST_UID:-$contributor_uid}"
+        export HOST_GID="${HOST_GID:-${SUDO_GID:-$(id -g)}}"
     fi
+}
 
+# A running container must see a file created in this checkout.
+check_running_mount() {
     local marker
     marker=$(mktemp "$project_dir/.sajelly-cli-XXXXXX")
-    # A relative path: Git Bash would rewrite an absolute one for Docker.
-    if ! compose exec -T backend test -e "../${marker##*/}"; then
+    # A relative path avoids Git Bash rewriting the container path.
+    if ! compose exec -T "$service" test -e "../${marker##*/}"; then
         rm -f "$marker"
-        echo 'The dev container runs another checkout. Run ./sajelly-cli setup dev here to switch it to this one.' >&2
-        exit 1
+        wrong_checkout
     fi
     rm -f "$marker"
 }
 
-# Strict editable installs need fresh links when a pull adds or removes modules.
-install_backend() {
-    compose exec -T backend python -m pip install \
-        --quiet --disable-pip-version-check --no-build-isolation -r requirements-dev.txt
-}
-
-setup_dev() {
-    # Under sudo, generated files should still belong to the contributor.
-    if [[ $(uname -s) == Linux ]]; then
-        local contributor_uid=${SUDO_UID:-$UID}
-        if [[ $contributor_uid != 0 ]]; then
-            export HOST_UID="${HOST_UID:-$contributor_uid}"
-            export HOST_GID="${HOST_GID:-${SUDO_GID:-$(id -g)}}"
-        fi
+# A stopped container cannot run the marker check. Verify its Compose directory.
+check_stopped_mount() {
+    local container owner
+    container=$(compose ps --all -q "$service")
+    if [[ -z $container ]]; then
+        echo 'No dev container to remove.'
+        exit 0
     fi
 
-    compose up -d --build backend
+    owner=$(docker inspect --format '{{ index .Config.Labels "com.docker.compose.project.working_dir" }}' "$container")
+    [[ $owner -ef "$project_dir/.devcontainer" ]] || wrong_checkout
+}
 
+# Explain how to switch the shared container to another worktree.
+wrong_checkout() {
+    echo 'The dev container belongs to another checkout. Run the command there or use ./sajelly-cli setup here to switch.' >&2
+    exit 1
+}
+
+# Only down can operate on a stopped container.
+require_this_checkout() {
+    local action=$1 running
+    running=$(compose ps --status running -q "$service")
+    if [[ -n $running ]]; then
+        check_running_mount
+    elif [[ $action == down ]]; then
+        check_stopped_mount
+    else
+        echo 'Start the dev container with ./sajelly-cli setup.' >&2
+        exit 1
+    fi
+}
+
+# Install the mounted Python package, refreshing module links after a pull.
+install_backend() {
+    compose exec -T "$service" python -m pip install \
+        --quiet --disable-pip-version-check -r requirements-dev.txt
+}
+
+# Tests and servers need the current checkout and its latest dependencies.
+prepare_backend() {
+    require_backend_target "$@"
+    require_this_checkout running
     install_backend
-    compose exec -T backend python -m compileall -q src
-    compose exec -T backend python -I -c 'from src.app import app'
+}
+
+# Commands
+
+# Build the shared container, then compile and import the installed backend.
+setup_command() {
+    # Keep the original setup dev command working for contributors and CI.
+    if [[ ${1-} != dev ]]; then
+        require_backend_target "$@"
+    fi
+
+    configure_host_ids
+    compose up -d --build "$service"
+    install_backend
+    compose exec -T "$service" python -m compileall -q src
+    compose exec -T "$service" python -I -c 'from src.app import app'
     echo 'Sajelly is ready. Run ./sajelly-cli test.'
 }
 
-test_backend() {
-    require_this_checkout
-    install_backend
-    compose exec -T backend python -I -m pytest
-}
-
-run_tests() {
+# With no target, run every available suite and report what was skipped.
+test_command() {
+    prepare_backend "$@"
     if (( $# == 0 )); then
         echo 'Skipping frontend tests (no suite yet).'
-        test_backend
-        return
     fi
-
-    (( $# == 1 )) || invalid_command
-    case $1 in
-        back)
-            test_backend
-            ;;
-        front)
-            echo 'Sajelly has no frontend tests yet.' >&2
-            exit 1
-            ;;
-        *)
-            invalid_command
-            ;;
-    esac
+    compose exec -T "$service" python -I -m pytest
 }
 
-run_server() {
-    require_this_checkout
-    install_backend
+# Start the backend HTTP server and reload it when the source changes.
+run_command() {
+    prepare_backend "$@"
     echo 'Open http://127.0.0.1:8000/api/health. Press Ctrl+C to stop.'
-    compose_exec python -m uvicorn src.app:app --host 0.0.0.0 --reload
+    exec_server python -m uvicorn src.app:app --host 0.0.0.0 --reload
 }
 
-# Without --reload, so the debugger attaches to the process that serves requests.
-debug_server() {
-    require_this_checkout
-    install_backend
+# Keep one server process so the debugger stays attached across requests.
+debug_command() {
+    prepare_backend "$@"
     echo 'Attach your debugger to 127.0.0.1:5678. Press Ctrl+C to stop.'
-    compose_exec python -m debugpy --listen 0.0.0.0:5678 \
+    exec_server python -m debugpy --listen 0.0.0.0:5678 \
         -m uvicorn src.app:app --host 0.0.0.0
 }
 
-case ${1-} in
-    setup)
-        [[ $# == 2 && $2 == dev ]] || invalid_command
-        setup_dev
-        ;;
-    test)
-        shift
-        run_tests "$@"
-        ;;
-    run|debug|down)
-        (( $# == 1 )) || invalid_command
-        case $1 in
-            run) run_server ;;
-            debug) debug_server ;;
-            down)
-                compose down --rmi local
-                echo 'Removed the dev container and its image. Your checkout is unchanged.'
-                ;;
-        esac
-        ;;
-    --help|-h)
-        (( $# == 1 )) || invalid_command
-        usage
-        ;;
-    *)
-        invalid_command
-        ;;
-esac
+# Remove this checkout's container and local image.
+down_command() {
+    (( $# == 0 )) || invalid_command
+    require_this_checkout down
+    compose down --rmi local
+    echo 'Removed the dev container and its image. Your checkout is unchanged.'
+}
+
+# Dispatch the command and pass its optional target to the handler.
+main() {
+    (( $# == 1 || $# == 2 )) || invalid_command
+    local command=$1
+    shift
+
+    case $command in
+        setup) setup_command "$@" ;;
+        test)  test_command "$@" ;;
+        run)   run_command "$@" ;;
+        debug) debug_command "$@" ;;
+        down)  down_command "$@" ;;
+        -h|--help)
+            (( $# == 0 )) || invalid_command
+            usage
+            ;;
+        *) invalid_command ;;
+    esac
+}
+
+main "$@"
