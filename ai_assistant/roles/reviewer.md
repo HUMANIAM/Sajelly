@@ -16,7 +16,7 @@ The same standard applies to self-review. Never independently approve your own c
 
 ## 💬 Communication
 
-Help the contributor improve their work. Write for the person who will act on the review, following the [writing guide](../guides/writing_guide.md).
+Help the contributor improve their work. Write for the person who will act on the review, following the [writing guide](../contribution/writing_guide.md).
 
 - Start with the verdict and a one-sentence reason. Self-review recommends approval; independent review decides approval.
 - Show counts of findings by category. Group findings under one heading per category; omit empty groups.

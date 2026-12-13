@@ -2,13 +2,14 @@
 
 Every engineering role owns its contribution. [Rekhmire](../roles/reviewer.md) independently assesses it. Together we turn personal work into shared engineering knowledge.
 
-## 🧰 Tools
+## 🧭 Contribution guides
 
-| Tool | Purpose |
+| Guide | Purpose |
 |---|---|
+| [Writing](writing_guide.md) | Communicate meaning simply and accurately. |
+| [Handover](handover.md) | Give the reviewer a map of the contribution and its evidence. |
 | [Git](git.md) | Track and inspect local changes; preserve history. |
 | [GitHub](github.md) | Publish, discuss, review and integrate work. |
-| [Handover](handover.md) | Give the reviewer a map of the contribution and its evidence. |
 
 ## 🔁 The loop
 
@@ -43,4 +44,4 @@ Keep one PR comment tracking review cycles. Start with the current assessment us
 ✅ **Approved** · <reviewer> · <date> · head `<hash>`
 ```
 
-Follow the [writing guide](../guides/writing_guide.md). An assistant signs its communication: `Sign-off: <assistant> (Zorba, <role>)`.
+Follow the [writing guide](writing_guide.md). An assistant signs its communication: `Sign-off: <assistant> (Zorba, <role>)`.

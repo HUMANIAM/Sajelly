@@ -1,6 +1,6 @@
 # 🤝 Handover
 
-Write one handover in the activity folder. The published review, including a GitHub PR, presents that document. Follow the [writing guide](../guides/writing_guide.md). Link knowledge rather than repeat it.
+Write one handover in the activity folder. The published review, including a GitHub PR, presents that document. Follow the [writing guide](writing_guide.md). Link knowledge rather than repeat it.
 
 ## 🤝 Contribution
 
