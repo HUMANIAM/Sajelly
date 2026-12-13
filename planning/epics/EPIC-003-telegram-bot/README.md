@@ -23,7 +23,7 @@ Provide an independent Telegram Bot library that enables Sajelly and Zorba to co
 
 | Task | Outcome | PR | Status |
 |---|---|---|---|
-| [TASK-034](../../tasks/TASK-034-telegram-feasibility.md) | Verify communication feasibility for both clients | [#185](https://github.com/HUMANIAM/WebAcademy/pull/185) | 🟡 In progress |
+| [TASK-034](../../tasks/TASK-034-telegram-feasibility.md) | Verify communication feasibility for both clients | [#185](https://github.com/HUMANIAM/WebAcademy/pull/185), [#190](https://github.com/HUMANIAM/WebAcademy/pull/190) | 🟡 In progress |
 | [TASK-032](../../tasks/TASK-032-telegram-communication.md) | Agree on intent, product and system requirements using TASK-034 evidence | [#183](https://github.com/HUMANIAM/WebAcademy/pull/183) | 🟡 In progress; awaiting experiment results |
 | Design | Agree on the library interfaces and interactions in one design document | Not yet created | ⚪ Planned |
 | Test design | Define verification against the agreed contract | Not yet created | ⚪ Planned |
