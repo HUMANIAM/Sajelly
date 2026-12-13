@@ -13,7 +13,9 @@ A client sends a message. A user receives it and responds with text, audio or a 
 
 Send the client's text or audio to the requested chat using the configured bot. Preserve content, formatting and interactive buttons, including their labels, order and action data.
 
-Follow Telegram's supported [message formats and limits](https://core.telegram.org/bots/api#available-methods).
+A rich message can contain text, icons, a table and interactive buttons in one card. Preserve the layout supplied by the client within Telegram's [supported formatting](https://core.telegram.org/bots/api#rich-messages).
+
+Follow Telegram's supported message formats and limits.
 
 Report success and the message identity when Telegram accepts the message. This does not mean the user has read or played it. Report failures through TG-003.
 
@@ -24,6 +26,7 @@ Report success and the message identity when Telegram accepts the message. This 
 | Text | **Given** valid text and a destination<br>**When** the client sends it<br>**Then** Telegram accepts the original text and formatting. | |
 | Audio | **Given** supported audio and a destination<br>**When** the client sends it<br>**Then** Telegram accepts playable audio with the original content. | |
 | Buttons | **Given** a message with supported interactive buttons<br>**When** the client sends it<br>**Then** Telegram accepts the supplied labels, order and action data. | |
+| Rich message | **Given** a supported card with text, icons, a table and buttons<br>**When** the client sends it<br>**Then** Telegram accepts one card with the supplied content, layout and actions. | |
 | Success | **Given** Telegram accepts a message<br>**When** sending completes<br>**Then** the client receives success and the message identity. | |
 | Rejection | **Given** Telegram rejects the content or destination<br>**When** the client sends the message<br>**Then** the client receives the failure without silent changes to the message. | |
 
