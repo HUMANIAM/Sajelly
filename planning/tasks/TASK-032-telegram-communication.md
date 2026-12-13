@@ -20,8 +20,8 @@ Sajelly and Zorba are clients, not part of this planning scope. Architecture, de
 
 | Role | Outcome |
 |---|---|
-| ✅ Zorba | Revised intent and task agreed. |
-| ✅ Ptahhotep | [Product definition](../../ai_assistant/tools/telegram_bot/README.md) approved. |
+| 🟡 Zorba | Revised intent approved; task review next. |
+| 🟡 Ptahhotep | [Product definition](../../ai_assistant/tools/telegram_bot/README.md) previously approved; review against revised intent pending. |
 | 🟡 Ahmes | [Requirements and acceptance conditions](../../ai_assistant/tools/telegram_bot/docs/requirements.md) drafted; open questions and review pending. |
 | Rekhmire | Independently assess the planning contribution before contributor acceptance. |
 
@@ -30,10 +30,10 @@ Sajelly and Zorba are clients, not part of this planning scope. Architecture, de
 - [ ] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
-- [x] Intent and task agreed.
-- [x] Product definition agreed; the library is independent of its clients.
+- [ ] Intent and task agreed.
+- [ ] Product definition agreed; the library is independent of its clients.
 - [ ] System requirements and acceptance conditions agreed; cover the agreed capabilities without client-specific behavior.
 - [ ] Expected outcome delivered and verified.
-- [x] Self-review completed.
+- [ ] Self-review completed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.

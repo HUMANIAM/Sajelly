@@ -6,7 +6,7 @@
 
 ## 🎯 Why
 
-Agree on the contract of a simple, independent Telegram communication library.
+Enable users to communicate with Sajelly through Telegram.
 
 **Intent:** [Approved intent](intent.md)  
 **Task:** [TASK-032](../../../../planning/tasks/TASK-032-telegram-communication.md)
@@ -17,7 +17,7 @@ Agree on the contract of a simple, independent Telegram communication library.
 
 | Capability | Change |
 |---|---|
-| 🌱 Intent | **🤖 AI assistant**<br>Agree on a client-independent Telegram library.<br>🟢 [intent.md](intent.md) |
+| 🌱 Intent | **🤖 AI assistant**<br>Approved user intent for Telegram communication with Sajelly.<br>🟢 [intent.md](intent.md) |
 | 📋 Plan | **📁 Project**<br>Track the epic and its first task.<br>🟢 [EPIC-003/README.md](../../../../planning/epics/EPIC-003-telegram-bot/README.md)<br>🟢 [TASK-032-telegram-communication.md](../../../../planning/tasks/TASK-032-telegram-communication.md) |
 | 🎯 Product | **🤖 AI assistant**<br>Text, audio and interactive buttons.<br>🟢 [telegram_bot/README.md](../../../tools/telegram_bot/README.md)<br>🟢 [product.md](product.md) |
 | 📐 System requirements | **🤖 AI assistant**<br>Send, receive and communication recovery.<br>🟢 [telegram_bot/docs/requirements.md](../../../tools/telegram_bot/docs/requirements.md) |
@@ -37,11 +37,11 @@ Agree on the contract of a simple, independent Telegram communication library.
 - [ ] [Contribution guide](../../../contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
-- [x] Intent and task agreed.
-- [x] Product definition agreed; the library is independent of its clients.
+- [ ] Intent and task agreed.
+- [ ] Product definition agreed; the library is independent of its clients.
 - [ ] System requirements and acceptance conditions agreed; cover the agreed capabilities without client-specific behavior.
 - [ ] Expected outcome delivered and verified.
-- [x] Self-review completed.
+- [ ] Self-review completed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.
 
