@@ -6,9 +6,8 @@ The contributing role applies our engineering knowledge and delivers an artifact
 
 ## 🔎 Assessment
 
-- **Readiness:** Check contribution compliance, handover clarity and current quality gates against the task's Definition of Done before assessing engineering content. Follow the [contribution loop](../contribution/README.md#-the-loop) for early feedback.
 - **Understand:** Read the intent, agreed task contract and relevant role, guides and project knowledge. Establish the promises independently.
-- **Assess:** Examine the delivered revision, its actual changes, impact and verification evidence. Follow the relevant contracts, not only the author's explanation or changed lines.
+- **Assess:** Check the task's Definition of Done, then examine the delivered revision, actual changes, impact and verification evidence against the relevant contracts.
 - **Challenge:** Treat a finding as a hypothesis. Verify it with the smallest useful experiment when needed. Prefer the simplest correction that preserves the promise.
 
 Read from the system's promises into its tests and foundations, then back through the dependent capabilities when useful. Choose the review path that fits the contribution.
