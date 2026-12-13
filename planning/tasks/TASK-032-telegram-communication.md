@@ -19,16 +19,16 @@ Sajelly and Zorba are clients, not part of this planning scope. Architecture, de
 
 | Role | Outcome |
 |---|---|
-| Zorba | Confirm the revised intent and task with Ibrahim. |
-| Ptahhotep | Revisit the [product definition](../../ai_assistant/tools/telegram_bot/README.md) with Ibrahim; agree on the library's users, capabilities and boundaries. |
-| Ahmes | Revisit the [requirements](../../ai_assistant/tools/telegram_bot/docs/requirements.md) against the agreed product definition; specify observable behavior and acceptance conditions. |
+| ✅ Zorba | Revised intent and task agreed. |
+| ✅ Ptahhotep | [Product definition](../../ai_assistant/tools/telegram_bot/README.md) approved. |
+| ⏭️ Ahmes | Revisit the [requirements](../../ai_assistant/tools/telegram_bot/docs/requirements.md) against the agreed product definition; specify observable behavior and acceptance conditions. |
 | Rekhmire | Independently assess the planning contribution before contributor acceptance. |
 
 ## ✅ Definition of Done
 
-- [ ] Product definition agreed; the library is independent of its clients.
+- [x] Product definition agreed; the library is independent of its clients.
 - [ ] System requirements and acceptance conditions cover the agreed capabilities without client-specific behavior.
-- [ ] Intent and task agreed.
+- [x] Intent and task agreed.
 - [ ] Expected outcome delivered and verified.
 - [ ] Self-review completed.
 - [ ] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
