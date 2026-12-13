@@ -4,7 +4,7 @@
 |---|---|
 | 👤 Contributor | Ibrahim |
 | 📅 Created | 2026-12-13 |
-| 🚦 Status | ⚪ Planned |
+| 🚦 Status | 🟡 In progress |
 | 🎯 Epic | [EPIC-003 (proposed in PR #183)](https://github.com/HUMANIAM/WebAcademy/blob/e8eac8edf206a6196c05d2824274bf584c1af354/Sajelly/planning/epics/EPIC-003-telegram-bot/README.md) |
 | 📚 Inputs | [Intent](../../ai_assistant/activities/test/telegram-bot-feasibility/intent.md) · [Experiment guide](../../ai_assistant/activities/test/telegram-bot-feasibility/experiments/README.md) |
 | 🔗 Depends on | None |
@@ -25,10 +25,10 @@ Follow the [experiment guide](../../ai_assistant/activities/test/telegram-bot-fe
 
 ## ✅ Definition of Done
 
-- [ ] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
+- [x] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
-- [ ] Intent and task agreed.
+- [x] Intent and task agreed.
 - [ ] A local probe exchanges real text and voice messages with an authorized private Telegram chat.
 - [ ] The Sajelly and Zorba scripted interactions are demonstrated with static data and real button callbacks.
 - [ ] Observations, screenshots, reusable payloads and limitations are recorded; decisions for the library are linked from the experiment.

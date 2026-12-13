@@ -69,4 +69,4 @@ Use the relevant reference when executing each step, not the whole API in advanc
 
 For each run, retain the command, bot API version, client/platform, sanitized request/response, screenshot or observed result and any limitation. Keep unsuccessful attempts and distinguish documented capability from observed behavior. Carry reusable examples and decisions into TASK-032; do not promote experimental code without the production design and review.
 
-**Current status:** Plan only. No live bot calls or implementation yet.
+**Current status:** In progress. Plan approved; no live bot calls or implementation yet.
