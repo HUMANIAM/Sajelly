@@ -18,8 +18,8 @@ Enable users to communicate with Sajelly through Telegram.
 | Capability | Change |
 |---|---|
 | 🌱 Intent | **🤖 AI assistant**<br>Approved user intent for Telegram communication with Sajelly.<br>🟢 [intent.md](intent.md) |
-| 📋 Plan | **📁 Project**<br>Track the epic and its first task.<br>🟢 [EPIC-003/README.md](../../../../planning/epics/EPIC-003-telegram-bot/README.md)<br>🟢 [TASK-032-telegram-communication.md](../../../../planning/tasks/TASK-032-telegram-communication.md) |
-| 🎯 Product | **🤖 AI assistant**<br>Text, audio and interactive buttons.<br>🟢 [telegram_bot/README.md](../../../tools/telegram_bot/README.md)<br>🟢 [product.md](product.md) |
+| 📋 Plan | **📁 Project**<br>Align the epic with the intent; use one design document.<br>🟢 [EPIC-003/README.md](../../../../planning/epics/EPIC-003-telegram-bot/README.md)<br>🟢 [TASK-032-telegram-communication.md](../../../../planning/tasks/TASK-032-telegram-communication.md) |
+| 🎯 Product | **🤖 AI assistant**<br>Text, audio, buttons and non-blocking communication.<br>🟢 [telegram_bot/README.md](../../../tools/telegram_bot/README.md)<br>🟢 [product.md](product.md) |
 | 📐 System requirements | **🤖 AI assistant**<br>Send, receive and communication recovery.<br>🟢 [telegram_bot/docs/requirements.md](../../../tools/telegram_bot/docs/requirements.md) |
 
 **Depends on:** none.
@@ -37,7 +37,7 @@ Enable users to communicate with Sajelly through Telegram.
 - [ ] [Contribution guide](../../../contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
-- [ ] Intent and task agreed.
+- [x] Intent and task agreed.
 - [ ] Product definition agreed; the library is independent of its clients.
 - [ ] System requirements and acceptance conditions agreed; cover the agreed capabilities without client-specific behavior.
 - [ ] Expected outcome delivered and verified.
