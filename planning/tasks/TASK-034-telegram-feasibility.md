@@ -5,7 +5,7 @@
 | 👤 Contributor | Ibrahim |
 | 📅 Created | 2026-12-13 |
 | 🚦 Status | 🟡 In progress |
-| 🎯 Epic | [EPIC-003 (proposed in PR #183)](https://github.com/HUMANIAM/WebAcademy/blob/e8eac8edf206a6196c05d2824274bf584c1af354/Sajelly/planning/epics/EPIC-003-telegram-bot/README.md) |
+| 🎯 Epic | [EPIC-003](../epics/EPIC-003-telegram-bot/README.md) |
 | 📚 Inputs | [Intent](../../ai_assistant/activities/test/telegram-bot-feasibility/intent.md) · [Experiment guide](../../ai_assistant/activities/test/telegram-bot-feasibility/experiments/README.md) |
 | 🔗 Depends on | None |
 | 📦 PR | [#185](https://github.com/HUMANIAM/WebAcademy/pull/185) |
