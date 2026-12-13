@@ -1,13 +1,13 @@
-# Telegram Bot — Client-independent communication
+# <img src="https://telegram.org/favicon.ico" width="28" alt=""> Telegram communication with Sajelly
 
 **Contributor:** [Ibrahim](https://github.com/HUMANIAM) · **Category:** feature · **Date:** 2026-12-13
 
 ## 🌍 Intent
 
-I want a simple, synchronous wrapper around the Telegram Bot API, independent of Sajelly, Zorba and any other client.
+I want users to communicate with Sajelly through Telegram.
 
-Clients compose their own messages and decide what to do with received messages. The Telegram library handles sending, receiving and the mechanics of the Telegram service, through clear, stable interfaces. It knows nothing about its clients' business logic, templates or conversation state.
+Users can send and receive information in a clear format consistent with Sajelly's frontend. They can play the summary, correct information and confirm it using Telegram buttons.
 
 ## 🤝 Review
 
-**Status:** Approved on 2026-12-13 (contributor discussion and product approval).
+**Status:** Approved on 2026-12-13
