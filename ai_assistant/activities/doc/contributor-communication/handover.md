@@ -21,10 +21,10 @@ Read the shared principle first, then the writing guide. The remaining changes m
 
 | Capability | Change |
 |---|---|
-| Shared contract | **🤖 AI assistant**<br>All roles discover the communication principle through the existing shared contract.<br>🟡 [README.md](../../../README.md) |
-| Communication | **🤖 AI assistant**<br>One guide in contribution, with the agreed principles and existing conventions.<br>🟡 [contribution/writing_guide.md](../../../contribution/writing_guide.md)<br>🟡 [contribution/README.md](../../../contribution/README.md) |
-| Navigation | **🤖 AI assistant**<br>Update existing references to the new location.<br>🟡 [contribution/handover.md](../../../contribution/handover.md)<br>🟡 [roles/reviewer.md](../../../roles/reviewer.md)<br>🟡 [guides/README.md](../../../guides/README.md) |
-| Activity | **🤖 AI assistant**<br>Record the scope and completion conditions.<br>🟢 [intent.md](intent.md)<br>🟢 [task.md](task.md)<br>🟢 [handover.md](handover.md) |
+| Shared contract | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>All roles discover the communication principle through the existing shared contract.<br>🟡 [ai_assistant/README.md](../../../README.md) |
+| Communication | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>One guide in contribution, with the agreed principles and existing conventions.<br>🟡 [contribution/writing_guide.md](../../../contribution/writing_guide.md)<br>🟡 [contribution/README.md](../../../contribution/README.md) |
+| Navigation | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>Update existing references to the new location.<br>🟡 [contribution/handover.md](../../../contribution/handover.md)<br>🟡 [roles/reviewer.md](../../../roles/reviewer.md)<br>🟡 [guides/README.md](../../../guides/README.md) |
+| Activity | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>Record the scope and completion conditions.<br>🟢 [intent.md](intent.md)<br>🟢 [task.md](task.md)<br>🟢 [handover.md](handover.md) |
 
 **Depends on:** none.
 
