@@ -66,7 +66,6 @@ Keep reusable guidance here, with one authoritative guide per subject. Use the
 | Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
 | Track changes and record commits | [Git](../contribution/git.md) |
 | Publish and communicate on GitHub | [GitHub](../contribution/github.md) |
-| Specify and assess system requirements | [Requirements Engineering](requirements.md) |
 | Assess a changeset, including self-review | [Zorba Reviewer](../roles/reviewer.md) |
 | Work together on a change, from review to merge | [Contribution](../contribution/README.md) |
 | Structure and review low-level design | [Designer](../roles/design.md) |

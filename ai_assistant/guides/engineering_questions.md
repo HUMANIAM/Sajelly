@@ -29,7 +29,7 @@ Use this routing table to choose the owner of a question or the next piece of wo
 | What is the goal, and how can we break down the work? | [Zorba](../roles/zorba.md) | The contributor’s approved intent and a plan for achieving it. |
 | Which product need, capability, experience, priority, or scope should be agreed? | [Product Engineer](../roles/product.md) | Product definition, agreed with the contributor. |
 | What behavior, business rules, and acceptance conditions must the system satisfy? | [System Analyst](../roles/analysis.md) | System requirements. |
-| Does an engineering contribution satisfy its task contract and applicable engineering knowledge? | [Zorba Reviewer](../roles/reviewer.md) | Independent local review findings or GitHub PR review comments. Artifacts remain with their responsible owner. For requirements use the [Requirements Engineering Guide](requirements.md). |
+| Does an engineering contribution satisfy its task contract and applicable engineering knowledge? | [Zorba Reviewer](../roles/reviewer.md) | Independent local review findings or GitHub PR review comments. Artifacts remain with their responsible owner. |
 | Which system or subsystem owns a responsibility, boundary, or interaction? | [Architect](../roles/architecture.md) | Architecture and architectural decisions. |
 | What detailed contracts and component collaboration implement the agreed architecture? | [Designer](../roles/design.md) | Detailed design and source contracts. |
 | How are production and test designs realized in code? | [Realization Engineer](../roles/realization.md) | Production and test software, within the agreed contracts and expectations. |
