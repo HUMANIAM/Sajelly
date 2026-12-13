@@ -1,7 +1,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
-<img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Goal and plan](../../../roles/zorba.md)  
+<img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Goal and plan](https://github.com/HUMANIAM/WebAcademy/blob/b05eebd16faa8ccef119792659198eb7689cec40/Sajelly/ai_assistant/roles/zorba.md)  
 ⚙️ **Assistant:** [ChatGPT](https://chatgpt.com/)
 
 ## 🎯 Why

@@ -6,7 +6,6 @@ Check the owning artifact before asking. If it does not answer your question, as
 
 | I am | I ask | About |
 |---|---|---|
-| [Zorba: Goal and plan](../roles/zorba.md) | Author; relevant specialist | Intent and plan |
 | [Product Engineer](../roles/product.md) | Author | Product needs and choices |
 | [System Analyst](../roles/analysis.md) | Product Engineer; Tester | Product meaning; acceptance evidence |
 | [Architect](../roles/architecture.md) | System Analyst | Required behavior |

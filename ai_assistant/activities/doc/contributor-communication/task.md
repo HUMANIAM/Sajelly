@@ -19,6 +19,7 @@ Every role discovers the writing guide through the shared principles. The guide 
 - [x] Manual and auto execution modes are defined at the engineering entry point and linked from the workflow.
 - [x] Handover identifies the actual role and exposes provisional auto-mode decisions as questions.
 - [x] Experiment guide defines focused discovery, structured code and observable results; production transition is excluded.
+- [x] Redundant Zorba role removed; shared intent and planning responsibilities retained and references updated.
 - [x] Expected outcome delivered and verified by document inspection.
 - [ ] Self-review completed.
 - [ ] Review findings resolved.
