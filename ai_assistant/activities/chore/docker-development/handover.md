@@ -45,7 +45,7 @@ I assessed the whole changeset against main, depth first: intent and task, then 
 
 - ⚪ Intent and task agreed: the intent was approved on 2026-12-10; its addition, its assumptions and the task await approval.
 - ✅ Human and AI contributors are told to use the CLI and install nothing on the host. No other document tells them to install on the host.
-- ✅ The image installs only runtime and test dependencies and debugpy, without a pip cache, from a two-file build context.
+- ✅ The image creates a virtual environment. After Compose mounts the checkout, the CLI and VS Code use `requirements-dev.txt` to install the backend, test dependencies and debugpy.
 - ⚪ debugpy has no version bound and isn't declared in `pyproject.toml`, so the dependency audit doesn't see it.
 - ✅ The root script passes its arguments on Windows with symlinks checked out as text ([evidence](verification.md#review-cycle-1-2026-12-12)).
 - ✅ The checkout check allows this checkout and refuses another, against a fake `docker` ([evidence](verification.md#review-cycle-1-2026-12-12)).

@@ -20,7 +20,7 @@ Contributors, human or AI agent, develop the Sajelly backend in Docker, as the [
 - [ ] Source edits reach the container immediately, and files it writes belong to the contributor.
 - [ ] No command uses a container that serves another checkout.
 - [ ] The commands work from Linux, macOS, and Windows with Git Bash or WSL.
-- [x] The image installs only what development and tests need, without a pip cache.
+- [x] The container installs development and test dependencies from the mounted checkout with pip caching disabled.
 - [ ] CI runs the contributor workflow on every PR.
 - [x] Human and AI contributors are told to use the CLI and not to install on the host.
 - [ ] Intent and task agreed.
