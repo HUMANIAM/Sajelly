@@ -47,6 +47,8 @@ Claude Code and Codex reach Zorba through their entry files when configured. Cha
 
 ## 📁 Project registration
 
+Shared work: {{planning_and_activity_locations}}
+
 | Engineering role | Project artifacts |
 |---|---|
 {{role_mapping}}

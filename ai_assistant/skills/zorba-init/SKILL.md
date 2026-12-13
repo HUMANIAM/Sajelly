@@ -15,7 +15,7 @@ Use the current working directory when the project argument is omitted. Resolve 
 
 1. Inspect the target project's physical structure and engineering artifacts.
 2. Locate its project entry point and the engineering entry point of the Zorba knowledge containing this skill.
-3. Read the engineering roles and map their responsibilities to existing project artifacts, including planning, source, tests and configuration. Use the actual project paths, not a prescribed layout.
+3. Read the engineering roles and map their responsibilities to existing project artifacts, including source, tests and configuration. Register where the project keeps its plans and activity records. Use the actual project paths, not a prescribed layout.
 4. Fill the [registration template](templates/ZORBA.md), including the diagram, and write `ZORBA.md` at the project root. Resolve links from that root. Keep the diagram's knowledge paths consistent with the registered entry points. Escape path and name values for Markdown and Mermaid where needed.
 
 Reuse the existing registration if it is correct. Update it when paths change; preserve unrelated contributor instructions. Report missing knowledge as a gap instead of inventing files or paths.

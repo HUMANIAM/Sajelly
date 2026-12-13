@@ -41,12 +41,6 @@ Use accurate UML relationships, visibility, types and cardinalities. Write membe
 
 Write for people. Use text and visuals only where they communicate knowledge. Link existing definitions instead of repeating them. Keep significant decisions with their owners.
 
-## 📖 Learn by example
-
-Use the [project context](../../README.md#documentation-map) as your map. Explore [existing designs](../../backend/docs/design/README.md) for relevant examples.
-
-Read what helps the problem at hand, not everything.
-
 ## 🔍 Verify and improve
 
 Walk through representative acceptance scenarios, including failures and their effects on state. Check rendered diagrams against their sources for readability and consistency; regenerate exports when used.

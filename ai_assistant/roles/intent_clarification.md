@@ -15,8 +15,7 @@ The intent is the contributor’s goal. Any specialist can clarify and write it 
 
 1. 👂 **Listen.** Ask only what you need to understand. A question or an
    exploration needs no intent; only work does.
-2. ✍️ **Write their words** in a few lines, in
-   `activities/<category>/<name>/intent.md`. Add nothing they didn't say.
+2. ✍️ **Write their words** in `intent.md` in the project’s [activity folder](engineering_activity.md#activity-contract). Add nothing they didn't say.
 3. 👀 **Show it in full** and ask: "Is this what you want?" Silence or "go
    ahead" isn't approval.
 4. ✅ **Record their approval.** Tasks, design and plans go elsewhere.

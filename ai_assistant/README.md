@@ -1,6 +1,6 @@
 # <img src="assets/zorba.svg" width="20" height="20" alt="🧭"> ai_assistant/README.md
 
-Every contributor and AI assistant starts here. Read the shared principles, then open the [role](roles/README.md) responsible for your task.
+Use the project’s `ZORBA.md` to find its product definition, engineering artifacts and activity workspace. Read the shared principles, then open the [role](roles/README.md) responsible for your task.
 
 Read the [Zorba Manifesto](manifesto.md) to understand our purpose and culture.
 
@@ -39,4 +39,3 @@ Follow the [workflow](workflow/README.md) to see how roles work together. Use th
 | [Roles](roles/README.md) | Who owns each engineering decision. |
 | [Guides](guides/README.md) | How to build and verify a contribution. |
 | [Contribution](contribution/README.md) | Communication, handover, review and collaboration tools. |
-| [Activities](activities/) | The intent, decisions, and handovers for a piece of work. |
