@@ -26,11 +26,11 @@ When Telegram accepts it, the client receives success and the message identity, 
 
 **Requirement**
 
-When a supported event arrives for the configured bot, the library passes its original content and available event, sender, chat and message identities to the client. Audio arrives as complete content, not a download link. The library acknowledges button clicks to Telegram without interpreting them.
+The library polls Telegram for new messages and button clicks. It passes their original content and identifying information (event, sender, chat and message) to the client when available.
 
-The library ignores unsupported events. If no supported events arrive, it returns none. During normal operation in one run, it delivers each event once and marks it received only after handing over its complete content.
+The library handles Telegram's reception and acknowledgement mechanisms. The client decides how to respond.
 
-Delivery across restarts is not guaranteed. Telegram keeps pending [updates](https://core.telegram.org/bots/api#getting-updates) for at most 24 hours. Failures follow TG-003.
+Communication failures follow TG-003.
 
 **Acceptance criteria**
 
@@ -48,13 +48,11 @@ Delivery across restarts is not guaranteed. Telegram keeps pending [updates](htt
 
 **Requirement**
 
-While communication is pending, the client can continue other work.
+When communication fails, the library attempts safe recovery within the configured timeout, following Telegram's [retry rules](https://core.telegram.org/bots/api#responseparameters).
 
-If a temporary failure occurs, the library retries when safe, respecting Telegram's [retry delay](https://core.telegram.org/bots/api#responseparameters). All attempts and waiting fit within the configured finite timeout.
+If recovery fails, the library reports the failure to the client without exposing credentials.
 
-If time runs out, the client receives a timeout. Permanent failures are reported without retrying. If Telegram may already have accepted a message, the library reports an uncertain outcome without resending it.
-
-Success requires a usable result. Errors and diagnostics never expose bot credentials. The client decides what to do after a failure.
+Communication and recovery do not block other client work. The client decides what to do next.
 
 **Acceptance criteria**
 
