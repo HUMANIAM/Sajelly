@@ -1,67 +1,83 @@
-# Telegram Bot: System Requirements
+# <img src="https://telegram.org/favicon.ico" width="28" alt=""> Telegram Bot Requirements
 
-[Product definition](../README.md) · [Approved intent](../../../activities/feature/telegram-bot/intent.md) · [Telegram Bot API](https://core.telegram.org/bots/api) (10.5, consulted 2026-12-13)
+A client sends a message. A user receives it and responds with text, audio or a button click. The library carries messages and responses between them.
 
-**Status:** Draft. Finalize after [TASK-034](../../../../planning/tasks/TASK-034-telegram-feasibility.md) establishes feasibility, including native rich messages.
+- [Telegram Bot Library](../README.md)
+- [Telegram Bot API](https://core.telegram.org/bots/api)
 
-A client-independent communication adapter. Communication does not block unrelated client work. Telegram owns protocol constraints; the client owns content, state and application policy. The library uses the configured bot identity and keeps its credentials out of returned errors and diagnostic output.
+### TG-001: 📤 Send messages
 
-### TG-001: Send messages
-
-**Product reference:** [Capabilities](../README.md#-capabilities).
-
-**Requirement**
-
-Given a destination and client-provided text or audio, optionally with inline callback buttons, send the content through Telegram without adding, removing or interpreting it. Preserve the supplied text, audio content, button labels, arrangement and action data. Telegram defines supported content formats and limits ([sendMessage](https://core.telegram.org/bots/api#sendmessage), [sendAudio](https://core.telegram.org/bots/api#sendaudio), [sendVoice](https://core.telegram.org/bots/api#sendvoice), [InlineKeyboardButton](https://core.telegram.org/bots/api#inlinekeyboardbutton)).
-
-Return success and the Telegram message identity only when Telegram confirms acceptance. Report failures under TG-003. Acceptance by Telegram does not guarantee that a person has read or played the message.
-
-| Scenario | Given / When / Then | Verification |
-|---|---|---|
-| Text | **Given** valid text and destination **When** sent **Then** Telegram accepts the original content, without library-added prefixes, truncation or splitting. | — |
-| Audio | **Given** supported audio and destination **When** sent **Then** Telegram accepts playable audio preserving the supplied content. | — |
-| Buttons | **Given** valid content and inline callback buttons **When** sent **Then** the message has the supplied button labels, arrangement and action data. | — |
-| Successful send | **Given** Telegram accepts a send **When** the operation completes **Then** the client receives success and the returned message identity. | — |
-| Invalid request | **Given** content or a destination rejected by Telegram **When** sent **Then** report failure without silently changing the request or claiming success. | — |
-
-### TG-002: Receive messages and interactions
-
-**Product reference:** [Capabilities](../README.md#-capabilities).
+**Product:** [Capabilities](../README.md#-capabilities).
 
 **Requirement**
 
-Receive updates using [Telegram long polling](https://core.telegram.org/bots/api#getupdates). Return supported events to the client with the original content and Telegram-provided identities needed to identify the event, sender and chat/message where available. Retrieve audio content internally ([getFile](https://core.telegram.org/bots/api#getfile)); return the received bytes, not a token-bearing download link. Preserve callback data as received and acknowledge the callback at the Telegram protocol level without confirming any application action ([CallbackQuery](https://core.telegram.org/bots/api#callbackquery)).
+Send the client's text or audio to the requested chat using the configured bot. Preserve content, formatting and interactive buttons, including their labels, order and action data.
 
-An empty successful poll returns no events. Unsupported updates produce no application events. Do not acknowledge supported updates as consumed before their content is available and handed to the client. Do not replay already handed-over updates during normal polling in the same running instance. No durable or exactly-once delivery guarantee across restarts; Telegram retains pending updates for at most 24 hours. Communication failures follow TG-003.
+Follow Telegram's supported [message formats and limits](https://core.telegram.org/bots/api#available-methods).
+
+Report success and the message identity when Telegram accepts the message. This does not mean the user has read or played it. Report failures through TG-003.
+
+**Acceptance criteria**
 
 | Scenario | Given / When / Then | Verification |
 |---|---|---|
-| Text received | **Given** a text message available to the bot **When** polled **Then** the client receives its original text and available Telegram identities. | — |
-| Audio received | **Given** an audio or voice message downloadable under Telegram's limits **When** polled **Then** the client receives its audio bytes and available Telegram identities, with no decoding or interpretation. | — |
-| Button clicked | **Given** a callback button is pressed **When** its update is received **Then** the client receives its original action data and available identities, and Telegram's click indicator is acknowledged without a business confirmation. | — |
-| No update | **Given** a successful poll with no supported updates **When** it completes **Then** return no events, not a communication error. | — |
-| Unsupported update | **Given** an update outside the product capabilities **When** received **Then** no application event is returned for it; supported updates remain receivable. | — |
-| Poll progression | **Given** a supported update already handed to the client **When** polling continues in the same running instance **Then** that update is not returned again in normal operation. | — |
-| Audio retrieval failure | **Given** a received audio update whose content cannot be retrieved within the operation's recovery budget **When** reception fails **Then** report the failure without presenting incomplete audio as success or acknowledging the undelivered update as consumed. | — |
+| Text | **Given** valid text and a destination<br>**When** the client sends it<br>**Then** Telegram accepts the original text and formatting. | |
+| Audio | **Given** supported audio and a destination<br>**When** the client sends it<br>**Then** Telegram accepts playable audio with the original content. | |
+| Buttons | **Given** a message with supported interactive buttons<br>**When** the client sends it<br>**Then** Telegram accepts the supplied labels, order and action data. | |
+| Success | **Given** Telegram accepts a message<br>**When** sending completes<br>**Then** the client receives success and the message identity. | |
+| Rejection | **Given** Telegram rejects the content or destination<br>**When** the client sends the message<br>**Then** the client receives the failure without silent changes to the message. | |
 
-### TG-003: Communication recovery
+### TG-002: 📥 Receive messages and actions
 
-**Product reference:** [Responsibility](../README.md#-responsibility).
+**Product:** [Capabilities](../README.md#-capabilities).
 
 **Requirement**
 
-Use a finite configured timeout for each communication operation, including recovery attempts. Retry recoverable communication failures within that budget when repetition is safe, and honor Telegram's [retry_after](https://core.telegram.org/bots/api#responseparameters) delay. If recovery exhausts the budget, report a timeout. Report definitive rejections and unrecoverable failures without unnecessary retries. If a send may have been accepted but its response is unavailable, report an uncertain delivery outcome rather than blindly resending. Never report success without a usable result; error information must not disclose bot credentials.
+Receive text, audio and button clicks addressed to the configured bot. Return the original content and available event, sender, chat and message identities to the client.
 
-A normal long-poll expiry with a successful empty response is not a communication failure. Recovery must not acknowledge undelivered receive events.
+Return complete audio content, not a download link. Acknowledge button clicks to Telegram without deciding what the action means.
+
+Ignore unsupported events. Report no events when nothing arrives. Do not mark an event as received before handing its complete content to the client. Do not deliver it twice during normal operation in the same running instance.
+
+Delivery across restarts is not guaranteed. Telegram retains pending [updates](https://core.telegram.org/bots/api#getting-updates) for at most 24 hours. Report communication failures through TG-003.
+
+**Acceptance criteria**
 
 | Scenario | Given / When / Then | Verification |
 |---|---|---|
-| Temporary connection failure | **Given** a safely repeatable operation and a recoverable communication failure **When** connectivity returns within the timeout **Then** the operation completes and reports its actual outcome. | — |
-| Rate limiting | **Given** a retryable Telegram rejection with a retry delay **When** recovering **Then** no retry occurs before the specified delay or beyond the remaining timeout. | — |
-| Timeout | **Given** recoverable failures persist until the configured timeout **When** the budget expires **Then** return a timeout error without reporting success. | — |
-| Definitive rejection | **Given** invalid credentials or a non-recoverable rejection **When** received **Then** report the failure without retrying it. | — |
-| Unknown send outcome | **Given** a send may have reached Telegram but its acceptance cannot be established **When** its response is lost **Then** report uncertain delivery without automatically resending. | — |
-| Unusable response | **Given** Telegram returns an unusable response **When** the result cannot be established **Then** report failure or uncertain delivery as applicable, never successful content. | — |
-| Credential protection | **Given** a communication failure involving a bot credential **When** reporting the failure **Then** no credential appears in returned errors or diagnostics. | — |
+| Text | **Given** a text message arrives<br>**When** the library receives it<br>**Then** the client receives the original text and available identities. | |
+| Audio | **Given** a supported audio or voice message arrives<br>**When** the library receives it<br>**Then** the client receives the complete original audio and available identities. | |
+| Button click | **Given** a user presses a callback button<br>**When** the library receives the click<br>**Then** the client receives its action data and available identities; Telegram's click indicator clears. | |
+| No messages | **Given** no supported events arrive<br>**When** reception completes normally<br>**Then** the client receives no events, not an error. | |
+| Unsupported event | **Given** an unsupported event arrives<br>**When** the library receives it<br>**Then** the event is ignored and supported events remain receivable. | |
+| Repeated event | **Given** an event has already been handed to the client<br>**When** normal reception continues in the same running instance<br>**Then** the event is not delivered again. | |
+| Audio unavailable | **Given** audio cannot be retrieved within the configured timeout<br>**When** reception fails<br>**Then** the client receives a failure, not incomplete audio; the undelivered event is not marked received. | |
 
-**Verification:** All acceptance conditions remain unverified. Experiment results inform planning; test design and implementation follow planning acceptance.
+### TG-003: 🔄 Recover and report failures
+
+**Product:** [Responsibility](../README.md#-responsibility).
+
+**Requirement**
+
+Sending, receiving and recovery must not block unrelated client work.
+
+Retry temporary failures when safe, within the configured finite timeout, including all attempts and waiting. Respect Telegram's [retry delay](https://core.telegram.org/bots/api#responseparameters).
+
+Report a timeout when recovery runs out of time. Report permanent failures without retrying. If Telegram may already have accepted a message, report the uncertain outcome instead of sending it again.
+
+Never report success without a usable result or mark an undelivered event received. Keep bot credentials out of errors and diagnostic output.
+
+The client decides what to do after a failure.
+
+**Acceptance criteria**
+
+| Scenario | Given / When / Then | Verification |
+|---|---|---|
+| Non-blocking communication | **Given** a communication operation is waiting for Telegram<br>**When** the client performs unrelated work<br>**Then** that work can proceed while communication is pending. | |
+| Temporary failure | **Given** a safely repeatable operation fails temporarily<br>**When** communication recovers within the timeout<br>**Then** the operation succeeds and the client receives its result. | |
+| Rate limit | **Given** Telegram requests a retry delay<br>**When** the library retries<br>**Then** it waits at least that delay and stays within the configured timeout. | |
+| Timeout | **Given** a temporary failure persists<br>**When** the configured timeout expires<br>**Then** the client receives a timeout, not success. | |
+| Permanent failure | **Given** Telegram definitively rejects a request<br>**When** the library receives the rejection<br>**Then** the client receives the failure without retries. | |
+| Uncertain send | **Given** Telegram may have accepted a message<br>**When** its response is lost<br>**Then** the client receives an uncertain outcome and the message is not automatically resent. | |
+| Unusable response | **Given** Telegram returns an unusable result<br>**When** the operation completes<br>**Then** the client receives failure or an uncertain outcome, not success. | |
+| Credentials | **Given** communication fails<br>**When** the library reports the failure<br>**Then** errors and diagnostic output do not expose bot credentials. | |

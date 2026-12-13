@@ -19,8 +19,8 @@ Enable users to communicate with Sajelly through Telegram.
 |---|---|
 | 🌱 Intent | **🤖 AI assistant**<br>Approved user intent for Telegram communication with Sajelly.<br>🟢 [intent.md](intent.md) |
 | 📋 Plan | **📁 Project**<br>Include the feasibility experiment and its dependency; use one design document.<br>🟢 [EPIC-003/README.md](../../../../planning/epics/EPIC-003-telegram-bot/README.md)<br>🟢 [TASK-032-telegram-communication.md](../../../../planning/tasks/TASK-032-telegram-communication.md)<br>🟡 [TASK-034-telegram-feasibility.md](../../../../planning/tasks/TASK-034-telegram-feasibility.md) |
-| 🎯 Product | **🤖 AI assistant**<br>Text, audio, buttons and non-blocking communication.<br>🟢 [telegram_bot/README.md](../../../tools/telegram_bot/README.md)<br>🟢 [product.md](product.md) |
-| 📐 System requirements | **🤖 AI assistant**<br>Draft send, receive and communication recovery; finalize after experimentation.<br>🟢 [telegram_bot/docs/requirements.md](../../../tools/telegram_bot/docs/requirements.md) |
+| 🎯 Product | **🤖 AI assistant**<br>Approved component README: text, audio, buttons and non-blocking communication.<br>🟢 [telegram_bot/README.md](../../../tools/telegram_bot/README.md)<br>🟢 [product.md](product.md) |
+| 📐 System requirements | **🤖 AI assistant**<br>Send, receive and recover; short requirements with separate Given / When / Then lines. Final confirmation follows experimentation.<br>🟢 [telegram_bot/docs/requirements.md](../../../tools/telegram_bot/docs/requirements.md) |
 
 **Depends on:** [TASK-034: Telegram feasibility experiment](../../../../planning/tasks/TASK-034-telegram-feasibility.md). [PR #185](https://github.com/HUMANIAM/WebAcademy/pull/185) merged the plan; execution remains in progress.
 
@@ -28,10 +28,11 @@ Enable users to communicate with Sajelly through Telegram.
 
 | Question | Ask whom? | Answer |
 |---|---|---|
-| Rich message capabilities and rendering: confirm using TASK-034 results before finalizing scope. | Product Engineer | |
+| Rich messages: send a client-composed card with text, product icons, a table and action buttons. Preserve layout and actions within Telegram's supported formatting. Confirm rendering and whether editing the same card is needed in TASK-034. | Product Engineer | |
 | TG-003: If Telegram may have accepted a send but the response is lost, is reporting uncertain delivery without resending correct? Proposed to avoid duplicates; retry safe failures within the timeout. | Product Engineer | |
 | TG-002: Is normal-session duplicate prevention sufficient, without durable delivery guarantees across restarts? Proposed to keep persistence outside the library; Telegram retains updates for at most 24 hours. | Product Engineer | |
-| TG-002: Should callback clicks be acknowledged automatically without application feedback? Proposed because Telegram requires acknowledgement to dismiss the click indicator. | Product Engineer | |
+| TG-002: Acknowledge clicks to Telegram without application feedback? Proposed yes. If acknowledgement fails, preserve the click and report the failure without repeating the action. | Product Engineer | |
+| TG-002: If audio is permanently unavailable, report the failed event and allow later events to arrive. Confirm how to handle the failed event without silently losing it. | Product Engineer | |
 
 ## ✅ Definition of Done
 
@@ -39,7 +40,7 @@ Enable users to communicate with Sajelly through Telegram.
 - [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
-- [ ] Product definition agreed; the library is independent of its clients.
+- [x] Product definition agreed; the library is independent of its clients.
 - [ ] System requirements and acceptance conditions agreed; cover the agreed capabilities without client-specific behavior.
 - [ ] Expected outcome delivered and verified.
 - [ ] Self-review completed.
