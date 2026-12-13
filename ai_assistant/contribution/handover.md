@@ -31,7 +31,7 @@ Walk the reviewer through the contribution. Link the changed artifacts in readin
 
 ## ❓ Open questions
 
-Follow the [engineering questions guide](../guides/engineering_questions.md). Ask for confirmation of unresolved decisions, including assumptions acted on in auto mode. Say what you assumed, what you did and ask whether that is what the owner wants. Include relevant evidence and omit this section when nothing is open.
+Follow the [engineering questions guide](../guides/engineering_questions.md). Ask for confirmation of unresolved decisions, including assumptions acted on in [auto mode](../README.md#execution-modes). Say what you assumed, what you did and ask whether that is what the owner wants. Include relevant evidence and omit this section when nothing is open.
 
 | Question | Ask whom? | Answer |
 |---|---|---|
