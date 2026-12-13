@@ -12,7 +12,7 @@ Sajelly keeps each sale's products, total, initial payment (عربون), remaini
 |---|---|---|
 | 🧾 One product | **Given** a sale contains one product and complete valid financial details<br>**When** Sajelly checks the sale<br>**Then** the sale is available for review. |  |
 | 📦 Several products | **Given** a sale contains several products<br>**When** the user saves and retrieves the sale<br>**Then** Sajelly keeps every product associated with that sale and customer. |  |
-| ❌ Missing information | **Given** a sale has no products, total or initial payment<br>**When** the user attempts to confirm the sale<br>**Then** Sajelly blocks saving and identifies the missing information. |  |
+| ❌ Missing information | **Given** a sale is missing products, the total or the initial payment<br>**When** the user attempts to confirm the sale<br>**Then** Sajelly blocks saving and identifies the missing information. |  |
 | 🔍 Retrieve sale | **Given** a sale is confirmed<br>**When** the user retrieves the sale<br>**Then** Sajelly returns its products, financial details and customer association unchanged. |  |
 
 ### SALE-002 — Financial Rules
@@ -28,7 +28,7 @@ Sajelly checks each sale against these rules:
 
 **Acceptance criteria**
 
-When checking one constraint, assume the others hold.
+When checking one constraint, assume the others hold where possible.
 
 | Scenario | Given / When / Then | Verification |
 |---|---|---|

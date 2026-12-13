@@ -168,8 +168,8 @@ When the user pauses, Sajelly keeps the captured audio. The user can resume or s
 | --- | --- | --- |
 | Pause and resume | **Given** the user pauses an in-progress recording<br>**When** they choose Resume<br>**Then** recording continues with the previously captured audio intact. |  |
 | Send while paused | **Given** the recording is paused<br>**When** the user chooses Send<br>**Then** the captured audio is submitted without requiring Resume. |  |
-| Size limit reached | **Given** a recording reaches the size limit<br>**When** the captured recording reaches 2,000,000 bytes<br>**Then** Sajelly pauses recording, keeps the captured audio and offers Send and Restart without submitting it. |  |
-| Duration limit reached | **Given** a recording reaches the captured audio duration limit<br>**When** the captured audio reaches 180 seconds<br>**Then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything. |  |
+| Size limit reached | **Given** the user is recording<br>**When** the captured recording reaches 2,000,000 bytes<br>**Then** Sajelly pauses recording, keeps the captured audio and offers Send and Restart without submitting it. |  |
+| Duration limit reached | **Given** the user is recording<br>**When** the captured audio reaches 180 seconds<br>**Then** capture pauses, the existing audio is preserved, and Send and Restart are offered without automatically submitting anything. |  |
 
 #### Restart confirmation
 
@@ -190,7 +190,7 @@ If the user cancels, Sajelly immediately abandons the request and discards the r
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
 | Processing state | **Given** a valid recording is sent<br>**When** Sajelly starts processing<br>**Then** Sajelly shows a loading indicator and Cancel, and blocks other interactions. |  |
-| Processing succeeds | **Given** processing succeeds without cancellation<br>**When** Sajelly receives the proposed note<br>**Then** Sajelly exits Processing and presents the note for review without saving a business record. |  |
+| Processing succeeds | **Given** the user has not cancelled processing<br>**When** Sajelly receives the successfully processed note<br>**Then** Sajelly exits Processing and presents the note for review without saving a business record. |  |
 | Cancel during processing | **Given** Sajelly is processing a recording<br>**When** the user selects Cancel<br>**Then** Sajelly abandons the request, discards the recording, shows "تم إلغاء الطلب وحذف التسجيل", and returns to the ready-to-record state without saving data. |  |
 | Late result after cancel | **Given** the user has canceled a processing request<br>**When** Sajelly receives a result from that request<br>**Then** Sajelly ignores it and does not show or save its proposed details. |  |
 
@@ -228,7 +228,7 @@ Draft preservation and record history follow [DRAFT-006](drafts.md#draft-006--re
 
 Users can review and correct customer information by speaking and listening without reading or typing.
 
-Sajelly speaks when the user needs:
+Sajelly provides spoken feedback for:
 
 - Reading back the current customer and sale details.
 - Explaining missing, invalid, or conflicting information.
@@ -251,7 +251,7 @@ Spoken interaction does not bypass the explicit confirmation rules in [DRAFT-005
 | Scenario | Given / When / Then | Verification |
 | --- | --- | --- |
 | Spoken review | **Given** a draft with customer and financial information<br>**When** the user requests spoken review<br>**Then** Sajelly reads back the current details without requiring the user to read the screen. |  |
-| Note shown, no autoplay | **Given** Sajelly displays a proposed note in the first voice-entry slice<br>**When** Sajelly presents the note for review<br>**Then** the customer and sale details are visible and spoken playback does not start automatically. |  |
+| Note shown, no autoplay | **Given** the proposed note is ready in the first voice-entry slice<br>**When** Sajelly presents the note for review<br>**Then** the customer and sale details are visible and spoken playback does not start automatically. |  |
 | Play and Replay | **Given** the proposed note is available<br>**When** the user selects Play or Replay<br>**Then** Sajelly plays the short spoken summary on request without modifying the note. |  |
 | Summary after a correction | **Given** the user has corrected a proposed note<br>**When** they next select Play or Replay<br>**Then** the spoken summary reflects the corrected note, not an earlier version. |  |
 | Detail not given | **Given** a recording that does not state a detail of the proposed note<br>**When** Sajelly displays the proposed note in the first voice-entry slice<br>**Then** Sajelly shows that detail as «غير محدد» without inventing a value. |  |

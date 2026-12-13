@@ -8,7 +8,7 @@
 | 🎯 Epic | None |
 | 📚 Inputs | [Intent](../../ai_assistant/activities/refactor/system-requirements/intent.md) · [Revised Analyst charter](https://github.com/HUMANIAM/WebAcademy/blob/1e3323d573b3618a5789cede9db1324c1290e556/Sajelly/ai_assistant/roles/analysis.md) · [System requirements](../../docs/requirements/system_requirements.md) · [Product definition](../../docs/product_definition.md) |
 | 🔗 Depends on | [PR #183](https://github.com/HUMANIAM/WebAcademy/pull/183): acceptance of revised Analyst charter |
-| 📦 PR | Not yet created |
+| 📦 PR | [#187](https://github.com/HUMANIAM/WebAcademy/pull/187) |
 
 ## 🎯 Outcome
 
