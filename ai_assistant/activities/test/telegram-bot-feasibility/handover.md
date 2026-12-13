@@ -8,7 +8,7 @@
 
 Learn whether Telegram supports our two clients' interactive communication before building the library.
 
-**Intent:** [Proposed intent](intent.md)  
+**Intent:** [Approved intent](intent.md)  
 **Task:** [TASK-034](../../../../planning/tasks/TASK-034-telegram-feasibility.md)
 
 ## 📦 What
@@ -18,23 +18,17 @@ Learn whether Telegram supports our two clients' interactive communication befor
 | Capability | Change |
 |---|---|
 | 🌱 Intent | **🤖 AI assistant**<br>Learn through a focused real-service experiment.<br>🟢 [intent.md](intent.md) |
-| 📋 Task | **📁 Project**<br>Plan and Definition of Done.<br>🟢 [TASK-034](../../../../planning/tasks/TASK-034-telegram-feasibility.md) |
+| 📋 Task | **📁 Project**<br>Approved plan and Definition of Done; task in progress.<br>🟢 [TASK-034](../../../../planning/tasks/TASK-034-telegram-feasibility.md) |
 | 🧪 Experiment | **🤖 AI assistant**<br>Guided path, static examples, visual target and evidence log.<br>🟢 [Experiment guide](experiments/README.md)<br>🟢 [Account card reference](experiments/account-card.webp) |
 
 **Depends on:** none. [Library planning PR #183](https://github.com/HUMANIAM/WebAcademy/pull/183) should consume the results before its requirements are finalized.
 
-## ❓ Open questions
-
-| Question | Ask whom? | Answer |
-|---|---|---|
-| Confirm the recorded intent and task. One dedicated private lab bot is sufficient for the two scripted client examples. | Contributor | |
-
 ## ✅ Definition of Done
 
-- [ ] [Contribution guide](../../../contribution/README.md) followed.
+- [x] [Contribution guide](../../../contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
-- [ ] Intent and task agreed.
+- [x] Intent and task agreed.
 - [ ] A local probe exchanges real text and voice messages with an authorized private Telegram chat.
 - [ ] The Sajelly and Zorba scripted interactions are demonstrated with static data and real button callbacks.
 - [ ] Observations, screenshots, reusable payloads and limitations are recorded; decisions for the library are linked from the experiment.
@@ -77,6 +71,6 @@ None claimed.
 
 ## 🔗 Review
 
-[PR #185](https://github.com/HUMANIAM/WebAcademy/pull/185). Draft planning contribution. No independent review requested.
+[PR #185](https://github.com/HUMANIAM/WebAcademy/pull/185). Contributor approved the intent, task and planning contribution on 2026-12-13. The experiment remains in progress; its execution and acceptance are not complete.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Zorba)
