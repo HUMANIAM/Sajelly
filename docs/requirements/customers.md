@@ -10,7 +10,7 @@ Sajelly keeps each customer's first and last names. Both are required when savin
 
 | Scenario | Given / When / Then | Verification |
 |---|---|---|
-| 👤 Required names | **Given** a customer has a first and last name but no middle name or identifying note<br>**When** Sajelly checks the customer information<br>**Then** the names satisfy the required customer information. |  |
+| 👤 Required names | **Given** a customer has a first and last name but no middle name or identifying note<br>**When** Sajelly checks the customer information<br>**Then** Sajelly accepts the customer information. |  |
 | ❌ Missing name | **Given** a customer's first or last name is missing<br>**When** the user attempts to save the customer<br>**Then** Sajelly blocks saving and identifies the missing name. |  |
 | 📝 Optional details | **Given** a customer has a middle name or identifying note<br>**When** the user saves and retrieves the customer<br>**Then** Sajelly returns those details unchanged. |  |
 
@@ -51,5 +51,5 @@ Sajelly maintains a stable customer identity independent of names and identifyin
 | ❓ Several matches | **Given** several customers could match the user's description<br>**When** the user has not identified which customer they mean<br>**Then** Sajelly asks for clarification before associating financial records. |  |
 | ✅ One customer | **Given** the intended customer is unambiguous<br>**When** the user selects that customer<br>**Then** Sajelly identifies that customer without unnecessary questions. |  |
 | 👥 Different customer | **Given** the supplied details match an existing customer<br>**When** the user says they mean another person<br>**Then** Sajelly asks for distinguishing information without merging or overwriting records. |  |
-| ✏️ Name correction | **Given** an existing customer has financial records and a valid name correction<br>**When** the user confirms the correction<br>**Then** Sajelly retains the same customer identity and all existing record associations. |  |
+| ✏️ Name correction | **Given** an existing customer has financial records and a valid name correction<br>**When** Sajelly applies the valid correction<br>**Then** Sajelly retains the same customer identity and all existing record associations. |  |
 | 📝 Replace details | **Given** the intended existing customer is identified<br>**When** the user requests replacement of saved information<br>**Then** Sajelly follows the review and confirmation process in [Draft Requirements](drafts.md). |  |

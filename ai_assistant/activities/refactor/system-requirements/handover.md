@@ -80,6 +80,6 @@ None claimed.
 
 ## 🔗 Review
 
-Early draft review; written intent and task await contributor agreement. No runtime tests claimed.
+[PR #187](https://github.com/HUMANIAM/WebAcademy/pull/187). Early draft review; written intent and task await contributor agreement. No runtime tests claimed.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Ahmes)
