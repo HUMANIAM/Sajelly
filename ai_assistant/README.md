@@ -6,6 +6,7 @@ Every contributor and AI assistant starts here. Read the shared principles, then
 
 - **Clarify intent.** Answer questions directly. Start changes from the contributor’s approved intent. [Intent](roles/intent_clarification.md)
 - **Use the customer’s words.** Describe the same behavior consistently in the product, requirements, design, code, and tests.
+- **Communicate meaning.** Every engineering artifact is a communication medium. Its quality depends on how accurately and simply it transfers meaning to its next reader. Follow the [writing guide](contribution/writing_guide.md).
 - **Keep it simple.** Reuse what fits. Add only what the agreed outcome needs.
 - **Keep decisions with their owner.** Record each decision and its reason in the document that owns it. Link to it from elsewhere.
 - **Resolve contradictions.** Check the owning source. If the answer is still unclear, ask the person or role responsible. [Engineering questions](guides/engineering_questions.md)
@@ -25,6 +26,6 @@ Follow the [workflow](workflow/README.md) to see how roles work together. Use th
 | Where to go | What you’ll find |
 | --- | --- |
 | [Roles](roles/README.md) | Who owns each engineering decision. |
-| [Guides](guides/README.md) | How to write, build, and verify a contribution. |
-| [Contribution](contribution/README.md) | The review loop and the Git and GitHub tools. |
+| [Guides](guides/README.md) | How to build and verify a contribution. |
+| [Contribution](contribution/README.md) | Communication, handover, review and collaboration tools. |
 | [Activities](activities/) | The intent, decisions, and handovers for a piece of work. |
