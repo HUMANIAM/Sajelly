@@ -40,14 +40,4 @@ Keep the common checks in this order. Insert task-specific conditions between th
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.
 
-Use three check states:
-
-| Markdown | Meaning |
-|---|---|
-| `- [x] Condition` | Satisfied |
-| `- [ ] Condition` | Pending |
-| `- [ ] ~~Condition~~` | Assessed and not satisfied |
-
-A struck-through condition is not a pass. Explain any justified non-applicability explicitly. Failed, cancelled or skipped applicable quality gates remain unsatisfied.
-
 Keep the checklist current; link the PR instead of repeating its changeset. Apply the [shared engineering contract](../ai_assistant/roles/engineering_activity.md#shared-engineering-contract).

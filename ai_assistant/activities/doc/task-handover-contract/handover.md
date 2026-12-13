@@ -17,8 +17,8 @@ Make contributions easier to review against their task contract.
 
 | Capability | Change |
 |---|---|
-| 📋 Task | **🤖 AI assistant**<br>Inputs, ordered Definition of Done and explicit check states.<br>🟡 [task_template.md](../../../../planning/task_template.md) |
-| 🤝 Handover | **🤖 AI assistant**<br>Exact task checklist with check states; self-review in one separate comment.<br>🟡 [handover.md](../../../contribution/handover.md) |
+| 📋 Task | **🤖 AI assistant**<br>Inputs and ordered Definition of Done.<br>🟡 [task_template.md](../../../../planning/task_template.md) |
+| 🤝 Handover | **🤖 AI assistant**<br>Exact task checklist; self-review in one separate comment.<br>🟡 [handover.md](../../../contribution/handover.md) |
 | 🔍 Review | **🤖 AI assistant**<br>Check readiness before requesting or performing review.<br>🟡 [contribution/README.md](../../../contribution/README.md)<br>🟡 [roles/reviewer.md](../../../roles/reviewer.md) |
 
 **Depends on:** none.
@@ -32,7 +32,7 @@ Make contributions easier to review against their task contract.
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] ~~Applicable [quality gates](../../../guides/quality_gates.md) passed.~~
+- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [ ] Intent and task agreed.
 - [x] Task template has Inputs and the agreed Definition of Done order.
