@@ -2,6 +2,8 @@
 
 Every contributor and AI assistant starts here. Read the shared principles, then open the [role](roles/README.md) responsible for your task.
 
+Read the [Zorba Manifesto](manifesto.md) to understand our purpose and culture.
+
 ## Execution modes
 
 The author chooses how Zorba works. Both modes use the same engineering [workflow](workflow/README.md).
