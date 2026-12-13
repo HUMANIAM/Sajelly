@@ -14,6 +14,8 @@ In auto mode, tell me what you assumed and did, and ask me whether that is what 
 
 I want to experiment quickly, discover solutions and design trade-offs, and write structured code from the beginning, as I did at Avular. Use simple stubs or fixed data to focus the experiment. Keep the experiment guide short and leave the transition to production to me. Include this guide in the same PR.
 
+Remove the separate Zorba role. Zorba is the engineering system; any specialist can clarify intent and plan work with the author.
+
 ## 🤝 Review
 
 The contributor approved this scope and requested a separate PR in conversation on 2026-12-13. Integration requires independent review and contributor authorization.

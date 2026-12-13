@@ -1,6 +1,6 @@
 # 🌱 Intent
 
-The intent is the contributor’s goal. Any specialist wearing the [Zorba hat](zorba.md) can write it down with the contributor.
+The intent is the contributor’s goal. Any specialist can clarify and write it down with the contributor.
 
 - **It's simple.** A few lines in the owner's own words: what's wrong or what
   they want, and why. No plan, no solution, no scope list.

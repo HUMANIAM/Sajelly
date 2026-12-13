@@ -191,5 +191,5 @@ Verify changes against its own product definition, requirements, and architectur
   records, recordings, credentials, or other private information.
 
 See the [engineering guides](ai_assistant/guides/README.md) for collaboration
-and review guidance, and the [Zorba role](ai_assistant/roles/zorba.md)
+and review guidance, and the [engineering activity contract](ai_assistant/roles/engineering_activity.md)
 for clarifying the goal and planning the work.

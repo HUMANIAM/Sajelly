@@ -47,9 +47,10 @@ Claude Code and Codex reach Zorba through their entry files when configured. Cha
 
 ## 📁 Project registration
 
+Shared work: [Planning](planning/) and [Activities](ai_assistant/activities/).
+
 | Engineering role | Project artifacts |
 |---|---|
-| [🧭 Zorba](ai_assistant/roles/zorba.md) | [Planning](planning/), [Activities](ai_assistant/activities/) |
 | [🎯 Product Engineer](ai_assistant/roles/product.md) | [Product definition](docs/product_definition.md) |
 | [📋 System Analyst](ai_assistant/roles/analysis.md) | [Requirements](docs/requirements/) |
 | [🏛️ Architect](ai_assistant/roles/architecture.md) | [Architecture](docs/architecture/) |
