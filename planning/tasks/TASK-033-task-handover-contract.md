@@ -8,7 +8,7 @@
 | 🎯 Epic | None |
 | 📚 Inputs | [Intent](../../ai_assistant/activities/doc/task-handover-contract/intent.md) · [Task template](../task_template.md) · [Handover](../../ai_assistant/contribution/handover.md) · [Contribution](../../ai_assistant/contribution/README.md) · [Reviewer](../../ai_assistant/roles/reviewer.md) |
 | 🔗 Depends on | None |
-| 📦 PR | [Handover](../../ai_assistant/activities/doc/task-handover-contract/handover.md) |
+| 📦 PR | [#184](https://github.com/HUMANIAM/WebAcademy/pull/184) |
 
 ## 🎯 Outcome
 
@@ -24,6 +24,6 @@ Make the task contract and review readiness explicit without duplicating review 
 - [x] Handover presents the task checklist; self-review is a separate comment.
 - [x] Review readiness is explicit in the contribution and reviewer contracts.
 - [ ] Expected outcome delivered and verified.
-- [ ] Self-review completed.
+- [x] Self-review completed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.
