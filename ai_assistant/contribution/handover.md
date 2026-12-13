@@ -23,7 +23,7 @@ Walk the reviewer through the contribution. Link the changed artifacts in readin
 
 | Capability | Change |
 |---|---|
-| Capability name | **🤖 AI assistant** or **📁 Project**<br>What changed.<br>🟡 [Relative file path](ARTIFACT_LINK) |
+| Capability name | <img src="../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant** or **📁 Project**<br>What changed.<br>🟡 [Relative file path](ARTIFACT_LINK) |
 
 **Depends on:** [Prerequisite](DEPENDENCY_LINK) or none.
 

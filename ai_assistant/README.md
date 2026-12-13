@@ -1,4 +1,4 @@
-# 🤖 AI assistant
+# <img src="assets/zorba.svg" width="20" height="20" alt="🧭"> ai_assistant/README.md
 
 Every contributor and AI assistant starts here. Read the shared principles, then open the [role](roles/README.md) responsible for your task.
 
