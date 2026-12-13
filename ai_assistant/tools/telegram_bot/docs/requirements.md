@@ -7,9 +7,9 @@
 
 **Requirement**
 
-When the client sends a message, the library sends it to the requested chat using the configured bot. It preserves content, layout and buttons within Telegram's [formats and limits](https://core.telegram.org/bots/api#available-methods).
+The client supplies a message and a destination. The library sends it through the configured bot, preserving its content, layout and buttons within Telegram's [formats and limits](https://core.telegram.org/bots/api#available-methods).
 
-When Telegram accepts the message, the client receives its identity and a success result. This confirms acceptance, not that the user has read or played it. Failures follow TG-003.
+When Telegram accepts it, the client receives success and the message identity, not proof that the user has read or played it. Failures follow TG-003.
 
 **Acceptance criteria**
 
@@ -28,7 +28,7 @@ When Telegram accepts the message, the client receives its identity and a succes
 
 When a supported event arrives for the configured bot, the library passes its original content and available event, sender, chat and message identities to the client. Audio arrives as complete content, not a download link. The library acknowledges button clicks to Telegram without interpreting them.
 
-Unsupported events are ignored. If none are supported or available, the client receives no events. During one normal run, each event is handed over once and marked received only after its complete content reaches the client.
+The library ignores unsupported events. If no supported events arrive, it returns none. During normal operation in one run, it delivers each event once and marks it received only after handing over its complete content.
 
 Delivery across restarts is not guaranteed. Telegram keeps pending [updates](https://core.telegram.org/bots/api#getting-updates) for at most 24 hours. Failures follow TG-003.
 
@@ -52,7 +52,7 @@ While communication is pending, the client can continue other work.
 
 If a temporary failure occurs, the library retries when safe, respecting Telegram's [retry delay](https://core.telegram.org/bots/api#responseparameters). All attempts and waiting fit within the configured finite timeout.
 
-If time runs out, the client receives a timeout. Permanent failures are reported without retrying. If a message may already have been accepted, the client receives an uncertain outcome instead of the library resending it.
+If time runs out, the client receives a timeout. Permanent failures are reported without retrying. If Telegram may already have accepted a message, the library reports an uncertain outcome without resending it.
 
 Success requires a usable result. Errors and diagnostics never expose bot credentials. The client decides what to do after a failure.
 
