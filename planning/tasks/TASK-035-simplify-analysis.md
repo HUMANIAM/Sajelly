@@ -8,7 +8,7 @@
 | 🎯 Epic | None |
 | 📚 Inputs | [Intent](../../ai_assistant/activities/doc/simplify-analysis/intent.md) · [Previous Analyst role](https://github.com/HUMANIAM/WebAcademy/blob/60db544248ad68545378bcea4cb3647cb5702ed8/Sajelly/ai_assistant/roles/analysis.md) · [Previous requirements guide](https://github.com/HUMANIAM/WebAcademy/blob/60db544248ad68545378bcea4cb3647cb5702ed8/Sajelly/ai_assistant/guides/requirements.md) |
 | 🔗 Depends on | None |
-| 📦 PR | Not yet created |
+| 📦 PR | [#186](https://github.com/HUMANIAM/WebAcademy/pull/186) |
 
 ## 🎯 Outcome
 

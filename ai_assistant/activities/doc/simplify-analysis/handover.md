@@ -69,6 +69,6 @@ None claimed.
 
 ## 🔗 Review
 
-Early contributor feedback requested to confirm the consolidated contract. CI and task confirmation remain open.
+[PR #186](https://github.com/HUMANIAM/WebAcademy/pull/186). Early contributor feedback requested to confirm the consolidated contract. CI and task confirmation remain open.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Ahmes)
