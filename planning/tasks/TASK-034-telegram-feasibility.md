@@ -8,7 +8,7 @@
 | 🎯 Epic | [EPIC-003](../epics/EPIC-003-telegram-bot/README.md) |
 | 📚 Inputs | [Intent](../../ai_assistant/activities/test/telegram-bot-feasibility/intent.md) · [Experiment guide](../../ai_assistant/activities/test/telegram-bot-feasibility/experiments/README.md) |
 | 🔗 Depends on | None |
-| 📦 PR | [#185](https://github.com/HUMANIAM/WebAcademy/pull/185) |
+| 📦 PR | [#185](https://github.com/HUMANIAM/WebAcademy/pull/185) (plan) · [#190](https://github.com/HUMANIAM/WebAcademy/pull/190) (probe) |
 
 ## 🎯 Outcome
 
