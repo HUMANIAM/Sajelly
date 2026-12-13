@@ -1,7 +1,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
-🧭 **Zorba:** [Ahmes](../../../roles/analysis.md)  
+<img src="../../../assets/zorba.svg" width="28" height="28" alt="🧭"> **Zorba:** [Ahmes](../../../roles/analysis.md)  
 ⚙️ **Assistant:** [ChatGPT](https://chatgpt.com/)
 
 ## 🎯 Why
@@ -13,12 +13,16 @@ Agree on the contract of a simple, independent Telegram communication library.
 
 ## 📦 What
 
+🟢 Introduced · 🟡 Updated · 🔴 Removed
+
 | Capability | Change |
 |---|---|
-| Planning | **🤖 AI assistant**<br>🟢 [Intent](intent.md) · [Product handover](product.md) · [Task](../../../../planning/tasks/TASK-032-telegram-communication.md) |
-| Telegram Bot | **🤖 AI assistant**<br>🟢 [Product definition](../../../tools/telegram_bot/README.md) · [System requirements](../../../tools/telegram_bot/docs/requirements.md) |
+| 🌱 Intent | **🤖 AI assistant**<br>Agree on a client-independent Telegram library.<br>🟢 [intent.md](intent.md) |
+| 📋 Plan | **📁 Project**<br>Track planning and acceptance.<br>🟢 [TASK-032-telegram-communication.md](../../../../planning/tasks/TASK-032-telegram-communication.md) |
+| 🎯 Product | **🤖 AI assistant**<br>Text, audio and interactive buttons.<br>🟢 [telegram_bot/README.md](../../../tools/telegram_bot/README.md)<br>🟢 [product.md](product.md) |
+| 📐 System requirements | **🤖 AI assistant**<br>Send, receive and communication recovery.<br>🟢 [telegram_bot/docs/requirements.md](../../../tools/telegram_bot/docs/requirements.md) |
 
-**Depends on:** none. Replaces the Telegram planning scope of #149; previous PRs are not changed. No architecture, implementation or workflow changes.
+**Depends on:** none.
 
 ## ❓ Open questions
 
@@ -28,44 +32,62 @@ Agree on the contract of a simple, independent Telegram communication library.
 | TG-002: Is normal-session duplicate prevention sufficient, without durable delivery guarantees across restarts? Proposed to keep persistence outside the library; Telegram retains updates for at most 24 hours. | Product Engineer | |
 | TG-002: Should callback clicks be acknowledged automatically without application feedback? Proposed because Telegram requires acknowledgement to dismiss the click indicator. | Product Engineer | |
 
-## 🔍 Self-review
+## 🔍 Zorba self-review
 
-Planning contract drafted against the approved product and [Telegram API](https://core.telegram.org/bots/api). All three capabilities and communication failure outcomes have acceptance conditions. The previous branch's client-specific requirements are not carried forward; they were never merged into main. Questions above remain provisional. Recommend review, not integration.
+🔁 **Verdict:** Approval not recommended. Product is agreed; requirements have unresolved decisions and CI has failed.  
+🟢 **1 praise** · 🔴 **1 issue** · 🔵 **3 questions**  
+📦 **Scope:** Telegram planning documents only.  
+🔖 **Revision:** `866385e6c3a3d13ae4baffde1b677074c4b33358` (planning content; this handover correction does not change it).
+
+### 🟢 Praises
+- [Product and requirements](../../../tools/telegram_bot/docs/requirements.md): all three agreed capabilities and communication recovery have acceptance conditions.
+
+### 🔴 Issues
+1. [CI run 708](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426): five jobs failed. Establish the cause before acceptance; see current gates in the PR.
+
+### 🔵 Questions
+- Three provisional decisions are listed under [Open questions](#-open-questions).
+
+### ✅ Task Definition of Done
+
+- [x] Intent, task and product agreed.
+- [x] Requirements and acceptance conditions drafted.
+- [ ] Resolve open questions and verify the planning outcome.
+- [ ] Complete contribution review and applicable quality gates.
+- [ ] Independent review and contributor acceptance.
 
 ## 🚦 Quality gates
 
-Documentation only; no implementation tests or live Telegram experiment executed. Current CI evidence belongs to the published PR.
+[CI run 708](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426) on `866385e6c3a3d13ae4baffde1b677074c4b33358`. No live Telegram or implementation tests claimed. See PR for current revision results.
 
 <details>
-<summary>🔴 Failed (0 observed)</summary>
+<summary>🔴 Failed (5)</summary>
 
-None observed.
+- [Static analysis](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426/job/150949135749): cause unverified; inspect logs.
+- [Dependency security](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426/job/150949135886): cause unverified; inspect logs.
+- [Code security](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426/job/150949135926): cause unverified; inspect logs.
+- [Lint and format](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426/job/150949135935): cause unverified; inspect logs.
+- [Tests](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426/job/150949135976): cause unverified; inspect logs.
 
 </details>
 
 <details>
-<summary>⚪ Pending (unverified)</summary>
-
-CI and independent review not yet verified.
+<summary>⚪ Pending (0)</summary>
 
 </details>
 
 <details>
-<summary>🔵 Running (0 observed)</summary>
-
-None observed.
+<summary>🔵 Running (0)</summary>
 
 </details>
 
 <details>
-<summary>🟢 Passed (0 claimed)</summary>
-
-No executable verification claimed.
+<summary>🟢 Passed (0)</summary>
 
 </details>
 
 ## 🔗 Review
 
-Independent and contributor acceptance pending.
+[PR #183](https://github.com/HUMANIAM/WebAcademy/pull/183). Independent and contributor acceptance pending.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Ahmes)
