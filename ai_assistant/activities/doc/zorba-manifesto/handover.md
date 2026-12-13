@@ -4,11 +4,11 @@
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
 <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Shared engineering guidance](../../../roles/engineering_activity.md) (no specialist role)  
-⚙️ **Assistant:** [ChatGPT](https://chatgpt.com/)
+⚙️ **Assistant:** [Codex](https://openai.com/codex/)
 
 ## 🎯 Why
 
-Make the team's shared purpose and philosophy visible to every contributor.
+Let readers see the original Zorba illustration at the end of the manifesto.
 
 **Intent:** [Approved intent](intent.md)  
 **Task:** [Task and Definition of Done](task.md)
@@ -19,8 +19,8 @@ Make the team's shared purpose and philosophy visible to every contributor.
 
 | Capability | Change |
 |---|---|
-| Manifesto | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>Preserve the agreed manifesto with its original branding.<br>🟢 [manifesto.md](../../../manifesto.md)<br>🟡 [ai_assistant/README.md](../../../README.md) |
-| Activity | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>🟢 [intent.md](intent.md)<br>🟢 [task.md](task.md)<br>🟢 [handover.md](handover.md) |
+| Manifesto illustration | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>The last line of the [manifesto](../../../manifesto.md) already embeds this path. Review the illustration there at full size.<br>🟢 [assets/zorba-manifesto.png](../../../assets/zorba-manifesto.png) |
+| Verification | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>Record completion of the image follow-up and the original file identity.<br>🟡 [task.md](task.md) · 🟡 [handover.md](handover.md) |
 
 **Depends on:** none.
 
@@ -32,16 +32,16 @@ Make the team's shared purpose and philosophy visible to every contributor.
 - [x] Intent and task agreed.
 - [x] Agreed manifesto preserved with original Zorba icon.
 - [x] Manifesto discoverable from the README.
-- [ ] Original PNG uploaded unchanged to `assets/zorba-manifesto.png`.
-- [ ] Image renders at the end of the manifesto.
-- [ ] Expected outcome delivered and verified.
-- [ ] Self-review completed.
+- [x] Original PNG uploaded unchanged to `assets/zorba-manifesto.png`.
+- [x] Image renders at the end of the manifesto.
+- [x] Expected outcome delivered and verified.
+- [x] Self-review completed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.
 
 ## 🚦 Quality gates
 
-Documentation only. Original image exists locally but binary transfer to GitHub is unavailable through the current connection. Upload the unchanged PNG at the linked path before approval. Expected Git blob SHA: `aa30e89cb62b05039f90d5a6eef795ef93da0e6f`. Local runtime tests not run. CI evidence pending.
+The final Markdown image points to a 1536 × 1024 PNG that decodes successfully. Its Git blob matches the original recorded for this activity, `aa30e89cb62b05039f90d5a6eef795ef93da0e6f`. The published handover links the CI results for this revision.
 
 <details>
 <summary>🔴 Failed (0)</summary>
@@ -67,4 +67,4 @@ Documentation only. Original image exists locally but binary transfer to GitHub 
 
 Independent review pending.
 
-Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, shared engineering guidance)
+Sign-off: [Codex](https://openai.com/codex/) (Zorba, shared engineering guidance)
