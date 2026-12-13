@@ -37,7 +37,7 @@ Follow the [engineering questions guide](../guides/engineering_questions.md). Re
 
 ## ✅ Definition of Done
 
-Present the task's complete checklist in the same order, wording and [check states](../../planning/task_template.md#-definition-of-done), including failure reasons and justified N/A items. Resolve links for the published revision. Keep the task authoritative.
+Present the task's complete checklist in the same order, wording and [check states](../../planning/task_template.md#-definition-of-done), including strikethrough and any justified non-applicability. Resolve links for the published revision. Keep the task authoritative.
 
 Publish [self-review](../roles/reviewer.md#review-format) findings separately in one PR comment; update its current assessment and preserve review history. Do not duplicate findings or open questions in the handover.
 

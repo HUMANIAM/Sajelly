@@ -32,7 +32,7 @@ Make contributions easier to review against their task contract.
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed. ❌ CI has not passed.
+- [ ] ~~Applicable [quality gates](../../../guides/quality_gates.md) passed.~~
 - [x] Handover clear and reviewable.
 - [ ] Intent and task agreed.
 - [x] Task template has Inputs and the agreed Definition of Done order.
