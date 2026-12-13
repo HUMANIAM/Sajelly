@@ -28,7 +28,7 @@ Enable users to communicate with Sajelly through Telegram.
 
 | Question | Ask whom? | Answer |
 |---|---|---|
-| Rich messages: send a client-composed card with text, product icons, a table and action buttons. Preserve layout and actions within Telegram's supported formatting. Confirm rendering and whether editing the same card is needed in TASK-034. | Product Engineer | |
+| TG-001: Rich message card is proposed in the draft. Confirm supported layout, rendering and whether editing the same card is needed in TASK-034. | Product Engineer | |
 | TG-003: If Telegram may have accepted a send but the response is lost, is reporting uncertain delivery without resending correct? Proposed to avoid duplicates; retry safe failures within the timeout. | Product Engineer | |
 | TG-002: Is normal-session duplicate prevention sufficient, without durable delivery guarantees across restarts? Proposed to keep persistence outside the library; Telegram retains updates for at most 24 hours. | Product Engineer | |
 | TG-002: Acknowledge clicks to Telegram without application feedback? Proposed yes. If acknowledgement fails, preserve the click and report the failure without repeating the action. | Product Engineer | |
