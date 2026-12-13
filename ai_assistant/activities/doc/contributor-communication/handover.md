@@ -8,14 +8,14 @@
 
 ## 🎯 Why
 
-Make every engineering artifact understandable to the person who owns and evolves it.
+Make engineering work understandable, from discovery to handover.
 
 **Intent:** [Approved intent](intent.md)  
 **Task:** [Task and Definition of Done](task.md)
 
 ## 📦 What
 
-Read the execution modes and shared principle, then the writing and question-routing guides. The handover shows how to communicate decisions.
+Read the shared principles and execution modes, then the communication and experiment guides.
 
 🟢 Introduced · 🟡 Updated · 🔴 Removed
 
@@ -24,6 +24,7 @@ Read the execution modes and shared principle, then the writing and question-rou
 | Shared contract | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>Define manual and auto execution at the entry point; connect the communication principle to every role.<br>🟡 [ai_assistant/README.md](../../../README.md)<br>🟡 [workflow/README.md](../../../workflow/README.md) |
 | Communication | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>One guide in contribution, with the agreed principles and existing conventions.<br>🟡 [contribution/writing_guide.md](../../../contribution/writing_guide.md)<br>🟡 [contribution/README.md](../../../contribution/README.md) |
 | Questions and decisions | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>Who asks whom, author access and open questions.<br>🟡 [guides/engineering_questions.md](../../../guides/engineering_questions.md) |
+| Experimentation | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>Discover solutions and trade-offs with focused, structured experiments.<br>🟢 [guides/experiment.md](../../../guides/experiment.md) |
 | Navigation | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>Update references and link the handover to the execution modes.<br>🟡 [contribution/handover.md](../../../contribution/handover.md)<br>🟡 [roles/reviewer.md](../../../roles/reviewer.md)<br>🟡 [guides/README.md](../../../guides/README.md) |
 | Activity | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant**<br>Record the scope and completion conditions.<br>🟢 [intent.md](intent.md)<br>🟢 [task.md](task.md)<br>🟢 [handover.md](handover.md) |
 
@@ -47,6 +48,7 @@ Read the execution modes and shared principle, then the writing and question-rou
 - [x] Role-to-role question routing and author access are explicit.
 - [x] Manual and auto execution modes are defined at the engineering entry point and linked from the workflow.
 - [x] Handover identifies the actual role and exposes provisional auto-mode decisions as questions.
+- [x] Experiment guide defines focused discovery, structured code and observable results; production transition is excluded.
 - [x] Expected outcome delivered and verified by document inspection.
 - [ ] Self-review completed.
 - [ ] Review findings resolved.
