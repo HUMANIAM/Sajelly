@@ -47,7 +47,7 @@ Claude Code and Codex reach Zorba through their entry files when configured. Cha
 
 ## 📁 Project registration
 
-Shared work: [Planning](planning/) and [Activities](ai_assistant/activities/).
+Shared work: [Planning](planning/) and [Activities](ai_assistant/activities/). In a shared activity, prefix frontend artifacts with `frontend-` (for example, `frontend-verification-report.md`). Unprefixed artifacts are shared or belong to the backend.
 
 | Engineering role | Project artifacts |
 |---|---|

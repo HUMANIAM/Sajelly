@@ -72,7 +72,7 @@ Software engineering follows the same discipline. This is not a ceremony.
 
 ## 🤝 Roles and contributions
 
-Humans and AI can exercise these roles together. The Egyptian names symbolize modern engineering responsibilities. Project artifacts hold the system's knowledge; Zorba artifacts communicate the activity and its contributions. The paths below illustrate a project layout, not a required directory structure. Keep each fact with its owner.
+Humans and AI can exercise these roles together. The Egyptian names symbolize modern engineering responsibilities. The project owns both its system knowledge and its activity records. The project’s `ZORBA.md` identifies where each belongs.
 
 ### 👤 Contributor
 
@@ -82,7 +82,7 @@ Express intent as the client, contribute as an engineer, and review and accept t
 
 Any specialist can [clarify intent](../roles/intent_clarification.md) with the author. Break the work into steps, show what comes first and how to verify the result.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
 | Epics and tasks | `intent.md` |
 
@@ -92,17 +92,17 @@ Any specialist can [clarify intent](../roles/intent_clarification.md) with the a
 
 Understand people's needs and define a useful product.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
-| `docs/product/` | `product.md` |
+| Product definition | `product.md` |
 
 #### 📋 [Ahmes: Requirements analysis](../roles/analysis.md)
 
 Specify what the system must do and how acceptance is defined.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
-| `docs/requirements/` | `analysis.md` |
+| System requirements | `analysis.md` |
 
 ### 📐 Design
 
@@ -110,23 +110,23 @@ Specify what the system must do and how acceptance is defined.
 
 Define the system's structure and responsibilities.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
-| `docs/architecture/` | `architecture.md` |
+| Architecture | `architecture.md` |
 
 #### 📐 [Senenmut: Production design](../roles/design.md)
 
 Define software structure, interfaces and interactions.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
-| `docs/design/` | `design.md` |
+| Component design | `design.md` |
 
 #### 🧪 [Menna: Test design](../roles/testing.md)
 
 Design verification from the requirements and approved production design.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
 | Requirement verification links | `testing.md`, `verification-report.md` |
 
@@ -136,9 +136,9 @@ Design verification from the requirements and approved production design.
 
 Realize production and test software with equal engineering quality.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
-| `source/`, `tests/` | Update `verification-report.md` with RED and GREEN evidence |
+| Source and tests | Update `verification-report.md` with RED and GREEN evidence |
 
 #### 🧪 Menna + 📋 Ahmes: Verification
 
@@ -178,7 +178,7 @@ Imhotep realizes one software capability per PR, using the approved requirements
 - 🟢 **GREEN:** Implement the behavior and run the tests and quality gates. Push RED and GREEN separately and update the same verification report with actual results.
 - ✅ **Verification:** Menna and Ahmes assess the tests and evidence against the agreed requirements. The contributor reviews and accepts the contribution or returns feedback.
 
-Independent subsystem paths can proceed against agreed contracts. Verify their collaboration in an integration PR. Independent frontend work uses its own `frontend-verification-report.md`; historical reports remain where they are.
+Independent subsystem paths can proceed against agreed contracts. Verify their collaboration in an integration PR. Keep verification evidence identifiable for each independently developed subsystem.
 
 ### 🚀 Delivery and operation
 
@@ -190,7 +190,7 @@ Follow [one phase per review](../guides/README.md#one-phase-per-review) and the 
 
 You are a contributor whenever you bring a problem, an idea, a question or a piece of engineering knowledge. You can contribute once or keep building with us.
 
-1. Start with [Zorba](../../ZORBA.md). Explain what you want and why, in your own words.
+1. Start with the project’s `ZORBA.md`. Explain what you want and why, in your own words.
 2. Agree on the intent and use the roles and workflows that help you realize it.
 3. Share your contribution for [review](../contribution/README.md). Help others understand it, learn from feedback and carry the knowledge forward.
 
