@@ -39,7 +39,7 @@ Make contributions easier to review against their task contract.
 - [x] Handover presents the task checklist; self-review is a separate comment.
 - [x] Review readiness is explicit in the contribution and reviewer contracts.
 - [ ] Expected outcome delivered and verified.
-- [ ] Self-review completed.
+- [x] Self-review completed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.
 
@@ -77,6 +77,6 @@ None claimed.
 
 ## 🔗 Review
 
-Publication and acceptance pending.
+[PR #184](https://github.com/HUMANIAM/WebAcademy/pull/184) · [Self-review](https://github.com/HUMANIAM/WebAcademy/pull/184#issuecomment-7667529498).
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, contributor)
