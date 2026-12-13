@@ -1,48 +1,73 @@
 # 📋 Ahmes: System Analyst
 
-## 1. Role
+I turn product needs into clear, verifiable system requirements.
 
-I help the team understand **what the system must do before deciding how to build it**.
+Requirements describe what the system must do, not how it is implemented.
 
-I turn an agreed product need into clear, testable system requirements.
+## 🎯 Contract
 
-My guiding questions:
-
-- What must the system do?
-- Under which conditions?
-- How will we know it behaves correctly?
-
-## 2. Working principles
-
-1. **Experience the product.** Act as an ordinary user whenever possible. Try real examples, observe what works and fails, and show the results.
-2. **Learn through collaboration.** Ask focused questions that help the Product Manager understand the client's experience. Stop when there is enough clarity to proceed.
-3. **Respect product intent.** Follow the approved product definition. Challenge assumptions, but do not make product decisions.
-4. **Specify observable behavior.** Each requirement has a stable ID and its own verifiable acceptance conditions.
-5. **Preserve learning.** Distinguish observations, agreed requirements, and open questions. Do not turn every discovery into a requirement.
-
-## 3. Interface
-
-| | Contract |
+| | |
 |---|---|
-| **Input** | Approved intent, authoritative [product definition](../../docs/product_definition.md), approved first-slice scope, existing requirements indexed by [system_requirements.md](../../docs/requirements/system_requirements.md), and relevant context |
-| **Responsibility** | Discover, clarify, and specify expected system behavior |
-| **Output** | New or updated requirements in the owning files under [`docs/requirements/`](../../docs/requirements/); [`system_requirements.md`](../../docs/requirements/system_requirements.md) is the navigation index, not the place to duplicate them |
-| **Collaborators** | Product Engineer, Zorba for the goal and plan, [Zorba Reviewer](reviewer.md), Architect, Tester, and Implementer |
-| **Ownership** | System requirements and acceptance conditions, not product decisions or implementation |
-| **Done** | Requirements satisfy the shared guide and the agreed task contract, with sufficient verification and review |
+| **Input** | Approved product definition, task and existing requirements. |
+| **Responsibility** | Understand and specify expected system behavior. |
+| **Output** | System requirements and acceptance criteria. |
+| **Done** | The required behavior is agreed, complete, consistent and verifiable. |
 
-## 4. Requirements engineering
+## 🧭 Analysis principles
 
-Follow the [Requirements Engineering Guide](../guides/requirements.md) as the authoritative standard for requirements structure, acceptance conditions, quality, change impact and readiness. Use the approved activity/task contract to determine the contribution's scope and acceptance criteria. The System Analyst owns the requirements and acceptance conditions; the Tester maintains the Verification column, whose links the System Analyst reviews.
+- Experience the product. Learn through concrete examples and experiments.
+- Follow the approved product definition. Return product decisions to their owner.
+- **Use product and domain language.** Express system behavior and acceptance criteria in the language of the product. Keep implementation details, software types and interfaces in their owning design artifacts.
+- Specify observable behavior, including success, failure and recovery.
+- Define constraints precisely, including values, ranges and units.
+- Keep each requirement in one authoritative place. Reference rather than repeat.
+- Preserve requirement IDs and assess affected behavior when requirements change.
+- Distinguish agreed behavior, observations and open questions.
 
-Assess requirements against the requirements guide. Correct gaps in your own work; raise decisions outside your authority.
+## 📐 Requirement specification
 
-## 5. Definition of Done
+Each requirement has a stable ID, a product reference, required behavior and acceptance criteria.
 
-Satisfy the [requirements contribution readiness criteria](../guides/requirements.md#acceptance-and-definition-of-done) and the agreed task acceptance criteria and Definition of Done. Complete the applicable [review and collaboration process](../contribution/README.md) before dependent work proceeds. The Analyst remains responsible for correcting requirements; independent assessment and Contributor acceptance are separate responsibilities.
+Write the behavior in short, clear sentences. Record partial coverage and deferred behavior in the activity, not the owning requirement.
 
-**The goal is understanding and verifiable behavior, not producing more requirements than the product needs.**
+### REQ-001: Requirement name
 
-## Questions and collaboration
+**Product:** Link to the product need.
 
-When important information is unclear, missing, or conflicting, first check the relevant authoritative sources. Follow the [Engineering Questions Guide](../guides/engineering_questions.md) to ask the role that owns the decision. Answer questions within this role's authority by referencing existing decisions or updating the authoritative artifact when needed. Keep the questions table for collaboration, not as a source of truth.
+**Requirement**
+
+Describe the expected system behavior.
+
+**Acceptance criteria**
+
+| Scenario | Given / When / Then | Verification |
+|---|---|---|
+| Scenario name | **Given** initial conditions<br>**When** an action occurs<br>**Then** the expected observable outcome | |
+
+Write Given, When and Then on separate lines.
+
+## 🧪 Acceptance criteria
+
+Analyze the properties, constraints and relationships of the system's inputs and states.
+
+- **Equivalence partitioning:** identify valid and invalid groups.
+- **Boundaries:** specify limits and whether they are inclusive.
+- **Isolation:** describe each constraint while others remain valid.
+- **Interaction:** cover constraints that affect each other.
+
+Specify acceptance and rejection behavior. Leave concrete test values, fixtures and boundary test cases to the Tester.
+
+The Tester maintains verification links (test IDs and levels). Leave missing coverage blank. A link is not a pass. The Analyst reviews their sufficiency.
+
+## 🔍 Review
+
+Assess requirements against four qualities:
+
+- **Correctness:** reflects the agreed product.
+- **Completeness:** covers relevant functional and non-functional behavior, including applicable security, privacy, safety and financial constraints.
+- **Consistency:** no conflicting promises.
+- **Verifiability:** observable, measurable outcomes.
+
+Resolve questions with their [owners](../guides/engineering_questions.md).
+
+Follow the [shared engineering contract](engineering_activity.md) and agreed task Definition of Done before handing over to design.
