@@ -32,64 +32,57 @@ Agree on the contract of a simple, independent Telegram communication library.
 | TG-002: Is normal-session duplicate prevention sufficient, without durable delivery guarantees across restarts? Proposed to keep persistence outside the library; Telegram retains updates for at most 24 hours. | Product Engineer | |
 | TG-002: Should callback clicks be acknowledged automatically without application feedback? Proposed because Telegram requires acknowledgement to dismiss the click indicator. | Product Engineer | |
 
-## 🔍 Zorba self-review
+## ✅ Definition of Done
 
-🔁 **Verdict:** Approval not recommended. Open requirements decisions, failed CI and GitHub milestone setup remain.  
-🟢 **1 praise** · 🔴 **2 issues** · 🔵 **3 questions**  
-📦 **Scope:** Telegram planning documents only.  
-🔖 **Revision:** `866385e6c3a3d13ae4baffde1b677074c4b33358` (previous planning review; epic organization added subsequently).
-
-### 🟢 Praises
-- [Product and requirements](../../../tools/telegram_bot/docs/requirements.md): all three agreed capabilities and communication recovery have acceptance conditions.
-
-### 🔴 Issues
-1. [CI run 708](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426): five jobs failed. Establish the cause before acceptance; see current gates in the PR.
-
-2. [PR #183](https://github.com/HUMANIAM/WebAcademy/pull/183): assignee and labels corrected; GitHub milestone creation is unavailable through the connected tools. Epic and task are linked in the repository. Milestone setup remains open.
-
-### 🔵 Questions
-- Three provisional decisions are listed under [Open questions](#-open-questions).
-
-### ✅ Task Definition of Done
-
-- [x] Intent, task and product agreed.
-- [x] Requirements and acceptance conditions drafted.
-- [ ] Resolve open questions and verify the planning outcome.
-- [ ] Complete contribution review and applicable quality gates.
-- [ ] Independent review and contributor acceptance.
+- [ ] [Contribution guide](../../../contribution/README.md) followed.
+- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
+- [x] Handover clear and reviewable.
+- [x] Intent and task agreed.
+- [x] Product definition agreed; the library is independent of its clients.
+- [ ] System requirements and acceptance conditions agreed; cover the agreed capabilities without client-specific behavior.
+- [ ] Expected outcome delivered and verified.
+- [x] Self-review completed.
+- [ ] Review findings resolved.
+- [ ] Contribution accepted.
 
 ## 🚦 Quality gates
 
-[CI run 708](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426) on `866385e6c3a3d13ae4baffde1b677074c4b33358`. No live Telegram or implementation tests claimed. See PR for current revision results.
+[CI run 710](https://github.com/HUMANIAM/WebAcademy/actions/runs/49076040589) failed on `aa578ac7cefd1d90431ef7c3f27f93ce24df0a4e`. Cause unverified; see current gates in the PR. No live Telegram verification claimed.
 
 <details>
 <summary>🔴 Failed (5)</summary>
 
-- [Static analysis](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426/job/150949135749): cause unverified; inspect logs.
-- [Dependency security](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426/job/150949135886): cause unverified; inspect logs.
-- [Code security](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426/job/150949135926): cause unverified; inspect logs.
-- [Lint and format](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426/job/150949135935): cause unverified; inspect logs.
-- [Tests](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426/job/150949135976): cause unverified; inspect logs.
+- [Tests](https://github.com/HUMANIAM/WebAcademy/actions/runs/49076040589/job/150960196938)
+- [Dependency security](https://github.com/HUMANIAM/WebAcademy/actions/runs/49076040589/job/150960197133)
+- [Static analysis](https://github.com/HUMANIAM/WebAcademy/actions/runs/49076040589/job/150960197147)
+- [Code security](https://github.com/HUMANIAM/WebAcademy/actions/runs/49076040589/job/150960197183)
+- [Lint and format](https://github.com/HUMANIAM/WebAcademy/actions/runs/49076040589/job/150960197225)
 
 </details>
 
 <details>
 <summary>⚪ Pending (0)</summary>
 
+None.
+
 </details>
 
 <details>
 <summary>🔵 Running (0)</summary>
+
+None.
 
 </details>
 
 <details>
 <summary>🟢 Passed (0)</summary>
 
+None.
+
 </details>
 
 ## 🔗 Review
 
-[PR #183](https://github.com/HUMANIAM/WebAcademy/pull/183). Independent and contributor acceptance pending.
+[PR #183](https://github.com/HUMANIAM/WebAcademy/pull/183). [Self-review](https://github.com/HUMANIAM/WebAcademy/pull/183#issuecomment-7667505376) · [Review tracker](https://github.com/HUMANIAM/WebAcademy/pull/183#issuecomment-7666944283).
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Ahmes)

@@ -4,8 +4,9 @@
 |---|---|
 | 👤 Contributor | Ibrahim |
 | 📅 Created | 2026-12-12 |
-| 🚦 Status | 🔎 In review |
+| 🚦 Status | 🟡 In progress |
 | 🎯 Epic | [EPIC-003](../epics/EPIC-003-telegram-bot/README.md) |
+| 📚 Inputs | [Intent](../../ai_assistant/activities/feature/telegram-bot/intent.md) · [Approved product](../../ai_assistant/tools/telegram_bot/README.md) · [Telegram Bot API](https://core.telegram.org/bots/api) |
 | 🔗 Depends on | None |
 | 📦 PR | [#183](https://github.com/HUMANIAM/WebAcademy/pull/183) |
 
@@ -26,12 +27,13 @@ Sajelly and Zorba are clients, not part of this planning scope. Architecture, de
 
 ## ✅ Definition of Done
 
-- [x] Product definition agreed; the library is independent of its clients.
-- [x] System requirements and acceptance conditions cover the agreed capabilities without client-specific behavior. (Draft; review pending.)
-- [x] Intent and task agreed.
-- [ ] Expected outcome delivered and verified.
-- [ ] Self-review completed.
 - [ ] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../ai_assistant/guides/quality_gates.md) passed.
+- [x] Handover clear and reviewable.
+- [x] Intent and task agreed.
+- [x] Product definition agreed; the library is independent of its clients.
+- [ ] System requirements and acceptance conditions agreed; cover the agreed capabilities without client-specific behavior.
+- [ ] Expected outcome delivered and verified.
+- [x] Self-review completed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.
