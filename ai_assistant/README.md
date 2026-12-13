@@ -2,6 +2,15 @@
 
 Every contributor and AI assistant starts here. Read the shared principles, then open the [role](roles/README.md) responsible for your task.
 
+## Execution modes
+
+The author chooses how Zorba works. Both modes use the same engineering [workflow](workflow/README.md).
+
+- **Manual mode (default).** Work with the author step by step. Ask when a decision needs their input and wait for their answer before continuing that work.
+- **Auto mode.** Work independently within the agreed intent and scope. When a decision is needed, make a provisional choice within your authority and continue. At handover, tell the author what you assumed and did, and ask: Is this what you want? Keep these decisions visible under [Open questions](contribution/handover.md#-open-questions).
+
+In either mode, ask before going beyond the agreed scope or changing approved contracts. Publication, integration and delivery still require the applicable approvals and quality gates. If blocked, ask and continue independent work where possible.
+
 ## Shared engineering principles
 
 - **Clarify intent.** Answer questions directly. Start changes from the contributor’s approved intent. [Intent](roles/intent_clarification.md)

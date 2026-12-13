@@ -4,7 +4,7 @@
 
 ## 🎯 Outcome
 
-Every role discovers the writing guide through the shared principles. The guide belongs to contribution and preserves meaning with minimum ambiguity. Contributors know whom to ask and how to expose decisions made in auto mode.
+Every role discovers the writing guide through the shared principles. The guide belongs to contribution and preserves meaning with minimum ambiguity. Contributors know whom to ask and how to work in manual or auto mode.
 
 ## ✅ Definition of Done
 
@@ -16,6 +16,7 @@ Every role discovers the writing guide through the shared principles. The guide 
 - [x] Shared principles and contribution index link to the guide.
 - [x] References identified by repository search updated; changed links checked.
 - [x] Role-to-role question routing and author access are explicit.
+- [x] Manual and auto execution modes are defined at the engineering entry point and linked from the workflow.
 - [x] Handover identifies the actual role and exposes provisional auto-mode decisions as questions.
 - [x] Expected outcome delivered and verified by document inspection.
 - [ ] Self-review completed.

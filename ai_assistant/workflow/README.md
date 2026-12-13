@@ -1,6 +1,6 @@
 # 🗺️ Zorba Workflow
 
-Work starts from human intent, moves through planning, design and realization, and returns to the contributor with evidence.
+Work starts from human intent, moves through planning, design and realization, and returns to the contributor with evidence. The author chooses the [execution mode](../README.md#execution-modes).
 
 ## 🔄 Workflow overview
 

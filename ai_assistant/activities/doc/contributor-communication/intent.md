@@ -10,7 +10,7 @@ Move the writing guide into contribution and connect it to the shared engineerin
 
 We need to know who to reach out to when we have questions. Each role should communicate with the roles whose knowledge it needs. Anyone can reach out to the author. The author gives the intent, reviews the work and gives feedback.
 
-In auto mode, tell me what you assumed and did, and ask me whether that is what I want. Keep these questions visible in the handover. Identify the human author, the actual Zorba role and the assistant separately. Keep the guidance simple.
+In auto mode, tell me what you assumed and did, and ask me whether that is what I want. Keep these questions visible in the handover. Identify the human author, the actual Zorba role and the assistant separately. Keep the guidance simple. Manual and auto execution are part of how Zorba works. Explain both at the beginning of the AI assistant README, not inside engineering questions.
 
 ## 🤝 Review
 
