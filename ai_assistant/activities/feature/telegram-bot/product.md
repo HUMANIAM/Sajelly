@@ -1,3 +1,9 @@
 # 🎯 Product handover
 
-[Product definition](../../../tools/telegram_bot/README.md) retains the agreed single-agent, text-only MVP. The Telegram library communicates; the daemon controls execution. No new product capability was introduced. Autonomous execution authorized; decisions remain provisional until review.
+**Status:** Approved by Ibrahim on 2026-12-13.
+
+[Product definition](../../../tools/telegram_bot/README.md) owns the agreed capabilities and boundaries.
+
+**Next:** Ahmes — align system requirements with the approved product. Existing requirements and design remain outdated.
+
+Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Ptahhotep)
