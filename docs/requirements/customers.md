@@ -1,40 +1,35 @@
 # Customer Requirements
 
-These requirements define customer information, uniqueness, and identification across Sajelly, independently of how customer information is provided.
-
 ### CUST-001 — Customer Information
 
 **Requirement**
 
-Sajelly shall maintain the following customer information:
+Sajelly keeps each customer's first and last names. Both are required when saving. Middle name and an identifying note, such as a nickname, occupation, location or relationship, are optional.
 
-- First name — mandatory.
-- Last name — mandatory.
-- Middle name — optional.
-- Identifying note — optional, such as occupation, location, nickname, or relationship.
+**Acceptance criteria**
 
-**Acceptance Criteria**
-
-- **Given** a customer with first and last names, **when** middle name and identifying note are absent, **then** the customer information is valid.
-- **Given** a customer missing either first or last name, **when** saving is attempted, **then** saving is blocked and the missing information is identified.
-- **Given** a customer with a middle name or identifying note, **when** the customer is saved and retrieved, **then** those details are preserved.
+| Scenario | Given / When / Then | Verification |
+|---|---|---|
+| 👤 Required names | **Given** a customer has a first and last name but no middle name or identifying note<br>**When** Sajelly checks the customer information<br>**Then** the names satisfy the required customer information. |  |
+| ❌ Missing name | **Given** a customer's first or last name is missing<br>**When** the user attempts to save the customer<br>**Then** Sajelly blocks saving and identifies the missing name. |  |
+| 📝 Optional details | **Given** a customer has a middle name or identifying note<br>**When** the user saves and retrieves the customer<br>**Then** Sajelly returns those details unchanged. |  |
 
 ### CUST-002 — Customer Uniqueness
 
 **Requirement**
 
-The combination of first name, optional middle name, last name, and optional identifying note shall uniquely identify a customer within the business.
+Within a business, Sajelly identifies a customer by the combination of first name, optional middle name, last name and optional identifying note.
 
-Sajelly shall not create two customers with identical identifying information.
+Two customers may share a name, but they must differ in at least one of these details. Sajelly prevents duplicate customers.
 
-Customers may share the same name when their complete identifying information differs.
+**Acceptance criteria**
 
-**Acceptance Criteria**
-
-- **Given** two customers with identical names but different identifying notes, **when** both are saved, **then** they have distinct customer identities.
-- **Given** an existing customer, **when** creating another customer with identical identifying information, **then** Sajelly prevents duplicate creation and identifies the existing customer.
-- **Given** two distinct people with identical identifying information, **when** the user attempts to register the second person, **then** Sajelly requests additional distinguishing information.
-- **Given** a correction to customer information that would duplicate another customer's identifying combination, **when** the correction is validated, **then** the conflicting change is blocked and clarification is requested.
+| Scenario | Given / When / Then | Verification |
+|---|---|---|
+| 👥 Same name | **Given** two customers share a name but have different identifying notes<br>**When** the user saves both customers<br>**Then** Sajelly keeps them as distinct customers. |  |
+| 🔁 Duplicate | **Given** a customer already exists with the same identifying details<br>**When** the user attempts to create another customer with those details<br>**Then** Sajelly prevents duplicate creation and identifies the existing customer. |  |
+| ❓ Different person | **Given** two different people have identical identifying details<br>**When** the user attempts to register the second person<br>**Then** Sajelly asks for another detail to tell them apart. |  |
+| ✏️ Conflicting correction | **Given** a correction would give a customer the same identifying details as another customer<br>**When** Sajelly checks the correction<br>**Then** Sajelly blocks the change and asks for clarification. |  |
 
 ### CUST-003 — Identify and Resolve Existing Customers
 
@@ -42,22 +37,19 @@ Customers may share the same name when their complete identifying information di
 
 **Requirement**
 
-Sajelly shall help users identify the intended customer when searching, selecting, or confirming customer information.
+When a user searches for a customer, Sajelly shows matching customers and their available identifying details. If several customers match, Sajelly asks which person the user means before associating financial records.
 
-- Present matching customers with their available identifying information, including the identifying note.
-- Ask for clarification when multiple customers could match the user's intent.
-- When a new customer's identifying information matches an existing customer, ask whether the user means the existing customer or a different person.
-- Never associate financial records with an ambiguously identified customer.
-- Use a stable internal `customer_id` for customer and financial record associations, independent of changes to customer names or identifying notes.
-- Preserve the customer's internal identity and existing record associations when correcting their identifying information.
+When the details of a new customer match an existing customer, Sajelly asks whether they are the same person or different people.
 
-Replacing an existing customer's saved information shall follow the confirmation requirements in [Draft Requirements](drafts.md).
+Sajelly maintains a stable customer identity independent of names and identifying notes. Correcting those details does not change who owns the existing records. Replacing saved information follows [Draft Requirements](drafts.md).
 
-**Acceptance Criteria**
+**Acceptance criteria**
 
-- **Given** multiple customers with the same name but different identifying information, **when** the user searches for that name, **then** Sajelly presents the matching customers with their available distinguishing details.
-- **Given** multiple possible matches, **when** the user has not identified the intended customer, **then** Sajelly requests clarification before associating financial information.
-- **Given** a single unambiguously identified customer, **when** the user selects that customer, **then** Sajelly resolves their internal identity without unnecessary clarification.
-- **Given** an existing customer with matching identifying information, **when** the user intends to register a different person, **then** Sajelly asks for additional distinguishing information rather than merging or overwriting the existing record.
-- **Given** a customer whose name is corrected, **when** the valid correction is applied, **then** their `customer_id` and existing financial associations remain unchanged.
-- **Given** an identified existing customer, **when** the user requests replacement of saved information, **then** Sajelly follows the explicit review and confirmation process defined in [Draft Requirements](drafts.md).
+| Scenario | Given / When / Then | Verification |
+|---|---|---|
+| 🔍 Search | **Given** customers share a name but have different identifying details<br>**When** the user searches for that name<br>**Then** Sajelly shows the matching customers and their available distinguishing details. |  |
+| ❓ Several matches | **Given** several customers could match the user's description<br>**When** the user has not identified which customer they mean<br>**Then** Sajelly asks for clarification before associating financial records. |  |
+| ✅ One customer | **Given** the intended customer is unambiguous<br>**When** the user selects that customer<br>**Then** Sajelly identifies that customer without unnecessary questions. |  |
+| 👥 Different customer | **Given** the supplied details match an existing customer<br>**When** the user says they mean another person<br>**Then** Sajelly asks for distinguishing information without merging or overwriting records. |  |
+| ✏️ Name correction | **Given** an existing customer has financial records and a valid name correction<br>**When** the user confirms the correction<br>**Then** Sajelly retains the same customer identity and all existing record associations. |  |
+| 📝 Replace details | **Given** the intended existing customer is identified<br>**When** the user requests replacement of saved information<br>**Then** Sajelly follows the review and confirmation process in [Draft Requirements](drafts.md). |  |

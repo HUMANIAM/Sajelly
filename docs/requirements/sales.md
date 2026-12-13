@@ -1,72 +1,60 @@
 # Sales Requirements
 
-These requirements define sale information, financial rules, and consistency independently of how the information is provided.
-
 ### SALE-001 — Sale Information
 
 **Requirement**
 
-Sajelly shall maintain the following information for a sale:
+Sajelly keeps each sale's products, total, initial payment (عربون), remaining balance and currency (EGP). A sale contains at least one product and belongs to a customer identified under [Customer Requirements](customers.md).
 
-- One or more products.
-- Total amount.
-- Initial payment (عربون).
-- Remaining balance.
-- Currency (EGP).
-
-Each sale shall be associated with a customer identified according to [Customer Requirements](customers.md).
-
-**Acceptance Criteria**
+**Acceptance criteria**
 
 | Scenario | Given / When / Then | Verification |
-| --- | --- | --- |
-| One product, complete details | **Given** a sale with one product and complete financial details<br>**When** the sale is validated<br>**Then** its information is available for review. | — |
-| Several products | **Given** a sale with multiple products<br>**When** the sale is saved and retrieved<br>**Then** all products remain associated with the same sale and customer. | — |
-| Missing products or amounts | **Given** a sale missing products, total, or initial payment<br>**When** confirmation is attempted<br>**Then** saving is blocked and the missing information is identified. | — |
-| Confirmed sale retrieved | **Given** a confirmed sale<br>**When** it is retrieved<br>**Then** its products, financial details, and customer association are preserved. | — |
+|---|---|---|
+| 🧾 One product | **Given** a sale contains one product and complete valid financial details<br>**When** Sajelly checks the sale<br>**Then** the sale is available for review. |  |
+| 📦 Several products | **Given** a sale contains several products<br>**When** the user saves and retrieves the sale<br>**Then** Sajelly keeps every product associated with that sale and customer. |  |
+| ❌ Missing information | **Given** a sale has no products, total or initial payment<br>**When** the user attempts to confirm the sale<br>**Then** Sajelly blocks saving and identifies the missing information. |  |
+| 🔍 Retrieve sale | **Given** a sale is confirmed<br>**When** the user retrieves the sale<br>**Then** Sajelly returns its products, financial details and customer association unchanged. |  |
 
 ### SALE-002 — Financial Rules
 
 **Requirement**
 
-Sajelly shall enforce the following financial rules:
+Sajelly checks each sale against these rules:
 
-- Currency shall be Egyptian pounds (EGP).
-- Amounts shall be whole pounds without fractional values.
-- Total shall be greater than zero and no greater than 100,000 EGP.
-- Initial payment (عربون) shall be mandatory and greater than zero.
-- Initial payment shall not exceed the total.
-- Remaining balance shall be calculated as `total - paid`.
-- Remaining balance shall not be negative.
+- Currency: Egyptian pounds (EGP), in whole pounds.
+- Total: greater than zero and at most 100,000 EGP.
+- Initial payment (عربون): required, greater than zero and no greater than the total.
+- Remaining balance: total minus initial payment, never negative.
 
-**Acceptance Criteria**
+**Acceptance criteria**
+
+When checking one constraint, assume the others hold.
 
 | Scenario | Given / When / Then | Verification |
-| --- | --- | --- |
-| Remaining is total minus paid | **Given** total 15,000 EGP and paid 3,000 EGP<br>**When** the amounts are validated<br>**Then** remaining is 12,000 EGP. | — |
-| Paid in full | **Given** total 100,000 EGP and paid 100,000 EGP<br>**When** validated<br>**Then** the amounts are valid and remaining is zero. | — |
-| Zero or negative amount | **Given** total or paid equal to zero or a negative amount<br>**When** validated<br>**Then** validation fails with the relevant field issue. | — |
-| Overpayment | **Given** paid greater than total<br>**When** validated<br>**Then** validation fails and overpayment is reported. | — |
-| Above 100,000 EGP | **Given** an amount exceeding 100,000 EGP<br>**When** validated<br>**Then** validation fails. | — |
-| Fraction or other currency | **Given** a fractional amount or currency other than EGP<br>**When** validated<br>**Then** validation fails with an explanation of the unsupported value. | — |
-| Remaining follows paid | **Given** valid total and paid amounts<br>**When** paid changes<br>**Then** remaining is recalculated accordingly. | — |
+|---|---|---|
+| ✅ Valid amounts | **Given** total and initial payment satisfy the rules<br>**When** Sajelly checks the sale<br>**Then** Sajelly accepts the amounts and calculates the remaining balance as total minus payment. |  |
+| 💰 Paid in full | **Given** the initial payment equals the total, including at the maximum total<br>**When** Sajelly checks the sale<br>**Then** the amounts are valid and the remaining balance is zero. |  |
+| ❌ Zero or negative | **Given** the total or initial payment is zero or negative<br>**When** Sajelly checks the sale<br>**Then** Sajelly rejects the amounts and identifies the invalid amount. |  |
+| ❌ Overpayment | **Given** the initial payment exceeds the total<br>**When** Sajelly checks the sale<br>**Then** Sajelly rejects the amounts and reports the overpayment. |  |
+| ❌ Above maximum | **Given** the total or another amount exceeds 100,000 EGP<br>**When** Sajelly checks the sale<br>**Then** Sajelly rejects the amounts. |  |
+| ❌ Fraction or currency | **Given** an amount contains a fraction of a pound or is stated in another currency<br>**When** Sajelly checks the sale<br>**Then** Sajelly rejects the amount and explains why. |  |
+| 🔄 Correct payment | **Given** the total and payment are valid<br>**When** the user corrects the payment to another valid amount<br>**Then** Sajelly recalculates the remaining balance. |  |
 
 ### SALE-003 — Financial Consistency
 
 **Requirement**
 
-Sajelly shall detect inconsistencies between user-provided financial information and the calculated remaining balance.
+Sajelly calculates the remaining balance under [SALE-002](#sale-002--financial-rules).
 
-- The calculated remaining balance shall be authoritative.
-- Sajelly shall report inconsistent financial information and request clarification.
-- Sajelly shall not guess or silently modify user-provided financial amounts.
-- Unresolved financial inconsistencies shall prevent confirmation, according to [Draft Requirements](drafts.md).
+If the user states a different remaining balance, Sajelly reports the difference and asks which amount is correct. It preserves the amounts the user stated without guessing or silently changing them. The calculated remaining balance is authoritative.
 
-**Acceptance Criteria**
+Sajelly blocks confirmation until the inconsistency is resolved, following [Draft Requirements](drafts.md).
+
+**Acceptance criteria**
 
 | Scenario | Given / When / Then | Verification |
-| --- | --- | --- |
-| Stated remaining conflicts | **Given** total 15,000 EGP, paid 3,000 EGP, and a stated remaining of 13,000 EGP<br>**When** validated<br>**Then** Sajelly calculates 12,000 EGP and reports the inconsistency. | — |
-| Unclarified inconsistency | **Given** inconsistent financial information<br>**When** the user has not clarified it<br>**Then** the original provided values remain available and confirmation is blocked. | — |
-| Inconsistency corrected | **Given** the user corrects an inconsistent amount<br>**When** validation runs again<br>**Then** remaining is recalculated and the inconsistency is resolved if the values now agree. | — |
-| Consistent amounts | **Given** total and paid are valid and no conflicting remaining amount was provided<br>**When** remaining is calculated<br>**Then** no unnecessary clarification is requested. | — |
+|---|---|---|
+| ⚠️ Conflicting balance | **Given** the user states a remaining balance different from the calculated balance<br>**When** Sajelly checks the amounts<br>**Then** Sajelly reports the stated and calculated balances and asks for clarification. |  |
+| ⏳ Unresolved conflict | **Given** the user has not resolved conflicting amounts<br>**When** the user attempts to confirm the sale<br>**Then** Sajelly blocks confirmation and preserves the original stated amounts. |  |
+| ✏️ Corrected amount | **Given** a sale contains conflicting amounts<br>**When** the user corrects an amount and Sajelly checks the amounts again<br>**Then** Sajelly recalculates the remaining balance and clears the inconsistency if the amounts agree. |  |
+| ✅ Consistent amounts | **Given** total and payment are valid and there is no conflicting stated balance<br>**When** Sajelly calculates the remaining balance<br>**Then** Sajelly does not ask an unnecessary question about the balance. |  |
