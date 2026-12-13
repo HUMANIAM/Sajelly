@@ -17,8 +17,8 @@ Make contributions easier to review against their task contract.
 
 | Capability | Change |
 |---|---|
-| 📋 Task | **🤖 AI assistant**<br>Inputs and ordered Definition of Done.<br>🟡 [task_template.md](../../../../planning/task_template.md) |
-| 🤝 Handover | **🤖 AI assistant**<br>Exact task checklist; self-review in one separate comment.<br>🟡 [handover.md](../../../contribution/handover.md) |
+| 📋 Task | **🤖 AI assistant**<br>Inputs, ordered Definition of Done and explicit check states.<br>🟡 [task_template.md](../../../../planning/task_template.md) |
+| 🤝 Handover | **🤖 AI assistant**<br>Exact task checklist with check states; self-review in one separate comment.<br>🟡 [handover.md](../../../contribution/handover.md) |
 | 🔍 Review | **🤖 AI assistant**<br>Check readiness before requesting or performing review.<br>🟡 [contribution/README.md](../../../contribution/README.md)<br>🟡 [roles/reviewer.md](../../../roles/reviewer.md) |
 
 **Depends on:** none.
@@ -31,8 +31,8 @@ Make contributions easier to review against their task contract.
 
 ## ✅ Definition of Done
 
-- [ ] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
+- [x] [Contribution guide](../../../contribution/README.md) followed.
+- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed. ❌ CI has not passed.
 - [x] Handover clear and reviewable.
 - [ ] Intent and task agreed.
 - [x] Task template has Inputs and the agreed Definition of Done order.
@@ -45,7 +45,7 @@ Make contributions easier to review against their task contract.
 
 ## 🚦 Quality gates
 
-Documentation only. Current revision CI is reported in the PR.
+[CI run 713](https://github.com/HUMANIAM/WebAcademy/actions/runs/49077376446) failed on `1aff7849b223dc1e6cea9bda58246f40a5c8f998`. Current revision CI is reported in the PR.
 
 <details>
 <summary>🔴 Failed (0 observed)</summary>
