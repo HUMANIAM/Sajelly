@@ -1,15 +1,55 @@
 <h1 align="center">Sajelly</h1>
 
-<p align="center"><strong>Technical entry point for contributors</strong></p>
-
 Welcome to Sajelly ❤️
 
-This README helps engineers understand the repository, find the authoritative
-documents for their work, and begin contributing without duplicating knowledge.
+Sajelly (سجلى) means “record for me” in Arabic. We’re building it to help small
+business owners track purchases, payments, and what customers owe by voice.
 
-Sajelly (Arabic: **سجلى**, meaning “record for me”) is a people-first product.
-Its purpose, users, experience, capabilities, and product boundaries are owned
-by the [product definition](docs/product_definition.md).
+## Get started
+
+Sajelly runs in [Docker](https://docs.docker.com/get-docker/), so you don't
+install Python or its packages on your machine. You need Docker with
+[Docker Compose](https://docs.docker.com/compose/install/) and a Bash terminal.
+On Windows, use [Git Bash](https://gitforwindows.org/) or
+[WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
+Open your terminal in `Sajelly/`. If you use `sudo` for Docker, put `sudo`
+before each command.
+
+**Set up the dev container** and wait for `Sajelly is ready`.
+
+```sh
+./sajelly-cli setup
+```
+
+**Run the tests** and look for `passed` in the summary.
+
+```sh
+./sajelly-cli test
+```
+
+After a pull, just run `./sajelly-cli test` again. It installs your current code
+and any missing dependencies in the running container before testing.
+
+Use `back` to target the backend, for example `./sajelly-cli test back`.
+The frontend has no application or tests yet.
+
+**Check the backend in your browser.** Start the server with live reload.
+
+```sh
+./sajelly-cli run back
+```
+
+Wait for `Application startup complete`, then open
+[http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health).
+You should see `{"status":"ok"}`. Press **Ctrl+C** in the terminal to stop the server.
+
+| Command | What it does |
+| --- | --- |
+| `./sajelly-cli debug back` | Starts the backend server for [VS Code debugging](.devcontainer/README.md#-debug). |
+| `./sajelly-cli down` | Removes the dev container and its image. |
+
+🤖 **AI agents:** use these commands too, and never install Python or project
+dependencies on the host.
 
 ## Project status
 
@@ -20,53 +60,6 @@ The repository also contains the product definition, system requirements,
 architecture drafts, delivery epics, engineering workflow, and an early UI
 reference. The backend currently reports process liveness only; customer,
 financial, authentication, and AI features are not implemented.
-
-## Run the backend
-
-The backend is a Python 3.11 application built on FastAPI and served by
-Uvicorn. The [architecture](docs/architecture/README.md#external-dependencies)
-lists its dependencies and what each one is for.
-
-### 1. Install
-
-From `Sajelly/backend`:
-
-```bash
-python3.11 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip setuptools wheel
-.venv/bin/python -m pip install -r requirements-dev.txt
-```
-
-The [development installation](backend/requirements-dev.txt) uses setuptools'
-strict editable mode: existing source files are linked into the installed
-package. Reinstall after adding, removing or renaming files, changing packaging
-configuration, or replacing a linked file. CI uses a regular installation.
-
-### 2. Run the tests
-
-```bash
-.venv/bin/python -I -m pytest
-```
-
-`-I` runs Python isolated: the backend folder stays off the import path, so the
-tests exercise the installed package rather than importing the checkout directly.
-
-### 3. Start the server
-
-```bash
-.venv/bin/python -I -m uvicorn src.app:app --host 127.0.0.1 --port 8000
-```
-
-### 4. Check that it is up
-
-In a second terminal:
-
-```bash
-curl http://127.0.0.1:8000/api/health
-```
-
-The server answers `{"status":"ok"}`. That confirms the process is running,
-not that a database or product feature is ready.
 
 ## Documentation map
 
@@ -163,6 +156,8 @@ product or system requirements.
 ~~~text
 Sajelly/
 ├── README.md                 # Technical contributor entry point
+├── sajelly-cli                # Set up, test, run and debug Sajelly in Docker
+├── .devcontainer/            # The dev container behind sajelly-cli, and its guide
 ├── ai_assistant/
 │   ├── guides/               # Reusable engineering guidance
 │   ├── roles/                # Engineering responsibilities and contracts

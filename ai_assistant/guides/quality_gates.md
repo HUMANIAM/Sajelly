@@ -9,7 +9,7 @@ A quality gate is an automated check that every proposed revision must pass befo
 | Which gates run, when, and the reports they keep | The backend CI workflow, [`.github/workflows/sajelly-backend-ci.yml`](../../../.github/workflows/sajelly-backend-ci.yml): one job per gate |
 | Each tool's rules and thresholds, such as the coverage minimum | The backend's [`pyproject.toml`](../../backend/pyproject.toml) |
 | Which test level verifies what, and where it lives | The component's low-level design, such as the backend's [verification section](../../backend/docs/design/README.md#5-verification) |
-| The development environment | The [dev container](../../backend/.devcontainer/README.md) |
+| The development environment | The [dev container](../../.devcontainer/README.md) |
 
 When a gate changes, change its configuration. Update this guide only when the way engineers use the gates changes.
 
@@ -31,4 +31,4 @@ Open the failed job in the workflow run. Each job prints its tool's own output; 
 
 ## Running the gates locally
 
-Not yet available. A local pipeline that runs the same gates before a contributor publishes is planned, so a failure can be understood with full local context. Until then, CI is the runner of record: say so in the PR when a check could not run locally.
+Run the tests in Docker with `./sajelly-cli test` from `Sajelly/`, as the [README](../../README.md#get-started) shows. Human and AI contributors both use it, and it installs nothing on the host. The other gates are not yet available locally. A local pipeline that runs them before a contributor publishes is planned, so a failure can be understood with full local context. Until then, CI is the runner of record for them: say so in the PR when a check could not run locally.
