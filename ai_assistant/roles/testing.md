@@ -25,7 +25,7 @@ Tests are executable requirements. Testing is the first client of the applicatio
 
 ## 📐 Test design
 
-Analyze domain objects, their properties, constraints and relationships against the [acceptance conditions](../guides/requirements.md#acceptance-conditions-equivalence-partitioning-and-boundary-values).
+Analyze domain objects, their properties, constraints and relationships against the [acceptance conditions](analysis.md#-acceptance-criteria).
 
 - **Equivalence partitioning:** divide the input domain into valid and invalid partitions. Select representative values.
 - **Boundary value analysis:** test immediately below, at and above meaningful limits where applicable.
