@@ -33,7 +33,7 @@ Learn whether Telegram supports our two clients' interactive communication befor
 
 - [ ] [Contribution guide](../../../contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
-- [ ] Handover clear and reviewable.
+- [x] Handover clear and reviewable.
 - [ ] Intent and task agreed.
 - [ ] A local probe exchanges real text and voice messages with an authorized private Telegram chat.
 - [ ] The Sajelly and Zorba scripted interactions are demonstrated with static data and real button callbacks.
@@ -77,6 +77,6 @@ None claimed.
 
 ## 🔗 Review
 
-Draft planning contribution. No independent review requested.
+[PR #185](https://github.com/HUMANIAM/WebAcademy/pull/185). Draft planning contribution. No independent review requested.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Zorba)
