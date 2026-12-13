@@ -6,6 +6,7 @@
 | 📅 Created | YYYY-MM-DD |
 | 🚦 Status | ⚪ Planned / 🟡 In progress / 🔎 In review / ✅ Done |
 | 🎯 Epic | [Epic name](EPIC_URL) |
+| 📚 Inputs | [Relevant authoritative artifacts](INPUT_URL) |
 | 🔗 Depends on | [Task](TASK_URL) or None |
 | 📦 PR | [PR](PR_URL) or Not yet created |
 
@@ -13,21 +14,29 @@
 
 Describe the expected outcome clearly and concisely.
 
-Reference the relevant engineering artifacts that define what needs to be done. Link directly to the applicable sections instead of repeating their content.
+Use the Inputs field to link the authoritative artifacts needed for this task, including existing knowledge. Dependencies identify prerequisite tasks, not inputs.
 
 Include only what is relevant to the task.
 
 **Example:** Implement and verify the Speech Model according to its [requirements](../docs/requirements/speech_model.md), [low-level design](../backend/docs/design/speech_model.md) and [test design (PR #174)](https://github.com/HUMANIAM/WebAcademy/pull/174).
 
+## 📋 Plan
+
+Describe the steps needed to achieve the outcome. Omit when the outcome is sufficient.
+
 ## ✅ Definition of Done
 
-Add task-specific completion conditions, followed by these common checks:
+Keep the common checks in this order. Insert task-specific conditions between the opening and closing checks.
 
-- [ ] Intent and task agreed.
-- [ ] Expected outcome delivered and verified.
-- [ ] Self-review completed.
 - [ ] [Contribution guide](../ai_assistant/contribution/README.md) followed.
 - [ ] Applicable [quality gates](../ai_assistant/guides/quality_gates.md) passed.
+- [ ] Handover clear and reviewable.
+- [ ] Intent and task agreed.
+
+<Task-specific completion conditions>
+
+- [ ] Expected outcome delivered and verified.
+- [ ] Self-review completed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.
 

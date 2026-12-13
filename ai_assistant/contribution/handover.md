@@ -29,15 +29,17 @@ Walk the reviewer through the contribution. Link the changed artifacts in readin
 
 ## ❓ Open questions
 
-Follow the [engineering questions guide](../guides/engineering_questions.md). Link existing decisions; ask only what remains unresolved. Include evidence and a recommendation. Omit this section when nothing is open.
+Follow the [engineering questions guide](../guides/engineering_questions.md). Record unresolved decisions and assumptions requiring confirmation. Include evidence and a recommendation. Omit this section when nothing is open.
 
 | Question | Ask whom? | Answer |
 |---|---|---|
 | Question with context | Responsible role | |
 
-## 🔍 Self-review
+## ✅ Definition of Done
 
-Check the [task's Definition of Done](../../planning/task_template.md) and report the current assessment using the [review format](../roles/reviewer.md#review-format). Include only findings in this contribution's scope. Recommend approval only when the outcome and applicable evidence support it. Record unresolved decisions under Open questions and link to current gate results. Self-review is not independent approval.
+Present the task's complete checklist in the same order, wording and checked state. Resolve links for the published revision. Keep the task authoritative.
+
+Publish [self-review](../roles/reviewer.md#review-format) findings separately in one PR comment; update its current assessment and preserve review history. Do not duplicate findings or open questions in the handover.
 
 ## 🚦 Quality gates
 
@@ -75,6 +77,6 @@ The persisted handover records available evidence. The published review shows cu
 
 ## 🔗 Review
 
-Link the published review in the activity handover when known. In the published view, link to the persisted **🧭 Zorba handover** before sign-off.
+Link the published PR, self-review and review tracker when known. In the published view, link to the persisted **🧭 Zorba handover** before sign-off.
 
 Sign-off: [Assistant](ASSISTANT_LINK) (Zorba, role)
