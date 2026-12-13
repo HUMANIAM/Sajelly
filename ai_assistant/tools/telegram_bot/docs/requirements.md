@@ -1,10 +1,12 @@
-# Telegram Bot — System Requirements
+# Telegram Bot: System Requirements
 
 [Product definition](../README.md) · [Approved intent](../../../activities/feature/telegram-bot/intent.md) · [Telegram Bot API](https://core.telegram.org/bots/api) (10.5, consulted 2026-12-13)
 
-A synchronous, client-independent communication adapter. Telegram owns protocol constraints; the client owns content, state and application policy. The library uses the configured bot identity and keeps its credentials out of returned errors and diagnostic output.
+**Status:** Draft. Finalize after [TASK-034](../../../../planning/tasks/TASK-034-telegram-feasibility.md) establishes feasibility, including native rich messages.
 
-### TG-001 — Send messages
+A client-independent communication adapter. Communication does not block unrelated client work. Telegram owns protocol constraints; the client owns content, state and application policy. The library uses the configured bot identity and keeps its credentials out of returned errors and diagnostic output.
+
+### TG-001: Send messages
 
 **Product reference:** [Capabilities](../README.md#-capabilities).
 
@@ -22,7 +24,7 @@ Return success and the Telegram message identity only when Telegram confirms acc
 | Successful send | **Given** Telegram accepts a send **When** the operation completes **Then** the client receives success and the returned message identity. | — |
 | Invalid request | **Given** content or a destination rejected by Telegram **When** sent **Then** report failure without silently changing the request or claiming success. | — |
 
-### TG-002 — Receive messages and interactions
+### TG-002: Receive messages and interactions
 
 **Product reference:** [Capabilities](../README.md#-capabilities).
 
@@ -42,13 +44,13 @@ An empty successful poll returns no events. Unsupported updates produce no appli
 | Poll progression | **Given** a supported update already handed to the client **When** polling continues in the same running instance **Then** that update is not returned again in normal operation. | — |
 | Audio retrieval failure | **Given** a received audio update whose content cannot be retrieved within the operation's recovery budget **When** reception fails **Then** report the failure without presenting incomplete audio as success or acknowledging the undelivered update as consumed. | — |
 
-### TG-003 — Communication recovery
+### TG-003: Communication recovery
 
 **Product reference:** [Responsibility](../README.md#-responsibility).
 
 **Requirement**
 
-Use a finite configured timeout for each synchronous communication operation, including recovery attempts. Retry recoverable communication failures within that budget when repetition is safe, and honor Telegram's [retry_after](https://core.telegram.org/bots/api#responseparameters) delay. If recovery exhausts the budget, report a timeout. Report definitive rejections and unrecoverable failures without unnecessary retries. If a send may have been accepted but its response is unavailable, report an uncertain delivery outcome rather than blindly resending. Never report success without a usable result; error information must not disclose bot credentials.
+Use a finite configured timeout for each communication operation, including recovery attempts. Retry recoverable communication failures within that budget when repetition is safe, and honor Telegram's [retry_after](https://core.telegram.org/bots/api#responseparameters) delay. If recovery exhausts the budget, report a timeout. Report definitive rejections and unrecoverable failures without unnecessary retries. If a send may have been accepted but its response is unavailable, report an uncertain delivery outcome rather than blindly resending. Never report success without a usable result; error information must not disclose bot credentials.
 
 A normal long-poll expiry with a successful empty response is not a communication failure. Recovery must not acknowledge undelivered receive events.
 
@@ -62,4 +64,4 @@ A normal long-poll expiry with a successful empty response is not a communicatio
 | Unusable response | **Given** Telegram returns an unusable response **When** the result cannot be established **Then** report failure or uncertain delivery as applicable, never successful content. | — |
 | Credential protection | **Given** a communication failure involving a bot credential **When** reporting the failure **Then** no credential appears in returned errors or diagnostics. | — |
 
-**Verification:** All acceptance conditions remain unverified. Test design and implementation follow planning acceptance.
+**Verification:** All acceptance conditions remain unverified. Experiment results inform planning; test design and implementation follow planning acceptance.

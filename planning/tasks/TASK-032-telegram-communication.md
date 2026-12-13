@@ -6,8 +6,8 @@
 | 📅 Created | 2026-12-12 |
 | 🚦 Status | 🟡 In progress |
 | 🎯 Epic | [EPIC-003](../epics/EPIC-003-telegram-bot/README.md) |
-| 📚 Inputs | [Intent](../../ai_assistant/activities/feature/telegram-bot/intent.md) · [Product definition](../../ai_assistant/tools/telegram_bot/README.md) · [Telegram Bot API](https://core.telegram.org/bots/api) |
-| 🔗 Depends on | None |
+| 📚 Inputs | [Intent](../../ai_assistant/activities/feature/telegram-bot/intent.md) · [Product definition](../../ai_assistant/tools/telegram_bot/README.md) · [Telegram Bot API](https://core.telegram.org/bots/api) · [Experiment guide and results](../../ai_assistant/activities/test/telegram-bot-feasibility/experiments/README.md) |
+| 🔗 Depends on | [TASK-034: Telegram feasibility experiment](TASK-034-telegram-feasibility.md) |
 | 📦 PR | [#183](https://github.com/HUMANIAM/WebAcademy/pull/183) |
 
 ## 🎯 Outcome
@@ -22,7 +22,7 @@ Sajelly and Zorba are clients, not part of this planning scope. Architecture, de
 |---|---|
 | ✅ Zorba | Revised intent and task agreed. |
 | 🟡 Ptahhotep | [Product definition](../../ai_assistant/tools/telegram_bot/README.md) refined; final review pending. |
-| 🟡 Ahmes | [Requirements and acceptance conditions](../../ai_assistant/tools/telegram_bot/docs/requirements.md) drafted; open questions and review pending. |
+| 🟡 Ahmes | [Requirements and acceptance conditions](../../ai_assistant/tools/telegram_bot/docs/requirements.md) drafted; finalize using TASK-034 results. |
 | Rekhmire | Independently assess the planning contribution before contributor acceptance. |
 
 ## ✅ Definition of Done
