@@ -60,6 +60,7 @@ Keep reusable guidance in its owning guide, with one authoritative guide per sub
 | Work | Guide |
 | --- | --- |
 | Start from what the owner wants | [Intent](../roles/intent_clarification.md) |
+| Explore a solution and its trade-offs | [Experiment](experiment.md) |
 | Explain a change clearly | [Writing guide](../contribution/writing_guide.md) |
 | Communicate a role's contribution | [Handover](../contribution/handover.md) |
 | Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
