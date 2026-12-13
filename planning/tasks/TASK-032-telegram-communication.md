@@ -4,10 +4,10 @@
 |---|---|
 | 👤 Contributor | Ibrahim |
 | 📅 Created | 2026-12-12 |
-| 🚦 Status | 🟡 In progress |
-| 🎯 Epic | None (standalone engineering tool) |
+| 🚦 Status | 🔎 In review |
+| 🎯 Epic | [EPIC-003](../epics/EPIC-003-telegram-bot/README.md) |
 | 🔗 Depends on | None |
-| 📦 PR | [Planning handover](../../ai_assistant/activities/feature/telegram-bot/handover.md) |
+| 📦 PR | [#183](https://github.com/HUMANIAM/WebAcademy/pull/183) |
 
 ## 🎯 Outcome
 

@@ -18,7 +18,7 @@ Agree on the contract of a simple, independent Telegram communication library.
 | Capability | Change |
 |---|---|
 | 🌱 Intent | **🤖 AI assistant**<br>Agree on a client-independent Telegram library.<br>🟢 [intent.md](intent.md) |
-| 📋 Plan | **📁 Project**<br>Track planning and acceptance.<br>🟢 [TASK-032-telegram-communication.md](../../../../planning/tasks/TASK-032-telegram-communication.md) |
+| 📋 Plan | **📁 Project**<br>Track the epic and its first task.<br>🟢 [EPIC-003/README.md](../../../../planning/epics/EPIC-003-telegram-bot/README.md)<br>🟢 [TASK-032-telegram-communication.md](../../../../planning/tasks/TASK-032-telegram-communication.md) |
 | 🎯 Product | **🤖 AI assistant**<br>Text, audio and interactive buttons.<br>🟢 [telegram_bot/README.md](../../../tools/telegram_bot/README.md)<br>🟢 [product.md](product.md) |
 | 📐 System requirements | **🤖 AI assistant**<br>Send, receive and communication recovery.<br>🟢 [telegram_bot/docs/requirements.md](../../../tools/telegram_bot/docs/requirements.md) |
 
@@ -34,16 +34,18 @@ Agree on the contract of a simple, independent Telegram communication library.
 
 ## 🔍 Zorba self-review
 
-🔁 **Verdict:** Approval not recommended. Product is agreed; requirements have unresolved decisions and CI has failed.  
-🟢 **1 praise** · 🔴 **1 issue** · 🔵 **3 questions**  
+🔁 **Verdict:** Approval not recommended. Open requirements decisions, failed CI and GitHub milestone setup remain.  
+🟢 **1 praise** · 🔴 **2 issues** · 🔵 **3 questions**  
 📦 **Scope:** Telegram planning documents only.  
-🔖 **Revision:** `866385e6c3a3d13ae4baffde1b677074c4b33358` (planning content; this handover correction does not change it).
+🔖 **Revision:** `866385e6c3a3d13ae4baffde1b677074c4b33358` (previous planning review; epic organization added subsequently).
 
 ### 🟢 Praises
 - [Product and requirements](../../../tools/telegram_bot/docs/requirements.md): all three agreed capabilities and communication recovery have acceptance conditions.
 
 ### 🔴 Issues
 1. [CI run 708](https://github.com/HUMANIAM/WebAcademy/actions/runs/49072523426): five jobs failed. Establish the cause before acceptance; see current gates in the PR.
+
+2. [PR #183](https://github.com/HUMANIAM/WebAcademy/pull/183): assignee and labels corrected; GitHub milestone creation is unavailable through the connected tools. Epic and task are linked in the repository. Milestone setup remains open.
 
 ### 🔵 Questions
 - Three provisional decisions are listed under [Open questions](#-open-questions).
