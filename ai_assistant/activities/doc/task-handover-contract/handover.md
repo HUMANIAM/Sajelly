@@ -19,7 +19,7 @@ Make contributions easier to review against their task contract.
 |---|---|
 | 📋 Task | **🤖 AI assistant**<br>Inputs and ordered Definition of Done.<br>🟡 [task_template.md](../../../../planning/task_template.md) |
 | 🤝 Handover | **🤖 AI assistant**<br>Exact task checklist; self-review in one separate comment.<br>🟡 [handover.md](../../../contribution/handover.md) |
-| 🔍 Review | **🤖 AI assistant**<br>Check readiness before requesting or performing review.<br>🟡 [contribution/README.md](../../../contribution/README.md)<br>🟡 [roles/reviewer.md](../../../roles/reviewer.md) |
+| 🔍 Review | **🤖 AI assistant**<br>Define review readiness once; assess against the task contract.<br>🟡 [contribution/README.md](../../../contribution/README.md)<br>🟡 [roles/reviewer.md](../../../roles/reviewer.md) |
 
 **Depends on:** none.
 
@@ -37,7 +37,7 @@ Make contributions easier to review against their task contract.
 - [ ] Intent and task agreed.
 - [x] Task template has Inputs and the agreed Definition of Done order.
 - [x] Handover presents the task checklist; self-review is a separate comment.
-- [x] Review readiness is explicit in the contribution and reviewer contracts.
+- [x] Review readiness is defined in the contribution guide; the reviewer assesses the Definition of Done.
 - [ ] Expected outcome delivered and verified.
 - [x] Self-review completed.
 - [ ] Review findings resolved.
