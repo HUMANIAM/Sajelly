@@ -7,15 +7,18 @@ business owners track purchases, payments, and what customers owe by voice.
 
 ## Get started
 
-Sajelly runs in Docker, so you don't install Python or its packages on your
-machine. You need Docker with Docker Compose and a Bash terminal: Git Bash or
-WSL on Windows. Open it in `Sajelly/`. If you use `sudo` for Docker, put `sudo`
+Sajelly runs in [Docker](https://docs.docker.com/get-docker/), so you don't
+install Python or its packages on your machine. You need Docker with
+[Docker Compose](https://docs.docker.com/compose/install/) and a Bash terminal.
+On Windows, use [Git Bash](https://gitforwindows.org/) or
+[WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
+Open your terminal in `Sajelly/`. If you use `sudo` for Docker, put `sudo`
 before each command.
 
 **Set up the dev container** and wait for `Sajelly is ready`.
 
 ```sh
-./sajelly-cli setup dev
+./sajelly-cli setup
 ```
 
 **Run the tests** and look for `passed` in the summary.
@@ -27,10 +30,23 @@ before each command.
 After a pull, just run `./sajelly-cli test` again. It installs your current code
 and any missing dependencies in the running container before testing.
 
-Use `./sajelly-cli test back` for the backend only. `./sajelly-cli test front`
-reports that the frontend has no tests yet.
+Use `back` to target the backend, for example `./sajelly-cli test back`.
+The frontend has no application or tests yet.
 
-To start the server, debug it or clean up, see the [Docker development guide](.devcontainer/README.md).
+**Check the backend in your browser.** Start the server with live reload.
+
+```sh
+./sajelly-cli run back
+```
+
+Wait for `Application startup complete`, then open
+[http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health).
+You should see `{"status":"ok"}`. Press **Ctrl+C** in the terminal to stop the server.
+
+| Command | What it does |
+| --- | --- |
+| `./sajelly-cli debug back` | Starts the backend server for [VS Code debugging](.devcontainer/README.md#-debug). |
+| `./sajelly-cli down` | Removes the dev container and its image. |
 
 🤖 **AI agents:** use these commands too, and never install Python or project
 dependencies on the host.

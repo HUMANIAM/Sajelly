@@ -18,27 +18,30 @@ You need Docker with Docker Compose, and a Bash terminal: any terminal on Linux
 or macOS, and Git Bash or WSL on Windows. Open it in the `Sajelly/` folder.
 
 ```sh
-./sajelly-cli setup dev
+./sajelly-cli setup
 ```
 
 This builds the image, starts the container with your checkout mounted, and
 installs the backend in it. Wait for `Sajelly is ready`. If Docker needs `sudo`,
-run `sudo ./sajelly-cli setup dev`: the files the container writes still belong
+run `sudo ./sajelly-cli setup`: the files the container writes still belong
 to you.
 
 ## ⌨️ Everyday commands
 
+You can add `back` to `setup`, `test`, `run` or `debug` to select the backend.
+`front` reports that the frontend is still in design. The original `setup dev`
+command also works.
+
 | Command | Does |
 | --- | --- |
 | `./sajelly-cli test` | Runs the tests. After a pull, it first installs your current code and any new dependencies. |
-| `./sajelly-cli run` | Starts the server and reloads it when you edit the source. |
-| `./sajelly-cli debug` | Starts the server for a debugger. |
+| `./sajelly-cli run` | Starts the backend server and reloads it when you edit the source. |
+| `./sajelly-cli debug` | Starts the backend server for a debugger. |
 | `./sajelly-cli down` | Removes the container and its image when you're done. Your checkout stays as it is. |
 
-There is one dev container, and it serves one checkout at a time. Each command
-first checks that it serves the checkout you run it from. If it serves another
-one, such as a second clone or a worktree, the command stops and asks you to run
-`setup dev` here.
+The dev container serves one checkout at a time. Run `./sajelly-cli setup`
+from another checkout to switch. The other commands check which checkout the
+container serves before using or removing it.
 
 A server started without a terminal, for example by an AI agent, keeps running
 after its command stops. `./sajelly-cli down` stops it. `down` keeps Docker's
@@ -74,9 +77,9 @@ Container**. VS Code then works inside the same container. In its terminal, run
 the commands from `/workspaces/Sajelly/backend`:
 
 ```sh
-python -m pip install --no-build-isolation -r requirements-dev.txt  # after a pull
-python -I -m pytest                                                  # the tests
-python -m uvicorn src.app:app --host 0.0.0.0 --reload                # the server
+python -m pip install -r requirements-dev.txt          # after a pull
+python -I -m pytest                                    # the tests
+python -m uvicorn src.app:app --host 0.0.0.0 --reload  # the server
 ```
 
 Use Git from a host terminal, as above.
@@ -87,7 +90,7 @@ Use Git from a host terminal, as above.
 - [compose.yaml](compose.yaml) defines how the container shares your project
   files and which ports you can reach from your machine: 8000 for the server and
   5678 for the debugger, on `127.0.0.1` only.
-- On Linux, `setup dev` builds the image with your user and group IDs. To choose
+- On Linux, `setup` builds the image with your user and group IDs. To choose
   others, set `HOST_UID` and `HOST_GID` before running it.
 
 ## 🙋 Report an issue
