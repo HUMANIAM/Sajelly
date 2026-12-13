@@ -18,16 +18,17 @@ Enable users to communicate with Sajelly through Telegram.
 | Capability | Change |
 |---|---|
 | 🌱 Intent | **🤖 AI assistant**<br>Approved user intent for Telegram communication with Sajelly.<br>🟢 [intent.md](intent.md) |
-| 📋 Plan | **📁 Project**<br>Align the epic with the intent; use one design document.<br>🟢 [EPIC-003/README.md](../../../../planning/epics/EPIC-003-telegram-bot/README.md)<br>🟢 [TASK-032-telegram-communication.md](../../../../planning/tasks/TASK-032-telegram-communication.md) |
+| 📋 Plan | **📁 Project**<br>Include the feasibility experiment and its dependency; use one design document.<br>🟢 [EPIC-003/README.md](../../../../planning/epics/EPIC-003-telegram-bot/README.md)<br>🟢 [TASK-032-telegram-communication.md](../../../../planning/tasks/TASK-032-telegram-communication.md)<br>🟡 [TASK-034-telegram-feasibility.md](../../../../planning/tasks/TASK-034-telegram-feasibility.md) |
 | 🎯 Product | **🤖 AI assistant**<br>Text, audio, buttons and non-blocking communication.<br>🟢 [telegram_bot/README.md](../../../tools/telegram_bot/README.md)<br>🟢 [product.md](product.md) |
-| 📐 System requirements | **🤖 AI assistant**<br>Send, receive and communication recovery.<br>🟢 [telegram_bot/docs/requirements.md](../../../tools/telegram_bot/docs/requirements.md) |
+| 📐 System requirements | **🤖 AI assistant**<br>Draft send, receive and communication recovery; finalize after experimentation.<br>🟢 [telegram_bot/docs/requirements.md](../../../tools/telegram_bot/docs/requirements.md) |
 
-**Depends on:** none.
+**Depends on:** [TASK-034: Telegram feasibility experiment](../../../../planning/tasks/TASK-034-telegram-feasibility.md). [PR #185](https://github.com/HUMANIAM/WebAcademy/pull/185) merged the plan; execution remains in progress.
 
 ## ❓ Open questions
 
 | Question | Ask whom? | Answer |
 |---|---|---|
+| Rich message capabilities and rendering: confirm using TASK-034 results before finalizing scope. | Product Engineer | |
 | TG-003: If Telegram may have accepted a send but the response is lost, is reporting uncertain delivery without resending correct? Proposed to avoid duplicates; retry safe failures within the timeout. | Product Engineer | |
 | TG-002: Is normal-session duplicate prevention sufficient, without durable delivery guarantees across restarts? Proposed to keep persistence outside the library; Telegram retains updates for at most 24 hours. | Product Engineer | |
 | TG-002: Should callback clicks be acknowledged automatically without application feedback? Proposed because Telegram requires acknowledgement to dismiss the click indicator. | Product Engineer | |
