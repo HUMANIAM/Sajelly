@@ -1,17 +1,15 @@
 # <img src="https://telegram.org/favicon.ico" width="28" alt=""> Telegram Bot Requirements
 
-- [Telegram Bot Library](../README.md)
+- [Telegram Bot Library](../README.md): [Capabilities](../README.md#-capabilities) (TG-001, TG-002), [Responsibility](../README.md#-responsibility) (TG-003).
 - [Telegram Bot API](https://core.telegram.org/bots/api)
 
 ### TG-001: 📤 Send messages
 
-**Product:** [Capabilities](../README.md#-capabilities).
-
 **Requirement**
 
-Send the client's message to the requested chat using the configured bot. Preserve its content, layout and buttons within Telegram's [supported formats and limits](https://core.telegram.org/bots/api#available-methods).
+When the client sends a message, the library sends it to the requested chat using the configured bot. It preserves content, layout and buttons within Telegram's [formats and limits](https://core.telegram.org/bots/api#available-methods).
 
-Return the message identity on acceptance by Telegram. Acceptance does not mean the user has read or played the message. Report failures through TG-003.
+When Telegram accepts the message, the client receives its identity and a success result. This confirms acceptance, not that the user has read or played it. Failures follow TG-003.
 
 **Acceptance criteria**
 
@@ -26,15 +24,13 @@ Return the message identity on acceptance by Telegram. Acceptance does not mean 
 
 ### TG-002: 📥 Receive messages and actions
 
-**Product:** [Capabilities](../README.md#-capabilities).
-
 **Requirement**
 
-Pass supported events addressed to the configured bot to the client with their original content and available event, sender, chat and message identities. Return audio content, not a download link. Acknowledge button clicks without interpreting them.
+When a supported event arrives for the configured bot, the library passes its original content and available event, sender, chat and message identities to the client. Audio arrives as complete content, not a download link. The library acknowledges button clicks to Telegram without interpreting them.
 
-Ignore unsupported events. Return no events when none arrive. Mark an event received only after handing over its complete content, and deliver it once during normal operation in the same running instance.
+Unsupported events are ignored. If none are supported or available, the client receives no events. During one normal run, each event is handed over once and marked received only after its complete content reaches the client.
 
-Delivery across restarts is not guaranteed. Telegram retains pending [updates](https://core.telegram.org/bots/api#getting-updates) for at most 24 hours. Report failures through TG-003.
+Delivery across restarts is not guaranteed. Telegram keeps pending [updates](https://core.telegram.org/bots/api#getting-updates) for at most 24 hours. Failures follow TG-003.
 
 **Acceptance criteria**
 
@@ -50,17 +46,15 @@ Delivery across restarts is not guaranteed. Telegram retains pending [updates](h
 
 ### TG-003: 🔄 Recover and report failures
 
-**Product:** [Responsibility](../README.md#-responsibility).
-
 **Requirement**
 
-Sending, receiving and recovery must not block unrelated client work.
+While communication is pending, the client can continue other work.
 
-Retry safe, temporary failures within the configured finite timeout, including all attempts and waiting. Respect Telegram's [retry delay](https://core.telegram.org/bots/api#responseparameters).
+If a temporary failure occurs, the library retries when safe, respecting Telegram's [retry delay](https://core.telegram.org/bots/api#responseparameters). All attempts and waiting fit within the configured finite timeout.
 
-Report a timeout when time runs out, permanent failures without retrying, and uncertain sends without resending. Success requires a usable result. Never expose bot credentials in errors or diagnostics.
+If time runs out, the client receives a timeout. Permanent failures are reported without retrying. If a message may already have been accepted, the client receives an uncertain outcome instead of the library resending it.
 
-The client decides what to do after a failure.
+Success requires a usable result. Errors and diagnostics never expose bot credentials. The client decides what to do after a failure.
 
 **Acceptance criteria**
 
