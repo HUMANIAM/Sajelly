@@ -1,4 +1,4 @@
-# TASK-032 — Telegram engineering communication
+# TASK-032 — Plan the Telegram Bot library
 
 | | |
 |---|---|
@@ -11,26 +11,24 @@
 
 ## 🎯 Outcome
 
-Human and AI engineers can communicate in both directions through Telegram and control one Codex execution. The Telegram library is independent of engineering orchestration.
+Agree on the product definition and verifiable system requirements for the client-independent Telegram Bot library described in the [intent](../../ai_assistant/activities/feature/telegram-bot/intent.md).
 
-[Intent](../../ai_assistant/activities/feature/telegram-bot/intent.md) · [Product](../../ai_assistant/tools/telegram_bot/README.md) · [Requirements](../../ai_assistant/tools/telegram_bot/docs/requirements.md) · [Architecture](../../ai_assistant/tools/telegram_bot/docs/architecture.md) · [Design](../../ai_assistant/tools/telegram_bot/docs/design.md)
+Sajelly and Zorba are clients, not part of this planning scope. Architecture, design, test design, realization and delivery are deferred.
 
 ## 📋 Plan
 
-| Package | Outcome |
+| Role | Outcome |
 |---|---|
-| Planning and design | Align existing product, requirements and contracts in #149. |
-| Test design | Trace all requirements to planned scenarios in a dependent contribution. |
-| Realization | Publish RED and GREEN; verify library and daemon end to end using controlled providers. |
-| Delivery | Reproducible launch and live acceptance instructions; no deployment or merge without authorization. |
+| Zorba | Confirm the revised intent and task with Ibrahim. |
+| Ptahhotep | Revisit the [product definition](../../ai_assistant/tools/telegram_bot/README.md) with Ibrahim; agree on the library's users, capabilities and boundaries. |
+| Ahmes | Revisit the [requirements](../../ai_assistant/tools/telegram_bot/docs/requirements.md) against the agreed product definition; specify observable behavior and acceptance conditions. |
+| Rekhmire | Independently assess the planning contribution before contributor acceptance. |
 
 ## ✅ Definition of Done
 
-- [x] Intent agreed; autonomous execution authorized.
-- [x] Product, requirements, architecture and software contracts aligned for review.
-- [ ] Verification scenarios designed and linked.
-- [ ] RED and GREEN executed with reproducible evidence.
-- [ ] Live authorized Telegram/Codex conversation and control verified.
+- [ ] Product definition agreed; the library is independent of its clients.
+- [ ] System requirements and acceptance conditions cover the agreed capabilities without client-specific behavior.
+- [ ] Intent and task agreed.
 - [ ] Expected outcome delivered and verified.
 - [ ] Self-review completed.
 - [ ] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
