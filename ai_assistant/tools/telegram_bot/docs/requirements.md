@@ -1,7 +1,5 @@
 # <img src="https://telegram.org/favicon.ico" width="28" alt=""> Telegram Bot Requirements
 
-A client sends a message. A user receives it and responds with text, audio or a button click. The library carries messages and responses between them.
-
 - [Telegram Bot Library](../README.md)
 - [Telegram Bot API](https://core.telegram.org/bots/api)
 
@@ -11,13 +9,9 @@ A client sends a message. A user receives it and responds with text, audio or a 
 
 **Requirement**
 
-Send the client's text or audio to the requested chat using the configured bot. Preserve content, formatting and interactive buttons, including their labels, order and action data.
+Send the client's message to the requested chat using the configured bot. Preserve its content, layout and buttons within Telegram's [supported formats and limits](https://core.telegram.org/bots/api#available-methods).
 
-A rich message can contain text, icons, a table and interactive buttons in one card. Preserve the layout supplied by the client within Telegram's [supported formatting](https://core.telegram.org/bots/api#rich-messages).
-
-Follow Telegram's supported message formats and limits.
-
-Report success and the message identity when Telegram accepts the message. This does not mean the user has read or played it. Report failures through TG-003.
+Return the message identity on acceptance by Telegram. Acceptance does not mean the user has read or played the message. Report failures through TG-003.
 
 **Acceptance criteria**
 
@@ -26,7 +20,7 @@ Report success and the message identity when Telegram accepts the message. This 
 | Text | **Given** valid text and a destination<br>**When** the client sends it<br>**Then** Telegram accepts the original text and formatting. | |
 | Audio | **Given** supported audio and a destination<br>**When** the client sends it<br>**Then** Telegram accepts playable audio with the original content. | |
 | Buttons | **Given** a message with supported interactive buttons<br>**When** the client sends it<br>**Then** Telegram accepts the supplied labels, order and action data. | |
-| Rich message | **Given** a supported card with text, icons, a table and buttons<br>**When** the client sends it<br>**Then** Telegram accepts one card with the supplied content, layout and actions. | |
+| Rich message | **Given** a supported [rich message](https://core.telegram.org/bots/api#rich-messages) with text, icons, a table and buttons<br>**When** the client sends it<br>**Then** Telegram accepts one card with the supplied content, layout and actions. | |
 | Success | **Given** Telegram accepts a message<br>**When** sending completes<br>**Then** the client receives success and the message identity. | |
 | Rejection | **Given** Telegram rejects the content or destination<br>**When** the client sends the message<br>**Then** the client receives the failure without silent changes to the message. | |
 
@@ -36,13 +30,11 @@ Report success and the message identity when Telegram accepts the message. This 
 
 **Requirement**
 
-Receive text, audio and button clicks addressed to the configured bot. Return the original content and available event, sender, chat and message identities to the client.
+Pass supported events addressed to the configured bot to the client with their original content and available event, sender, chat and message identities. Return audio content, not a download link. Acknowledge button clicks without interpreting them.
 
-Return complete audio content, not a download link. Acknowledge button clicks to Telegram without deciding what the action means.
+Ignore unsupported events. Return no events when none arrive. Mark an event received only after handing over its complete content, and deliver it once during normal operation in the same running instance.
 
-Ignore unsupported events. Report no events when nothing arrives. Do not mark an event as received before handing its complete content to the client. Do not deliver it twice during normal operation in the same running instance.
-
-Delivery across restarts is not guaranteed. Telegram retains pending [updates](https://core.telegram.org/bots/api#getting-updates) for at most 24 hours. Report communication failures through TG-003.
+Delivery across restarts is not guaranteed. Telegram retains pending [updates](https://core.telegram.org/bots/api#getting-updates) for at most 24 hours. Report failures through TG-003.
 
 **Acceptance criteria**
 
@@ -64,11 +56,9 @@ Delivery across restarts is not guaranteed. Telegram retains pending [updates](h
 
 Sending, receiving and recovery must not block unrelated client work.
 
-Retry temporary failures when safe, within the configured finite timeout, including all attempts and waiting. Respect Telegram's [retry delay](https://core.telegram.org/bots/api#responseparameters).
+Retry safe, temporary failures within the configured finite timeout, including all attempts and waiting. Respect Telegram's [retry delay](https://core.telegram.org/bots/api#responseparameters).
 
-Report a timeout when recovery runs out of time. Report permanent failures without retrying. If Telegram may already have accepted a message, report the uncertain outcome instead of sending it again.
-
-Never report success without a usable result or mark an undelivered event received. Keep bot credentials out of errors and diagnostic output.
+Report a timeout when time runs out, permanent failures without retrying, and uncertain sends without resending. Success requires a usable result. Never expose bot credentials in errors or diagnostics.
 
 The client decides what to do after a failure.
 
