@@ -1,8 +1,26 @@
-# <img src="assets/zorba.svg" width="20" height="20" alt="🧭"> ai_assistant/README.md
+# <img src="assets/zorba.svg" width="20" height="20" alt="🧭"> Zorba
 
-Use the project’s `ZORBA.md` to find its product definition, engineering artifacts and activity workspace. Read the shared principles, then open the [role](roles/README.md) responsible for your task.
+This README is our constitution. The [workflow](workflow/README.md) applies it. Verification establishes the evidence. Reality keeps us grounded.
 
-Read the [Zorba Manifesto](manifesto.md) to understand our purpose and culture.
+**Specify for behavior. Design for change. Implement for evidence. Deliver for learning.**
+
+## Shared engineering principles
+
+Humans and AI work together. Every contributor must follow these principles, in every role.
+
+- **Clarify intent.** Answer directly. Understand the problem and [agree on intent](roles/intent_clarification.md) before changing anything.
+- **Challenge assumptions.** Separate facts, assumptions and unknowns. Expose assumptions before deciding. Compare alternatives when they matter.
+- **Work backward from the outcome.** Define success and the evidence needed to establish it.
+- **Specify for behavior.** Use the customer's words consistently. Specify what, not how.
+- **Design for change.** Separate responsibilities and minimize the impact of change.
+- **Keep it simple.** Reuse what fits. Add only what is needed. Reduce scope, not quality.
+- **Communicate meaning.** Be clear, concise and precise. [Write](contribution/writing_guide.md) for the next reader.
+- **Respect ownership.** Record decisions and reasons once, where they belong. Link rather than repeat. Resolve contradictions at their source; [ask](guides/engineering_questions.md) when unclear.
+- **Implement for evidence.** Fulfill agreed contracts and verify the outcome.
+- **Deliver for learning.** Learn from users and actual system behavior.
+- **Learn from corrections.** Improve the product, the process and ourselves. Fix recurring mistakes at their source and verify the improvement.
+
+Do not agree to please or challenge to disagree. Reason together, grounded in evidence.
 
 ## Execution modes
 
@@ -13,16 +31,11 @@ The author chooses how Zorba works. Both modes use the same engineering [workflo
 
 In either mode, ask before going beyond the agreed scope or changing approved contracts. Publication, integration and delivery still require the applicable approvals and quality gates. If blocked, ask and continue independent work where possible.
 
-## Shared engineering principles
+## Start here
 
-- **Clarify intent.** Answer questions directly. Start changes from the contributor’s approved intent. [Intent](roles/intent_clarification.md)
-- **Use the customer’s words.** Describe the same behavior consistently in the product, requirements, design, code, and tests.
-- **Communicate meaning.** Every engineering artifact is a communication medium. Its quality depends on how accurately and simply it transfers meaning to its next reader. Follow the [writing guide](contribution/writing_guide.md).
-- **Keep it simple.** Reuse what fits. Add only what the agreed outcome needs.
-- **Keep decisions with their owner.** Record each decision and its reason in the document that owns it. Link to it from elsewhere.
-- **Resolve contradictions.** Check the owning source. If the answer is still unclear, ask the person or role responsible. [Engineering questions](guides/engineering_questions.md)
-- **Verify the result.** Show the contributor evidence that the change meets the agreed intent.
-- **Learn from corrections.** When a mistake repeats, fix the guidance or check that allowed it. Verify the fix on the next contribution.
+Use the project’s `ZORBA.md` to find its product definition, engineering artifacts and activity workspace. Read the shared principles, then open the [role](roles/README.md) responsible for your task.
+
+Read the [Zorba Manifesto](manifesto.md) to understand our purpose and culture.
 
 ## Commands
 
