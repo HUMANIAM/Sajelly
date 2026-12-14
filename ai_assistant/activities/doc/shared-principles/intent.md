@@ -1,9 +1,15 @@
-# Intent — Shared engineering principles
+# Refine Zorba's shared engineering principles
 
-**Author:** [Ibrahim](https://github.com/HUMANIAM)
+**Contributor:** [Ibrahim](https://github.com/HUMANIAM) · **Category:** doc · **Date:** 2026-12-14
 
-Make Zorba's README the shared constitution for human and AI contributors. State the engineering principles first, concisely and explicitly, so every role works from the same understanding.
+## 🌍 Intent
+
+Zorba is human first. The README is our constitution, for humans and AI alike. Make the principles the first thing we read. Keep them simple, clear, direct and explicit. Less is more. Meaning matters, not the number of words.
 
 Specify for behavior. Design for change. Implement for evidence. Deliver for learning.
 
-Keep this contribution independent of the decoupling work. Preserve existing behavior and knowledge navigation. Do not introduce new roles, workflows or ceremonies.
+Keep intent under Why and the task under What, for conceptual consistency.
+
+## 🤝 Review
+
+**Status:** Awaiting approval
