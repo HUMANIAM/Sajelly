@@ -15,9 +15,12 @@ RUN groupadd --non-unique --gid "$HOST_GID" "$USERNAME" \
 
 USER ${USERNAME}
 
-# Setup installs the backend after Compose mounts the checkout.
+# Install project dependencies after mounting the checkout.
 ENV VIRTUAL_ENV="${HOME}/.venv"
 RUN python -m venv "$VIRTUAL_ENV"
 ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
 
 WORKDIR ${HOME}/Sajelly/backend
+
+# Keep the environment available between development commands.
+CMD ["sleep", "infinity"]

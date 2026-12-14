@@ -2,9 +2,9 @@
 # Run Sajelly development commands from the host. Start reading at main below.
 set -euo pipefail
 
-readonly service=sajelly-dev
+readonly container=sajelly-dev
+readonly image=sajelly-dev:local
 script_path=$(realpath "${BASH_SOURCE[0]}")
-compose_file="$(dirname "$script_path")/compose.yaml"
 project_dir=$(dirname "$(dirname "$script_path")")
 
 # Show the commands available from the Sajelly project root.
@@ -40,19 +40,21 @@ require_backend_target() {
     esac
 }
 
-# Docker helpers
+# Docker lifecycle
 
-# Always use the Compose file from the checkout that launched this script.
-compose() {
-    docker compose -f "$compose_file" "$@"
+# Use one named environment; never remove a container that we do not own.
+find_container() {
+    docker container ls -a --filter "name=^/${container}$" --format '{{.Names}}'
 }
 
-# Keep the server interactive for Ctrl+C when running in a terminal.
-exec_server() {
-    if [[ -t 0 && -t 1 ]]; then
-        compose exec "$service" "$@"
-    else
-        compose exec -T "$service" "$@"
+container_checkout() {
+    docker container inspect --format '{{with index .Config.Labels "org.sajelly.checkout"}}{{.}}{{end}}' "$container"
+}
+
+require_managed_container() {
+    if [[ -z $1 ]]; then
+        echo 'A container named sajelly-dev already exists but is not managed by sajelly-cli.' >&2
+        exit 1
     fi
 }
 
@@ -65,54 +67,84 @@ configure_host_ids() {
     fi
 }
 
-# A running container must see a file created in this checkout.
-check_running_mount() {
-    local marker
-    marker=$(mktemp "$project_dir/.sajelly-cli-XXXXXX")
-    # A relative path avoids Git Bash rewriting the container path.
-    if ! compose exec -T "$service" test -e "../${marker##*/}"; then
-        rm -f "$marker"
-        wrong_checkout
-    fi
-    rm -f "$marker"
-}
-
-# A stopped container cannot run the marker check. Verify its Compose directory.
-check_stopped_mount() {
-    local container owner
-    container=$(compose ps --all -q "$service")
-    if [[ -z $container ]]; then
-        echo 'No dev container to remove.'
-        exit 0
+# Build before replacing the environment so a failed build leaves it intact.
+prepare_container() {
+    local existing owner current_image desired_image mount_dir
+    existing=$(find_container)
+    if [[ -n $existing ]]; then
+        owner=$(container_checkout)
+        require_managed_container "$owner"
     fi
 
-    owner=$(docker inspect --format '{{ index .Config.Labels "com.docker.compose.project.working_dir" }}' "$container")
-    [[ $owner -ef "$project_dir/.devcontainer" ]] || wrong_checkout
+    configure_host_ids
+    docker build -t "$image" \
+        --build-arg "HOST_UID=${HOST_UID:-1000}" \
+        --build-arg "HOST_GID=${HOST_GID:-1000}" \
+        -f "$project_dir/.devcontainer/Dockerfile" "$project_dir"
+
+    if [[ -n $existing ]]; then
+        current_image=$(docker container inspect --format '{{.Image}}' "$container")
+        desired_image=$(docker image inspect --format '{{.Id}}' "$image")
+        if [[ $owner == "$project_dir" && $current_image == "$desired_image" ]]; then
+            if [[ $(docker container inspect --format '{{.State.Running}}' "$container") != true ]]; then
+                docker start "$container"
+            fi
+            return
+        fi
+        docker rm -f "$container"
+    fi
+
+    # Git Bash needs a Windows host path and must not rewrite container paths.
+    mount_dir=$project_dir
+    if command -v cygpath >/dev/null 2>&1; then
+        mount_dir=$(cygpath -am "$project_dir")
+    fi
+
+    # Share the checkout and expose the API and debugger only to the host.
+    MSYS_NO_PATHCONV=1 docker run -d --init --name "$container" \
+        --label "org.sajelly.checkout=$project_dir" \
+        --mount "type=bind,source=$mount_dir,target=/workspaces/Sajelly" \
+        -p 127.0.0.1:8000:8000 \
+        -p 127.0.0.1:5678:5678 \
+        "$image"
 }
 
-# Explain how to switch the shared container to another worktree.
-wrong_checkout() {
-    echo 'The dev container belongs to another checkout. Run the command there or use ./sajelly-cli setup here to switch.' >&2
-    exit 1
-}
-
-# Only down can operate on a stopped container.
+# Reject commands from another checkout, including when its container is stopped.
 require_this_checkout() {
-    local action=$1 running
-    running=$(compose ps --status running -q "$service")
-    if [[ -n $running ]]; then
-        check_running_mount
-    elif [[ $action == down ]]; then
-        check_stopped_mount
-    else
+    local action=$1 existing owner
+    existing=$(find_container)
+    if [[ -z $existing ]]; then
+        if [[ $action == down ]]; then
+            echo 'No dev container to remove.'
+            exit 0
+        fi
+        echo 'Start the dev container with ./sajelly-cli setup.' >&2
+        exit 1
+    fi
+    owner=$(container_checkout)
+    require_managed_container "$owner"
+    if [[ $owner != "$project_dir" ]]; then
+        echo 'The dev container belongs to another checkout. Run the command there or use ./sajelly-cli setup here to switch.' >&2
+        exit 1
+    fi
+    if [[ $action != down && $(docker container inspect --format '{{.State.Running}}' "$container") != true ]]; then
         echo 'Start the dev container with ./sajelly-cli setup.' >&2
         exit 1
     fi
 }
 
+# Keep the server interactive for Ctrl+C when running in a terminal.
+exec_server() {
+    if [[ -t 0 && -t 1 ]]; then
+        docker exec -it "$container" "$@"
+    else
+        docker exec "$container" "$@"
+    fi
+}
+
 # Install the mounted Python package, refreshing module links after a pull.
 install_backend() {
-    compose exec -T "$service" python -m pip install \
+    docker exec "$container" python -m pip install \
         --quiet --disable-pip-version-check -r requirements-dev.txt
 }
 
@@ -132,11 +164,10 @@ setup_command() {
         require_backend_target "$@"
     fi
 
-    configure_host_ids
-    compose up -d --build "$service"
+    prepare_container
     install_backend
-    compose exec -T "$service" python -m compileall -q src
-    compose exec -T "$service" python -I -c 'from src.app import app'
+    docker exec "$container" python -m compileall -q src
+    docker exec "$container" python -I -c 'from src.app import app'
     echo 'Sajelly is ready. Run ./sajelly-cli test.'
 }
 
@@ -146,7 +177,7 @@ test_command() {
     if (( $# == 0 )); then
         echo 'Skipping frontend tests (no suite yet).'
     fi
-    compose exec -T "$service" python -I -m pytest
+    docker exec "$container" python -I -m pytest
 }
 
 # Start the backend HTTP server and reload it when the source changes.
@@ -168,7 +199,8 @@ debug_command() {
 down_command() {
     (( $# == 0 )) || invalid_command
     require_this_checkout down
-    compose down --rmi local
+    docker rm -f "$container"
+    docker image rm "$image"
     echo 'Removed the dev container and its image. Your checkout is unchanged.'
 }
 
