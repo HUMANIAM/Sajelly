@@ -52,9 +52,22 @@ class Paragraph:
 
 
 @dataclass(frozen=True)
+class Row:
+    cells: tuple[str, ...]  # An empty string leaves its cell blank.
+    strong: bool = False  # Stands out, such as the amount still owed.
+
+
+@dataclass(frozen=True)
+class Section:
+    """A row across the whole table that titles the rows below it."""
+
+    title: str
+
+
+@dataclass(frozen=True)
 class Table:
     header: tuple[str, ...]
-    rows: tuple[tuple[str, ...], ...]
+    rows: tuple[Row | Section, ...]
     align: tuple[Align, ...]  # One entry per column.
 
 
@@ -287,13 +300,15 @@ def _block(block: Block, right_to_left: bool) -> dict[str, Any]:
             sides = [_side(column, right_to_left) for column in align]
             columns = list(zip(header, sides, strict=True))
             cells = [[_cell(text, side, header=True) for text, side in columns]]
-            cells += [
-                [_cell(text, side) for text, side in zip(row, sides, strict=True)]
-                for row in rows
-            ]
+            cells += [_row(row, sides) for row in rows]
             return {"type": "table", "cells": cells, "is_bordered": True}
         case Divider():
             return {"type": "divider"}
+
+
+def _highlighted(text: str) -> dict[str, Any]:
+    # Marked text is highlighted: the only color rich text offers.
+    return {"type": "bold", "text": {"type": "marked", "text": text}}
 
 
 def _side(align: Align, right_to_left: bool) -> str:
@@ -303,8 +318,23 @@ def _side(align: Align, right_to_left: bool) -> str:
     return "right" if at_start == right_to_left else "left"
 
 
-def _cell(text: str, side: str, header: bool = False) -> dict[str, Any]:
-    cell: dict[str, Any] = {"text": text, "align": side, "valign": "middle"}
+def _row(row: Row | Section, sides: list[str]) -> list[dict[str, Any]]:
+    if isinstance(row, Section):
+        section = _cell(row.title, sides[0], header=True)
+        section["colspan"] = len(sides)
+        return [section]
+    return [
+        _cell(text, side, strong=row.strong)
+        for text, side in zip(row.cells, sides, strict=True)
+    ]
+
+
+def _cell(
+    text: str, side: str, header: bool = False, strong: bool = False
+) -> dict[str, Any]:
+    cell: dict[str, Any] = {"align": side, "valign": "middle"}
+    if text:  # Telegram shows a cell without text as blank.
+        cell["text"] = _highlighted(text) if strong else text
     if header:
         cell["is_header"] = True
     return cell
