@@ -54,8 +54,7 @@ Keep reusable guidance in its owning guide, with one authoritative guide per sub
 | Explore a solution and its trade-offs | [Experiment](experiment.md) |
 | Explain a change clearly | [Writing guide](../contribution/writing_guide.md) |
 | Communicate a role's contribution | [Handover](../contribution/handover.md) |
-| Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
-| Run checks and review GitHub gate results | [Quality gates](quality_gates.md) |
+| Establish development, verification, release and operations infrastructure | [Merer](../roles/devops.md) |
 | Track changes and record commits | [Git](../contribution/git.md) |
 | Publish and communicate on GitHub | [GitHub](../contribution/github.md) |
 | Assess a changeset, including self-review | [Zorba Reviewer](../roles/reviewer.md) |
