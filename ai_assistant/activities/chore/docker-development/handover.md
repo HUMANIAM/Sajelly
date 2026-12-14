@@ -25,7 +25,7 @@ Read from the contributor's first command down to the evidence.
 | 📖 Docker guide | **📁 Project**<br>Everyday commands, the browser check, debugging, Git on the host and the Dev Containers window.<br>🟢 [.devcontainer/README.md](../../../../.devcontainer/README.md)<br>🔴 [backend/.devcontainer/README.md](https://github.com/HUMANIAM/WebAcademy/blob/6983b0c9011fab5ded981a7e27b4f26bbbbd299c/Sajelly/backend/.devcontainer/README.md) |
 | 🐛 Debugging | **📁 Project**<br>VS Code attaches to `./sajelly-cli debug`. Only this editor file is shared.<br>🟢 [.vscode/launch.json](../../../../.vscode/launch.json)<br>🟡 [.gitignore](../../../../.gitignore) |
 | 🚦 CI | **📁 Project**<br>The `Sajelly dev container` job runs setup, tests and cleanup on every PR.<br>🟡 [.github/workflows/sajelly-backend-ci.yml](../../../../../.github/workflows/sajelly-backend-ci.yml) |
-| 🔗 Quality gates | **🤖 AI assistant**<br>The test gate runs locally through the CLI.<br>🟡 [guides/quality_gates.md](../../../guides/quality_gates.md#running-the-gates-locally) |
+| 🔗 Quality gates | **🤖 AI assistant**<br>The test gate runs locally through the CLI.<br>🟡 [guides/quality_gates.md](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md#running-the-gates-locally) |
 | 🧪 Verification | **🤖 AI assistant**<br>The evidence so far, the checks still to run and how to rerun them.<br>🟢 [verification.md](verification.md) |
 
 **Depends on:** none.
@@ -59,7 +59,7 @@ I assessed the whole changeset against main, depth first: intent and task, then 
 
 ## 🚦 Quality gates
 
-[Quality gate contract](../../../guides/quality_gates.md). Last observed revision: no job started, because GitHub reported failed account payments. Current gates appear in the published PR.
+[Quality gate contract](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md). Last observed revision: no job started, because GitHub reported failed account payments. Current gates appear in the published PR.
 
 ## 🔗 Review
 

@@ -9,7 +9,7 @@ Every role discovers the writing guide through the shared principles. The guide 
 ## ✅ Definition of Done
 
 - [ ] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Writing guide moved and refined; existing writing conventions retained.

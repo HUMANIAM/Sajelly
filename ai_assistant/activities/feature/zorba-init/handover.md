@@ -41,7 +41,7 @@ Register any project with Zorba so each specialist can find its artifacts.
 
 ## 🚦 Quality gates
 
-[Quality gate contract](../../../guides/quality_gates.md). Current CI evidence is reported in the published PR.
+[Quality gate contract](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md). Current CI evidence is reported in the published PR.
 
 ## 🔗 Review
 

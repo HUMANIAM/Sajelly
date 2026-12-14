@@ -47,7 +47,7 @@ Enable Telegram communication with Sajelly and apply the lessons from its requir
 ## ✅ Definition of Done
 
 - [ ] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../../ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Product definition agreed; the library is independent of its clients.

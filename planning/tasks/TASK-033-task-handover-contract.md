@@ -17,7 +17,7 @@ Make the task contract and review readiness explicit without duplicating review 
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [ ] Intent and task agreed.
 - [x] Task template has Inputs and the agreed Definition of Done order.

@@ -46,7 +46,7 @@ Publish [self-review](../../ai_assistant/roles/reviewer.md#review-format) findin
 
 ## 🚦 Quality gates
 
-Follow the [quality gate contract](../../ai_assistant/guides/quality_gates.md). Link evidence to the tested revision. Report failures and unverified checks.
+Follow the [project quality gates](../../README.md#quality-gates) and [Merer’s verification guidance](../../ai_assistant/roles/devops.md#-verification-and-delivery). Link evidence to the tested revision. Report failures and unverified checks.
 
 The persisted handover records available evidence. The published review shows current CI results without another source commit. Link each expected job, or its run if unavailable. Keep all four groups; skipped and cancelled checks are not passes.
 
