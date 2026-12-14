@@ -1,6 +1,6 @@
 # Decouple Zorba and Sajelly guidance
 
-**Contributor:** [Ibrahim](https://github.com/HUMANIAM) · **Assistant:** Codex · **Review:** Pending
+**Contributor:** [Ibrahim](https://github.com/HUMANIAM) · **Assistant:** Codex · **Review:** [Approved by Ibrahim on 2026-12-14](review.md)
 
 ## 🎯 Outcome
 
@@ -8,13 +8,13 @@ Use [ZORBA.md](../../../../ZORBA.md) as the sole bridge between reusable enginee
 
 ## 📋 Work package
 
-Complete and merge each PR before starting the next.
+Review and merge in order. Each dependent draft targets its predecessor.
 
 | PR | Outcome | Depends on | Reviewer focus |
 |---|---|---|---|
-| 1. #192 | Separate the guidance in both directions. | None | Can each side stand alone? |
-| 2. Planning contract | Add the planning index, one intent template, an epic README and task templates for the task, optional verification report, handover and review. | #192 merged | Do folders mirror the templates? Does the review tracker group lessons across PRs with evidence? |
-| 3. Migration | Move existing records into planning and update links. | Planning contract merged | Preserve history, including incomplete records and tasks without epics. |
+| 1. [#192](https://github.com/HUMANIAM/WebAcademy/pull/192) | Separate the guidance in both directions. | None | Can each side stand alone? |
+| 2. [Planning contract #195](https://github.com/HUMANIAM/WebAcademy/pull/195) | Add the planning index, one intent template, an epic README and task templates for the task, optional verification report, handover and review. | #192 merged | Do folders mirror the templates? Does the review tracker group lessons across PRs with evidence? |
+| 3. [Migration #196](https://github.com/HUMANIAM/WebAcademy/pull/196) | Move existing records into planning and update links. | Planning contract merged | Preserve history, including incomplete records and tasks without epics. |
 
 ## ✅ Definition of Done
 
@@ -28,5 +28,5 @@ Complete and merge each PR before starting the next.
 - [x] Existing activity records stay in place; planning templates and migration remain later work.
 - [x] Expected outcome delivered and verified.
 - [x] Self-review completed.
-- [ ] Review findings resolved.
-- [ ] Contribution accepted.
+- [x] Review findings resolved.
+- [x] Contribution accepted.
