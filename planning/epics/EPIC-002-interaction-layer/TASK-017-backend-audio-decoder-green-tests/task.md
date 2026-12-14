@@ -1,5 +1,7 @@
 # TASK-017 — Backend audio decoder GREEN tests
 
+[Intent](../intent.md) · [Verification](../TASK-016-backend-red-tests/verification-report.md)
+
 ## Metadata
 
 | Field | Value |
@@ -34,6 +36,6 @@ Other backend capabilities and frontend behavior are outside this task.
 - [PR #131](https://github.com/HUMANIAM/WebAcademy/pull/131).
 - [CI at fe4ce27](https://github.com/HUMANIAM/WebAcademy/actions/runs/48589944641): 42 tests passed, 98.28% coverage; all five jobs passed.
 - [Final GREEN review](https://github.com/HUMANIAM/WebAcademy/pull/131#pullrequestreview-6283747988).
-- [Verification report](../../../../ai_assistant/activities/feature/interaction-layer/verification-report/audio_decoder.md).
+- [Verification report](../TASK-016-backend-red-tests/verification-report.md).
 
 Task completion accepted by the Contributor; [#131 merged](https://github.com/HUMANIAM/WebAcademy/commit/4907222741cbffaa8f51e0d47efebbfc364cef53). Current decoder traceability: [AUDIO-001](../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording); VOICE-005 remains the recording acceptance policy. Native decoder memory is not measured. Mid-stream format-change error handling remains a follow-up before HTTP exposure.

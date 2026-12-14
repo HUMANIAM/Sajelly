@@ -6,15 +6,15 @@
 
 ## Purpose
 
-The [approved first-slice product scope](../../../../planning/epics/EPIC-002-interaction-layer/README.md#first-slice-product-scope) records the delivery decisions for Voice Entry and Review.
+The [approved first-slice product scope](../README.md#first-slice-product-scope) records the delivery decisions for Voice Entry and Review.
 
 ## Product capability coverage
 
-The [epic’s capability table](../../../../planning/epics/EPIC-002-interaction-layer/README.md#first-slice-product-scope) records what the slice includes and defers.
+The [epic’s capability table](../README.md#first-slice-product-scope) records what the slice includes and defers.
 
 ## First-slice decisions
 
-The [epic’s product scope](../../../../planning/epics/EPIC-002-interaction-layer/README.md#first-slice-product-scope) records the decisions for recording, review, and handwritten material.
+The [epic’s product scope](../README.md#first-slice-product-scope) records the decisions for recording, review, and handwritten material.
 
 ## Completion from the user's perspective
 

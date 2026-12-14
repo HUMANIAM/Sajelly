@@ -2,7 +2,7 @@
 
 **Author:** Ibrahim  
 **Category:** `feature`  
-**Date:** 2026-11-28 (reconciled with the approved [product scope](product.md); first drafted 2026-11-25)
+**Date:** 2026-11-28 (reconciled with the approved [product scope](TASK-014-approve-realization-inputs/product.md); first drafted 2026-11-25)
 
 ## Intent
 
@@ -58,10 +58,10 @@ The experience should be simple enough to use with a small number of controls, w
 | Question | Contributor's answer |
 | --- | --- |
 | Who reads a handwritten notebook? | The user reads it aloud. Sajelly does not read notebook photos in this interaction. |
-| How does recording end? | The user pauses, then sends. Pause keeps the recording, and nothing is sent automatically, including at the four-minute limit ([product scope](product.md#first-slice-decisions)). |
+| How does recording end? | The user pauses, then sends. Pause keeps the recording, and nothing is sent automatically, including at the four-minute limit ([product scope](TASK-014-approve-realization-inputs/product.md#first-slice-decisions)). |
 | When is Sajelly's response heard? | Only when the user taps Play / Replay. |
-| How does the user correct an error? | By speaking a correction. Typing-based correction is not in this first slice ([product scope](product.md#product-capability-coverage)). |
+| How does the user correct an error? | By speaking a correction. Typing-based correction is not in this first slice ([product scope](TASK-014-approve-realization-inputs/product.md#product-capability-coverage)). |
 | What does Confirm mean for this first interaction? | The user accepts the reviewed note by tapping Confirm. This does not save anything; Sajelly shows the agreed temporary message and returns to the opening screen. |
-| What can the user do before restarting a recording? | Sajelly warns that the recording will be lost, and the user confirms or cancels ([product decision](product.md#product-decision--restart-confirmation)). |
+| What can the user do before restarting a recording? | Sajelly warns that the recording will be lost, and the user confirms or cancels ([product decision](TASK-014-approve-realization-inputs/product.md#product-decision--restart-confirmation)). |
 | How much detail does the ledger note show? | The customer's name, the products as spoken, and the total, paid and remaining amounts. Quantities, unit prices and each individual payment are not in this slice. |
 | Does the spoken summary include the amounts? | Yes. It reads back the name, the products, and the total, paid and remaining amounts. Tapping Play is the user's request. |

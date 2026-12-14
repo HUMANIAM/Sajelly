@@ -6,9 +6,9 @@ Defined a format-selectable decoding capability with a duration constraint. The 
 
 ## Engineering artifacts
 
-- [Backend design](../../../../backend/docs/design/README.md#bounded-recording-decoding)
-- [Class diagram](../../../../backend/docs/design/diagrams/speech-entry-classes.puml)
-- [Sequence diagram](../../../../backend/docs/design/diagrams/speech-entry-sequence.puml)
+- [Backend design](../../../../../backend/docs/design/README.md#bounded-recording-decoding)
+- [Class diagram](../../../../../backend/docs/design/diagrams/speech-entry-classes.puml)
+- [Sequence diagram](../../../../../backend/docs/design/diagrams/speech-entry-sequence.puml)
 
 ## Handover
 

@@ -15,7 +15,7 @@ Integrate reusable improvements separately from Speech Model test design.
 
 | Capability | Change |
 |---|---|
-| 📁 Shared test data | **📁 Project**<br>Move eight existing files without changing contents. Update existing references.<br>🟡 [backend/test/data](../../../../backend/test/data/)<br>🟡 [Speech Model requirements](../../../../docs/requirements/speech_model.md), [voice interaction requirements](../../../../docs/requirements/voice_interaction.md)<br>🟡 [Experiment guide](../../feature/interaction-layer/experiments/README.md), [evaluator](../../feature/interaction-layer/experiments/evaluate.py) |
+| 📁 Shared test data | **📁 Project**<br>Move eight existing files without changing contents. Update existing references.<br>🟡 [backend/test/data](../../../../backend/test/data/)<br>🟡 [Speech Model requirements](../../../../docs/requirements/speech_model.md), [voice interaction requirements](../../../../docs/requirements/voice_interaction.md)<br>🟡 [Experiment guide](../../../../planning/epics/EPIC-002-interaction-layer/TASK-014-approve-realization-inputs/experiments/README.md), [evaluator](../../../../planning/epics/EPIC-002-interaction-layer/TASK-014-approve-realization-inputs/experiments/evaluate.py) |
 | 🔎 Review communication | **🤖 AI assistant**<br>Verdict first; concise, actionable findings.<br>🟡 [Reviewer](../../../roles/reviewer.md) |
 | 📋 Completion checks | **🤖 AI assistant**<br>Clear task outcomes, common Definition of Done, scope-specific self-review.<br>🟡 [Task template](../../../../planning/templates/task.md), [Handover](../../../contribution/handover.md) |
 

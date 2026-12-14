@@ -1,14 +1,14 @@
 # Interaction Layer — Backend Design Handover
 
-**Task:** [TASK-015](../../../../planning/epics/EPIC-002-interaction-layer/tasks/TASK-015-backend-design.md)
+**Task:** [TASK-015](task.md)
 
 The Designer's handover for the speech-entry backend. The design itself is project documentation; this file links it to the activity and records how it was reached.
 
 ## Upstream
 
-- [Intent](intent.md) and [product scope](product.md)
-- [Analysis](analysis.md#applicable-requirements): the in-scope requirements
-- [Architecture handoff](architecture.md#open-items): three design items routed here
+- [Intent](../intent.md) and [product scope](../TASK-014-approve-realization-inputs/product.md)
+- [Analysis](../TASK-014-approve-realization-inputs/analysis.md#applicable-requirements): the in-scope requirements
+- [Architecture handoff](../TASK-014-approve-realization-inputs/architecture.md#open-items): three design items routed here
 - [Interaction Layer architecture](../../../../docs/architecture/interaction_service.md)
 
 ## Downstream
@@ -52,8 +52,8 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 
 - The wording of the failure messages in [the HTTP contract](../../../../backend/docs/design/README.md#4-http-contract) is product copy awaiting the Contributor's approval.
 - DRAFT-003 now rests on the model keeping unrelated details and on the user's review. Only the real-provider tests can show it.
-- SALE-002's limits and SALE-003's inconsistency report are not realized in this slice ([analysis](analysis.md#changes-and-exclusions)).
-- The provider facts come from #70's feasibility note and the [experiment](experiments/README.md) (merged in #69).
+- SALE-002's limits and SALE-003's inconsistency report are not realized in this slice ([analysis](../TASK-014-approve-realization-inputs/analysis.md#changes-and-exclusions)).
+- The provider facts come from #70's feasibility note and the [experiment](../TASK-014-approve-realization-inputs/experiments/README.md) (merged in #69).
 
 ## Carried from earlier PRs
 
@@ -68,7 +68,7 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 | #57 | `src/voice_entry/` and `src/adapters/audio_model/` | One `src/speech_entry/` package |
 | #57 | `repo.py` | Dropped: nothing is stored durably |
 | #57 | طارق حسين example | The design's example |
-| #57 | `Customer` and `Sale`; `TextCorrection`; `issues`; Confirm saves | Dropped or deferred: nothing is saved, correction is by voice only, and there is no `issues` list ([analysis](analysis.md#changes-and-exclusions)) |
+| #57 | `Customer` and `Sale`; `TextCorrection`; `issues`; Confirm saves | Dropped or deferred: nothing is saved, correction is by voice only, and there is no `issues` list ([analysis](../TASK-014-approve-realization-inputs/analysis.md#changes-and-exclusions)) |
 | #62 | TC-VOICE-003-01, -03, -04 and -06 | TASK-016, reworded to the flat note. A clarification returns 200. If only the reply changes, it keeps the current revision. |
 | #62 | TC-VOICE-003-02 (resume) and -05 (typed correction) | Dropped: out of the slice; the verification report lists them as unverified |
 | #68 | Colocated test layout, pytest configuration, test locality | The design's verification section; the guide and configuration change in TASK-016 |
@@ -81,7 +81,7 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 ## Next engineers
 
 **Tester (TASK-016):**
-- Apply the test locations from the [design's verification section](../../../../backend/docs/design/README.md#5-verification): pytest discovers `src` and `test` with `--import-mode=importlib`, coverage and Bandit skip `src/**/test`, and packaging leaves out the test packages. The [quality gates guide](../../../guides/quality_gates.md#where-the-gates-are-defined) links to that section rather than describing the layout.
+- Apply the test locations from the [design's verification section](../../../../backend/docs/design/README.md#5-verification): pytest discovers `src` and `test` with `--import-mode=importlib`, coverage and Bandit skip `src/**/test`, and packaging leaves out the test packages. The [quality gates guide](../../../../ai_assistant/guides/quality_gates.md#where-the-gates-are-defined) links to that section rather than describing the layout.
 - **Real-provider reports** follow #70's SE-007 rules:
   - For each fixture, show the actual and expected fields, every exact mismatch, the model configuration and any failure, kept apart from fake-based tests.
   - Expected values never reach the model.

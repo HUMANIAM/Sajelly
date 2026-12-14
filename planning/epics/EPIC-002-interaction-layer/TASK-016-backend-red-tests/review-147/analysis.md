@@ -6,7 +6,7 @@ Extended VOICE-005 to define the recording duration constraint and its acceptanc
 
 ## Engineering artifacts
 
-[VOICE-005 — Record Customer Information](../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)
+[VOICE-005 — Record Customer Information](../../../../../docs/requirements/voice_interaction.md#voice-005--record-customer-information)
 
 ## Handover to Architect
 
