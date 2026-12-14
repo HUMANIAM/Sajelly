@@ -17,11 +17,11 @@ See on a real device how Sajelly's account card and Zorba's handover look and be
 
 | Capability | Change |
 |---|---|
-| ▶️ Run | **🤖 AI assistant**<br>How to prepare the entry folder and talk to the bot, and the probe's structure and known gaps.<br>🟡 [experiments/README.md](experiments/README.md) |
+| ▶️ Run | **🤖 AI assistant**<br>A guided walk from BotFather to your phone: create the bot, give the key (hidden prompt, environment or flag), let Zorba find you, try Sajelly, share what you felt, fix common errors.<br>🟡 [experiments/README.md](experiments/README.md) |
 | 📡 Bot API transport | **🤖 AI assistant**<br>HTTPS calls within a deadline. Failures sorted as TG-003 describes: rejected, timed out, unknown acceptance, unusable reply. No blind resend; the token never appears in errors or logs.<br>🟢 [telegram_api.py](experiments/telegram_api.py) |
 | 🔌 Client boundary | **🤖 AI assistant**<br>Send, receive each update once, replace, acknowledge, fetch voice. Clients write neutral messages; only this file knows Telegram's rich message format.<br>🟢 [channel.py](experiments/channel.py) |
 | 🧾 Sajelly client | **🤖 AI assistant**<br>Scripted review with the static example: summary audio and card with play, confirm, correct and cancel; cancel asks first; any voice or text correction yields the scripted correction audio and corrected card. Knows only the boundary.<br>🟢 [sajelly.py](experiments/sajelly.py) |
-| 🧪 CLI | **🤖 AI assistant**<br>`--entry` and `--telegram_key`. Serves the first private chat, saves what you send next to the entry and records sanitized evidence.<br>🟢 [telegram_bot_cli.py](experiments/telegram_bot_cli.py)<br>🟢 [pyproject.toml](experiments/pyproject.toml)<br>🟢 [.gitignore](experiments/.gitignore) |
+| 🧪 CLI | **🤖 AI assistant**<br>`--entry` and `--telegram_key`. Greets `TELEGRAM_CHAT_ID` at start, or finds you when you press Start. Asks in Telegram for missing recordings. Saves what you send next to the entry and records sanitized evidence.<br>🟢 [telegram_bot_cli.py](experiments/telegram_bot_cli.py)<br>🟢 [pyproject.toml](experiments/pyproject.toml)<br>🟢 [.gitignore](experiments/.gitignore) |
 | 📋 Plan | **📁 Project**<br>Link the probe PR.<br>🟡 [TASK-034](../../../../planning/tasks/TASK-034-telegram-feasibility.md)<br>🟡 [EPIC-003](../../../../planning/epics/EPIC-003-telegram-bot/README.md) |
 
 **Depends on:** none.
@@ -35,7 +35,8 @@ Auto mode: these are provisional decisions. Is this what you want?
 | The intent says "without building production software"; you asked for code that becomes production quickly. Is a library-shaped probe right (standard library, experiment folder, no test suite), promoted later through design and tests? | Ibrahim | Yes (Ibrahim, 2026-12-14): we care about end-to-end verification. |
 | Rich message input block names and required table cell fields are not confirmed word for word. Does the first live run accept the card? | Ibrahim, on the first run | Unknown until run. The CLI prints the field Telegram refuses. |
 | No prerecorded synthetic summary exists; the voice fixtures are WebM customer notes. May the scripted audio be your own synthetic recordings? | Ibrahim | Yes (Ibrahim, 2026-12-14): the experiment demonstrates Telegram, so it depends on no model provider such as OpenAI. |
-| The entry folder holds `summary.ogg` and `correction.ogg`; what you send is saved in `<entry>/received/`. Right files and place? | Ibrahim | Provisional: yes. |
+| The entry folder holds `summary.ogg` and `correction.ogg`, recorded through the bot when missing; what you send is saved in `<entry>/received/`. Right files and place? | Ibrahim | Provisional: yes. |
+| Telegram lets a bot write first only after the user pressed Start. Is "press Start once, then set `TELEGRAM_CHAT_ID` and be greeted at every start" the right way for the bot to reach out? | Ibrahim | Provisional: yes. |
 | The CLI serves the first private chat that writes to the bot. Should the library itself refuse other chats, or leave that to each client? | Ibrahim, then Hemiunu | Provisional: the CLI decides; library rule open. |
 | You asked for one Sajelly CLI. The task plan also lists the Zorba handover (step 5) and failure cases (step 6). Defer both to a follow-up under TASK-034? | Ibrahim | Provisional: deferred; the task stays unchanged until you decide. |
 | The CLI is synchronous. Threads or asyncio for TG-003's independent client work? | Hemiunu | Open; decide in the design. |
