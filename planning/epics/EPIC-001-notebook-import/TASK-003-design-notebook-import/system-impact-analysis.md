@@ -2,7 +2,7 @@
 
 ## Baseline and source authority
 
-The [epic](../../../../planning/epics/EPIC-001-notebook-import/README.md)
+The [epic](../README.md)
 links the product, requirements, architecture and workflow reference. They exist
 in parent [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10), commit
 `8c232cea9fdb5978073740f03664ba0ec2771624`. This planning PR is stacked on that
@@ -12,7 +12,7 @@ At the planning baseline, Sajelly had no application, database schema, ledger,
 authentication, test suite, or CI gate. The inherited metadata described `zorba-tools` and
 named missing modules; imported role/template references were also absent.
 This section records that baseline rather than claiming current runtime delivery.
-Use [Sajelly’s workflow](../../../AGENTS.md) for current work. Missing local
+Use [Sajelly’s workflow](../../../../AGENTS.md) for current work. Missing local
 capabilities remain explicit blockers until prerequisite owners deliver them.
 
 ## Responsibilities and future impact
@@ -39,7 +39,7 @@ must satisfy these local responsibilities:
 - **Transactions:** keep commit/rollback ownership explicit, preserve lock order, and expose persistence failures accurately through Sajelly's boundaries.
 - **Verification:** use [Sajelly's scenario matrix](design-verification.md) and traceability to identify the requirements each future test proves. Missing test fixtures are work to deliver, not evidence that testing exists.
 - **Client layering:** keep UI, hooks, service, repository, and transport responsibilities separate as specified in the [frontend brief](owner-briefs/frontend.md).
-- **Engineering handoff:** follow Sajelly's [activity contract](../../roles/engineering_activity.md) and [Designer role](../../roles/design.md). Record decisions, dependencies, owner briefs, and actual verification in the feature workspace.
+- **Engineering handoff:** follow Sajelly's [activity contract](../../../../ai_assistant/roles/engineering_activity.md) and [Designer role](../../../../ai_assistant/roles/design.md). Record decisions, dependencies, owner briefs, and actual verification in the feature workspace.
 
 ## Risk review
 
@@ -54,7 +54,7 @@ must satisfy these local responsibilities:
 | Narrow happy path hides empty/partial extraction | Original page plus complete stored candidate set | Zero/partial/missed-entry comparison |
 
 No regressions can be proven by runtime tests in this planning PR. The
-[traceability matrix](../../../../planning/epics/EPIC-001-notebook-import/traceability.md)
+[traceability matrix](../traceability.md)
 requires those tests in implementation PRs. This is a concise rationale for
 document consistency checks now; it is not an exception to future regression evidence.
 

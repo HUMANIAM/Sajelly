@@ -8,9 +8,9 @@ Sajelly design contracts already exist.
   Proposed files: `auth/service.py`, `notebook_import/service.py`,
   `notebook_import/review_service.py`, `notebook_import/image_adapter.py`,
   `ledger/service.py`, `platform/image_storage.py`.
-- **Inspect first:** Sajelly's [auth service protocol](../../../../backend/src/notebook_import_design/foundation.py),
-  [import/storage/adapter protocols](../../../../backend/src/notebook_import_design/extraction.py),
-  and [review/ledger protocols](../../../../backend/src/notebook_import_design/confirmation.py),
+- **Inspect first:** Sajelly's [auth service protocol](../notebook_import_design/foundation.py),
+  [import/storage/adapter protocols](../notebook_import_design/extraction.py),
+  and [review/ledger protocols](../notebook_import_design/confirmation.py),
   alongside the [confirmation design](../design-confirmation.md).
   Working service implementations do not exist yet.
 - **Local guidance:** implement bounded validation, compensation, and

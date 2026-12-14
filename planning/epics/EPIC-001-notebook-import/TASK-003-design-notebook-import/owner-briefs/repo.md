@@ -6,9 +6,9 @@ Sajelly design contracts already exist.
 - **Scope/files:** `AuthRepository`, `ImportRepository`, `LedgerRepository` and
   related persistence modules under `Sajelly/backend/src/sajelly/`.
   Proposed files: `auth/repo.py`, `notebook_import/repo.py`, `ledger/repo.py`.
-- **Inspect first:** Sajelly's [auth repository protocol](../../../../backend/src/notebook_import_design/foundation.py),
-  [import repository protocol](../../../../backend/src/notebook_import_design/extraction.py),
-  and [ledger repository protocol](../../../../backend/src/notebook_import_design/confirmation.py).
+- **Inspect first:** Sajelly's [auth repository protocol](../notebook_import_design/foundation.py),
+  [import repository protocol](../notebook_import_design/extraction.py),
+  and [ledger repository protocol](../notebook_import_design/confirmation.py).
   These declarations are contracts; SQL repository implementations do not exist yet.
 - **Local guidance:** implement commit/rollback and persistence error handling
   within Sajelly, preserving the caller-owned SQLite transaction contract.

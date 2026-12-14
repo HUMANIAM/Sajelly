@@ -76,7 +76,7 @@ or PR approval is fabricated; the design PR must be reviewed before code begins.
 - Independent design review — introduced by the dependent design slices
 - Design validation evidence — introduced by the dependent design slices
 - Layer owner briefs — introduced by the dependent design slices
-- [System impact and reuse](../../../../ai_assistant/activities/feature/notebook-import/system-impact-analysis.md)
+- [System impact and reuse](../TASK-003-design-notebook-import/system-impact-analysis.md)
 - [PR dependency graph and execution](execution-plan.md)
 - [Planning verification](verification-report.md)
 - [Initial independent review](review.md)

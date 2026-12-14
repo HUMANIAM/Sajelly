@@ -3,9 +3,9 @@
 Purpose: distinguish candidate correction/rejection from exact authorization and
 atomic financial commit. This depicts import review, not a PR-review procedure.
 Requirements: `IMG-003`, `IMG-004`, `IMG-005`, `IMG-006`, `DATA-006`, `SAFE-002`–`SAFE-008`.
-Architecture: [Flow D](../../../../backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice)
-and [financial safety](../../../../backend/docs/architecture/README.md#9-safety-and-inspection).
-Typed interface: [confirmation.py](../../../../backend/src/notebook_import_design/confirmation.py).
+Architecture: [Flow D](../../../../../ai_assistant/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice)
+and [financial safety](../../../../../ai_assistant/backend/docs/architecture/README.md#9-safety-and-inspection).
+Typed interface: [confirmation.py](../notebook_import_design/confirmation.py).
 Domain rules: [individual review and confirmed import](../design-confirmation.md).
 Participants describe the contract only; no runtime execution is claimed.
 

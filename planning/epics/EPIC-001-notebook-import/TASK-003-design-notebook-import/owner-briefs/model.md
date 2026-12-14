@@ -9,9 +9,9 @@ Read the design contract and [verification matrix](https://github.com/HUMANIAM/W
   `ExtractionAttempt`, `CandidateEntry`, `ReviewDecision`), and ledger
   (`Customer`, `LedgerEntry`).
   Proposed files: `auth/model.py`, `notebook_import/model.py`, `ledger/model.py`.
-- **Inspect first:** Sajelly's [foundation](../../../../backend/src/notebook_import_design/foundation.py),
-  [extraction](../../../../backend/src/notebook_import_design/extraction.py), and
-  [confirmation](../../../../backend/src/notebook_import_design/confirmation.py)
+- **Inspect first:** Sajelly's [foundation](../notebook_import_design/foundation.py),
+  [extraction](../notebook_import_design/extraction.py), and
+  [confirmation](../notebook_import_design/confirmation.py)
   declarations and the [design entry point](../design.md).
   These are typed contracts; persistence mappings do not exist yet.
 - **Local guidance:** implement the specified relationships, constraints, and

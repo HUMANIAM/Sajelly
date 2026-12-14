@@ -1,6 +1,8 @@
 # TASK-003 — Design Notebook Import
 
-[Epic](../README.md) · [Intent](../intent.md) · [Shared checks](../tasks.md)
+[Epic](../README.md) · [Intent](../intent.md) · [Shared checks](../tasks.md) · [Design](design.md) · [Review](design-review.md) · [Lessons](review_lessons.md) · [Diagrams](diagrams/README.md)
+
+**Owner briefs** [Frontend](owner-briefs/frontend.md) · [Model](owner-briefs/model.md) · [Repo](owner-briefs/repo.md) · [Route](owner-briefs/route.md) · [Schema](owner-briefs/schema.md) · [Service](owner-briefs/service.md) · [Test-Verifier](owner-briefs/test-verifier.md)
 
 - **Type / owner / PR:** docs; feature lead and design/layer specialists; P2.
 - **Description:** Produce the Phase 2 class/interface responsibilities,

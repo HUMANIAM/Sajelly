@@ -8,11 +8,11 @@ Requirements: `IMG-003`, `IMG-004`, `IMG-005`, `IMG-006`, `CUS-004`, `CUS-006`,
 `FIN-003`, `FIN-004`, `DATA-001`–`DATA-006`, applicable `SAFE-002`–`SAFE-008`,
 `SYS-003`. The approved import clarification makes reviewer confirmation sufficient;
 `SAFE-001` remains applicable to spoken ledger-user changes, outside this slice.
-Architecture: [Flow D](../../../backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice),
-[Ledger Service and Ledger Store](../../../backend/docs/architecture/README.md#4-components-and-responsibilities),
-[safety rules](../../../backend/docs/architecture/README.md#9-safety-and-inspection),
-[AD-07–AD-09](../../../backend/docs/architecture/README.md#7-agreed-architecture-decisions).
-Typed declarations: [confirmation.py](../../../backend/src/notebook_import_design/confirmation.py).
+Architecture: [Flow D](../../../../ai_assistant/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice),
+[Ledger Service and Ledger Store](../../../../ai_assistant/backend/docs/architecture/README.md#4-components-and-responsibilities),
+[safety rules](../../../../ai_assistant/backend/docs/architecture/README.md#9-safety-and-inspection),
+[AD-07–AD-09](../../../../ai_assistant/backend/docs/architecture/README.md#7-agreed-architecture-decisions).
+Typed declarations: [confirmation.py](notebook_import_design/confirmation.py).
 Preceding designs: [foundation](design-foundation.md), [intake/extraction](design-intake.md).
 
 ## Components and runtime targets

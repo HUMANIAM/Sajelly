@@ -7,9 +7,9 @@ Sajelly design contracts already exist.
   `Sajelly/backend/src/sajelly/`; consume the reviewed design contract and
   [verification matrix](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd5822fd8b955c222f41b3ff58cc4c8b89a/Sajelly/ai_assistant/features/notebook-import/design-verification.md).
   Proposed files: `auth/schema.py`, `notebook_import/schema.py`, `ledger/schema.py`.
-- **Inspect first:** Sajelly's [foundation DTOs](../../../../backend/src/notebook_import_design/foundation.py),
-  [extraction DTOs](../../../../backend/src/notebook_import_design/extraction.py),
-  and [confirmation DTOs](../../../../backend/src/notebook_import_design/confirmation.py).
+- **Inspect first:** Sajelly's [foundation DTOs](../notebook_import_design/foundation.py),
+  [extraction DTOs](../notebook_import_design/extraction.py),
+  and [confirmation DTOs](../notebook_import_design/confirmation.py).
   They are design declarations, not implemented validation models.
 - **Local guidance:** implement normalization and validation within Sajelly.
   Use one representation of money, versions, and identifiers across its DTOs.
