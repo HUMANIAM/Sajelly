@@ -97,5 +97,3 @@ Use Git from a host terminal, as above.
 
 If a step fails, include the command you ran and the error you saw when you
 [open a GitHub issue](https://github.com/HUMANIAM/WebAcademy/issues/new).
-
-Enjoy building Sajelly with Zorba! 🏗️ 👋

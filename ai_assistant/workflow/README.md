@@ -72,7 +72,7 @@ Software engineering follows the same discipline. This is not a ceremony.
 
 ## 🤝 Roles and contributions
 
-Humans and AI can exercise these roles together. The Egyptian names symbolize modern engineering responsibilities. The project owns both its system knowledge and its activity records. The project’s `ZORBA.md` identifies where each belongs.
+Humans and AI can exercise these roles together. The Egyptian names symbolize modern engineering responsibilities. The project owns both its system knowledge and its activity records. The project’s `ZORBA.md` identifies where each belongs. Filenames below illustrate the default formats; use the project’s registered layout and templates.
 
 ### 👤 Contributor
 

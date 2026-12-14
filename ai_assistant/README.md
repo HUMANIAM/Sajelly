@@ -33,7 +33,9 @@ In either mode, ask before going beyond the agreed scope or changing approved co
 
 ## Start here
 
-Use the project’s `ZORBA.md` to find its product definition, engineering artifacts and activity workspace. Read the shared principles, then open the [role](roles/README.md) responsible for your task.
+Read the shared principles, then open the [role](roles/README.md) responsible for your task.
+
+Every role uses the project’s `ZORBA.md` to find its artifacts, workspace and templates. Follow the project’s choices. If a format is missing, agree on one with the owner. Zorba’s examples are optional.
 
 Read the [Zorba Manifesto](manifesto.md) to understand our purpose and culture.
 

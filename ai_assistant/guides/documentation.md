@@ -76,15 +76,15 @@ A fact repeated as a literal breaks silently when its source changes. An audio f
 
 ## Keep agent knowledge in the workspace
 
-The Zorba workspace (`ai_assistant/`) is where human and agent engineers work together and improve it for those who come next. An agent's private memory and a contributor's home configuration, such as `~/.claude/`, are not reviewed and other engineers cannot see them. They also stay behind when Zorba is hosted in another environment.
+Keep shared knowledge in reviewed artifacts. Reusable engineering lessons belong to Zorba; project decisions and contribution history belong to the registered project workspace. An agent's private memory and a contributor's home configuration, such as `~/.claude/`, are not shared project records.
 
-- **Treat private memory as an inbox.** When an agent learns a lasting lesson, such as a contributor's correction or a working habit that proved useful, it proposes the lesson to the owning role, guide or workflow in a PR. It moves a fact that holds for only one machine or one contributor to the git-ignored `ai_assistant/user_config.md`. It removes the memory entry once the PR is merged or declined, or once the fact has moved.
+- **Treat private memory as an inbox.** When an agent learns a lasting lesson, such as a contributor's correction or a working habit that proved useful, it proposes the lesson to the owning role, guide or workflow in a PR. It keeps facts about one machine or contributor in private configuration outside the reusable package. It removes the memory entry once the PR is merged or declined, or once the fact has moved.
 - **Point agent entry files to the project's Zorba entry.** A project has one entry, `ZORBA.md`, that links the AI assistant workspace and the project README. Each tool's entry file (`AGENTS.md` for Codex and other agents, `CLAUDE.md` for Claude Code) only imports or links it and holds no rules. An entry file can stop a tool from reading other instruction files, as a `CLAUDE.md` does in Claude Code, so `ZORBA.md` links every repository contract that applies.
 - **Link from the home folder into the workspace.** A contributor who wants workspace content available across their machine links it from their home configuration. Shared artifacts stay valid in every environment: never commit a link or a path that points into a home folder. On Windows, link a folder with a directory junction (`mklink /J`), which needs no administrator rights.
 
 ## Name review activity folders
 
-Place a review activity under `review/<contribution-branch-name>/` in the project’s activity workspace, using the descriptive part of the branch name after its activity prefix. Record the full reviewed and contribution branch references, and their PR links when available, in the activity's `intent.md` metadata. The folder identifies the contribution carrying the review work, not the original branch being reviewed. Keep related role handovers in that same activity folder.
+Use the project’s registered layout for review records. Identify the reviewed contribution and revision, with PR links when available. Keep related role handovers together.
 
 ## Name component activity artifacts
 

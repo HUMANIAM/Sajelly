@@ -74,8 +74,7 @@ context is needed; do not copy that context into another document.
 | [Backend architecture](docs/architecture/README.md) | System boundaries, components, responsibilities, interactions, and technical trade-offs. | Architects, designers, implementers, testers, and deployment engineers. |
 | [Architecture diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4) | Visual system context, containers, and backend components. | Technical contributors who need a structural overview. |
 | [Backend low-level design](backend/docs/design/README.md) | How the backend is built inside the architecture: structure, contracts and their diagrams. | Designers, implementers, and testers. |
-| [Feature workspaces](ai_assistant/features) | Epic boundaries, working artifacts, and feature-specific exploration. | Epic owners and contributing specialists. |
-| [Engineering guides](ai_assistant/guides/README.md) | How human and agent engineers collaborate and where their artifacts belong. | All human and agent contributors. |
+| [Planning](planning/) | Delivery epics and tasks. | Epic owners and contributors. |
 | [Backend conventions](backend/docs/design/README.md#implementation-conventions) | Project rules for persistence models and HTTP routes. | Implementers and reviewers. |
 | [Backend source](backend/src/) and [tests](backend/test/) | The implementation and its verification. | Implementers and testers. |
 | [Zorba entry point](ZORBA.md) | Where the AI assistant workspace connects to Sajelly. | Contributors using or improving the engineering workflow. |
@@ -107,8 +106,7 @@ those documents into an implementation note.
 3. Review the [backend architecture](docs/architecture/README.md) and
    its [diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4).
 4. Choose the relevant [delivery epic](planning/epics).
-5. Read the [engineering workspace guide](ai_assistant/guides/README.md) before
-   creating feature artifacts or invoking a Zorba specialist.
+5. Follow the [contribution expectations](#contribution-expectations).
 
 ### Product or requirements work
 
@@ -158,10 +156,7 @@ Sajelly/
 ├── README.md                 # Technical contributor entry point
 ├── sajelly-cli                # Set up, test, run and debug Sajelly in Docker
 ├── .devcontainer/            # The dev container behind sajelly-cli, and its guide
-├── ai_assistant/
-│   ├── guides/               # Reusable engineering guidance
-│   ├── roles/                # Engineering responsibilities and contracts
-│   └── features/             # Activity working artifacts
+├── ZORBA.md                  # Registration of engineering guidance and project workspaces
 ├── planning/                   # Delivery epics and tasks
 ├── backend/                  # Backend application, integration tests, and design contracts
 ├── frontend/
@@ -172,8 +167,7 @@ Sajelly/
 ~~~
 
 Sajelly is a self-contained application inside the Web Academy repository.
-Its engineering guidance, source code, and dependencies belong within Sajelly.
-Use the [WebAcademy guidance](../AGENTS.md) as a reference. Sajelly’s own guidance is authoritative for this project.
+Sajelly owns its source, configuration, documentation and contribution records.
 Verify changes against its own product definition, requirements, and architecture.
 
 ## Contribution expectations
@@ -190,6 +184,10 @@ Verify changes against its own product definition, requirements, and architectur
 - Use synthetic data in shared development materials. Never commit customer
   records, recordings, credentials, or other private information.
 
-See the [engineering guides](ai_assistant/guides/README.md) for collaboration
-and review guidance, and the [engineering activity contract](ai_assistant/roles/engineering_activity.md)
-for clarifying the goal and planning the work.
+Use the [task template](planning/task_template.md) to agree on the outcome and completion conditions.
+
+## Quality gates
+
+The [backend CI workflow](../.github/workflows/sajelly-backend-ci.yml) defines the required jobs, triggers and reports. See [tool settings](backend/pyproject.toml) for thresholds and [backend design](backend/docs/design/README.md#5-verification) for tests.
+
+Run `./sajelly-cli test` from `Sajelly/` using [Docker](.devcontainer/README.md). The other gates run in CI. Before approval, check that every required job passed on the latest revision. Fix failures and rerun the checks. Report skipped tests and missing or cancelled checks as unverified.
