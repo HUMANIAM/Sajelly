@@ -11,32 +11,92 @@ Can native Telegram chat support both clients' interactive workflows with direct
 - Read the token from a hidden prompt or environment variable. Allow only an explicitly authorized private chat. Never commit tokens, raw chat identifiers, personal records or unredacted logs.
 - Keep the probe, sample payloads and run instructions here. No production imports, database, AI or extra dependencies. This is a feasibility probe, not the library implementation.
 
-## ▶️ Run
+## ▶️ Try it on your phone
 
-Python 3.11 or later, standard library only. Prepare an entry folder outside the repository with two synthetic recordings, for example recorded with the Telegram recorder and saved as OGG/Opus:
+In about 15 minutes, you talk to Sajelly in your own Telegram app: speak a customer entry, see the account card, play the summary, correct it, confirm or cancel. The point is not a test result. It is how it feels: would a shop owner trust this, and could we take it to production?
 
-| File | Played |
-|---|---|
-| `summary.ogg` | With the first card, and by ▶️ on that card. |
-| `correction.ogg` | With the corrected card, and by ▶️ on that card. |
+You need Telegram on your phone, Python 3.11 or later and this repository. Nothing else to install.
 
-From the repository root, in Git Bash:
+### 1. 🤖 Create the bot (once, on your phone)
+
+1. Open [BotFather](https://t.me/BotFather), Telegram's official bot for creating bots, and press **Start**.
+2. Send `/newbot`.
+3. **Name:** what people see, for example `zorba-ai`.
+4. **Username:** must end in `bot` and use only letters, digits and `_`, for example `zorba_ai_bot`. If it is taken, try `zorba_ai_<yourname>_bot`.
+5. BotFather replies with the bot's **key**, which looks like `123456789:AAH...`. Treat it like a password: never share or commit it. If it leaks, send `/revoke` to BotFather for a new one.
+
+Now go to your computer.
+
+### 2. 💻 Get the code (once)
 
 ```bash
+git fetch origin
+git switch test/telegram-bot/feasibility-probe
 cd Sajelly/ai_assistant/activities/test/telegram-bot-feasibility/experiments
-read -rsp "Bot key: " TELEGRAM_BOT_TOKEN; export TELEGRAM_BOT_TOKEN; echo
+python --version        # 3.11 or later
+```
+
+The CLI uses only Python's standard library; a virtual environment is optional.
+
+### 3. 🔑 Give the CLI the key
+
+| Way | How | When |
+|---|---|---|
+| 🔒 Hidden prompt | Run the CLI without a key. It asks `Key:`; paste the key (nothing appears) and press Enter. | Simplest; nothing is stored. |
+| 🌱 Environment variable | Set `TELEGRAM_BOT_TOKEN` once per terminal (below). | Several runs in a row. |
+| ⌨️ Command line | `--telegram_key <key>` | Works, but the key stays in your shell history. |
+
+```bash
+# Git Bash, macOS or Linux: -s hides what you type
+read -rsp "Key: " TELEGRAM_BOT_TOKEN; export TELEGRAM_BOT_TOKEN; echo
+```
+
+```powershell
+# PowerShell (Windows PowerShell 5.1 or PowerShell 7); input shows as *
+$env:TELEGRAM_BOT_TOKEN = [Net.NetworkCredential]::new("", (Read-Host "Key" -AsSecureString)).Password
+```
+
+On Windows, Git Bash's window may show the key or hang at the hidden prompt. Use PowerShell, or set the variable with `read -rsp` as above.
+
+### 4. 👋 First run: let Zorba find you
+
+```bash
 python telegram_bot_cli.py --entry ~/sajelly-entry
 ```
 
-`--telegram_key <key>` also works, but the key then stays in your shell history. Without either, the CLI asks for it.
+1. The CLI prints a link to your bot. Open it on your phone and press **Start** (or send "hi" if you pressed Start before).
+2. The bot answers **👋 Zorba is connected.** The CLI prints `TELEGRAM_CHAT_ID=<number>`. Set it like the key (`export TELEGRAM_CHAT_ID=<number>` or `$env:TELEGRAM_CHAT_ID = "<number>"`): from then on, the bot writes to you first as soon as the CLI starts.
+3. The bot asks for two voice notes. Record them in Telegram, in Egyptian Arabic, with synthetic data only. For example:
+   - **Summary:** «العميل عميل تجريبي. فرن متر بسبعة آلاف وخمسمية، فرن ستين في سبعين بأربعة آلاف وخمسمية، وشواية بستة آلاف. الإجمالي تمنتاشر ألف، المدفوع اتناشر ألف، والباقي ستة آلاف.»
+   - **Correction reply:** «تمام، الدفعة التانية بقت تلات آلاف. المدفوع تلتاشر ألف، والباقي خمسة آلاف.»
 
-Then, in your Telegram app:
+   They are saved as `summary.ogg` and `correction.ogg` in the entry folder and reused next time. Delete one to record it again.
+4. The bot says **👋 Zorba is ready.** Now try Sajelly.
 
-1. Speak or write a customer entry. The bot answers with `summary.ogg` and the account card: ▶️ play, ✅ confirm, 🎙️ correct, ❌ cancel.
-2. Correct at any time by voice or text; 🎙️ only reminds you how. The previous card closes, and the bot answers with `correction.ogg` and the corrected card.
-3. ❌ asks whether you are sure. ✅ or a confirmed cancel closes the card; your next message starts a new entry.
+### 5. 🧾 Try Sajelly
 
-Everything you send is saved in `<entry>/received/`, with a log of each Bot API call without names or chat and user IDs. The first private chat that writes to the bot is the only one served. Ctrl+C stops.
+| You do | You should see |
+|---|---|
+| Speak or write any customer entry | The summary voice note, then the account card: customer, products, payments and totals, right to left, with ▶️ play, ✅ confirm, 🎙️ correct, ❌ cancel. |
+| ▶️ | The card's voice note again: the summary, or the correction reply on a corrected card. |
+| Correct by voice or text, at any time (🎙️ only reminds you how) | The card closes as corrected; the correction reply and a new card: paid 13,000, remaining 5,000. |
+| ❌ | "Are you sure?" with Yes and No. Yes closes the card as cancelled; No continues the review. |
+| ✅ | The card closes as confirmed. Your next message starts a new entry. |
+
+Nothing is understood by a model and nothing is saved in Sajelly: every correction gives the same scripted card. What you send is kept in `~/sajelly-entry/received/` with a log of the Telegram calls, without names or IDs. Ctrl+C stops the CLI.
+
+### 6. 📝 Share what you felt
+
+Take screenshots of the card on your phone. Then note in the [experiment log](#-experiment-log), in your own words: Can you read the card at a glance? Is the audio where you expect it? Do the buttons feel natural? What would stop a shop owner from using it?
+
+### 🛟 If something goes wrong
+
+| The CLI says | Do this |
+|---|---|
+| `Stopped: ... (401)` or `(404)` | The key is wrong. Copy it again from BotFather. |
+| `Stopped: ... (409)` | Another copy of the CLI is running with this key. Stop it. |
+| `Stopped: ... (403)` or `chat not found` | Press **Start** in your bot, then check `TELEGRAM_CHAT_ID`. |
+| `Rejected ... Bad Request: ...` when a card is sent | Telegram refused part of the card. Paste the line in the PR: the card's field names are not yet confirmed. |
 
 ## 🧱 Structure
 
@@ -47,7 +107,7 @@ The probe is shaped like the library so its lessons carry into production. Each 
 | [`telegram_api.py`](telegram_api.py) | HTTPS calls to the Bot API. Classifies failures as TG-003 does: rejected, timed out, unknown acceptance, unusable reply. Retries only what cannot deliver twice; honors `retry_after`. | Telegram's wire format and key |
 | [`channel.py`](channel.py) | The client boundary: send (TG-001), receive each update once (TG-002), replace, acknowledge a click, fetch voice. Translates neutral messages (heading, table, buttons, tone, right-to-left) to rich messages and back. | Bot API methods, not their meaning |
 | [`sajelly.py`](sajelly.py) | Sajelly's scripted review with the static example below. No model: every correction yields the same corrected card. | Only `channel.py` |
-| [`telegram_bot_cli.py`](telegram_bot_cli.py) | Serves one private chat, saves what it sends and records evidence. | Everything, for the experiment only |
+| [`telegram_bot_cli.py`](telegram_bot_cli.py) | Greets your chat, asks for missing recordings, serves one private chat, saves what it sends and records evidence. | Everything, for the experiment only |
 
 Not covered by design: the CLI is synchronous, so TG-003's independent client work is a library decision. Serving only one chat is the CLI's choice, not yet a library rule. The Zorba handover and the deliberate failure cases of steps 5 and 6 are not in this probe.
 
