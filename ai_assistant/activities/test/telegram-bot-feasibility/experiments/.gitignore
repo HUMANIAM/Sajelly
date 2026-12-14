@@ -1,5 +1,6 @@
 # Evidence logs and recordings stay local until sanitized and reviewed.
-runs/
+received/
+entries/
 __pycache__/
 .mypy_cache/
 .ruff_cache/

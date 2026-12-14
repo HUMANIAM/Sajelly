@@ -13,22 +13,30 @@ Can native Telegram chat support both clients' interactive workflows with direct
 
 ## ▶️ Run
 
-Python 3.11 or later, standard library only. From the repository root, in Git Bash:
+Python 3.11 or later, standard library only. Prepare an entry folder outside the repository with two synthetic recordings, for example recorded with the Telegram recorder and saved as OGG/Opus:
+
+| File | Played |
+|---|---|
+| `summary.ogg` | With the first card, and by ▶️ on that card. |
+| `correction.ogg` | With the corrected card, and by ▶️ on that card. |
+
+From the repository root, in Git Bash:
 
 ```bash
 cd Sajelly/ai_assistant/activities/test/telegram-bot-feasibility/experiments
-read -rsp "Bot token: " TELEGRAM_BOT_TOKEN; export TELEGRAM_BOT_TOKEN; echo
-python probe.py connect            # prints your private chat ID after /start
-export TELEGRAM_CHAT_ID=<that ID>
-python probe.py connect            # replies in your chat
-python probe.py voice              # send a voice note; it comes back
-python probe.py card               # two card variants: buttons inside or below
-python probe.py interact           # play, correct, then confirm or cancel
-python probe.py zorba              # approve, or request changes and comment
-python probe.py failure            # rejection, unknown acceptance, unreachable
+read -rsp "Bot key: " TELEGRAM_BOT_TOKEN; export TELEGRAM_BOT_TOKEN; echo
+python telegram_bot_cli.py --entry ~/sajelly-entry
 ```
 
-Add `--dry-run` to print the requests without sending them. `interact` takes `--buttons below` and `--update new` to compare alternatives. In `voice`, record a short synthetic summary: `interact` plays it back. Each run writes its Bot API calls, without names or chat and user IDs, to `runs/<time>-<step>.jsonl`. Ctrl+C stops a step.
+`--telegram_key <key>` also works, but the key then stays in your shell history. Without either, the CLI asks for it.
+
+Then, in your Telegram app:
+
+1. Speak or write a customer entry. The bot answers with `summary.ogg` and the account card: ▶️ play, ✅ confirm, 🎙️ correct, ❌ cancel.
+2. Correct at any time by voice or text; 🎙️ only reminds you how. The previous card closes, and the bot answers with `correction.ogg` and the corrected card.
+3. ❌ asks whether you are sure. ✅ or a confirmed cancel closes the card; your next message starts a new entry.
+
+Everything you send is saved in `<entry>/received/`, with a log of each Bot API call without names or chat and user IDs. The first private chat that writes to the bot is the only one served. Ctrl+C stops.
 
 ## 🧱 Structure
 
@@ -36,14 +44,14 @@ The probe is shaped like the library so its lessons carry into production. Each 
 
 | File | Responsibility | Knows |
 |---|---|---|
-| [`telegram_api.py`](telegram_api.py) | HTTPS calls to the Bot API. Classifies failures as TG-003 does: rejected, timed out, unknown acceptance, unusable reply. Retries only what cannot deliver twice; honors `retry_after`. | Telegram's wire format and token |
+| [`telegram_api.py`](telegram_api.py) | HTTPS calls to the Bot API. Classifies failures as TG-003 does: rejected, timed out, unknown acceptance, unusable reply. Retries only what cannot deliver twice; honors `retry_after`. | Telegram's wire format and key |
 | [`channel.py`](channel.py) | The client boundary: send (TG-001), receive each update once (TG-002), replace, acknowledge a click, fetch voice. Translates neutral messages (heading, table, buttons, tone, right-to-left) to rich messages and back. | Bot API methods, not their meaning |
-| [`sajelly.py`](sajelly.py), [`zorba.py`](zorba.py) | Scripted clients with the static examples below. | Only `channel.py` |
-| [`probe.py`](probe.py) | Runs one step, authorizes the private chat, records evidence. | Everything, for the experiment only |
+| [`sajelly.py`](sajelly.py) | Sajelly's scripted review with the static example below. No model: every correction yields the same corrected card. | Only `channel.py` |
+| [`telegram_bot_cli.py`](telegram_bot_cli.py) | Serves one private chat, saves what it sends and records evidence. | Everything, for the experiment only |
 
-Not covered by design: the probe is synchronous, so TG-003's independent client work is a library decision. Authorizing the chat is the probe's choice, not yet a library rule.
+Not covered by design: the CLI is synchronous, so TG-003's independent client work is a library decision. Serving only one chat is the CLI's choice, not yet a library rule. The Zorba handover and the deliberate failure cases of steps 5 and 6 are not in this probe.
 
-The rich message fields follow the Bot API reference as read on 2026-12-13. Not confirmed word for word: the input block `type` values (`heading`, `paragraph`, `table`, `buttons`, `divider`) and whether table cells require `align` and `valign` (the probe always sends both). A rejection names the field; `--dry-run` shows the exact payload.
+The rich message fields follow the Bot API reference as read on 2026-12-13. Not confirmed word for word: the input block `type` values (`heading`, `paragraph`, `table`, `buttons`, `divider`) and whether table cells require `align` and `valign` (the probe always sends both). A rejection prints the field Telegram refused.
 
 ## 📋 Experiment path
 
@@ -103,4 +111,4 @@ Use the relevant reference when executing each step, not the whole API in advanc
 
 For each run, retain the command, bot API version, client/platform, sanitized request/response, screenshot or observed result and any limitation. Keep unsuccessful attempts and distinguish documented capability from observed behavior. Carry reusable examples and decisions into TASK-032; do not promote experimental code without the production design and review.
 
-**Current status:** In progress. Probe ready; no live bot calls yet. The contributor runs it with the lab bot and records the results above.
+**Current status:** In progress. CLI ready; no live bot calls yet. The contributor runs it with the lab bot and records the results above.
