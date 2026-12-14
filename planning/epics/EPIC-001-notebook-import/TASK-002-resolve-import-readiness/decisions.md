@@ -55,5 +55,5 @@ No artificial OCR success or mocked-ledger E2E result satisfies the epic DoD.
 
 The dependent PRs contain typed low-level contracts, class/sequence diagrams,
 verification allocation and the relevant layer owner briefs. See the
-[review-slice plan](execution-plan.md#design-review-slices). Implementation begins after that separate design is reviewed, with
+[review-slice plan](../TASK-001-plan-notebook-import/execution-plan.md#design-review-slices). Implementation begins after that separate design is reviewed, with
 requirements, diagrams, tasks, tests, commits, and dependent PRs kept traceable.

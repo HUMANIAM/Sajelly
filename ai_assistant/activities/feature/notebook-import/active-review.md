@@ -6,7 +6,7 @@ depends on [planning PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11).
 
 Read the [independent design review](design-review.md)
 alongside the [design validation evidence](design-validation.md). The detailed report records its reviewed base,
-scope, findings and resolutions. The earlier [planning review](review.md)
+scope, findings and resolutions. The earlier [planning review](../../../../planning/epics/EPIC-001-notebook-import/TASK-001-plan-notebook-import/review.md)
 remains as historical evidence.
 
 The engineer approved minimal foundation scope and reviewer-only confirmation.
