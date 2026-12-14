@@ -2,11 +2,14 @@
 
     python telegram_bot_cli.py --entry <folder> [--telegram_key <key>]
 
-The entry folder holds the two scripted recordings: summary.ogg, played with
-the first card, and correction.ogg, played with the corrected card. Everything
-you send is saved in <folder>/received/, together with a log of every Bot API
-call without names or chat and user IDs. The first private chat that writes
-to the bot is the only one served until you stop with Ctrl+C.
+The bot key comes from --telegram_key, TELEGRAM_BOT_TOKEN or a hidden prompt.
+With TELEGRAM_CHAT_ID set, the bot greets that chat as soon as it starts;
+without it, the first private chat that writes to the bot is served.
+
+The entry folder holds two scripted recordings: summary.ogg, played with the
+first card, and correction.ogg, played with the corrected card. When one is
+missing, the bot asks you to record it. Everything you send is saved in
+<folder>/received/, with a log of every Bot API call without names or IDs.
 """
 
 import argparse
@@ -15,6 +18,7 @@ import io
 import json
 import os
 import sys
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -25,17 +29,21 @@ from channel import (
     IncomingText,
     IncomingVoice,
     TelegramChannel,
+    Text,
     Unsupported,
 )
 from sajelly import SajellyReview
 from telegram_api import BotApi, Rejected, TelegramFailure
 
-SCRIPTED = ("summary.ogg", "correction.ogg")
 WAIT_SECONDS = 25
 # Telegram's answers to getUpdates that waiting cannot fix: a wrong key (401,
 # 404) or another copy of this bot already receiving updates (409).
 FATAL = frozenset({401, 404, 409})
-Recordings = tuple[bytes, bytes]
+RECORDINGS = (
+    ("summary.ogg", "🎙️ Record the summary Sajelly plays with the first card."),
+    ("correction.ogg", "🎙️ Record the reply Sajelly plays after a correction."),
+)
+READY = "👋 Zorba is ready. Speak or write a customer entry."
 
 
 class Received:
@@ -43,7 +51,7 @@ class Received:
 
     def __init__(self, entry: Path) -> None:
         self.folder = entry / "received"
-        self.folder.mkdir(exist_ok=True)
+        self.folder.mkdir(parents=True, exist_ok=True)
         self._log = self.folder / f"telegram-{_stamp()}.jsonl"
 
     def record(self, event: dict[str, Any]) -> None:
@@ -57,38 +65,89 @@ class Received:
         return path
 
 
-def serve(channel: TelegramChannel, received: Received, scripted: Recordings) -> None:
-    say(f"Connected to @{channel.bot_name()}.")
-    skipped = channel.skip_waiting()
-    if skipped:
-        say(f"Skipped {skipped} message(s) sent before the start.")
-    say("Speak or write to the bot in Telegram. Ctrl+C stops.")
-    chat_id: int | None = None
-    review: SajellyReview | None = None
+def serve(
+    channel: TelegramChannel, entry: Path, received: Received, chat_id: int | None
+) -> None:
+    bot = channel.bot_name()
+    say(f"Connected to @{bot}.")
+    channel.skip_waiting()
+    if chat_id is None:
+        say(f"Open https://t.me/{bot} on your phone and press Start.")
+        chat_id = _first_private_chat(channel)
+        say(
+            "Found your chat. To be greeted at every start, set:\n"
+            f"  TELEGRAM_CHAT_ID={chat_id}"
+        )
+    messages = _from_chat(channel, chat_id)
+    channel.send(chat_id, Text("👋 Zorba is connected."))
+    summary, correction = (
+        _recording(channel, chat_id, entry / name, request, messages)
+        for name, request in RECORDINGS
+    )
+    review = SajellyReview(channel, chat_id, summary, correction)
+    channel.send(chat_id, Text(READY))
+    say("Ready. Talk to the bot in Telegram. Ctrl+C stops.")
+    for incoming in messages:
+        try:
+            _keep(channel, received, incoming)
+            review.handle(incoming)
+        except TelegramFailure as failure:
+            # The client decides: report it and keep listening.
+            say(f"{type(failure).__name__}: {failure}")
+
+
+def _first_private_chat(channel: TelegramChannel) -> int:
+    for incoming in _from_chat(channel, None):
+        if incoming.sender and incoming.sender.chat_id is not None:
+            return incoming.sender.chat_id
+    raise AssertionError("unreachable: the message stream never ends")
+
+
+def _from_chat(channel: TelegramChannel, chat_id: int | None) -> Iterator[Incoming]:
+    """Yield messages and clicks from one private chat, or any if `chat_id` is None."""
     while True:
         try:
-            for incoming in channel.receive(WAIT_SECONDS):
-                sender = incoming.sender
-                if isinstance(incoming, Unsupported) or not sender:
-                    say(f"Not handled: {_kind(incoming)}.")
-                    continue
-                if not sender.private or sender.chat_id is None:
-                    say("Ignored a message from a group or an unknown chat.")
-                    continue
-                if review is None:
-                    chat_id = sender.chat_id
-                    review = SajellyReview(channel, chat_id, *scripted)
-                    say("Serving the first private chat that wrote to the bot.")
-                elif sender.chat_id != chat_id:
-                    say("Ignored a message from another chat.")
-                    continue
-                _keep(channel, received, incoming)
-                review.handle(incoming)
+            batch = channel.receive(WAIT_SECONDS)
         except TelegramFailure as failure:
             if isinstance(failure, Rejected) and failure.error_code in FATAL:
                 sys.exit(f"Stopped: {failure}")
-            # The client decides: report it and keep listening.
             say(f"{type(failure).__name__}: {failure}")
+            continue
+        for incoming in batch:
+            sender = incoming.sender
+            if isinstance(incoming, Unsupported):
+                say(f"Not handled: {incoming.kind}.")
+            elif not sender or not sender.private or sender.chat_id is None:
+                say("Ignored a message from a group or an unknown chat.")
+            elif chat_id is not None and sender.chat_id != chat_id:
+                say("Ignored a message from another chat.")
+            else:
+                yield incoming
+
+
+def _recording(
+    channel: TelegramChannel,
+    chat_id: int,
+    path: Path,
+    request: str,
+    messages: Iterator[Incoming],
+) -> bytes:
+    """Return a scripted recording, asking the user to record it when missing."""
+    if path.is_file():
+        return path.read_bytes()
+    channel.send(chat_id, Text(request))
+    say(f"Waiting for {path.name} in Telegram.")
+    for incoming in messages:
+        if isinstance(incoming, IncomingVoice):
+            audio = channel.fetch_voice(incoming)
+            path.write_bytes(audio)
+            channel.send(chat_id, Text(f"✅ Saved as {path.name}."))
+            say(f"Saved {path}.")
+            return audio
+        if isinstance(incoming, Click):
+            channel.acknowledge(incoming)
+        channel.send(chat_id, Text("🎙️ Please send a voice note."))
+    raise AssertionError("unreachable: the message stream never ends")
 
 
 def _keep(channel: TelegramChannel, received: Received, incoming: Incoming) -> None:
@@ -102,26 +161,21 @@ def _keep(channel: TelegramChannel, received: Received, incoming: Incoming) -> N
         say(f"Click: {incoming.action}")
 
 
-def _kind(incoming: Incoming) -> str:
-    if isinstance(incoming, Unsupported):
-        return incoming.kind
-    return type(incoming).__name__
-
-
-def _scripted(entry: Path) -> Recordings:
-    missing = [name for name in SCRIPTED if not (entry / name).is_file()]
-    if missing:
-        sys.exit(f"The entry folder needs {' and '.join(missing)}.")
-    summary, correction = ((entry / name).read_bytes() for name in SCRIPTED)
-    return summary, correction
-
-
 def _token(key: str | None) -> str:
     # Prefer the environment: a key on the command line stays in shell history.
     token = key or os.environ.get("TELEGRAM_BOT_TOKEN") or getpass.getpass("Key: ")
     if not token.strip():
         sys.exit("A Telegram bot key is required.")
     return token.strip()
+
+
+def _chat_id() -> int | None:
+    value = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not value:
+        return None
+    if not value.lstrip("-").isdigit():
+        sys.exit("TELEGRAM_CHAT_ID must be the number the CLI printed.")
+    return int(value)
 
 
 def _stamp() -> str:
@@ -141,7 +195,7 @@ def main() -> None:
         "--entry",
         type=Path,
         required=True,
-        help="folder with summary.ogg and correction.ogg",
+        help="folder for summary.ogg, correction.ogg and what you send",
     )
     parser.add_argument(
         "--telegram_key",
@@ -154,7 +208,7 @@ def main() -> None:
         help="seconds each Telegram request may take, retries included",
     )
     options = parser.parse_args()
-    scripted = _scripted(options.entry)
+    chat_id = _chat_id()
     received = Received(options.entry)
     api = BotApi(
         _token(options.telegram_key),
@@ -162,7 +216,9 @@ def main() -> None:
         record=received.record,
     )
     try:
-        serve(TelegramChannel(api), received, scripted)
+        serve(TelegramChannel(api), options.entry, received, chat_id)
+    except TelegramFailure as failure:
+        sys.exit(f"Stopped: {type(failure).__name__}: {failure}")
     except KeyboardInterrupt:
         say(f"Stopped. Your messages and the log are in {received.folder}.")
 
