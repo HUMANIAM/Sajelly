@@ -1,6 +1,6 @@
 # 🤝 Handover
 
-Write one handover in the activity folder. The published review, including a GitHub PR, presents that document. Follow the [writing guide](writing_guide.md). Link knowledge rather than repeat it.
+Use the project’s registered workspace and handover format. The example below is an optional default. Publish the saved handover as the PR description. Follow the [writing guide](writing_guide.md) and link to existing knowledge.
 
 ## 🤝 Contribution
 

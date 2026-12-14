@@ -47,7 +47,11 @@ Claude Code and Codex reach Zorba through their entry files when configured. Cha
 
 ## 📁 Project registration
 
-Shared work: [Planning](planning/) and [Activities](ai_assistant/activities/). In a shared activity, prefix frontend artifacts with `frontend-` (for example, `frontend-verification-report.md`). Unprefixed artifacts are shared or belong to the backend.
+Keep plans in [Planning](planning/) and project records under [Activities](ai_assistant/activities/) in `<category>/<name>/`. For reviews, use the descriptive part of the contribution branch as the name.
+
+Use Sajelly’s [epic](planning/epic_template.md) and [task](planning/task_template.md) templates.
+
+In a shared activity, prefix frontend artifacts with `frontend-` (for example, `frontend-verification-report.md`). Unprefixed artifacts are shared or belong to the backend.
 
 | Engineering role | Project artifacts |
 |---|---|
@@ -60,3 +64,9 @@ Shared work: [Planning](planning/) and [Activities](ai_assistant/activities/). I
 | [🚀 DevOps Engineer](ai_assistant/roles/devops.md) | [Backend configuration](backend/pyproject.toml), [CI](../.github/workflows/sajelly-backend-ci.yml) |
 
 Follow the registered engineering knowledge and the relevant project artifacts for each activity.
+
+## Contribution
+
+Follow the [repository contract](../AGENTS.md), [project expectations](README.md#contribution-expectations) and [project quality gates](README.md#quality-gates). Zorba supplies the [contribution guide](ai_assistant/contribution/README.md), [activity contract](ai_assistant/roles/engineering_activity.md) and [realization workflow](ai_assistant/workflow/README.md#-realization).
+
+Sajelly uses Zorba’s [intent](ai_assistant/roles/intent_clarification.md), [verification report](ai_assistant/roles/testing.md#-verification-report), [handover](ai_assistant/contribution/handover.md) and [review](ai_assistant/roles/reviewer.md#review-format) formats.

@@ -61,6 +61,14 @@ Task: <task ID>
 
 Use an [activity category](../roles/engineering_activity.md#activity-categories), lowercase hyphenated component and a headline of at most 72 characters without a full stop. Include the backlog task when applicable.
 
+```text
+doc(zorba): simplify the contribution workflow
+
+Consolidate Git and GitHub knowledge so contributors
+can find and understand the tools they need.
+
+Task: TASK-030
+```
 
 ## 📤 Publish
 

@@ -38,7 +38,7 @@ Give each case a stable, unique ID: `TC-REQ-001-001`, using the actual requireme
 
 ## ✅ Verification report
 
-Maintain `verification-report.md` in the activity folder from test design through realization. Group cases by linked requirement. Link test IDs to their executable tests when available.
+Maintain the verification report in the project’s registered workspace from test design through realization, using its chosen template. The format below is a default. Group cases by linked requirement. Link test IDs to their executable tests when available.
 
 **Requirement:** *Linked requirement ID*
 
