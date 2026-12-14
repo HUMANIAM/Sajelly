@@ -1,12 +1,14 @@
 # TASK-034: Verify Telegram communication feasibility
 
+[Intent](intent.md) · [Handover](handover.md) · [Experiment](experiments/README.md)
+
 | | |
 |---|---|
 | 👤 Contributor | Ibrahim |
 | 📅 Created | 2026-12-13 |
 | 🚦 Status | 🟡 In progress |
-| 🎯 Epic | [EPIC-003](../epics/EPIC-003-telegram-bot/README.md) |
-| 📚 Inputs | [Intent](../../ai_assistant/activities/test/telegram-bot-feasibility/intent.md) · [Experiment guide](../../ai_assistant/activities/test/telegram-bot-feasibility/experiments/README.md) |
+| 🎯 Epic | [EPIC-003](../README.md) |
+| 📚 Inputs | [Intent](intent.md) · [Experiment guide](experiments/README.md) |
 | 🔗 Depends on | None |
 | 📦 PR | [#185](https://github.com/HUMANIAM/WebAcademy/pull/185) |
 
@@ -21,12 +23,12 @@ Verify that native Telegram chat can carry the interactive experience needed by 
 3. Exercise Sajelly's review loop and a Zorba handover using the same probe.
 4. Record what works, what fails and what the production library needs.
 
-Follow the [experiment guide](../../ai_assistant/activities/test/telegram-bot-feasibility/experiments/README.md). No agents, model calls, ledger, Mini App, production library or unit-test suite in this task. Real Telegram communication is the verification.
+Follow the [experiment guide](experiments/README.md). No agents, model calls, ledger, Mini App, production library or unit-test suite in this task. Real Telegram communication is the verification.
 
 ## ✅ Definition of Done
 
-- [x] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../ai_assistant/guides/quality_gates.md) passed.
+- [x] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
+- [ ] Applicable [quality gates](../../../../ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [ ] A local probe exchanges real text and voice messages with an authorized private Telegram chat.

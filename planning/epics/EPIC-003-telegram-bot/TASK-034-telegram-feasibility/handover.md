@@ -1,7 +1,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
-<img src="../../../assets/zorba.svg" width="28" height="28" alt="🧭"> **Zorba:** [Zorba](https://github.com/HUMANIAM/WebAcademy/blob/b05eebd16faa8ccef119792659198eb7689cec40/Sajelly/ai_assistant/roles/zorba.md)  
+<img src="../../../../ai_assistant/assets/zorba.svg" width="28" height="28" alt="🧭"> **Zorba:** [Zorba](https://github.com/HUMANIAM/WebAcademy/blob/b05eebd16faa8ccef119792659198eb7689cec40/Sajelly/ai_assistant/roles/zorba.md)  
 ⚙️ **Assistant:** [ChatGPT](https://chatgpt.com/)
 
 ## 🎯 Why
@@ -9,7 +9,7 @@
 Learn whether Telegram supports our two clients' interactive communication before building the library.
 
 **Intent:** [Approved intent](intent.md)  
-**Task:** [TASK-034](../../../../planning/tasks/TASK-034-telegram-feasibility.md)
+**Task:** [TASK-034](task.md)
 
 ## 📦 What
 
@@ -18,15 +18,15 @@ Learn whether Telegram supports our two clients' interactive communication befor
 | Capability | Change |
 |---|---|
 | 🌱 Intent | **🤖 AI assistant**<br>Learn through a focused real-service experiment.<br>🟢 [intent.md](intent.md) |
-| 📋 Task | **📁 Project**<br>Approved plan and Definition of Done; task in progress.<br>🟢 [TASK-034](../../../../planning/tasks/TASK-034-telegram-feasibility.md) |
+| 📋 Task | **📁 Project**<br>Approved plan and Definition of Done; task in progress.<br>🟢 [TASK-034](task.md) |
 | 🧪 Experiment | **🤖 AI assistant**<br>Guided path, static examples, visual target and evidence log.<br>🟢 [Experiment guide](experiments/README.md)<br>🟢 [Account card reference](experiments/account-card.webp) |
 
 **Depends on:** none. [Library planning PR #183](https://github.com/HUMANIAM/WebAcademy/pull/183) should consume the results before its requirements are finalized.
 
 ## ✅ Definition of Done
 
-- [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
+- [x] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
+- [ ] Applicable [quality gates](../../../../ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [ ] A local probe exchanges real text and voice messages with an authorized private Telegram chat.

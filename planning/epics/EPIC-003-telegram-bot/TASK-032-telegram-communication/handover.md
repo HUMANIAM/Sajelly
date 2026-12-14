@@ -1,7 +1,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
-<img src="../../../assets/zorba.svg" width="28" height="28" alt="🧭"> **Zorba:** [Ahmes](../../../roles/analysis.md)  
+<img src="../../../../ai_assistant/assets/zorba.svg" width="28" height="28" alt="🧭"> **Zorba:** [Ahmes](../../../../ai_assistant/roles/analysis.md)  
 ⚙️ **Assistant:** [ChatGPT](https://chatgpt.com/)
 
 ## 🎯 Why
@@ -9,7 +9,7 @@
 Enable Telegram communication with Sajelly and apply the lessons from its requirements review to the shared Analyst charter and Speech Model.
 
 **Intent:** [Approved intent](intent.md)  
-**Task:** [TASK-032](../../../../planning/tasks/TASK-032-telegram-communication.md)
+**Task:** [TASK-032](task.md)
 
 ## 📦 What
 
@@ -18,13 +18,13 @@ Enable Telegram communication with Sajelly and apply the lessons from its requir
 | Capability | Change |
 |---|---|
 | 🌱 Intent | **🤖 AI assistant**<br>Approved user intent for Telegram communication with Sajelly.<br>🟢 [intent.md](intent.md) |
-| 📋 Plan | **📁 Project**<br>Include the feasibility experiment and its dependency; use one design document.<br>🟢 [EPIC-003/README.md](../../../../planning/epics/EPIC-003-telegram-bot/README.md)<br>🟢 [TASK-032-telegram-communication.md](../../../../planning/tasks/TASK-032-telegram-communication.md)<br>🟡 [TASK-034-telegram-feasibility.md](../../../../planning/tasks/TASK-034-telegram-feasibility.md) |
-| 🎯 Product | **🤖 AI assistant**<br>Approved component README: text, audio, buttons and non-blocking communication.<br>🟢 [telegram_bot/README.md](../../../tools/telegram_bot/README.md)<br>🟢 [product.md](product.md) |
-| 📐 System requirements | **🤖 AI assistant**<br>Send, receive and recover in concrete domain language.<br>🟢 [telegram_bot/docs/requirements.md](../../../tools/telegram_bot/docs/requirements.md) |
-| 📋 Analyst charter | **🤖 AI assistant**<br>Runtime stories, explicit actors, responsibilities and clarity review.<br>🟡 [analysis.md](../../../roles/analysis.md) |
+| 📋 Plan | **📁 Project**<br>Include the feasibility experiment and its dependency; use one design document.<br>🟢 [EPIC-003/README.md](../README.md)<br>🟢 [TASK-032-telegram-communication.md](task.md)<br>🟡 [TASK-034-telegram-feasibility.md](../TASK-034-telegram-feasibility/task.md) |
+| 🎯 Product | **🤖 AI assistant**<br>Approved component README: text, audio, buttons and non-blocking communication.<br>🟢 [telegram_bot/README.md](../../../../ai_assistant/tools/telegram_bot/README.md)<br>🟢 [product.md](product.md) |
+| 📐 System requirements | **🤖 AI assistant**<br>Send, receive and recover in concrete domain language.<br>🟢 [telegram_bot/docs/requirements.md](../../../../ai_assistant/tools/telegram_bot/docs/requirements.md) |
+| 📋 Analyst charter | **🤖 AI assistant**<br>Runtime stories, explicit actors, responsibilities and clarity review.<br>🟡 [analysis.md](../../../../ai_assistant/roles/analysis.md) |
 | 🎙️ Speech Model | **📁 Project**<br>Understand speech and speak supplied text; clarify actors and responsibility boundaries.<br>🟡 [speech_model.md](../../../../docs/requirements/speech_model.md) |
 
-**Depends on:** [TASK-034: Telegram feasibility experiment](../../../../planning/tasks/TASK-034-telegram-feasibility.md). [PR #185](https://github.com/HUMANIAM/WebAcademy/pull/185) merged the plan; execution remains in progress.
+**Depends on:** [TASK-034: Telegram feasibility experiment](../TASK-034-telegram-feasibility/task.md). [PR #185](https://github.com/HUMANIAM/WebAcademy/pull/185) merged the plan; execution remains in progress.
 
 ## ❓ Open questions
 
@@ -46,8 +46,8 @@ Enable Telegram communication with Sajelly and apply the lessons from its requir
 
 ## ✅ Definition of Done
 
-- [ ] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
+- [ ] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
+- [ ] Applicable [quality gates](../../../../ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Product definition agreed; the library is independent of its clients.
