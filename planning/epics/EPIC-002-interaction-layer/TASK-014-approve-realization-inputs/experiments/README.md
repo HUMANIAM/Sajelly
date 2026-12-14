@@ -11,7 +11,7 @@ for debugging; there is no database, draft persistence, or confirmation action.
 From the repository root:
 
 ```bash
-cd Sajelly/ai_assistant/activities/feature/speech-entry/experiments
+cd Sajelly/planning/epics/EPIC-002-interaction-layer/TASK-014-approve-realization-inputs/experiments
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 read -rsp "OpenAI API key: " OPENAI_API_KEY

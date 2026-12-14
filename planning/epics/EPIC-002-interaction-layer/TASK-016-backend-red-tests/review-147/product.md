@@ -6,7 +6,7 @@ Refined the recording duration limit to address unbounded decoded audio while pr
 
 ## Engineering artifacts
 
-[Customer entry product definition](../../../../docs/product_definition.md#customer-entry)
+[Customer entry product definition](../../../../../docs/product_definition.md#customer-entry)
 
 ## Handover to System Analyst
 

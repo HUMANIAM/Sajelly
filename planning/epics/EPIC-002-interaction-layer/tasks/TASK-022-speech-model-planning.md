@@ -6,7 +6,7 @@
 | 📅 Created | 2026-12-10 |
 | 🚦 Status | ✅ `done` |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
-| 🔗 Depends on | ✅ [TASK-017 — Audio Decoder](TASK-017-backend-audio-decoder-green-tests.md) |
+| 🔗 Depends on | ✅ [TASK-017 — Audio Decoder](../TASK-017-backend-audio-decoder-green-tests/task.md) |
 | 📦 PR | [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) — intent and product; [#153](https://github.com/HUMANIAM/WebAcademy/pull/153) — task plan |
 
 ## 🎯 Outcome

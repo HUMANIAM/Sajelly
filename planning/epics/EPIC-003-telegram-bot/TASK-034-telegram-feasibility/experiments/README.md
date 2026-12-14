@@ -53,7 +53,7 @@ Use the relevant reference when executing each step, not the whole API in advanc
 
 ### Existing project knowledge
 
-- [Speech Entry experiment](../../../../../ai_assistant/activities/feature/interaction-layer/experiments/README.md): precedent for isolated probes and reusable evidence.
+- [Speech Entry experiment](../../../EPIC-002-interaction-layer/TASK-014-approve-realization-inputs/experiments/README.md): precedent for isolated probes and reusable evidence.
 - [Voice entry fixtures](../../../../../backend/test/data/voice_entry/audio_transcript.json): synthetic data pattern and existing recordings for input. These fixtures do not include individual product prices or payments, so the visual example above is a separate synthetic fixture.
 - [FakeAudioModel](../../../../../backend/src/speech_entry/fake_audio_model.py): scripted response contract. Its methods are currently unimplemented; do not invoke it or depend on the production backend.
 - [Sajelly product definition](../../../../../docs/product_definition.md#customer-entry): review, correction, confirmation and cancellation semantics.

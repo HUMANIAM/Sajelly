@@ -1,5 +1,7 @@
 # TASK-015 — Backend low-level design
 
+[Intent](../intent.md) · [Design](design.md)
+
 ## Metadata
 
 | Field | Value |
@@ -16,7 +18,7 @@
 
 **Why is this task needed?**
 
-The backend path starts with a low-level design ([realization workflow, PR 1](../../../../ai_assistant/workflow/README.md#-design)). The Tester writes RED tests against it, and the frontend design references its HTTP contract. The [architecture review](../../../../ai_assistant/activities/feature/interaction-layer/architecture.md#open-items) routed three design items here, and the epic has two open questions for the Designer.
+The backend path starts with a low-level design ([realization workflow, PR 1](../../../../ai_assistant/workflow/README.md#-design)). The Tester writes RED tests against it, and the frontend design references its HTTP contract. The [architecture review](../TASK-014-approve-realization-inputs/architecture.md#open-items) routed three design items here, and the epic has two open questions for the Designer.
 
 ## Scope
 
@@ -36,7 +38,7 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
 ## Acceptance Criteria
 
 - [x] **AC-1: the design is project documentation with a handover**
-  - **Given** the approved inputs ([intent](../../../../ai_assistant/activities/feature/interaction-layer/intent.md), [analysis](../../../../ai_assistant/activities/feature/interaction-layer/analysis.md), [architecture](../../../../docs/architecture/interaction_service.md))
+  - **Given** the approved inputs ([intent](../intent.md), [analysis](../TASK-014-approve-realization-inputs/analysis.md), [architecture](../../../../docs/architecture/interaction_service.md))
   - **When** a reader opens `backend/docs/design/README.md`
   - **Then** it links the in-scope requirements, gives each planned file one responsibility, and shows the classes and the flows in PlantUML sources beside it
   - **And** the activity's `design.md` links upstream to the approved inputs and downstream to the design.
@@ -56,7 +58,7 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
   - **Then** each level has a folder and an example of what it verifies
   - **And** the epic's open question is answered.
 - [x] **AC-5: the architecture's design items are answered**
-  - **Given** the three Designer items in the [architecture](../../../../ai_assistant/activities/feature/interaction-layer/architecture.md#open-items)
+  - **Given** the three Designer items in the [architecture](../TASK-014-approve-realization-inputs/architecture.md#open-items)
   - **When** a reader opens the design
   - **Then** cancellation, the lifetime of temporary proposal state and the server-side duration check each have a design decision.
 - [x] **AC-6: old knowledge is carried or dropped on purpose**
@@ -83,7 +85,7 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
 ## Definition of Done
 
 - [x] AC-1 to AC-6 are met in the merged text.
-- [x] Every PR is linked under Delivery and in the [epic's task table](../README.md#tasks).
+- [x] Every PR is linked under Delivery and in the [epic's task table](../README.md#-tasks).
 - [x] Commits and PRs reference `TASK-015`.
 - [x] The Contributor has reviewed the design; every finding is answered and the PR is merged.
 - [x] The task status is `done`, and TASK-016 and TASK-018 are unblocked.
@@ -99,4 +101,4 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
 
 - **PRs:** Backend design: [#105](https://github.com/HUMANIAM/WebAcademy/pull/105). Code contracts: [#111](https://github.com/HUMANIAM/WebAcademy/pull/111), stacked on #105.
 - **Verification evidence:** `sajelly-backend-ci` passed on both PRs; the code contracts ran 5 tests at 96.50% coverage ([run](https://github.com/HUMANIAM/WebAcademy/actions/runs/46460054803)).
-- **Notes / decisions:** Five review cycles on #105 settled the contract, the ADRs and where the design lives ([handover](../../../../ai_assistant/activities/feature/interaction-layer/design.md#contributors-decisions)). The design was split into a design PR without code and a code-contracts PR, now the Designer's rule (#113). Done on 2026-11-30.
+- **Notes / decisions:** Five review cycles on #105 settled the contract, the ADRs and where the design lives ([handover](design.md#contributors-decisions)). The design was split into a design PR without code and a code-contracts PR, now the Designer's rule (#113). Done on 2026-11-30.

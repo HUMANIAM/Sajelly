@@ -1,5 +1,7 @@
 # TASK-014 — Approve realization inputs
 
+[Intent](../intent.md) · [Product](product.md) · [Analysis](analysis.md) · [Architecture](architecture.md) · [Experiment](experiments/README.md)
+
 ## Metadata
 
 | Field | Value |
@@ -18,10 +20,10 @@
 
 Realization starts only from approved inputs ([realization workflow](../../../../ai_assistant/workflow/README.md#-how-we-work)). Two of those inputs are not yet approved:
 
-- The [intent](../../../../ai_assistant/activities/feature/interaction-layer/intent.md) still awaits review and predates the approved [product scope](../../../../ai_assistant/activities/feature/interaction-layer/product.md).
-- The [architecture](../../../../ai_assistant/activities/feature/interaction-layer/architecture.md) is still proposed.
+- The [intent](../intent.md) still awaits review and predates the approved [product scope](product.md).
+- The [architecture](architecture.md) is still proposed.
 
-In addition, the review-only Confirm has no acceptance condition yet ([analysis](../../../../ai_assistant/activities/feature/interaction-layer/analysis.md#remaining-requirement-work-and-handoff)).
+In addition, the review-only Confirm has no acceptance condition yet ([analysis](analysis.md#remaining-requirement-work-and-handoff)).
 
 ## Scope
 
@@ -38,7 +40,7 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 ## Acceptance Criteria
 
 - [x] **AC-1: the intent matches the approved product scope**
-  - **Given** the approved [product scope](../../../../ai_assistant/activities/feature/interaction-layer/product.md)
+  - **Given** the approved [product scope](product.md)
   - **When** a reader opens `intent.md`
   - **Then** it describes:
     - recording with Pause, Resume and Send
@@ -56,10 +58,10 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 - [x] **AC-3: the `issues` question is answered**
   - **Given** the open question on reporting issues (DRAFT-002)
   - **When** the System Analyst answers it
-  - **Then** the answer is in the owning requirement or the [analysis](../../../../ai_assistant/activities/feature/interaction-layer/analysis.md)
-  - **And** it is copied into the [epic's open questions](../README.md#open-questions).
+  - **Then** the answer is in the owning requirement or the [analysis](analysis.md)
+  - **And** it is copied into the [epic's open questions](../README.md#-open-questions).
 - [x] **AC-4: the architecture is reviewed**
-  - **Given** the reviewed [architecture](../../../../ai_assistant/activities/feature/interaction-layer/architecture.md)
+  - **Given** the reviewed [architecture](architecture.md)
   - **When** a reader opens it
   - **Then** its status shows the review outcome
   - **And** its open items no longer list the intent or the Confirm condition, or each remaining item names its owner.
@@ -85,7 +87,7 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 
 - [x] AC-1 to AC-4 are met in the merged text.
 - [x] Each change is in the artifact that owns it. Intent, requirement and architecture review are separate PRs, unless the Contributor combines them into one coherent outcome.
-- [x] Every PR is linked under Delivery and in the [epic's task table](../README.md#tasks).
+- [x] Every PR is linked under Delivery and in the [epic's task table](../README.md#-tasks).
 - [x] Commits and PRs reference `TASK-014`.
 - [x] Zorba's second review and the Contributor's review are complete. Every finding is answered and every PR is merged.
 - [x] The task status is `done`, and TASK-015 is unblocked.
