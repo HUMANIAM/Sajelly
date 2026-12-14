@@ -5,9 +5,11 @@ voice note that follows it. The user speaks or writes an entry; Sajelly
 answers with the account card, holding one button, ✅ confirm, and then the
 spoken summary. Any later voice or text message is a correction: the old card
 closes and the corrected card and its scripted audio follow. Without a
-confirmation the entry stays a draft; there is nothing to cancel.
+confirmation the entry stays a draft; there is nothing to cancel. After a
+confirmation Sajelly says the entry was saved and invites the next one, so a
+user entering many customers stays in the loop.
 
-Nothing is understood by a model and nothing is saved.
+Nothing is understood by a model; only the CLI keeps what the user sends.
 """
 
 from dataclasses import dataclass, replace
@@ -75,10 +77,14 @@ State = Literal["draft", "corrected", "confirmed"]
 _STATUS = {
     "draft": "🟡 مسودة: في انتظار تأكيدك",
     "corrected": "✏️ تم التصحيح: البطاقة الجديدة بالأسفل ⬇️",
-    "confirmed": "🟢 تم التأكيد (تجربة: لم يُحفظ شيء)",
+    "confirmed": "🟢 تم الحفظ ✅",
 }
 _HOW_TO_CORRECT = "🎙️ للتصحيح: ابعت رسالة صوتية أو اكتب"
 _CONFIRM = ((Button("✅ تأكيد", "confirm", Tone.POSITIVE),),)
+_NEW_ENTRY = ((Button("➕ عميل جديد", "new", Tone.PRIMARY),),)
+_SAVED = "✅ تم حفظ الحساب 👏\n🎙️ ابعت العميل اللي بعده"
+_ASK_NEW = "🎙️ اتكلم أو اكتب العميل الجديد"
+_FINISH_FIRST = "أكّد البطاقة المفتوحة أو صحّحها الأول"
 _ORDINALS = ("الأولى", "الثانية", "الثالثة", "الرابعة")
 _START_HINT = "🎙️ اتكلم أو اكتب لتسجيل عميل جديد."
 
@@ -124,7 +130,8 @@ def account_card(account: Account, state: State = "draft") -> Card:
             _CONFIRM,
             right_to_left=True,
         )
-    return Card((heading, status, table), right_to_left=True)
+    buttons = _NEW_ENTRY if state == "confirmed" else ()
+    return Card((heading, status, table), buttons, right_to_left=True)
 
 
 class SajellyReview:
@@ -148,8 +155,14 @@ class SajellyReview:
         """React to one message or click from the user."""
         match incoming:
             case Click(action="confirm") if self._draft:
-                self._channel.acknowledge(incoming, "✅")
+                self._channel.acknowledge(incoming, "✅ تم الحفظ")
                 self._close("confirmed")
+                self._channel.send(self._chat_id, Text(_SAVED))
+            case Click(action="new") if self._draft:
+                self._channel.acknowledge(incoming, _FINISH_FIRST)
+            case Click(action="new"):
+                self._channel.acknowledge(incoming)
+                self._channel.send(self._chat_id, Text(_ASK_NEW))
             case Click():
                 self._channel.acknowledge(incoming)  # A button on a closed card.
             case IncomingText(text=text) if text.startswith("/"):
