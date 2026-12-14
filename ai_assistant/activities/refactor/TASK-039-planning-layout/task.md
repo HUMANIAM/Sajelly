@@ -8,7 +8,7 @@
 | 🎯 Epic | None |
 | 📚 Inputs | [Intent](intent.md) · [Current layout](../../../../ZORBA.md#-project-registration) |
 | 🔗 Depends on | None |
-| 📦 PR | Not yet created · [Handover](handover.md) |
+| 📦 PR | [#199](https://github.com/HUMANIAM/WebAcademy/pull/199) · [Handover](handover.md) |
 
 ## 🎯 Outcome
 
