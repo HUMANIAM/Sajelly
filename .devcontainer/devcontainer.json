@@ -1,7 +1,0 @@
-{
-  "name": "Sajelly",
-  "dockerComposeFile": "compose.yaml",
-  "service": "sajelly-dev",
-  "workspaceFolder": "/workspaces/Sajelly",
-  "postCreateCommand": "cd backend && python -m pip install -r requirements-dev.txt"
-}
