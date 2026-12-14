@@ -1,5 +1,7 @@
 # TASK-029 — Clean Up Old PRs
 
+[Intent](../intent.md)
+
 | | |
 |---|---|
 | 👤 Contributor | Ibrahim |

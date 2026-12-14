@@ -1,12 +1,14 @@
 # TASK-025 — Speech Model Requirements
 
+[Intent](../TASK-022-speech-model-planning/intent.md) · [Analysis](analysis.md)
+
 | | |
 |---|---|
 | 👤 Contributor | Ibrahim |
 | 📅 Created | 2026-12-11 |
 | 🚦 Status | ✅ Accepted; awaiting merge |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
-| 🔗 Depends on | ✅ [TASK-022 — Speech Model Planning](TASK-022-speech-model-planning.md) |
+| 🔗 Depends on | ✅ [TASK-022 — Speech Model Planning](../TASK-022-speech-model-planning/task.md) |
 | 📦 PR | [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) |
 
 ## 🎯 Outcome

@@ -1,12 +1,14 @@
 # TASK-024 — Speech Model Execution
 
+[Intent](../TASK-022-speech-model-planning/intent.md)
+
 | | |
 |---|---|
 | 👤 Contributor | Ibrahim |
 | 📅 Created | 2026-12-10 |
 | 🚦 Status | ⚪ `planned` |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
-| 🔗 Depends on | [TASK-023](TASK-023-speech-model-design.md) |
+| 🔗 Depends on | [TASK-023](../TASK-023-speech-model-design/task.md) |
 | 📦 PR | Not yet created — RED/GREEN delivery split to confirm |
 
 ## 🎯 Outcome
