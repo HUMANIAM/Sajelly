@@ -16,10 +16,10 @@ Place the agreed constitution and principles first in the README. Preserve proje
 
 ## ✅ Definition of Done
 
-- [ ] [Contribution guide](../../../contribution/README.md) followed.
+- [x] [Contribution guide](../../../contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
-- [ ] Intent and task agreed.
+- [x] Intent and task agreed.
 - [x] Constitution and shared principles appear first in the README.
 - [x] Existing execution modes, commands and navigation remain intact.
 - [x] Handover template and contribution place intent under Why and task under What.
@@ -27,5 +27,5 @@ Place the agreed constitution and principles first in the README. Preserve proje
 - [x] Change is independent of the decoupling PR.
 - [x] Expected outcome delivered and verified.
 - [x] Self-review completed.
-- [ ] Review findings resolved.
-- [ ] Contribution accepted.
+- [x] Review findings resolved.
+- [x] Contribution accepted.
