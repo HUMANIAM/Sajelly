@@ -10,7 +10,7 @@
 
 Give human and AI contributors one concise shared constitution and keep engineering communication consistent.
 
-**Intent:** [Intent for approval](intent.md)
+**Intent:** [Approved intent](intent.md)
 
 ## 📦 What
 
@@ -25,19 +25,12 @@ Give human and AI contributors one concise shared constitution and keep engineer
 
 **Depends on:** none.
 
-## ❓ Open questions
-
-| Question | Ask whom? | Answer |
-|---|---|---|
-| Does the corrected intent capture your direction? | Ibrahim | |
-| I assigned TASK-037 to the existing activity-local task; no matching ID was found on main. Is this what you want? | Ibrahim | |
-
 ## ✅ Definition of Done
 
-- [ ] [Contribution guide](../../../contribution/README.md) followed.
+- [x] [Contribution guide](../../../contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
-- [ ] Intent and task agreed.
+- [x] Intent and task agreed.
 - [x] Constitution and shared principles appear first in the README.
 - [x] Existing execution modes, commands and navigation remain intact.
 - [x] Handover template and contribution place intent under Why and task under What.
@@ -45,8 +38,8 @@ Give human and AI contributors one concise shared constitution and keep engineer
 - [x] Change is independent of the decoupling PR.
 - [x] Expected outcome delivered and verified.
 - [x] Self-review completed.
-- [ ] Review findings resolved.
-- [ ] Contribution accepted.
+- [x] Review findings resolved.
+- [x] Contribution accepted.
 
 ## 🚦 Quality gates
 
@@ -77,5 +70,7 @@ Documentation inspection only. Current CI evidence is published in the PR.
 ## 🔗 Review
 
 [PR #193](https://github.com/HUMANIAM/WebAcademy/pull/193) · [Self-review](https://github.com/HUMANIAM/WebAcademy/pull/193#issuecomment-7690878175)
+
+Ibrahim confirmed both questions (intent and TASK-037) and accepted the contribution on 2026-12-14 at revision [`adc9fe4`](https://github.com/HUMANIAM/WebAcademy/commit/adc9fe4d09e5eb38ac88a4a06d4efe179d2c8120). Applicable quality gates remain open.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, engineering activity)
