@@ -8,7 +8,7 @@
 | 🎯 Epic | Not applicable |
 | 📚 Inputs | [Approved intent](intent.md), [README on main](https://github.com/HUMANIAM/WebAcademy/blob/main/Sajelly/ai_assistant/README.md), [agreed wording](https://github.com/HUMANIAM/WebAcademy/commit/49afcb375cc80cc88ae47c0fba21891d0cb81063) |
 | 🔗 Depends on | None |
-| 📦 PR | Pending publication |
+| 📦 PR | [#193](https://github.com/HUMANIAM/WebAcademy/pull/193) |
 
 ## 🎯 Outcome
 
