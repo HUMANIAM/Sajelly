@@ -79,7 +79,7 @@ python telegram_bot_cli.py --entry ~/sajelly-entry
 |---|---|
 | Speak or write any customer entry | The account card, right to left: 🟡 draft status, one table with products, payments and balance, each line with an icon, and one button, ✅ confirm. Right below it, the summary voice note: play it with Telegram's player. |
 | Correct by voice or text, at any time | The card closes as corrected ✏️. A new card follows, the changed payment marked ✏️ (paid 13,000, remaining 5,000), then the correction reply. |
-| ✅ | The card closes as confirmed 🟢. Your next message starts a new entry. |
+| ✅ | The card shows 🟢 تم الحفظ with a ➕ عميل جديد button, and a message invites the next customer. Speak or write it, or press ➕ first. |
 | Nothing | The card stays a draft, waiting. There is no cancel: an entry nobody confirms is never recorded. |
 
 Nothing is understood by a model and nothing is saved in Sajelly: every correction gives the same scripted card. What you send is kept in `~/sajelly-entry/received/` with a log of the Telegram calls, without names or IDs. Ctrl+C stops the CLI.
@@ -110,7 +110,7 @@ The probe is shaped like the library so its lessons carry into production. Each 
 
 Not covered by design: the CLI is synchronous, so TG-003's independent client work is a library decision. Serving only one chat is the CLI's choice, not yet a library rule. The Zorba handover and the deliberate failure cases of steps 5 and 6 are not in this probe.
 
-The rich message fields follow the Bot API reference as read on 2026-12-13. The first run accepted the `heading`, `paragraph`, `table` and `buttons` blocks and cell `align` and `valign`. Not yet confirmed: `colspan` for the section rows, `marked` text for highlighted amounts, and the `divider` block. A rejection prints the field Telegram refused.
+The rich message fields follow the Bot API reference as read on 2026-12-13. The first run accepted the `heading`, `paragraph`, `table` and `buttons` blocks and cell `align` and `valign`. The second run accepted `colspan` section rows and `marked` highlighted amounts. A rejection prints the field Telegram refused.
 
 ## 📋 Experiment path
 
@@ -165,6 +165,7 @@ Use the relevant reference when executing each step, not the whole API in advanc
 |---|---|---|
 | Text and voice can travel both ways. | Not run | Pending |
 | One native rich message can present the review card and receive actions. | 2026-12-14, contributor's device: the right-to-left card rendered with bordered tables, shaded headers and colored buttons; the summary voice note played. [Screenshot](evidence/2026-12-14-card-first-run.png). | Keep one native rich message. Contributor, as the user: one button (✅ confirm) and corrections by voice or text, since not confirming leaves a draft; the voice note follows the card; the card must be visual and wide, with icons, for people who cannot read. Applied in the next revision; awaiting the rerun. |
+| A visual card with one button serves a user who cannot read. | 2026-12-14, contributor's device: one wide table with full-width sections, an icon on every line and the highlighted balance rendered; ✅ closed the card. [Screenshot](evidence/2026-12-14-card-confirmed.png). | Contributor: after ✅, say the entry was saved (ENTRY-004, DRAFT-005) and invite the next one, to keep a user entering many customers in the loop. Applied in the next revision; awaiting the rerun. |
 | Both client examples can use the same transport mechanics. | Not run | Pending |
 | Failures and timeouts are visible to the caller. | Not run | Pending |
 
