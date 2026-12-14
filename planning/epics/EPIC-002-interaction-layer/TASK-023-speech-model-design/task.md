@@ -1,12 +1,14 @@
 # TASK-023 — Speech Model Design
 
+[Intent](../TASK-022-speech-model-planning/intent.md) · [Architecture](architecture.md) · [Design](design.md)
+
 | | |
 |---|---|
 | 👤 Contributor | Ibrahim |
 | 📅 Created | 2026-12-10 |
 | 🚦 Status | 🟡 `in progress` |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
-| 🔗 Depends on | [TASK-025 — Speech Model Requirements](TASK-025-speech-model-requirements.md) |
+| 🔗 Depends on | [TASK-025 — Speech Model Requirements](../TASK-025-speech-model-requirements/task.md) |
 | 📦 PR | [#160 — Architecture](https://github.com/HUMANIAM/WebAcademy/pull/160); [#162 — Low-level design](https://github.com/HUMANIAM/WebAcademy/pull/162) |
 
 ## 🎯 Outcome

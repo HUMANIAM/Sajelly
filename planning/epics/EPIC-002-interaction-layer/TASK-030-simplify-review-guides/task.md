@@ -1,5 +1,7 @@
 # TASK-030 — Simplify the Review Guides
 
+[Intent](intent.md)
+
 | | |
 |---|---|
 | 👤 Contributor | Ibrahim |
@@ -13,7 +15,7 @@
 
 Each guide on how we work together does one job, simply enough that a human or
 agent engineer reads it once and knows what to do.
-[Intent](../../../../ai_assistant/activities/doc/simplify-review-guides/intent.md)
+[Intent](intent.md)
 
 | Order | Guide | Its one job |
 |---|---|---|

@@ -8,7 +8,7 @@ Defined [SPEECH-MODEL-001 and SPEECH-MODEL-002](../../../../docs/requirements/sp
 
 ## 🎯 Milestone
 
-Follow the [epic scope](../../../../planning/epics/EPIC-002-interaction-layer/README.md#first-slice-product-scope).
+Follow the [epic scope](../README.md#first-slice-product-scope).
 
 | Now | Later |
 |---|---|

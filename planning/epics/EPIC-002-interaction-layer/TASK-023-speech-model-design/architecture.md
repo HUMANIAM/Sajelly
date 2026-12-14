@@ -7,7 +7,7 @@
 
 ## 🎯 Contribution
 
-Refined the existing architecture for [TASK-023](../../../../planning/epics/EPIC-002-interaction-layer/tasks/TASK-023-speech-model-design.md) using the [approved intent](intent.md), [system analysis](analysis.md) and [Speech Model requirements](../../../../docs/requirements/speech_model.md).
+Refined the existing architecture for [TASK-023](task.md) using the [approved intent](../TASK-022-speech-model-planning/intent.md), [system analysis](../TASK-025-speech-model-requirements/analysis.md) and [Speech Model requirements](../../../../docs/requirements/speech_model.md).
 
 Keep the Speech Model provider-neutral and stateless from Sajelly's perspective. Its OpenAI adapter and scripted stub are interchangeable implementations. The caller owns context and state; Sajelly owns validation and confirmation. Preserve stated amounts, even when invalid. A clarification without a proposed note retains the current note.
 

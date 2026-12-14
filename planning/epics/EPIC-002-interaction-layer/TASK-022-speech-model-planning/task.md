@@ -1,5 +1,7 @@
 # TASK-022 — Speech Model Planning
 
+[Intent](intent.md) · [Product](product.md)
+
 | | |
 |---|---|
 | 👤 Contributor | Ibrahim |
@@ -20,4 +22,4 @@ Agree why Sajelly needs a Speech Model and what product capability it should pro
 - [x] Product handover prepared.
 - [x] Contributor accepts intent and product planning.
 
-Intent and product planning are accepted. Their artifacts remain on [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) until the requirements contribution is merged. Requirements review continues in [TASK-025](TASK-025-speech-model-requirements.md).
+Intent and product planning are accepted. Their artifacts remain on [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) until the requirements contribution is merged. Requirements review continues in [TASK-025](../TASK-025-speech-model-requirements/task.md).
