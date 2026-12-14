@@ -17,7 +17,7 @@ Integrate reusable improvements separately from Speech Model test design.
 |---|---|
 | 📁 Shared test data | **📁 Project**<br>Move eight existing files without changing contents. Update existing references.<br>🟡 [backend/test/data](../../../../backend/test/data/)<br>🟡 [Speech Model requirements](../../../../docs/requirements/speech_model.md), [voice interaction requirements](../../../../docs/requirements/voice_interaction.md)<br>🟡 [Experiment guide](../../feature/interaction-layer/experiments/README.md), [evaluator](../../feature/interaction-layer/experiments/evaluate.py) |
 | 🔎 Review communication | **🤖 AI assistant**<br>Verdict first; concise, actionable findings.<br>🟡 [Reviewer](../../../roles/reviewer.md) |
-| 📋 Completion checks | **🤖 AI assistant**<br>Clear task outcomes, common Definition of Done, scope-specific self-review.<br>🟡 [Task template](../../../../planning/task_template.md), [Handover](../../../contribution/handover.md) |
+| 📋 Completion checks | **🤖 AI assistant**<br>Clear task outcomes, common Definition of Done, scope-specific self-review.<br>🟡 [Task template](../../../../planning/templates/task.md), [Handover](../../../contribution/handover.md) |
 
 **Depends On:** none.
 

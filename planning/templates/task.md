@@ -18,7 +18,7 @@ Use the Inputs field to link the authoritative artifacts needed for this task, i
 
 Include only what is relevant to the task.
 
-**Example:** Implement and verify the Speech Model according to its [requirements](../docs/requirements/speech_model.md), [low-level design](../backend/docs/design/speech_model.md) and [test design (PR #174)](https://github.com/HUMANIAM/WebAcademy/pull/174).
+**Example:** Implement and verify the Speech Model according to its [requirements](../../docs/requirements/speech_model.md), [low-level design](../../backend/docs/design/speech_model.md) and [test design (PR #174)](https://github.com/HUMANIAM/WebAcademy/pull/174).
 
 ## 📋 Plan
 
@@ -28,8 +28,8 @@ Describe the steps needed to achieve the outcome. Omit when the outcome is suffi
 
 Keep the common checks in this order. Insert task-specific conditions between the opening and closing checks.
 
-- [ ] [Contribution guide](../README.md#contribution-expectations) followed.
-- [ ] Applicable [quality gates](../README.md#quality-gates) passed.
+- [ ] [Contribution guide](../../README.md#contribution-expectations) followed.
+- [ ] Applicable [quality gates](../../README.md#quality-gates) passed.
 - [ ] Handover clear and reviewable.
 - [ ] Intent and task agreed.
 

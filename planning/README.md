@@ -6,12 +6,12 @@ See the [folder layout](#folder-layout) below to find a template, or jump to [ep
 
 ## Folder layout
 
-The table shows the planned layout. The links open the files where they live today.
+Each epic has a folder. During migration, [earlier task files](tasks/) and [activity records](../ai_assistant/activities/) remain available.
 
 | Folder | Purpose |
 |---|---|
-| `templates/` | How we describe, communicate and review our work. Start with the [epic template](epic_template.md) or [task template](task_template.md). |
-| [epics/](epics/) | Each epic’s README defines its scope and links to its tasks. |
+| [templates/](templates/README.md) | How we describe, communicate and review our work. Start with the [epic template](templates/epic.md) or [task template](templates/task.md). |
+| [epics/](epics/README.md) | Each epic’s README defines its scope and links to its tasks. |
 | `epics/<epic>/<task>/` | Each task links back to its epic and keeps its intent, evidence, handover and review together. |
 
 ## Epics

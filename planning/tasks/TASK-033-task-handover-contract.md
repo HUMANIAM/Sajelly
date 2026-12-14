@@ -6,7 +6,7 @@
 | 📅 Created | 2026-12-13 |
 | 🚦 Status | 🟡 In progress |
 | 🎯 Epic | None |
-| 📚 Inputs | [Intent](../../ai_assistant/activities/doc/task-handover-contract/intent.md) · [Task template](../task_template.md) · [Handover](../../ai_assistant/contribution/handover.md) · [Contribution](../../ai_assistant/contribution/README.md) · [Reviewer](../../ai_assistant/roles/reviewer.md) |
+| 📚 Inputs | [Intent](../../ai_assistant/activities/doc/task-handover-contract/intent.md) · [Task template](../templates/task.md) · [Handover](../../ai_assistant/contribution/handover.md) · [Contribution](../../ai_assistant/contribution/README.md) · [Reviewer](../../ai_assistant/roles/reviewer.md) |
 | 🔗 Depends on | None |
 | 📦 PR | [#184](https://github.com/HUMANIAM/WebAcademy/pull/184) |
 
