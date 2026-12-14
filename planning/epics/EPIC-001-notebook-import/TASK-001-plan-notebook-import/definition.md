@@ -13,12 +13,12 @@ Parent: [Sajelly import PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10).
 Deliver Notebook Import through the planned dependent PRs, preserving its product
 and architecture boundaries. Planning is submitted. The engineer then instructed
 implementation and explicitly approved the minimal foundation and reviewer-only
-import confirmation in the [decision record](decisions.md). Separate contributor review
+import confirmation in the [decision record](../TASK-002-resolve-import-readiness/decisions.md). Separate contributor review
 between design and implementation, and approval before merge, still apply.
 
 ## Sources and current state
 
-The [epic](../../../../planning/epics/EPIC-001-notebook-import/README.md)
+The [epic](../README.md)
 indexes the exact supplied sources. Source baseline: parent commit
 `8c232cea9fdb5978073740f03664ba0ec2771624`. Legacy `EP-05` is mapped to the
 existing directory ID `EPIC-001`; its original feature file described epic-wide
@@ -31,7 +31,7 @@ retaining their current document status labels. No new approval is inferred.
 Sajelly still has no implementation. The now-authorized runtime/access and
 customer/ledger foundation will be delivered as explicit prerequisite PRs;
 sample/provider evidence remains a separate acceptance gate described in
-[tasks](../../../../planning/epics/EPIC-001-notebook-import/tasks.md).
+[tasks](../tasks.md).
 
 ## Scope and constraints
 
@@ -66,17 +66,17 @@ or PR approval is fabricated; the design PR must be reviewed before code begins.
 
 ## Artifact map
 
-- [Epic and feature records](../../../../planning/epics/EPIC-001-notebook-import/README.md)
-- [Tasks and prerequisites](../../../../planning/epics/EPIC-001-notebook-import/tasks.md)
-- [Requirement/verification traceability](../../../../planning/epics/EPIC-001-notebook-import/traceability.md)
+- [Epic and feature records](../README.md)
+- [Tasks and prerequisites](../tasks.md)
+- [Requirement/verification traceability](../traceability.md)
 - [Planning contract](feature-contract.md)
-- [Approved decisions and remaining gates](decisions.md)
+- [Approved decisions and remaining gates](../TASK-002-resolve-import-readiness/decisions.md)
 - Low-level design — introduced by the dependent design slices
 - Design verification allocation — introduced by the dependent design slices
 - Independent design review — introduced by the dependent design slices
 - Design validation evidence — introduced by the dependent design slices
 - Layer owner briefs — introduced by the dependent design slices
-- [System impact and reuse](system-impact-analysis.md)
+- [System impact and reuse](../../../../ai_assistant/activities/feature/notebook-import/system-impact-analysis.md)
 - [PR dependency graph and execution](execution-plan.md)
 - [Planning verification](verification-report.md)
 - [Initial independent review](review.md)
@@ -85,7 +85,7 @@ or PR approval is fabricated; the design PR must be reviewed before code begins.
 
 The quoted request below records the original input. References to another
 project’s workflow in that input are historical, not current dependencies.
-Current work follows [Sajelly’s own workflow](../../../AGENTS.md).
+Current work follows [Sajelly’s own workflow](../../../../AGENTS.md).
 
 The original request is preserved verbatim below. The later instruction also
 authorizes sub-agents to speed execution without sacrificing functional or

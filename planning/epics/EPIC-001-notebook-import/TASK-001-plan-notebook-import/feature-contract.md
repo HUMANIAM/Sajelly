@@ -1,7 +1,7 @@
 # Notebook Import — planning contract
 
 Status: Phase 2 design proposal; not yet a frozen implementation contract.
-Scope owner: [EPIC-001](../../../../planning/epics/EPIC-001-notebook-import/README.md).
+Scope owner: [EPIC-001](../README.md).
 
 ## Goal and boundary
 
@@ -28,7 +28,7 @@ No OCR result, displayed acceptance state, or model assertion authorizes a write
 
 The engineer explicitly approved the minimal import runtime/access/customer/ledger
 foundation and individual reviewer confirmation without additional spoken
-confirmation. The [decision record](decisions.md) preserves both answers.
+confirmation. The [decision record](../TASK-002-resolve-import-readiness/decisions.md) preserves both answers.
 The separate foundation PRs are now part of this delivery; a full voice app and
 release-order changes remain excluded. Review must bind the exact current entry
 to a real authorized reviewer, never rely on an OCR assertion or UI flag alone.
@@ -62,5 +62,5 @@ requests requirement-labelled tests in those future PRs; none are added or
 claimed by this design change.
 
 Acceptance criteria and DoD live once in the epic, feature records, and
-[tasks](../../../../planning/epics/EPIC-001-notebook-import/tasks.md).
-Evidence obligations live in [traceability](../../../../planning/epics/EPIC-001-notebook-import/traceability.md).
+[tasks](../tasks.md).
+Evidence obligations live in [traceability](../traceability.md).

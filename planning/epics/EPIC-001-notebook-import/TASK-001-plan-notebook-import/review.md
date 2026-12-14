@@ -41,13 +41,13 @@ remain visible for the contributor reviewer; they are not approvals or waived fi
   click-only exemption nor an invented voice interaction. Resolve this through
   `TASK-002` before freezing authorization design.
 - **Implementation gate — missing services:**
-  [tasks.md:32](../../../../planning/epics/EPIC-001-notebook-import/tasks.md#dep-001--sajelly-runtime-access-and-first-release-readiness)
+  [tasks.md:32](../tasks.md#dep-001--sajelly-runtime-access-and-first-release-readiness)
   and its `DEP-003` record expose the absent runtime/access/customer/ledger
   capabilities. Named delivery PRs and real evidence are still unassigned.
   They require separately approved delivery; import work cannot silently build
   them or use mocks to satisfy final acceptance.
 - **Design/verification gate — measured quality and operating limits:**
-  [traceability.md:96](../../../../planning/epics/EPIC-001-notebook-import/traceability.md#nonfunctional-acceptance-planning)
+  [traceability.md:96](../traceability.md#nonfunctional-acceptance-planning)
   requires sample-derived acceptance targets, access/retention decisions,
   supported devices, and provider/recovery criteria. No numerical SLA or measured
   extraction quality is claimed. Owners must agree measurable criteria before
@@ -86,13 +86,13 @@ Reviewed the uncommitted contribution/evidence delta against
 `49310dc5756e3d0a25702b6338da2ae6c81d5e62`; no follow-up commit hash is claimed.
 No blocking findings remain in the document changes. The audit resolutions are:
 
-- [Contribution entry point](../../guides/README.md) links the
+- [Contribution entry point](../../../../ai_assistant/guides/README.md) links the
   supplied V-model image and written guides, makes current feature evidence
   discoverable, and preserves the written commit convention over image examples.
 - The former commit record included both known hashes
   and complete messages matching Git history; the follow-up message and exact
   document scope are recorded without a fabricated self-referential hash.
-- [Active review pointer](active-review.md) leads to the detailed report
+- [Active review pointer](../../../../ai_assistant/activities/feature/notebook-import/active-review.md) leads to the detailed report
   without duplicating findings or extending review to unexamined future changes.
 - [Execution plan](execution-plan.md#v-model-verification-mapping) explicitly
   allocates planned unit, component, integration, and system acceptance evidence.
