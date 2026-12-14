@@ -11,7 +11,7 @@ alias `EP-05`; feature IDs identify the decomposition, not new requirements.
 
 Sources: [epic](README.md), [requirements](../../../docs/system_requirements.md),
 [architecture](../../../backend/docs/architecture/README.md), and the existing
-[task template](../../task_template.md). PR slots refer to the
+[task template](../../templates/task.md). PR slots refer to the
 [execution plan](../../../ai_assistant/features/notebook-import/execution-plan.md),
 not assigned GitHub PR numbers. Owners are roles pending assignment.
 

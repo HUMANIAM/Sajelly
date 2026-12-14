@@ -105,7 +105,7 @@ those documents into an implementation note.
 2. Read the [system requirements](docs/requirements/system_requirements.md).
 3. Review the [backend architecture](docs/architecture/README.md) and
    its [diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4).
-4. Choose the relevant [delivery epic](planning/epics).
+4. Choose the relevant [delivery epic](planning/epics/README.md).
 5. Follow the [contribution expectations](#contribution-expectations).
 
 ### Product or requirements work
@@ -184,7 +184,7 @@ Verify changes against its own product definition, requirements, and architectur
 - Use synthetic data in shared development materials. Never commit customer
   records, recordings, credentials, or other private information.
 
-Use the [task template](planning/task_template.md) to agree on the outcome and completion conditions.
+Use the [task template](planning/templates/task.md) to agree on the outcome and completion conditions.
 
 ## Quality gates
 

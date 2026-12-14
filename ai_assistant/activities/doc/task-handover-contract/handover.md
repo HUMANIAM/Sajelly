@@ -17,7 +17,7 @@ Make contributions easier to review against their task contract.
 
 | Capability | Change |
 |---|---|
-| 📋 Task | **🤖 AI assistant**<br>Inputs and ordered Definition of Done.<br>🟡 [task_template.md](../../../../planning/task_template.md) |
+| 📋 Task | **🤖 AI assistant**<br>Inputs and ordered Definition of Done.<br>🟡 [task_template.md](../../../../planning/templates/task.md) |
 | 🤝 Handover | **🤖 AI assistant**<br>Exact task checklist; self-review in one separate comment.<br>🟡 [handover.md](../../../contribution/handover.md) |
 | 🔍 Review | **🤖 AI assistant**<br>Define review readiness once; assess against the task contract.<br>🟡 [contribution/README.md](../../../contribution/README.md)<br>🟡 [roles/reviewer.md](../../../roles/reviewer.md) |
 
