@@ -5,19 +5,20 @@ Write one handover in the activity folder. The published review, including a Git
 ## 🤝 Contribution
 
 👤 **Author:** [Name](AUTHOR_LINK)  
-🧭 **Zorba:** [Role](ROLE_LINK)  
+<img src="../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Role](ROLE_LINK)  
 ⚙️ **Assistant:** [Assistant](ASSISTANT_LINK)
 
-The author is the human owner. Link Zorba to the actual engineering role exercised and identify the assistant separately.
+The author is the human owner. Link Zorba to the actual engineering role exercised and identify the assistant separately. Resolve the icon path for the saved handover; in the published PR use the revision-pinned blob URL with `?raw=true`.
 
 ## 🎯 Why
 
 Explain the goal in one sentence.
 
-**Intent:** [Approved intent](INTENT_LINK)  
-**Task:** [Task and Definition of Done](TASK_LINK)
+**Intent:** [Approved intent](INTENT_LINK)
 
 ## 📦 What
+
+**Task:** [Task and Definition of Done](TASK_LINK)
 
 Walk the reviewer through the contribution. Link the changed artifacts in reading order, grouped by capability.
 
