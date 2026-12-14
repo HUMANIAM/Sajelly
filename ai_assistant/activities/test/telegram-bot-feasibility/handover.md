@@ -17,11 +17,11 @@ See on a real device how Sajelly's account card and Zorba's handover look and be
 
 | Capability | Change |
 |---|---|
-| ▶️ Run | **🤖 AI assistant**<br>How to run each step, and the probe's structure and known gaps.<br>🟡 [experiments/README.md](experiments/README.md) |
+| ▶️ Run | **🤖 AI assistant**<br>How to prepare the entry folder and talk to the bot, and the probe's structure and known gaps.<br>🟡 [experiments/README.md](experiments/README.md) |
 | 📡 Bot API transport | **🤖 AI assistant**<br>HTTPS calls within a deadline. Failures sorted as TG-003 describes: rejected, timed out, unknown acceptance, unusable reply. No blind resend; the token never appears in errors or logs.<br>🟢 [telegram_api.py](experiments/telegram_api.py) |
 | 🔌 Client boundary | **🤖 AI assistant**<br>Send, receive each update once, replace, acknowledge, fetch voice. Clients write neutral messages; only this file knows Telegram's rich message format.<br>🟢 [channel.py](experiments/channel.py) |
-| 🧾 Scripted clients | **🤖 AI assistant**<br>Sajelly's account review (play, correct, confirm, cancel) and Zorba's handover (approve, request changes), with the static examples. They know only the boundary.<br>🟢 [sajelly.py](experiments/sajelly.py)<br>🟢 [zorba.py](experiments/zorba.py) |
-| 🧪 Probe | **🤖 AI assistant**<br>One command per experiment step. Authorizes only your private chat, offers a dry run and records sanitized evidence.<br>🟢 [probe.py](experiments/probe.py)<br>🟢 [pyproject.toml](experiments/pyproject.toml)<br>🟢 [.gitignore](experiments/.gitignore) |
+| 🧾 Sajelly client | **🤖 AI assistant**<br>Scripted review with the static example: summary audio and card with play, confirm, correct and cancel; cancel asks first; any voice or text correction yields the scripted correction audio and corrected card. Knows only the boundary.<br>🟢 [sajelly.py](experiments/sajelly.py) |
+| 🧪 CLI | **🤖 AI assistant**<br>`--entry` and `--telegram_key`. Serves the first private chat, saves what you send next to the entry and records sanitized evidence.<br>🟢 [telegram_bot_cli.py](experiments/telegram_bot_cli.py)<br>🟢 [pyproject.toml](experiments/pyproject.toml)<br>🟢 [.gitignore](experiments/.gitignore) |
 | 📋 Plan | **📁 Project**<br>Link the probe PR.<br>🟡 [TASK-034](../../../../planning/tasks/TASK-034-telegram-feasibility.md)<br>🟡 [EPIC-003](../../../../planning/epics/EPIC-003-telegram-bot/README.md) |
 
 **Depends on:** none.
@@ -33,10 +33,12 @@ Auto mode: these are provisional decisions. Is this what you want?
 | Question | Ask whom? | Answer |
 |---|---|---|
 | The intent says "without building production software"; you asked for code that becomes production quickly. Is a library-shaped probe right (standard library, experiment folder, no test suite), promoted later through design and tests? | Ibrahim | Yes (Ibrahim, 2026-12-14): we care about end-to-end verification. |
-| Rich message input block names and required table cell fields are not confirmed word for word. Does the first live run accept the card? | Ibrahim, on the first `card` run | Unknown until run. A rejection names the field; `--dry-run` shows the payload. |
-| No prerecorded synthetic summary exists; the voice fixtures are WebM customer notes. May the summary be the voice note you record in the `voice` step? | Ibrahim | Yes (Ibrahim, 2026-12-14): the experiment demonstrates Telegram, so it depends on no model provider such as OpenAI. |
-| Should the library itself refuse chats that are not authorized, or leave that to each client? | Hemiunu | Provisional: the probe decides; library rule open. |
-| The probe is synchronous. Threads or asyncio for TG-003's independent client work? | Hemiunu | Open; decide in the design. |
+| Rich message input block names and required table cell fields are not confirmed word for word. Does the first live run accept the card? | Ibrahim, on the first run | Unknown until run. The CLI prints the field Telegram refuses. |
+| No prerecorded synthetic summary exists; the voice fixtures are WebM customer notes. May the scripted audio be your own synthetic recordings? | Ibrahim | Yes (Ibrahim, 2026-12-14): the experiment demonstrates Telegram, so it depends on no model provider such as OpenAI. |
+| The entry folder holds `summary.ogg` and `correction.ogg`; what you send is saved in `<entry>/received/`. Right files and place? | Ibrahim | Provisional: yes. |
+| The CLI serves the first private chat that writes to the bot. Should the library itself refuse other chats, or leave that to each client? | Ibrahim, then Hemiunu | Provisional: the CLI decides; library rule open. |
+| You asked for one Sajelly CLI. The task plan also lists the Zorba handover (step 5) and failure cases (step 6). Defer both to a follow-up under TASK-034? | Ibrahim | Provisional: deferred; the task stays unchanged until you decide. |
+| The CLI is synchronous. Threads or asyncio for TG-003's independent client work? | Hemiunu | Open; decide in the design. |
 | Draft PRs #181 and #182 predate the approved planning and add a daemon and durable history. Close them as superseded? | Ibrahim | Recommendation: close. |
 
 ## ✅ Definition of Done
