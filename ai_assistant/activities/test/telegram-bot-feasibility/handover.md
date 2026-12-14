@@ -32,7 +32,7 @@ Auto mode: these are provisional decisions. Is this what you want?
 
 | Question | Ask whom? | Answer |
 |---|---|---|
-| The intent says "without building production software"; you asked for code that becomes production quickly. Is a library-shaped probe right (standard library, experiment folder, no test suite), promoted later through design and tests? | Ibrahim | Provisional: yes. |
+| The intent says "without building production software"; you asked for code that becomes production quickly. Is a library-shaped probe right (standard library, experiment folder, no test suite), promoted later through design and tests? | Ibrahim | Yes (Ibrahim, 2026-12-14): we care about end-to-end verification. |
 | Rich message input block names and required table cell fields are not confirmed word for word. Does the first live run accept the card? | Ibrahim, on the first `card` run | Unknown until run. A rejection names the field; `--dry-run` shows the payload. |
 | No prerecorded synthetic summary exists; the voice fixtures are WebM customer notes. May the summary be the voice note you record in the `voice` step? | Ptahhotep | Provisional: yes. |
 | Should the library itself refuse chats that are not authorized, or leave that to each client? | Hemiunu | Provisional: the probe decides; library rule open. |
