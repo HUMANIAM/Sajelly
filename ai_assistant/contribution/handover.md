@@ -46,7 +46,7 @@ Publish [self-review](../roles/reviewer.md#review-format) findings separately in
 
 ## 🚦 Quality gates
 
-Follow the [quality gate contract](../guides/quality_gates.md). Link evidence to the tested revision. Report failures and unverified checks.
+Follow the project's registered quality checks and [Merer’s verification guidance](../roles/devops.md#-verification-and-delivery). Link evidence to the tested revision. Report failures and unverified checks.
 
 The persisted handover records available evidence. The published review shows current CI results without another source commit. Link each expected job, or its run if unavailable. Keep all four groups; skipped and cancelled checks are not passes.
 

@@ -3,16 +3,18 @@
 ## 🎯 Outcome
 
 One Docker development environment, owned by the CLI and accessible to human
-and AI contributors. Preserve existing commands and host isolation.
+and AI contributors. Preserve existing commands and host isolation. Consolidate
+Merer's role so future delivery and operations work follows the same principles.
 
 ## ✅ Definition of Done
 
 - [ ] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](../../../../README.md#quality-gates) passed.
 - [x] Handover clear and reviewable.
 - [ ] Intent and task agreed in persisted form.
 - [x] Compose and project-specific Dev Containers configuration removed.
 - [x] Existing CLI commands retained; documentation leads with human intent.
+- [x] Merer owns one role contract; duplicate guides are retired and active links updated.
 - [ ] Verify setup, test, run, debug and down on a real Docker host.
 - [ ] Verify checkout isolation, file ownership, loopback bindings and VS Code attachment.
 - [ ] Expected outcome delivered and verified.
