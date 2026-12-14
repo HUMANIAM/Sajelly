@@ -13,7 +13,7 @@ Can native Telegram chat support both clients' interactive workflows with direct
 
 ## ▶️ Try it on your phone
 
-In about 15 minutes, you talk to Sajelly in your own Telegram app: speak a customer entry, see the account card, play the summary, correct it, confirm or cancel. The point is not a test result. It is how it feels: would a shop owner trust this, and could we take it to production?
+In about 15 minutes, you talk to Sajelly in your own Telegram app: speak a customer entry, see the account card and hear its summary, correct it by voice or text, and confirm. The point is not a test result. It is how it feels: would a shop owner trust this, and could we take it to production?
 
 You need Telegram on your phone, Python 3.11 or later and this repository. Nothing else to install.
 
@@ -77,11 +77,10 @@ python telegram_bot_cli.py --entry ~/sajelly-entry
 
 | You do | You should see |
 |---|---|
-| Speak or write any customer entry | The summary voice note, then the account card: customer, products, payments and totals, right to left, with ▶️ play, ✅ confirm, 🎙️ correct, ❌ cancel. |
-| ▶️ | The card's voice note again: the summary, or the correction reply on a corrected card. |
-| Correct by voice or text, at any time (🎙️ only reminds you how) | The card closes as corrected; the correction reply and a new card: paid 13,000, remaining 5,000. |
-| ❌ | "Are you sure?" with Yes and No. Yes closes the card as cancelled; No continues the review. |
-| ✅ | The card closes as confirmed. Your next message starts a new entry. |
+| Speak or write any customer entry | The account card, right to left: 🟡 draft status, one table with products, payments and balance, each line with an icon, and one button, ✅ confirm. Right below it, the summary voice note: play it with Telegram's player. |
+| Correct by voice or text, at any time | The card closes as corrected ✏️. A new card follows, the changed payment marked ✏️ (paid 13,000, remaining 5,000), then the correction reply. |
+| ✅ | The card closes as confirmed 🟢. Your next message starts a new entry. |
+| Nothing | The card stays a draft, waiting. There is no cancel: an entry nobody confirms is never recorded. |
 
 Nothing is understood by a model and nothing is saved in Sajelly: every correction gives the same scripted card. What you send is kept in `~/sajelly-entry/received/` with a log of the Telegram calls, without names or IDs. Ctrl+C stops the CLI.
 
@@ -111,7 +110,7 @@ The probe is shaped like the library so its lessons carry into production. Each 
 
 Not covered by design: the CLI is synchronous, so TG-003's independent client work is a library decision. Serving only one chat is the CLI's choice, not yet a library rule. The Zorba handover and the deliberate failure cases of steps 5 and 6 are not in this probe.
 
-The rich message fields follow the Bot API reference as read on 2026-12-13. Not confirmed word for word: the input block `type` values (`heading`, `paragraph`, `table`, `buttons`, `divider`) and whether table cells require `align` and `valign` (the probe always sends both). A rejection prints the field Telegram refused.
+The rich message fields follow the Bot API reference as read on 2026-12-13. The first run accepted the `heading`, `paragraph`, `table` and `buttons` blocks and cell `align` and `valign`. Not yet confirmed: `colspan` for the section rows, `marked` text for highlighted amounts, and the `divider` block. A rejection prints the field Telegram refused.
 
 ## 📋 Experiment path
 
@@ -120,13 +119,13 @@ The rich message fields follow the Bot API reference as read on 2026-12-13. Not 
 | 1. Connect | Call `getMe`, send /start, poll `getUpdates`, reply with `sendMessage`. | Real request, response and private chat round trip. |
 | 2. Voice | Send a short synthetic voice note; receive its file identity and retrieve bytes via `getFile`. Return prerecorded synthetic audio with `sendVoice` or `sendAudio`. | Audio arrives intact and plays in Telegram. |
 | 3. Card | Send the Sajelly fixture as one `sendRichMessage` with RTL formatting, product icons, table, aligned payments and action buttons. | Readability, layout, theme and rendering on the target device. |
-| 4. Interaction | Receive and acknowledge button callbacks; play a fixed summary, send text/voice correction, update the card, confirm or cancel on separate runs. | Callback payload and message identity, correct new state, no real save. Compare editing the card with sending a new reply if needed. |
+| 4. Interaction | Receive and acknowledge the confirm callback; send a text or voice correction, close the old card and send the corrected one; confirm. | Callback payload and message identity, correct new state, no real save. Compare editing the card with sending a new reply if needed. |
 | 5. Zorba | Send a scripted engineering handover with approve/request changes actions. Receive a button click and a text response. | Same communication mechanics, different client content. |
 | 6. Failure | Exercise an invalid request and a bounded network timeout (e.g. local disconnect). Record actual error and recovery behavior. | Known failure vs uncertain send outcome; client can decide what next. No blind resend. |
 
 ## 📦 Static examples
 
-**Sajelly.** Use the synthetic customer name "عميل تجريبي". Three products: فرن متر (7,500 EGP), فرن ٦٠ × ٧٠ (4,500 EGP), شواية (6,000 EGP), quantity one each. Payments 10,000 and 2,000 EGP. Total 18,000; paid 12,000; remaining 6,000. On the fixed correction "الدفعة الثانية ٣٠٠٠", or its synthetic recorded equivalent, return a predefined corrected card: paid 13,000; remaining 5,000. A fresh run exercises cancel. All actions are simulated; no business writes. Playback returns prerecorded synthetic Egyptian Arabic audio, not generated speech. 
+**Sajelly.** Use the synthetic customer name "عميل تجريبي". Three products: فرن متر (7,500 EGP), فرن ٦٠ × ٧٠ (4,500 EGP), شواية (6,000 EGP), quantity one each. Payments 10,000 and 2,000 EGP. Total 18,000; paid 12,000; remaining 6,000. On the fixed correction "الدفعة الثانية ٣٠٠٠", or its synthetic recorded equivalent, return a predefined corrected card: paid 13,000; remaining 5,000. All actions are simulated; no business writes. Playback returns prerecorded synthetic Egyptian Arabic audio, not generated speech. 
 
 **Zorba.** "TASK-LAB: Review Telegram communication. Status: awaiting review. Evidence: sample message received." Buttons: Approve / Request changes. Return a fixed acknowledgement or prompt for a review comment. No real PR operation or agent invocation.
 
@@ -165,7 +164,7 @@ Use the relevant reference when executing each step, not the whole API in advanc
 | Hypothesis | Result | Decision |
 |---|---|---|
 | Text and voice can travel both ways. | Not run | Pending |
-| One native rich message can present the review card and receive actions. | Not run | Pending |
+| One native rich message can present the review card and receive actions. | 2026-12-14, contributor's device: the right-to-left card rendered with bordered tables, shaded headers and colored buttons; the summary voice note played. [Screenshot](evidence/2026-12-14-card-first-run.png). | Keep one native rich message. Contributor, as the user: one button (✅ confirm) and corrections by voice or text, since not confirming leaves a draft; the voice note follows the card; the card must be visual and wide, with icons, for people who cannot read. Applied in the next revision; awaiting the rerun. |
 | Both client examples can use the same transport mechanics. | Not run | Pending |
 | Failures and timeouts are visible to the caller. | Not run | Pending |
 
