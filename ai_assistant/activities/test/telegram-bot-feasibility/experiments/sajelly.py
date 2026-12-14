@@ -1,11 +1,13 @@
-"""Sajelly's scripted account review, with fixed synthetic data.
+"""Sajelly's scripted entry review, with fixed synthetic data.
 
-Plays Sajelly's side of the review loop: show the account card, play the
-summary, accept one correction, then confirm or cancel. Nothing is saved; no
-model is called. See the static examples in README.md.
+The user speaks or writes an entry. Sajelly answers with the spoken summary and
+the account card: play, confirm, correct and cancel. Any later voice or text
+message is a correction; Sajelly answers with the scripted correction audio and
+the corrected card. Nothing is understood by a model and nothing is saved.
 """
 
 from dataclasses import dataclass, replace
+from enum import Enum, auto
 from typing import Literal
 
 from channel import (
@@ -28,9 +30,7 @@ from channel import (
     Voice,
 )
 
-CORRECTION = "الدفعة الثانية ٣٠٠٠"
 _ARABIC_DIGITS = str.maketrans("0123456789,", "٠١٢٣٤٥٦٧٨٩٬")
-_WESTERN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
 
 @dataclass(frozen=True)
@@ -66,23 +66,30 @@ ACCOUNT = Account(
 )
 CORRECTED_ACCOUNT = replace(ACCOUNT, payments=(10000, 3000))
 
-Outcome = Literal["review", "confirmed", "cancelled"]
+Outcome = Literal["review", "corrected", "confirmed", "cancelled"]
 _OUTCOME_NOTE = {
+    "corrected": "✏️ تم التصحيح: راجع البطاقة الجديدة بالأسفل.",
     "confirmed": "✅ تم التأكيد. تجربة فقط: لم يُحفظ شيء.",
     "cancelled": "❌ تم الإلغاء. تجربة فقط: لم يُحفظ شيء.",
 }
-_ASK_CORRECTION = f"أرسل التصحيح نصاً أو صوتاً، مثلاً: {CORRECTION}"
-_ONLY_ONE_CORRECTION = f"هذه التجربة تفهم تصحيحاً واحداً فقط: {CORRECTION}"
-_NO_SUMMARY = "لا يوجد تسجيل للملخص. شغّل خطوة voice أولاً."
 _ORDINALS = ("الأولى", "الثانية", "الثالثة", "الرابعة")
 _REVIEW_BUTTONS = (
-    (Button("▶️ تشغيل الملخص", "sajelly:play", Tone.PRIMARY),),
     (
-        Button("✏️ تصحيح", "sajelly:correct"),
-        Button("✅ تأكيد", "sajelly:confirm", Tone.POSITIVE),
-        Button("❌ إلغاء", "sajelly:cancel", Tone.NEGATIVE),
+        Button("▶️ تشغيل", "play", Tone.PRIMARY),
+        Button("✅ تأكيد", "confirm", Tone.POSITIVE),
+    ),
+    (
+        Button("🎙️ تصحيح", "correct"),
+        Button("❌ إلغاء", "cancel", Tone.NEGATIVE),
     ),
 )
+_CANCEL_QUESTION = Text(
+    "هل أنت متأكد من الإلغاء؟",
+    ((Button("نعم، إلغاء", "cancel:yes", Tone.NEGATIVE), Button("لا", "cancel:no")),),
+)
+_ASK_CORRECTION = "🎙️ أرسل التصحيح برسالة صوتية أو نصية."
+_ANSWER_FIRST = "أجب على سؤال الإلغاء أولاً."
+_START_HINT = "🎙️ تكلم أو اكتب لتسجيل عميل جديد."
 
 
 def egp(amount: int) -> str:
@@ -127,72 +134,98 @@ def account_card(account: Account, outcome: Outcome = "review") -> Card:
     return Card(blocks, _REVIEW_BUTTONS, right_to_left=True)
 
 
+class _Stage(Enum):
+    WAITING_FOR_ENTRY = auto()
+    REVIEWING = auto()
+    CONFIRMING_CANCEL = auto()
+
+
 class SajellyReview:
-    """One scripted review conversation with one user."""
+    """Scripted reviews with one user, one entry after another."""
 
     def __init__(
         self,
         channel: TelegramChannel,
         chat_id: int,
-        summary: bytes | None,
-        update: Literal["edit", "new"] = "edit",
+        summary: bytes,
+        correction: bytes,
     ) -> None:
         self._channel = channel
         self._chat_id = chat_id
         self._summary = summary
-        self._update = update
+        self._correction = correction
+        self._stage = _Stage.WAITING_FOR_ENTRY
         self._account = ACCOUNT
+        self._audio = summary
         self._card: Sent | None = None
-        self._awaiting_correction = False
+        self._question: Sent | None = None
 
-    def start(self) -> None:
-        self._card = self._channel.send(self._chat_id, account_card(self._account))
-
-    def handle(self, incoming: Incoming) -> bool:
-        """React to one message or click; return True when the review ends."""
+    def handle(self, incoming: Incoming) -> None:
+        """React to one message or click from the user."""
         match incoming:
-            case Click(action=action):
-                self._channel.acknowledge(incoming)
-                return self._on_action(action)
-            case IncomingText(text=text) if self._awaiting_correction:
-                if _normalized(text) == _normalized(CORRECTION):
-                    self._apply_correction()
+            case Click():
+                self._on_click(incoming)
+            case IncomingText(text=text) if text.startswith("/"):
+                self._say(_START_HINT)
+            case IncomingText() | IncomingVoice():
+                if self._stage is _Stage.WAITING_FOR_ENTRY:
+                    self._present(ACCOUNT, self._summary)
                 else:
-                    self._say(_ONLY_ONE_CORRECTION)
-            case IncomingVoice() if self._awaiting_correction:
-                # Scripted: any voice note stands for the fixed correction.
-                self._apply_correction()
-        return False
+                    self._correct()
 
-    def _on_action(self, action: str) -> bool:
+    def _on_click(self, click: Click) -> None:
+        action = click.action
+        answering = action.startswith("cancel:")
+        if self._stage is _Stage.CONFIRMING_CANCEL and not answering:
+            self._channel.acknowledge(click, _ANSWER_FIRST)
+            return
+        self._channel.acknowledge(click)
+        if self._stage is _Stage.WAITING_FOR_ENTRY:
+            return  # A button on a finished card.
         match action:
-            case "sajelly:play":
-                if self._summary:
-                    summary = Voice(self._summary, "ملخص الحساب")
-                    self._channel.send(self._chat_id, summary)
-                else:
-                    self._say(_NO_SUMMARY)
-            case "sajelly:correct":
-                self._awaiting_correction = True
+            case "play":
+                self._channel.send(self._chat_id, Voice(self._audio))
+            case "confirm":
+                self._finish("confirmed")
+            case "correct":
                 self._say(_ASK_CORRECTION)
-            case "sajelly:confirm":
-                self._show(account_card(self._account, "confirmed"))
-                return True
-            case "sajelly:cancel":
-                self._show(account_card(self._account, "cancelled"))
-                return True
-        return False
+            case "cancel":
+                self._question = self._channel.send(self._chat_id, _CANCEL_QUESTION)
+                self._stage = _Stage.CONFIRMING_CANCEL
+            case "cancel:yes":
+                self._answer_question("❌ تم الإلغاء.")
+                self._finish("cancelled")
+            case "cancel:no":
+                self._answer_question("👍 نكمل المراجعة.")
+                self._stage = _Stage.REVIEWING
 
-    def _apply_correction(self) -> None:
-        self._awaiting_correction = False
-        self._account = CORRECTED_ACCOUNT
-        self._show(account_card(self._account))
+    def _present(self, account: Account, audio: bytes) -> None:
+        self._account = account
+        self._audio = audio
+        self._channel.send(self._chat_id, Voice(audio))
+        self._card = self._channel.send(self._chat_id, account_card(account))
+        self._stage = _Stage.REVIEWING
 
-    def _show(self, card: Card) -> None:
-        if self._update == "edit" and self._card:
-            self._channel.replace(self._card, card)
-        else:
-            self._card = self._channel.send(self._chat_id, card)
+    def _correct(self) -> None:
+        # Scripted: any correction yields the same corrected account.
+        if self._stage is _Stage.CONFIRMING_CANCEL:
+            self._answer_question("👍 نكمل المراجعة.")
+        self._close_card("corrected")
+        self._present(CORRECTED_ACCOUNT, self._correction)
+
+    def _finish(self, outcome: Outcome) -> None:
+        self._close_card(outcome)
+        self._stage = _Stage.WAITING_FOR_ENTRY
+
+    def _close_card(self, outcome: Outcome) -> None:
+        if self._card:
+            self._channel.replace(self._card, account_card(self._account, outcome))
+            self._card = None
+
+    def _answer_question(self, answer: str) -> None:
+        if self._question:
+            self._channel.replace(self._question, Text(answer))
+            self._question = None
 
     def _say(self, text: str) -> None:
         self._channel.send(self._chat_id, Text(text))
@@ -200,7 +233,3 @@ class SajellyReview:
 
 def _arabic(number: int) -> str:
     return f"{number:,}".translate(_ARABIC_DIGITS)
-
-
-def _normalized(text: str) -> str:
-    return " ".join(text.translate(_WESTERN_DIGITS).split())
