@@ -2,7 +2,7 @@
 
 Status: Phase 2 design; typed declarations exist, but no tests or runtime behavior are implemented.
 All test names and module paths below are proposed implementation targets, not
-links to existing definitions. The [requirement matrix](../../../../planning/epics/EPIC-001-notebook-import/traceability.md)
+links to existing definitions. The [requirement matrix](../traceability.md)
 owns requirement meanings and scenario IDs; this document allocates their proof.
 
 The contributor-approved import confirmation is an explicit authorized reviewer's

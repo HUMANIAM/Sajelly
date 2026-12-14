@@ -8,7 +8,7 @@ Status: future implementation brief; proposed paths do not exist yet.
   `features/notebook-import/ui/{ImportSubmission,ImportReview,CandidateEditor,SourceImage}.tsx`;
   minimal login/session `features/auth/{api,contract,repo,service,hooks}.ts` and
   `features/auth/ui/Login.tsx`. No source definitions or links exist yet.
-- **Inspect first:** the [Sajelly UI reference](../../../../frontend/docs/app_ui.jpeg),
+- **Inspect first:** the [Sajelly UI reference](../../../../../frontend/docs/app_ui.jpeg),
   [design entry point](../design.md), [photo intake](../design-intake.md), and
   [review/confirmation contract](../design-confirmation.md).
   Frontend runtime modules and component examples are not implemented yet.

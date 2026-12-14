@@ -6,10 +6,10 @@ This is a design contract; runtime implementation still requires design approval
 
 Requirements: `SYS-002`, `SYS-003`, `CUS-004`, `CUS-006`, `DATA-001`–`DATA-005`,
 `FIN-003`, `FIN-004`; preserve the existing first-release scope.
-Architecture: [system boundary](../../../backend/docs/architecture/README.md#2-system-boundary),
-[API/Ledger Service/Store responsibilities](../../../backend/docs/architecture/README.md#4-components-and-responsibilities),
-[AD-07–AD-09](../../../backend/docs/architecture/README.md#7-agreed-architecture-decisions).
-Typed declarations: [foundation.py](../../../backend/src/notebook_import_design/foundation.py).
+Architecture: [system boundary](../../../../ai_assistant/backend/docs/architecture/README.md#2-system-boundary),
+[API/Ledger Service/Store responsibilities](../../../../ai_assistant/backend/docs/architecture/README.md#4-components-and-responsibilities),
+[AD-07–AD-09](../../../../ai_assistant/backend/docs/architecture/README.md#7-agreed-architecture-decisions).
+Typed declarations: [foundation.py](notebook_import_design/foundation.py).
 These declarations define types and interfaces, not implemented persistence or authorization.
 
 ## Deployment and scope

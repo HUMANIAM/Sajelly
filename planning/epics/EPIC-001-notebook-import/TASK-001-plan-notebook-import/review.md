@@ -92,7 +92,7 @@ No blocking findings remain in the document changes. The audit resolutions are:
 - The former commit record included both known hashes
   and complete messages matching Git history; the follow-up message and exact
   document scope are recorded without a fabricated self-referential hash.
-- [Active review pointer](../../../../ai_assistant/activities/feature/notebook-import/active-review.md) leads to the detailed report
+- [Active review pointer](../TASK-003-design-notebook-import/active-review.md) leads to the detailed report
   without duplicating findings or extending review to unexamined future changes.
 - [Execution plan](execution-plan.md#v-model-verification-mapping) explicitly
   allocates planned unit, component, integration, and system acceptance evidence.

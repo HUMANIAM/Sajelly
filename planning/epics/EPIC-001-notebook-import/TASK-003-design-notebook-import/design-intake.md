@@ -6,10 +6,10 @@ extraction quality is not established by a typed interface or diagram.
 
 Requirements: `UX-006`, `IMG-001`, `IMG-002`, `IMG-005`, `IMG-006`, `DATA-001`,
 `DATA-006`, `SYS-001`, `SYS-003`.
-Architecture: [Flow D](../../../backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice),
-[Photo Import Handler and Image Adapter](../../../backend/docs/architecture/README.md#4-components-and-responsibilities),
-[AD-04 and AD-09](../../../backend/docs/architecture/README.md#7-agreed-architecture-decisions).
-Typed declarations: [extraction.py](../../../backend/src/notebook_import_design/extraction.py).
+Architecture: [Flow D](../../../../ai_assistant/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice),
+[Photo Import Handler and Image Adapter](../../../../ai_assistant/backend/docs/architecture/README.md#4-components-and-responsibilities),
+[AD-04 and AD-09](../../../../ai_assistant/backend/docs/architecture/README.md#7-agreed-architecture-decisions).
+Typed declarations: [extraction.py](notebook_import_design/extraction.py).
 Shared access/transport: [foundation](design-foundation.md).
 
 ## Components and runtime targets

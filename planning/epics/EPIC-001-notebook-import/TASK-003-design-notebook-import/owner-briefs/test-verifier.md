@@ -5,7 +5,7 @@ Status: future implementation/verification brief; no test evidence exists yet.
 - **Scope/files:** proposed `Sajelly/backend/tests/`, `Sajelly/frontend/` tests
   and evidence; execute the [design matrix](../design-verification.md).
 - **Inspect first:** Sajelly's [verification matrix](../design-verification.md)
-  and [requirement/scenario traceability](../../../../../planning/epics/EPIC-001-notebook-import/traceability.md).
+  and [requirement/scenario traceability](../../traceability.md).
   Runtime test fixtures and test implementations do not exist yet.
 - **Local guidance:** build fixtures and sample data within Sajelly. Cross-feature
   helpers belong in its shared test helpers; feature fixtures belong in feature
