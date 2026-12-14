@@ -18,7 +18,7 @@ Use Zorba with another project while keeping Sajelly's own guidance independent.
 
 | Capability | Change |
 |---|---|
-| 📁 Bridge | 🟡 Start at [ZORBA.md](../../../../ZORBA.md). It maps the [repository contract](../../../../../AGENTS.md#pr-body-contract), project paths and selected formats. |
+| 📁 Bridge | 🟡 Start at [ZORBA.md](../../../../ZORBA.md). It connects Sajelly’s own guidance and formats to Zorba’s roles. |
 | 🧭 Zorba | 🟡 [Initialization](../../../skills/zorba-init/SKILL.md) registers the project’s choices. The [entry point](../../../README.md#start-here) and [roles](../../../roles/engineering_activity.md) follow them. 🔴 The old workflow image is removed. Its [verification mapping](../../../guides/README.md#plan-verification-alongside-the-work) remains. |
 | 📁 Sajelly | 🟡 The [task template](../../../../planning/task_template.md) and [design index](../../../../backend/docs/design/README.md) use Sajelly’s [quality gates](../../../../README.md#quality-gates). The [product definition](../../../../docs/product_definition.md#customer-entry) points to the epic for scope. |
 
@@ -43,7 +43,7 @@ Use Zorba with another project while keeping Sajelly's own guidance independent.
 
 ## 🚦 Quality gates
 
-Local checks passed. The guidance resolved beside a sample project with different paths and a custom task template. Sajelly’s project rules and eight common task checks remained usable without the package. The task and handover checklists matched.
+The registration matched the template. All bridge links resolved with Sajelly isolated from its parent repository. A second project used different paths and a custom task template. Sajelly’s project rules and eight common task checks remained usable without the package. The task and handover checklists matched.
 
 This was a static link and content check. Existing activity records and historical references remain in place. See the PR for CI on the published revision.
 

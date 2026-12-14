@@ -36,7 +36,7 @@ flowchart TD
     class project projectColor
 ```
 
-Claude Code and Codex reach Zorba through their entry files when configured. ChatGPT uses the conversation. Initialization generates only the registration.
+The project’s agent entry files point here. This registration connects only the project and Zorba.
 
 ## 📚 Knowledge entry points
 
@@ -61,12 +61,12 @@ In a shared activity, prefix frontend artifacts with `frontend-` (for example, `
 | [📐 Designer](ai_assistant/roles/design.md) | [Backend design](backend/docs/design/), [Frontend documentation](frontend/docs/) |
 | [🧪 Tester](ai_assistant/roles/testing.md) | [Requirements](docs/requirements/), [Tests](backend/test/) |
 | [⚙️ Realization Engineer](ai_assistant/roles/realization.md) | [Source](backend/src/), [Tests](backend/test/), [Configuration](backend/pyproject.toml) |
-| [🚀 DevOps Engineer](ai_assistant/roles/devops.md) | [Backend configuration](backend/pyproject.toml), [CI](../.github/workflows/sajelly-backend-ci.yml) |
+| [🚀 DevOps Engineer](ai_assistant/roles/devops.md) | [Backend configuration](backend/pyproject.toml), [Quality gates](README.md#quality-gates) |
 
 Follow the registered engineering knowledge and the relevant project artifacts for each activity.
 
 ## Contribution
 
-Follow the [repository contract](../AGENTS.md), [project expectations](README.md#contribution-expectations) and [project quality gates](README.md#quality-gates). Zorba supplies the [contribution guide](ai_assistant/contribution/README.md), [activity contract](ai_assistant/roles/engineering_activity.md) and [realization workflow](ai_assistant/workflow/README.md#-realization).
+Follow the [project expectations](README.md#contribution-expectations) and [project quality gates](README.md#quality-gates). Zorba supplies the [contribution guide](ai_assistant/contribution/README.md), [activity contract](ai_assistant/roles/engineering_activity.md) and [realization workflow](ai_assistant/workflow/README.md#-realization).
 
 Sajelly uses Zorba’s [intent](ai_assistant/roles/intent_clarification.md), [verification report](ai_assistant/roles/testing.md#-verification-report), [handover](ai_assistant/contribution/handover.md) and [review](ai_assistant/roles/reviewer.md#review-format) formats.
