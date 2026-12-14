@@ -81,7 +81,7 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 ## Next engineers
 
 **Tester (TASK-016):**
-- Apply the test locations from the [design's verification section](../../../../backend/docs/design/README.md#5-verification): pytest discovers `src` and `test` with `--import-mode=importlib`, coverage and Bandit skip `src/**/test`, and packaging leaves out the test packages. The [quality gates guide](../../../../ai_assistant/guides/quality_gates.md#where-the-gates-are-defined) links to that section rather than describing the layout.
+- Apply the test locations from the [design's verification section](../../../../backend/docs/design/README.md#5-verification): pytest discovers `src` and `test` with `--import-mode=importlib`, coverage and Bandit skip `src/**/test`, and packaging leaves out the test packages. The [quality gates guide](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md#where-the-gates-are-defined) links to that section rather than describing the layout.
 - **Real-provider reports** follow #70's SE-007 rules:
   - For each fixture, show the actual and expected fields, every exact mismatch, the model configuration and any failure, kept apart from fake-based tests.
   - Expected values never reach the model.

@@ -31,7 +31,7 @@ Integrate reusable improvements separately from Speech Model test design.
 
 ## 🚦 Quality gates
 
-[Quality gate contract](../../../guides/quality_gates.md). Last observed parent contribution: five failed gates; contributor reports billing issue, cause not independently verified. Current gates appear in the published PR.
+[Quality gate contract](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md). Last observed parent contribution: five failed gates; contributor reports billing issue, cause not independently verified. Current gates appear in the published PR.
 
 ## 🔗 Review
 

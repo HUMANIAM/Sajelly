@@ -22,25 +22,19 @@ Make development and operations infrastructure easier to understand, verify and 
 |---|---|
 | Development environment | 📁 **Project**<br>Direct Docker lifecycle, preserving the CLI interface.<br>🟡 [Dockerfile](../../../../.devcontainer/Dockerfile)<br>🟡 [sajelly-cli](../../../../.devcontainer/sajelly-cli)<br>🔴 `compose.yaml` and `devcontainer.json` |
 | Contributor experience | 📁 **Project**<br>Intent-first commands and optional VS Code attachment.<br>🟡 [Development guide](../../../../.devcontainer/README.md)<br>🟡 [Project README](../../../../README.md) |
-| Role guidance | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba**<br>Consolidate infrastructure and verification guidance in [Merer’s role](../../../roles/devops.md); retire the two duplicate guides while preserving historical links.<br>📁 **Project**<br>Keep the project’s [quality checks](../../../../README.md#quality-gates) with its configuration and [registration](../../../../ZORBA.md). |
+| Role guidance | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba**<br>Consolidate infrastructure and verification guidance in [Merer’s role](../../../roles/devops.md); delete `guides/devops.md` and `guides/quality_gates.md`. Historical references point to their last substantive version in Git.<br>📁 **Project**<br>Keep the project’s [quality checks](../../../../README.md#quality-gates) with its configuration and [registration](../../../../ZORBA.md). |
 
-**Depends on:** Coordinate integration with [#192](https://github.com/HUMANIAM/WebAcademy/pull/192) and the project planning migration; those branches remain untouched.
-
-## ❓ Open questions
-
-| Question | Ask whom? | Answer |
-|---|---|---|
-| Is the persisted intent and task wording what you want? The retired guide paths remain temporarily for historical links until the planning migration is reconciled. | Author | |
+**Depends on:** [#192](https://github.com/HUMANIAM/WebAcademy/pull/192) and the merged planning migration are included in the new base. No other branch changed.
 
 ## ✅ Definition of Done
 
-- [ ] [Contribution guide](../../../contribution/README.md) followed.
+- [x] [Contribution guide](../../../contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../../../README.md#quality-gates) passed.
 - [x] Handover clear and reviewable.
-- [ ] Intent and task agreed in persisted form.
+- [x] Intent and task agreed in persisted form.
 - [x] Compose and project-specific Dev Containers configuration removed.
 - [x] Existing CLI commands retained; documentation leads with human intent.
-- [x] Merer owns one role contract; duplicate guides are retired and active links updated.
+- [x] Merer owns one role contract; both duplicate guides are deleted and active links updated.
 - [ ] Verify setup, test, run, debug and down on a real Docker host.
 - [ ] Verify checkout isolation, file ownership, loopback bindings and VS Code attachment.
 - [ ] Expected outcome delivered and verified.
@@ -81,6 +75,6 @@ None observed.
 
 ## 🔗 Review
 
-Early feedback only; no independent approval.
+Ibrahim approved the direction and role changes on 2026-12-14, subject to deletion of both guides. Final PR approval and verification remain outstanding.
 
 Sign-off: [ChatGPT](https://chatgpt.com) (Zorba, Merer)
