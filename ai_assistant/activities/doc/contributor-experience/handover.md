@@ -1,0 +1,26 @@
+# Handover
+
+👤 **Author:** [HUMANIAM](https://github.com/HUMANIAM)  
+🧭 **Zorba:** [Intent and task agreement](../../../roles/zorba.md)  
+⚙️ **Assistant:** ChatGPT
+
+## Why
+
+Capture the conversation-driven experience as reusable engineering knowledge. [Intent](intent.md) · [Task](task.md)
+
+## What
+
+Start with [Zorba's role](../../../roles/zorba.md). The [constitution](../../../README.md) routes assistants there; [roles](../../../roles/README.md), [intent](../../../roles/intent_clarification.md), [activity](../../../roles/engineering_activity.md) and [workflow](../../../workflow/README.md) align with it. Existing AGENTS.md and CLAUDE.md already link through ZORBA.md; no duplicate client policy was introduced.
+
+## Definition of Done
+
+- [x] A fresh contributor can find the conversational entry point through existing ZORBA.md links.
+- [x] The role defines short intent and task feedback loops, adaptable depth, selectable responsibilities and two completion perspectives.
+- [x] The shared workflow distinguishes isolated experiments from production work without removing applicable safeguards.
+- [ ] Qualify the experience with a fresh Claude Code and Codex session and a contributor unfamiliar with Zorba.
+
+## Evidence and limits
+
+The MyMenu chat simulation produced an agreed experiment and a data-only branch; the contributor's feedback drove the shorter selectable task view. No native specialist invocation or client qualification was performed. Documentation was inspected against the current main tree. The role and experiment classification are proposals for review; no product behavior changed.
+
+Sign-off: ChatGPT (Zorba, intent and planning)
