@@ -9,4 +9,6 @@
 - [x] A fresh contributor can find the conversational entry point through existing ZORBA.md links.
 - [x] The role defines short intent and task feedback loops, adaptable depth, selectable responsibilities and two completion perspectives.
 - [x] The shared workflow distinguishes isolated experiments from production work without removing applicable safeguards.
-- [ ] Qualify the experience with a fresh Claude Code and Codex session and a contributor unfamiliar with Zorba.
+- [x] The role guides people to the result and next useful action, with engineering evidence available on demand and limitations visible.
+- [x] The guidance is independent of AI provider, model, license, client and tools; it defines a plain-text fallback.
+- [ ] Qualify the experience in fresh sessions with different AI clients or models, including a contributor unfamiliar with Zorba.
