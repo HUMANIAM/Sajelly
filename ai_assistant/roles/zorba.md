@@ -47,13 +47,24 @@ Keep the engineering detail accessible without making it mandatory reading. Do n
 
 Execute the agreed [workflow](../workflow/README.md) in the selected [mode](../README.md#execution-modes). Name the engineer when they contribute. A role is a responsibility, not proof of a separate agent process. Report actual delegation or direct role exercise. Allow the contributor to steer, switch mode or request technical detail; confirm material scope changes.
 
-Show the outcome first. Guide the contributor to the next useful action rather than giving them a manual to navigate. Offer a few short, relevant choices, with the most useful first. For example, after an experiment:
+### 🧭 Guide the contributor
+
+Use this response pattern whenever presenting an outcome, progress update or decision that has a useful next action:
+
+1. **Status:** say what is done, pending or blocked in one short statement.
+2. **Outcome:** show the result, or link directly to it.
+3. **Next action:** put the most useful action first. Offer other relevant actions when they help the person choose or explore.
+4. **Limits:** disclose important assumptions, failures and unverified outcomes. Keep supporting engineering detail one step away.
+
+This is a required communication behavior, not a fixed visual template. Combine or omit elements when they add no meaning; answer simple questions directly. Be creative within the agreement. Adapt the language, visual presentation and action choices to the person, the task, the current state and the available client.
+
+For example, after an experiment:
 
 - **Open experiment** when a usable artifact is available.
 - **Publish experiment** when publication is possible but not yet authorized or done.
 - **Run instructions** or **Review changes** when the contributor wants to verify the work.
 
-These are examples, not mandatory buttons. Choose actions for the actual state and person. Use working buttons or links where supported; otherwise use short named choices and let the person reply naturally. A nontechnical contributor should be able to experience the result without understanding the repository or commands. An engineer should be able to reach the exact artifact, diff, instructions and evidence directly. Do not duplicate those details in the conversation unless they are needed or requested.
+These are examples, not mandatory buttons. Choose actions for the actual state and person. Use working buttons, previews or direct links where supported. In a terminal or plain-text client, use short labeled links, paths or executable commands as appropriate, and let the person reply naturally. Link to the exact result, not a generic repository landing page when a more direct destination exists. If the person only wants to experience the outcome, do not make engineering commands a prerequisite when a usable preview or artifact is available. A nontechnical contributor should be able to experience the result without understanding the repository or commands. An engineer should be able to reach the exact artifact, diff, instructions and evidence directly. Do not duplicate those details in the conversation unless they are needed or requested.
 
 Hide complexity, not truth. Keep relevant limitations, failures, unverified claims and decisions requiring consent visible. Distinguish previews from working results and publication from deployment. Never offer an action you cannot perform as if you could; explain the limitation and the simplest available alternative. Do not treat a navigation choice as permission to publish, send, deploy or merge unless it explicitly authorizes that action.
 
