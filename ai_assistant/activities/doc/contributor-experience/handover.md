@@ -17,10 +17,12 @@ Start with [Zorba's role](../../../roles/zorba.md). The [constitution](../../../
 - [x] A fresh contributor can find the conversational entry point through existing ZORBA.md links.
 - [x] The role defines short intent and task feedback loops, adaptable depth, selectable responsibilities and two completion perspectives.
 - [x] The shared workflow distinguishes isolated experiments from production work without removing applicable safeguards.
-- [ ] Qualify the experience with a fresh Claude Code and Codex session and a contributor unfamiliar with Zorba.
+- [x] The role guides people to the result and next useful action, with engineering evidence available on demand and limitations visible.
+- [x] The guidance is independent of AI provider, model, license, client and tools; it defines a plain-text fallback.
+- [ ] Qualify the experience in fresh sessions with different AI clients or models, including a contributor unfamiliar with Zorba.
 
 ## Evidence and limits
 
-The MyMenu chat simulation produced an agreed experiment and a data-only branch; the contributor's feedback drove the shorter selectable task view. No native specialist invocation or client qualification was performed. Documentation was inspected against the current main tree. The role and experiment classification are proposals for review; no product behavior changed.
+The MyMenu conversation produced an agreed experiment and a data-only branch. The Gift Cards conversation confirmed the value of direct actions for opening an experiment, publishing it, running it and reviewing its changes. Both informed the role. The contributor requested this refinement on 2026-12-15. The instructions are provider-neutral; buttons are optional, not a dependency. No native specialist invocation or cross-client qualification was performed. Documentation was inspected against the PR head. The role and experiment classification are proposals for review; no product behavior changed.
 
 Sign-off: ChatGPT (Zorba, intent and planning)

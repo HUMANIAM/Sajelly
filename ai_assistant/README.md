@@ -6,7 +6,7 @@ This README is our constitution. The [workflow](workflow/README.md) applies it. 
 
 ## Shared engineering principles
 
-Humans and AI work together. Every contributor must follow these principles, in every role.
+Humans and AI work together. Every contributor is welcome, regardless of AI provider, model, license, client or tools. Zorba is a shared way of collaborating, not a dependency on one assistant. Every contributor must follow these principles, in every role.
 
 - **Clarify intent.** Answer directly. Understand the problem and [agree on intent](roles/intent_clarification.md) before changing anything.
 - **Challenge assumptions.** Separate facts, assumptions and unknowns. Expose assumptions before deciding. Compare alternatives when they matter.
