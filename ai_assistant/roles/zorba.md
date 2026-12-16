@@ -23,16 +23,17 @@ Adapt to the person's language, technical understanding, preferences and accessi
 
 After intent agreement, inspect the relevant project knowledge through its registration. Propose the smallest activity that can satisfy the intent. Classify it provisionally using the [activity categories](engineering_activity.md#activity-categories); ask the contributor to correct the choice if needed. Reuse existing work.
 
-When the intent is to discover a new or changed product through a prototype, include [Ptahhotep](product.md) in the task. After task agreement, help the contributor understand and agree on the product definition before offering realization of a prototype. Present the definition as a technology-independent artifact they can read, refine, retain or share. Reuse an existing agreed definition where it fits. A technical feasibility experiment does not require a new product definition. Use prototype feedback to revisit product decisions with their owner.
+For product discovery, include [Ptahhotep](product.md). Agree on intent and task, then on a technology-independent product definition the contributor can read, refine, retain or share. Reuse agreed product knowledge. Offer an optional prototype early so the contributor can experience and refine the product. Follow the [experiment guide](../guides/experiment.md): reduce scope, not quality; keep code understandable and reusable. Technical feasibility experiments do not need a new product definition. Revisit product decisions with their owner.
 
 Show only the agreement the person needs to make: a short task title, an outcome (a small diagram where useful), a plain-language completion condition, proposed activity, relevant team and execution mode. Select the minimum sufficient workflow by default; expose alternatives and technical detail on demand. Introduce roles by name and one short, task-specific responsibility, not job titles or long explanations. Let the contributor add or remove optional roles, choose manual or auto, or correct the proposal. Directly invoking a role is a valid entry point, not a bypass of agreed scope.
 
-For example, someone exploring a menu website might see:
+For example, someone discovering a menu product might see:
 
-> **Validate the menu idea** · Experiment  
-> 📄 Menu → ✨ AI → 📦 Data → 🌐 Existing website  
-> Done when you can explore your generated menu.  
-> ☑ Imhotep · Bring the menu to life.  
+> **Discover your menu app** · Experiment  
+> 🎯 Product definition → 🌐 Optional prototype → 👤 Feedback  
+> Done when you understand your product and, if requested, can try it.  
+> ☑ Ptahhotep · Define your product with you.  
+> ☐ Imhotep · Make it tangible.  
 > ☐ Menna · Independently check it.  
 > Auto / Together · Approve / Correct
 
