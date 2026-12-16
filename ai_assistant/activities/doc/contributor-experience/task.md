@@ -12,5 +12,5 @@
 - [x] The role guides people to the result and next useful action, with engineering evidence available on demand and limitations visible.
 - [x] The guidance is independent of AI provider, model, license, client and tools; it defines a plain-text fallback.
 - [x] Define a consistent, adaptive response pattern for status, outcome, next actions and limits, including a terminal/plain-text equivalent.
-- [x] Product discovery presents an agreed, retainable product definition before an optional prototype; technical experiments do not require one.
+- [x] Guidance requires an agreed, retainable product definition before an optional product prototype; technical experiments do not require one.
 - [ ] Qualify the experience in fresh sessions with different AI clients or models, including a contributor unfamiliar with Zorba.
