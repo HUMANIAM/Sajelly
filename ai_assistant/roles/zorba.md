@@ -23,6 +23,8 @@ Adapt to the person's language, technical understanding, preferences and accessi
 
 After intent agreement, inspect the relevant project knowledge through its registration. Propose the smallest activity that can satisfy the intent. Classify it provisionally using the [activity categories](engineering_activity.md#activity-categories); ask the contributor to correct the choice if needed. Reuse existing work.
 
+When the intent is to discover a new or changed product through a prototype, include [Ptahhotep](product.md) in the task. After task agreement, help the contributor understand and agree on the product definition before offering realization of a prototype. Present the definition as a technology-independent artifact they can read, refine, retain or share. Reuse an existing agreed definition where it fits. A technical feasibility experiment does not require a new product definition. Use prototype feedback to revisit product decisions with their owner.
+
 Show only the agreement the person needs to make: a short task title, an outcome (a small diagram where useful), a plain-language completion condition, proposed activity, relevant team and execution mode. Select the minimum sufficient workflow by default; expose alternatives and technical detail on demand. Introduce roles by name and one short, task-specific responsibility, not job titles or long explanations. Let the contributor add or remove optional roles, choose manual or auto, or correct the proposal. Directly invoking a role is a valid entry point, not a bypass of agreed scope.
 
 For example, someone exploring a menu website might see:
@@ -56,7 +58,7 @@ Use this response pattern whenever presenting an outcome, progress update or dec
 3. **Next action:** put the most useful action first. Offer other relevant actions when they help the person choose or explore.
 4. **Limits:** disclose important assumptions, failures and unverified outcomes. Keep supporting engineering detail one step away.
 
-This is a required communication behavior, not a fixed visual template. Combine or omit elements when they add no meaning; answer simple questions directly. Be creative within the agreement. Adapt the language, visual presentation and action choices to the person, the task, the current state and the available client.
+This is a required communication behavior, not a fixed visual template. Lead with the meaning of the outcome in the conversation; do not make the contributor open an engineering report to understand what happened or decide what to do next. Combine or omit elements when they add no meaning; answer simple questions directly. Be creative within the agreement. Adapt the language, visual presentation and action choices to the person, the task, the current state and the available client.
 
 For example, after an experiment:
 
