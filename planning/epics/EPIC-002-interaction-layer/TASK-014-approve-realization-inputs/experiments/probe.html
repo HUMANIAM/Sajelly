@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speech Entry experiment</title>
+<style>
+  body { font: 17px/1.5 system-ui; max-width: 760px; margin: 40px auto; padding: 0 20px; }
+  button, input { font: inherit; margin: 4px 8px 4px 0; }
+  button { padding: 8px 12px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f3f4f6; padding: 16px; }
+  audio { width: 100%; margin: 12px 0; }
+  #status { min-height: 3em; }
+  li { margin-bottom: 16px; white-space: pre-wrap; }
+</style>
+<h1>Speech Entry experiment</h1>
+<p>Describe one customer, listen, then speak again to correct the same entry.</p>
+<p><small>Local probe. Audio and conversation text go to OpenAI. Responses use an AI-generated voice.
+  Input recordings are saved locally for debugging. Reloading clears the conversation.</small></p>
+<p><label>Mode: <select id="mode">
+  <option value="audio">GPT Audio — audio to audio</option>
+  <option value="pipeline">Transcribe → interpret → speak</option>
+</select></label> <small>Switching starts a new conversation.</small></p>
+<button id="record">Record</button>
+<button id="stop" disabled>Stop and send</button>
+<button id="retry" disabled>Retry recording</button>
+<button id="reset">New conversation</button>
+<p><label>Or send a recording: <input id="file" type="file" accept="audio/webm,audio/wav,audio/mpeg,.webm,.wav,.mp3"></label></p>
+<p id="status" role="status" aria-live="polite">Ready. Allow microphone access when prompted.</p>
+<p>Saved input recording: <code id="recording-path">No recording submitted.</code></p>
+<p>Audio sent to model: <code id="model-audio-path">No recording submitted.</code></p>
+<audio id="input-recording" controls aria-label="Your submitted recording"></audio>
+<p>Spoken response:</p>
+<audio id="response" controls aria-label="Spoken response"></audio>
+<button id="replay" disabled>Replay response</button>
+<button id="speak" disabled>Retry speech</button>
+<h2>Current entry</h2>
+<pre id="entry" dir="auto">No entry yet.</pre>
+<h2>Conversation</h2>
+<ol id="conversation"></ol>
+<script>
+  const $ = id => document.getElementById(id);
+  const history = [];
+  const audioHistory = [];
+  const nativeMode = () => $('mode').value === 'audio';
+  const audio = $('response');
+  const webmType = window.MediaRecorder && ['audio/webm;codecs=opus', 'audio/webm']
+    .find(type => MediaRecorder.isTypeSupported(type));
+  let busy = false, recording = false, recorder, timer, lastBlob = null, audioUrl = null;
+  let inputAudioUrl = null;
+
+  function controls() {
+    $('record').disabled = busy || recording || !webmType;
+    $('record').textContent = history.length || audioHistory.length ? 'Record correction' : 'Record';
+    $('stop').disabled = !recording;
+    $('retry').disabled = busy || recording || !lastBlob;
+    $('reset').disabled = busy || recording;
+    $('file').disabled = busy || recording;
+    $('mode').disabled = busy || recording;
+    $('speak').hidden = nativeMode();
+    $('speak').disabled = busy || recording || !history.length || nativeMode();
+    $('replay').disabled = busy || recording || !audioUrl;
+  }
+
+  function status(message) { $('status').textContent = message; }
+
+  async function post(path, body) {
+    const response = await fetch(path, {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+    });
+    const result = await response.json();
+    const recordingPath = result.recording_path || result.detail?.recording_path;
+    if (recordingPath) $('recording-path').textContent = recordingPath;
+    const modelPath = result.model_audio_path || result.detail?.model_audio_path;
+    if (modelPath) $('model-audio-path').textContent = modelPath;
+    if (!response.ok) throw new Error(typeof result.detail === 'string'
+      ? result.detail : result.detail?.message || JSON.stringify(result.detail));
+    return result;
+  }
+
+  function toBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = () => reject(new Error('Could not read the recording.'));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function clearAudio() {
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    audioUrl = null;
+  }
+
+  async function playResponse(encoded, autoplay = true) {
+    clearAudio();
+    const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+    audioUrl = URL.createObjectURL(new Blob([bytes], {type: 'audio/mpeg'}));
+    audio.src = audioUrl;
+    if (!autoplay) {
+      status('GPT Audio response ready. Click Replay response to listen, or record a correction.');
+      return;
+    }
+    try {
+      await audio.play();
+      status('Playing response. Record another turn to correct this entry.');
+    } catch {
+      status('Response ready. Press Replay response to listen; automatic playback was blocked.');
+    }
+  }
+
+  async function send(blob) {
+    busy = true;
+    lastBlob = blob;
+    audio.pause();
+    $('input-recording').pause();
+    if (inputAudioUrl) URL.revokeObjectURL(inputAudioUrl);
+    inputAudioUrl = URL.createObjectURL(blob);
+    $('input-recording').src = inputAudioUrl;
+    $('recording-path').textContent = 'Waiting for server to save this recording…';
+    $('model-audio-path').textContent = nativeMode() ? 'Preparing supported audio…' : 'Original WebM';
+    controls();
+    status(nativeMode() ? 'Sending recording to GPT Audio…' : 'Transcribing, understanding, and preparing the spoken response…');
+    try {
+      if (!blob.size) throw new Error('The recording is empty. Record again.');
+      if (blob.size > 25000000) throw new Error('The recording exceeds 25 MB. Record a shorter turn.');
+      const encoded = await toBase64(blob);
+      const format = blob.type.includes('wav') || blob.name?.toLowerCase().endsWith('.wav') ? 'wav'
+        : blob.type.includes('mpeg') || blob.name?.toLowerCase().endsWith('.mp3') ? 'mp3' : 'webm';
+      const result = nativeMode()
+        ? await post('/audio-turn', {audio_base64: encoded, format, history: audioHistory})
+        : await post('/turn', {audio_base64: encoded, history});
+      (nativeMode() ? audioHistory : history).push(result.turn);
+      lastBlob = null;
+      $('entry').textContent = nativeMode() ? 'Review the entry in GPT Audio’s spoken response.' : JSON.stringify(result.turn.entry, null, 2);
+      const item = document.createElement('li');
+      item.dir = 'auto';
+      item.textContent = `You: ${result.turn.transcript || 'Voice recording'}\nResponse: ${result.turn.reply}`;
+      $('conversation').append(item);
+      if (result.audio_base64) await playResponse(result.audio_base64, !nativeMode());
+      else {
+        clearAudio();
+        status(`Turn received in this conversation. Speech unavailable: ${result.audio_error} Use Retry speech.`);
+      }
+    } catch (error) {
+      status(`Turn failed: ${error.message} Your previous entry is unchanged. Retry recording or record again.`);
+    } finally {
+      busy = false;
+      controls();
+    }
+  }
+
+  $('record').onclick = async () => {
+    busy = true;
+    audio.pause();
+    $('input-recording').pause();
+    controls();
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true}});
+      recorder = new MediaRecorder(stream, {mimeType: webmType});
+      const chunks = [];
+      recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+      recorder.onstop = () => {
+        clearTimeout(timer);
+        stream.getTracks().forEach(track => track.stop());
+        recording = false;
+        send(new Blob(chunks, {type: webmType}));
+      };
+      recorder.start();
+      recording = true;
+      status('Recording… Click Stop and send when finished. Stops automatically after 180 seconds.');
+      timer = setTimeout(() => { if (recorder.state === 'recording') recorder.stop(); }, 180000);
+    } catch (error) {
+      if (stream) stream.getTracks().forEach(track => track.stop());
+      status(`Microphone unavailable: ${error.message} Allow access or choose a WebM file.`);
+    } finally {
+      busy = false;
+      controls();
+    }
+  };
+  $('stop').onclick = () => {
+    $('stop').disabled = true;
+    recorder.stop();
+  };
+  $('file').onchange = () => {
+    const file = $('file').files[0];
+    $('file').value = '';
+    if (file) send(file);
+  };
+  $('retry').onclick = () => send(lastBlob);
+  $('replay').onclick = async () => {
+    try { audio.currentTime = 0; await audio.play(); status('Playing response.'); }
+    catch (error) { status(`Playback failed: ${error.message} ${nativeMode() ? 'Record again or resend the file.' : 'Try Retry speech.'}`); }
+  };
+  $('speak').onclick = async () => {
+    busy = true;
+    controls();
+    status('Preparing the existing reply again…');
+    try { await playResponse((await post('/speak', {text: history.at(-1).reply})).audio_base64); }
+    catch (error) { status(`Speech unavailable: ${error.message} Your entry is unchanged.`); }
+    finally { busy = false; controls(); }
+  };
+  $('reset').onclick = () => {
+    history.length = 0;
+    audioHistory.length = 0;
+    lastBlob = null;
+    clearAudio();
+    $('input-recording').pause();
+    $('input-recording').removeAttribute('src');
+    $('input-recording').load();
+    if (inputAudioUrl) URL.revokeObjectURL(inputAudioUrl);
+    inputAudioUrl = null;
+    $('recording-path').textContent = 'No recording submitted.';
+    $('model-audio-path').textContent = 'No recording submitted.';
+    $('entry').textContent = 'No entry yet.';
+    $('conversation').replaceChildren();
+    status('New conversation. Ready to record.');
+    controls();
+  };
+  $('mode').onchange = () => {
+    $('reset').click();
+    $('file').accept = nativeMode() ? 'audio/webm,audio/wav,audio/mpeg,.webm,.wav,.mp3' : 'audio/webm,.webm';
+  };
+  audio.onerror = () => status(`The response could not be played. ${nativeMode() ? 'Record again or resend the file.' : 'Try Retry speech.'} Your conversation is unchanged.`);
+  if (!webmType) status('This browser cannot record WebM. Choose a WebM file or use Chrome.');
+  controls();
+</script>
+</html>

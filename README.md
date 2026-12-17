@@ -1,0 +1,161 @@
+<h1 align="center">Sajelly</h1>
+
+Welcome to Sajelly ❤️
+
+Sajelly (سجلى) means “record for me” in Arabic. We’re building it to help small
+business owners track purchases, payments, and what customers owe by voice.
+
+## Get started
+
+Use the [development environment](.devcontainer/README.md) to build, run,
+test and debug Sajelly without installing project dependencies on your computer.
+
+From `Sajelly/`, run:
+
+```sh
+./sajelly-cli setup
+./sajelly-cli test
+```
+
+Human and AI contributors use the same commands.
+
+## Project status
+
+**Sajelly has a minimal runnable backend with a health endpoint and GitHub
+quality gates. Product features remain in planning and system design.**
+
+The repository also contains the product definition, system requirements,
+architecture drafts, delivery epics, engineering workflow, and an early UI
+reference. The backend currently reports process liveness only; customer,
+financial, authentication, and AI features are not implemented.
+
+## Documentation map
+
+Each document owns a different kind of knowledge. Follow its links when broader
+context is needed; do not copy that context into another document.
+
+| Document | Owns | Primary readers |
+| --- | --- | --- |
+| [Sales domain](docs/domain/sales.md) | The terms used by people who record sales. | Everyone. |
+| [Product definition](docs/product_definition.md) | Product purpose, users, value, intended experience, capabilities, principles, and scope. | Everyone; especially product, intent, and analysis contributors. |
+| [System requirements](docs/requirements/system_requirements.md) | Testable system behavior, constraints, requirement IDs, and acceptance examples. | Analysts, designers, implementers, and testers. |
+| [Backend architecture](docs/architecture/README.md) | System boundaries, components, responsibilities, interactions, and technical trade-offs. | Architects, designers, implementers, testers, and deployment engineers. |
+| [Architecture diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4) | Visual system context, containers, and backend components. | Technical contributors who need a structural overview. |
+| [Backend low-level design](backend/docs/design/README.md) | How the backend is built inside the architecture: structure, contracts and their diagrams. | Designers, implementers, and testers. |
+| [Planning](planning/) | Delivery epics and tasks. | Epic owners and contributors. |
+| [Backend conventions](backend/docs/design/README.md#implementation-conventions) | Project rules for persistence models and HTTP routes. | Implementers and reviewers. |
+| [Backend source](backend/src/) and [tests](backend/test/) | The implementation and its verification. | Implementers and testers. |
+| [Zorba entry point](ZORBA.md) | Where the AI assistant workspace connects to Sajelly. | Contributors using or improving the engineering workflow. |
+
+The links describe a dependency of knowledge, not a mandatory work sequence:
+
+~~~text
+Product definition
+        ↓ informs
+System requirements
+        ↓ constrain
+Architecture
+        ↓ guides
+Design, implementation, testing, and deployment
+~~~
+
+A specialist should read as far upstream or downstream as the task requires.
+For example, an Implementer may begin with a feature and architecture decision,
+then follow a requirement link to understand expected behavior and a product
+definition link to understand the user outcome. The Implementer should not copy
+those documents into an implementation note.
+
+## Recommended reading paths
+
+### New contributor
+
+1. Read the [product definition](docs/product_definition.md).
+2. Read the [system requirements](docs/requirements/system_requirements.md).
+3. Review the [backend architecture](docs/architecture/README.md) and
+   its [diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4).
+4. Choose the relevant [delivery epic](planning/epics/README.md).
+5. Follow the [contribution expectations](#contribution-expectations).
+
+### Product or requirements work
+
+Start with the product definition and system requirements. Preserve product
+intent in the product definition; put observable, testable behavior in the
+requirements. Link the two instead of maintaining parallel descriptions.
+
+### Architecture or design work
+
+Start with the requirement IDs in scope, then read the product definition when
+the user outcome or product boundary affects a decision. Record system-level
+decisions in architecture documents and detailed component decisions in the
+relevant feature workspace.
+
+### Implementation or testing work
+
+Begin with the assigned feature, applicable requirement IDs, and accepted
+architecture or design. Follow source links when context is missing. Code and
+tests are the implementation evidence; do not create Markdown copies of them.
+
+### Deployment work
+
+Read the runtime architecture, operational requirements, and the features being
+released. Keep environment, delivery, observability, and recovery decisions in
+their owning deployment artifacts.
+
+## Delivery epics
+
+| Epic | Responsibility |
+| --- | --- |
+| EP-01: Web App & User Experience (not yet documented) | Accessible client experience and user interaction. |
+| EP-02: Speech Processing (not yet documented) | Speech-to-text and text-to-speech integration. |
+| EP-03: Conversation & Agent (not yet documented) | Intent, conversation context, and ledger-tool coordination. |
+| EP-04: Customers, Ledger & Safety (not yet documented) | Customer records, financial history, validation, and confirmation safeguards. |
+| [EP-05: Notebook Image Import](planning/epics/EPIC-001-notebook-import/README.md) | Image extraction and review-before-save workflow. |
+| EP-06: Deployment, Access & Diagnostics (not yet documented) | Hosting, access, persistence, observability, and operational safety. |
+
+The first runnable slice and its acceptance criteria are defined in the
+[system requirements](docs/requirements/system_requirements.md).
+Epics describe ownership and delivery boundaries; they do not redefine the
+product or system requirements.
+
+## Repository layout
+
+~~~text
+Sajelly/
+├── README.md                 # Technical contributor entry point
+├── sajelly-cli                # Set up, test, run and debug Sajelly in Docker
+├── .devcontainer/            # The dev container behind sajelly-cli, and its guide
+├── ZORBA.md                  # Registration of engineering guidance and project workspaces
+├── planning/                   # Delivery epics and tasks
+├── backend/                  # Backend application, integration tests, and design contracts
+├── frontend/
+│   └── docs/                 # Early UI reference
+└── docs/
+    ├── product_definition.md
+    └── system_requirements.md
+~~~
+
+Sajelly is a self-contained application inside the Web Academy repository.
+Sajelly owns its source, configuration, documentation and contribution records.
+Verify changes against its own product definition, requirements, and architecture.
+
+## Contribution expectations
+
+- Keep each change small, reviewable, and connected to a product outcome or
+  requirement.
+- Update knowledge in the document that owns it; link from related documents.
+- Agree on inputs, outputs, and failure behavior where components meet.
+- Add focused tests with implementation and independently verify meaningful
+  user behavior.
+- Report what was actually verified, including limitations and unknowns.
+- Challenge assumptions that make the product confusing, unsafe, inaccessible,
+  or difficult to operate.
+- Use synthetic data in shared development materials. Never commit customer
+  records, recordings, credentials, or other private information.
+
+Use the [task template](planning/templates/task.md) to agree on the outcome and completion conditions.
+
+## Quality gates
+
+The [backend CI workflow](../.github/workflows/sajelly-backend-ci.yml) defines the required jobs, triggers and reports. See [tool settings](backend/pyproject.toml) for thresholds and [backend design](backend/docs/design/README.md#5-verification) for tests.
+
+Run `./sajelly-cli test` from `Sajelly/` using [Docker](.devcontainer/README.md). The other gates run in CI. Before approval, check that every required job passed on the latest revision. Fix failures and rerun the checks. Report skipped tests and missing or cancelled checks as unverified.

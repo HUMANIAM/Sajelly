@@ -1,0 +1,43 @@
+/.worktree/
+
+# Share the Docker debugger configuration; keep other editor settings local
+!/.vscode/
+/.vscode/*
+!/.vscode/launch.json
+
+# Left behind only if ./sajelly-cli is interrupted while checking its container
+/.sajelly-cli-*
+
+# Local AI assistant scratch files
+/ai_assistant/tmp/
+
+# Local contributor configuration
+/ai_assistant/user_config.md
+
+# Python environments, bytecode, packaging, and tool caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# React / TypeScript / Vite dependencies and generated output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+/frontend/coverage/
+/frontend/playwright-report/
+/frontend/test-results/
+
+# Local configuration, databases, and logs
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+*.db-journal
+*.log
