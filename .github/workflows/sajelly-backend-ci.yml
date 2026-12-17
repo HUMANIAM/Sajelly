@@ -1,0 +1,155 @@
+name: sajelly-backend-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sajelly-backend-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: backend
+
+jobs:
+  tests:
+    name: Sajelly tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - &checkout
+        name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - &setup_python
+        name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - &prepare_venv
+        name: Prepare Python environment
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip setuptools wheel
+
+      - name: Install application and tests
+        run: .venv/bin/python -m pip install ".[test]"
+
+      # Isolated Python imports the installed application, not the checkout.
+      - name: Tests and coverage
+        run: >-
+          .venv/bin/python -I -m pytest
+          --junitxml=reports/integration.xml
+          --cov-report=xml:reports/coverage.xml
+          --cov-report=html:reports/coverage-html
+
+      - name: Upload test and coverage reports
+        id: reports
+        if: ${{ always() && hashFiles('backend/reports/**') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sajelly-test-reports
+          path: backend/reports/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Link test and coverage reports
+        if: ${{ always() && steps.reports.outputs.artifact-url != '' }}
+        env:
+          REPORTS_URL: ${{ steps.reports.outputs.artifact-url }}
+        run: |
+          printf '[Download Sajelly test and coverage reports](%s) (retained for 14 days).\n' "$REPORTS_URL" >> "$GITHUB_STEP_SUMMARY"
+
+  lint:
+    name: Sajelly lint and format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *setup_python
+      - *prepare_venv
+
+      - name: Install quality tools
+        run: .venv/bin/python -m pip install ".[test,quality]"
+
+      - name: Lint
+        run: .venv/bin/python -m ruff check src test
+
+      - name: Format check
+        run: .venv/bin/python -m ruff format --check src test
+
+  types:
+    name: Sajelly static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *setup_python
+      - *prepare_venv
+
+      - name: Install application and checking tools
+        run: .venv/bin/python -m pip install ".[test,quality]"
+
+      - name: Type check
+        run: .venv/bin/python -m mypy
+
+  code-security:
+    name: Sajelly code security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *setup_python
+      - *prepare_venv
+
+      - name: Install quality tools
+        run: .venv/bin/python -m pip install ".[quality]"
+
+      - name: Scan Python source
+        run: .venv/bin/python -m bandit -c pyproject.toml -r src
+
+  dependency-security:
+    name: Sajelly dependency security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *setup_python
+      - *prepare_venv
+
+      - name: Install application and development dependencies
+        run: .venv/bin/python -m pip install ".[test,quality]"
+
+      - name: Audit installed dependencies
+        run: |
+          .venv/bin/python -m pip list --local --format=freeze --exclude=sajelly > /tmp/sajelly-audit-requirements.txt
+          .venv/bin/python -m pip_audit --strict --no-deps --disable-pip -r /tmp/sajelly-audit-requirements.txt
+
+  # The contributor workflow from the README, run as a contributor would.
+  dev-container:
+    name: Sajelly dev container
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - *checkout
+
+      - name: Set up the dev container
+        run: ./sajelly-cli setup dev
+
+      - name: Tests in the dev container
+        run: ./sajelly-cli test
+
+      - name: Remove the dev container
+        if: ${{ always() }}
+        run: ./sajelly-cli down
