@@ -1,7 +1,7 @@
 # Notebook Import — Phase 1 verification
 
 Scope: `TASK-001-plan-notebook-import`, planning documents only, compared with
-parent `8c232cea9fdb5978073740f03664ba0ec2771624` (Sajelly import PR #10).
+parent `46c745f25f27760d8ca3f81ac2973e680df12332` (Sajelly import PR #10).
 Date: 2026-11-06. This report is not feature runtime verification or QA sign-off.
 
 ## Executed checks

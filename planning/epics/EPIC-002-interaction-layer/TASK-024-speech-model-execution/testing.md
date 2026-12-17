@@ -42,7 +42,7 @@ Review the requirements, follow each test ID to its case, and use the acceptance
 
 [Quality gate contract](../../../../README.md#quality-gates) · Live checks
 
-Last observed evidence: 5 failed jobs on `82c5224`. Contributor reports a billing issue; job logs unavailable, cause not independently verified. Rerun after resolution. The published review shows current results.
+Last observed evidence: 5 failed jobs on `1288836`. Contributor reports a billing issue; job logs unavailable, cause not independently verified. Rerun after resolution. The published review shows current results.
 
 ## 🔗 Review
 

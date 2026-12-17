@@ -4,7 +4,7 @@ Reviewer: `planning_review`, independent of the planning-document authors.
 Date: 2026-11-06. Reviewed commit:
 `07f9e0f249ad2b3b4e7544dfef501c4074f7ec50` on
 `TASK-001-plan-notebook-import`, against parent
-`8c232cea9fdb5978073740f03664ba0ec2771624` (Sajelly import PR #10).
+`46c745f25f27760d8ca3f81ac2973e680df12332` (Sajelly import PR #10).
 The initial pass inspected changed and untracked planning files; a second pass
 confirmed the committed 11-file planning scope matches that reviewed worktree.
 This review report and the task commit record are published in a later evidence

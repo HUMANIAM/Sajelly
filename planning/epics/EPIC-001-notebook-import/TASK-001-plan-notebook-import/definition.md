@@ -20,7 +20,7 @@ between design and implementation, and approval before merge, still apply.
 
 The [epic](../README.md)
 indexes the exact supplied sources. Source baseline: parent commit
-`8c232cea9fdb5978073740f03664ba0ec2771624`. Legacy `EP-05` is mapped to the
+`46c745f25f27760d8ca3f81ac2973e680df12332`. Legacy `EP-05` is mapped to the
 existing directory ID `EPIC-001`; its original feature file described epic-wide
 scope and is now narrowed into the first of three feature records.
 

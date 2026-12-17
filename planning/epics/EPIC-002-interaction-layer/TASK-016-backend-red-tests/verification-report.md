@@ -12,10 +12,10 @@ folder.
 - [`test_service_media.py`](../../../../backend/test/speech_entry/integration/test_service_media.py): the service and the real decoder together.
 
 Earlier sections name the files their revisions used:
-- `test_media.py`, until the media and policy split, at [`c80c860`](https://github.com/HUMANIAM/Sajelly/blob/72cfb18/backend/test/speech_entry/unit/test_media.py);
-- then `test_recording_policy.py` and `test_media.py`, at [`f415a44`](https://github.com/HUMANIAM/Sajelly/tree/6f002387e43ec87c65bf2531b898a5b892e99744/backend/test/speech_entry/unit).
+- `test_media.py`, until the media and policy split, at [`72cfb18`](https://github.com/HUMANIAM/Sajelly/blob/72cfb18/backend/test/speech_entry/unit/test_media.py);
+- then `test_recording_policy.py` and `test_media.py`, at [`6f00238`](https://github.com/HUMANIAM/Sajelly/tree/6f002387e43ec87c65bf2531b898a5b892e99744/backend/test/speech_entry/unit).
 
-| Acceptance criterion | Test case | Level | What it verifies | RED (`20ae098`) | GREEN (`68ed8c9`) |
+| Acceptance criterion | Test case | Level | What it verifies | RED (`354a07c`) | GREEN (`703c94b`) |
 | --- | --- | --- | --- | --- | --- |
 | Valid recording accepted | TC-VOICE-005-01 | unit | a 5-second WebM recording is decoded to the WAV the model takes, of the same length | ❌ | ✅ |
 | Exactly at the size limit | TC-VOICE-005-03 | unit | exactly 2,000,000 bytes is accepted; the Given checks the exact size first | ❌ | ✅ |
@@ -35,7 +35,7 @@ At RED every one of these tests failed on `NotImplementedError` from `validate_r
 
 ## RED evidence
 
-**Commit:** `20ae098`: the requirement, its links and the tests, on top of the production API (`9a582a6`), without behavior.
+**Commit:** `354a07c`: the requirement, its links and the tests, on top of the production API (`60b1759`), without behavior.
 
 | Check | Result |
 |---|---|
@@ -50,7 +50,7 @@ At RED every one of these tests failed on `NotImplementedError` from `validate_r
 
 ## GREEN evidence
 
-**Commit:** `68ed8c9`: the minimal behavior, `validate_recording` in `media.py` and `SajellyError`'s `context` and `describe` in `errors.py`.
+**Commit:** `703c94b`: the minimal behavior, `validate_recording` in `media.py` and `SajellyError`'s `context` and `describe` in `errors.py`.
 
 | Check | Result |
 |---|---|
@@ -69,11 +69,11 @@ Review of #131 changed the contract and added regression tests. The RED and GREE
 
 | Change | Commit | What it verifies |
 | --- | --- | --- |
-| Matroska accepted; the format is FFmpeg's to read | `37df3e9` | TC-VOICE-005-33 and -34: Matroska audio, and Matroska with a WebM DocType in a Void, are decoded to the model's WAV. VOICE-005 now accepts WebM and Matroska. An interim EBML DocType parser (`9439788`, `e53afdb`) that refused Matroska was removed rather than owned |
-| A WebM with an audio track but no samples is refused | `b7f208e`, `da2a842` | TC-VOICE-005-35. Validation already refused it: a guard for it never ran in CI, so it was removed and the test kept |
-| Any length within the size limit | `58f8ce7` | TC-VOICE-005-36: a 241-second WebM, past the retired 240-second limit and within 2,000,000 bytes, is accepted and decoded to WAV of the same length |
+| Matroska accepted; the format is FFmpeg's to read | `d16548c` | TC-VOICE-005-33 and -34: Matroska audio, and Matroska with a WebM DocType in a Void, are decoded to the model's WAV. VOICE-005 now accepts WebM and Matroska. An interim EBML DocType parser (`2386b9c`, `f4e704f`) that refused Matroska was removed rather than owned |
+| A WebM with an audio track but no samples is refused | `40d4dcf`, `13bab77` | TC-VOICE-005-35. Validation already refused it: a guard for it never ran in CI, so it was removed and the test kept |
+| Any length within the size limit | `566a0e7` | TC-VOICE-005-36: a 241-second WebM, past the retired 240-second limit and within 2,000,000 bytes, is accepted and decoded to WAV of the same length |
 
-**Commit:** `58f8ce7`
+**Commit:** `566a0e7`
 
 | Check | Result |
 |---|---|
@@ -93,7 +93,7 @@ assertions; only their location and helper import change. The historical RED
 and GREEN results above remain evidence for those revisions, not for the
 new installed-package execution.
 
-**Commit:** `569f715`, the media slice merged with `main` after #142
+**Commit:** the merge of the media slice with `main` after #142, which a later rebase replaced
 
 | Check | Result |
 |---|---|
@@ -125,7 +125,7 @@ FFmpeg's `aevalsrc` source instead of samples built by the tests.
 **A correction to the record above.** The earlier "WebM without samples"
 (TC-VOICE-005-35) was in fact 0 bytes. PyAV writes a container's header only
 with its first packet, so a recording with no samples came out empty. The
-decoded-frame guard removed in `da2a842` "because it never ran" never ran
+decoded-frame guard removed in `13bab77` "because it never ran" never ran
 because its input was empty. The helper now writes the header first, so the
 recording really holds an audio track without samples. With that input, CI
 showed a restored guard still never ran: FFmpeg refuses the recording before
@@ -192,7 +192,7 @@ branch. It renamed `media.py` to `audio_decoder.py` and renumbered the tests; it
 [testing handover](review-147/testing.md)
 records the new IDs. The sections above keep the IDs their runs used.
 
-| Acceptance criterion | Test case | Level | What it verifies | RED (`993e599`) | GREEN (`af5d7cb`) |
+| Acceptance criterion | Test case | Level | What it verifies | RED (`a6e9dd0`) | GREEN (`3008b4b`) |
 | --- | --- | --- | --- | --- | --- |
 | Valid duration accepted | TC-VOICE-005-001, -014 | unit | the service asks the decoder for the model's format within `MAX_RECORDING_SECONDS`, which is 180 | ✅ | ✅ |
 | Valid duration accepted | TC-VOICE-005-003 | integration | a real 180-second WebM is accepted, as exactly 4,320,000 samples at 24 kHz | ✅ | ✅ |
@@ -208,7 +208,7 @@ At RED, each ❌ failed only because the behavior was missing: `DecodedDurationE
 
 ### RED evidence
 
-**Commit:** `993e599`, #147's final RED, merged into this branch as `3839290`.
+**Commit:** `a6e9dd0`, #147's final RED, merged into this branch.
 
 | Check | Result |
 |---|---|
@@ -221,7 +221,7 @@ At RED, each ❌ failed only because the behavior was missing: `DecodedDurationE
 
 ### GREEN evidence
 
-**Commit:** `af5d7cb`, after main was merged in (`6f5fab1`).
+**Commit:** `3008b4b`, after main was merged in (`873c520`).
 - `_decode_frames` converts the first audio stream to the requested format frame by frame, with PyAV's `AudioResampler`, and flushes the resampler at the end.
 - `decode_to` counts the samples and raises `DecodedDurationExceeded` before writing the frame that would pass the limit. The WAV is written frame by frame with the standard library's `wave`.
 - The service maps the error to `RecordingTooLong`.
@@ -240,11 +240,11 @@ At RED, each ❌ failed only because the behavior was missing: `DecodedDurationE
 
 | Change | Commit | What it verifies |
 | --- | --- | --- |
-| The PyAV frame decoder is internal | `fae73d8` | `_decode_frames` keeps PyAV's types out of the public contract. TC-MEDIA-015 patches the private name, with its expectations unchanged |
-| Audio that decodes to no samples is undecodable | `56853f2` (RED), `2a02228` (GREEN) | TC-MEDIA-016: an empty frame source raises `UndecodableRecording`, not a WAV header alone. At RED it failed with "DID NOT RAISE UndecodableRecording", and the other 40 tests passed (CI run 48586446246). At GREEN, 41 of 41 passed (CI run 48586694159) |
-| A limit of a whole number of samples keeps its last sample | `82dc880` (RED), `132d116` (GREEN) | TC-MEDIA-017: 27 samples at 24 kHz within a limit of 27 / 24000 seconds are all kept. Floating point multiplies that limit back to 26.999999999999996 samples, so the decoder now adds a millionth of a sample before flooring. At RED only TC-MEDIA-017 failed, raising `DecodedDurationExceeded`; the other 41 tests passed (CI run 48588963544) |
+| The PyAV frame decoder is internal | `e77a723` | `_decode_frames` keeps PyAV's types out of the public contract. TC-MEDIA-015 patches the private name, with its expectations unchanged |
+| Audio that decodes to no samples is undecodable | `0efbbb8` (RED), `705b65e` (GREEN) | TC-MEDIA-016: an empty frame source raises `UndecodableRecording`, not a WAV header alone. At RED it failed with "DID NOT RAISE UndecodableRecording", and the other 40 tests passed (CI run 48586446246). At GREEN, 41 of 41 passed (CI run 48586694159) |
+| A limit of a whole number of samples keeps its last sample | `232950c` (RED), `85ea563` (GREEN) | TC-MEDIA-017: 27 samples at 24 kHz within a limit of 27 / 24000 seconds are all kept. Floating point multiplies that limit back to 26.999999999999996 samples, so the decoder now adds a millionth of a sample before flooring. At RED only TC-MEDIA-017 failed, raising `DecodedDurationExceeded`; the other 41 tests passed (CI run 48588963544) |
 
-**Commit:** `132d116`
+**Commit:** `85ea563`
 
 | Check | Result |
 |---|---|
