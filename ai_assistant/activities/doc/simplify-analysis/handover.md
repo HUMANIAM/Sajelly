@@ -25,7 +25,7 @@ Make requirements engineering understandable through one concise Analyst contrac
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Analyst contract consolidated with product and domain language, Given / When / Then and acceptance analysis.

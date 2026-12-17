@@ -110,6 +110,14 @@ classDiagram
 
 The reply can summarize the user's information or ask a question.
 
+### JSON contract
+
+The [JSON Schema](../../test/data/voice_entry/speech_model.schema.json) expresses the data contracts in a machine-readable form. Acceptance fixtures reuse its draft and locale definitions; provider replies must satisfy `TurnAnswer`.
+
+Validate JSON before mapping it to the typed contract. Reject missing or extra fields, incorrect types and malformed JSON as `SpeechModelError`. Represent absent optional values as `null`. Preserve numeric values as `Decimal`, including fractional or inconsistent amounts; financial validation belongs to Sajelly.
+
+During realization, derive the runtime schema from the typed models (for example Pydantic) and verify conformance to the agreed JSON contract. Do not maintain a second handwritten runtime schema or assume the provider enforces it.
+
 ## 🔄 Runtime interaction
 
 ### 🎙️ Interpret speech

@@ -20,7 +20,7 @@ Use Zorba with another project while keeping Sajelly's own guidance independent.
 |---|---|
 | 📁 Bridge | 🟡 Start at [ZORBA.md](../../../../ZORBA.md). It connects Sajelly’s own guidance and formats to Zorba’s roles. |
 | 🧭 Zorba | 🟡 [Initialization](../../../skills/zorba-init/SKILL.md) registers the project’s choices. The [entry point](../../../README.md#start-here) and [roles](../../../roles/engineering_activity.md) follow them. 🔴 The old workflow image is removed. Its [verification mapping](../../../guides/README.md#plan-verification-alongside-the-work) remains. |
-| 📁 Sajelly | 🟡 The [task template](../../../../planning/task_template.md) and [design index](../../../../backend/docs/design/README.md) use Sajelly’s [quality gates](../../../../README.md#quality-gates). The [product definition](../../../../docs/product_definition.md#customer-entry) points to the epic for scope. |
+| 📁 Sajelly | 🟡 The [task template](../../../../planning/templates/task.md) and [design index](../../../../backend/docs/design/README.md) use Sajelly’s [quality gates](../../../../README.md#quality-gates). The [product definition](../../../../docs/product_definition.md#customer-entry) points to the epic for scope. |
 
 **Reviewer focus:** Could you replace Zorba without rewriting Sajelly’s project rules, or use Zorba with different project paths?
 
@@ -29,7 +29,7 @@ Use Zorba with another project while keeping Sajelly's own guidance independent.
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/97baaa6ea6aed3f9f0b4423a7bb842f61bf1ddda/Sajelly/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Reusable Zorba guidance resolves without the Sajelly project tree.

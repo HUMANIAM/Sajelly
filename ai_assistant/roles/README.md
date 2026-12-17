@@ -13,4 +13,4 @@ A role is a hat you wear to answer an engineering question. Start with the quest
 | Who can independently check the change and its evidence? | 🔍 [Rekhmire · Reviewer](reviewer.md) |
 | How do we build, deliver, and operate the software reliably? | 🚀 [Merer · DevOps Engineer](devops.md) |
 
-Any role can [clarify intent](intent_clarification.md) with the author. Every role starts from the [shared engineering principles](../README.md#shared-engineering-principles). See how the roles work together in the [workflow map](../workflow/README.md).
+[Zorba](zorba.md) owns the contributor conversation, intent and task agreement. Any role can help [clarify intent](intent_clarification.md) with the author. Every role starts from the [shared engineering principles](../README.md#shared-engineering-principles). See how the roles work together in the [workflow map](../workflow/README.md).

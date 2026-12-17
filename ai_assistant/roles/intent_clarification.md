@@ -1,6 +1,6 @@
 # 🌱 Intent
 
-The intent is the contributor’s goal. Any specialist can clarify and write it down with the contributor.
+The intent is the contributor’s goal. [Zorba](zorba.md) owns the conversation; any specialist can help clarify and capture it with the contributor.
 
 - **It's simple.** A few lines in the owner's own words: what's wrong or what
   they want, and why. No plan, no solution, no scope list.
@@ -13,8 +13,7 @@ The intent is the contributor’s goal. Any specialist can clarify and write it 
 
 ## 🪶 Writing one
 
-1. 👂 **Listen.** Ask only what you need to understand. A question or an
-   exploration needs no intent; only work does.
+1. 👂 **Listen.** Ask only what you need to understand. Questions and informal exploration need no persisted intent. An experiment that changes artifacts is work and needs an agreed intent.
 2. ✍️ **Write their words** in the [project workspace](engineering_activity.md#activity-contract) using its intent format. Add nothing they didn't say.
 3. 👀 **Show it in full** and ask: "Is this what you want?" Silence or "go
    ahead" isn't approval.

@@ -1,0 +1,124 @@
+{
+  "$schema": "speech_model.schema.json",
+  "dataset_id": "sajelly_speech_model_v2",
+  "source": "audio_transcript.json",
+  "description": "Structured expected drafts for the four existing acceptance recordings, using the Speech Model contract. Audio file paths are relative to this JSON file.",
+  "product_comparison": "Exact product strings and ordering; no text normalization.",
+  "test_cases": [
+    {
+      "test_id": "speech_001",
+      "input": {
+        "audio_file": "note_1_client_1.webm",
+        "locale": {
+          "language": "ar-EG",
+          "currency": "EGP"
+        }
+      },
+      "expected_output": {
+        "draft": {
+          "customer": {
+            "first_name": "طارق",
+            "middle_name": null,
+            "last_name": "حسين",
+            "identifying_note": null
+          },
+          "sale_order": {
+            "products": [
+              "عجانة حلة صغيرة"
+            ],
+            "total": 15000,
+            "paid": 3000,
+            "stated_remaining": 12000
+          }
+        }
+      }
+    },
+    {
+      "test_id": "speech_002",
+      "input": {
+        "audio_file": "note_1_client_2.webm",
+        "locale": {
+          "language": "ar-EG",
+          "currency": "EGP"
+        }
+      },
+      "expected_output": {
+        "draft": {
+          "customer": {
+            "first_name": "وائل",
+            "middle_name": null,
+            "last_name": "أبو عبية",
+            "identifying_note": "الحج"
+          },
+          "sale_order": {
+            "products": [
+              "فرن كبير",
+              "فرن صغير",
+              "عجانة",
+              "شواية مروحة"
+            ],
+            "total": 30000,
+            "paid": 20000,
+            "stated_remaining": 10000
+          }
+        }
+      }
+    },
+    {
+      "test_id": "speech_003",
+      "input": {
+        "audio_file": "note_1_client_3.webm",
+        "locale": {
+          "language": "ar-EG",
+          "currency": "EGP"
+        }
+      },
+      "expected_output": {
+        "draft": {
+          "customer": {
+            "first_name": "السيد",
+            "middle_name": null,
+            "last_name": "أبو الدنيا",
+            "identifying_note": null
+          },
+          "sale_order": {
+            "products": [
+              "فرن ١٠٠ × ٨٠"
+            ],
+            "total": 7500,
+            "paid": 4000,
+            "stated_remaining": 3500
+          }
+        }
+      }
+    },
+    {
+      "test_id": "speech_004",
+      "input": {
+        "audio_file": "note_1_client_4.webm",
+        "locale": {
+          "language": "ar-EG",
+          "currency": "EGP"
+        }
+      },
+      "expected_output": {
+        "draft": {
+          "customer": {
+            "first_name": "رضا",
+            "middle_name": null,
+            "last_name": "جلا",
+            "identifying_note": null
+          },
+          "sale_order": {
+            "products": [
+              "فرن ٧٠ × ٦٠"
+            ],
+            "total": 5000,
+            "paid": 1200,
+            "stated_remaining": 3800
+          }
+        }
+      }
+    }
+  ]
+}

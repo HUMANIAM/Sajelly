@@ -1,5 +1,21 @@
 # EPIC-001 — Notebook Import
 
+[Epics](../README.md) · [Intent](intent.md) · [Shared checks](tasks.md)
+
+## Tasks
+
+- [TASK-001 · Plan Notebook Import](TASK-001-plan-notebook-import/task.md)
+- [TASK-002 · Resolve import readiness](TASK-002-resolve-import-readiness/task.md)
+- [TASK-003 · Design Notebook Import](TASK-003-design-notebook-import/task.md)
+- [TASK-004 · Submit notebook photo](TASK-004-submit-notebook-photo/task.md)
+- [TASK-005 · Extract import candidates](TASK-005-extract-import-candidates/task.md)
+- [TASK-006 · Review import entries](TASK-006-review-import-entries/task.md)
+- [TASK-007 · Save confirmed import](TASK-007-save-confirmed-import/task.md)
+- [TASK-008 · Reconcile import outcomes](TASK-008-reconcile-import-outcomes/task.md)
+- [TASK-009 · Verify Notebook Import end to end](TASK-009-verify-notebook-import-end-to-end/task.md)
+- [TASK-010 · Provide the minimal import runtime and access](TASK-010-provide-the-minimal-import-runtime-and-access/task.md)
+- [TASK-011 · Provide the minimal customer and ledger foundation](TASK-011-provide-the-minimal-customer-and-ledger-foundation/task.md)
+
 Status: Phase 2 design proposal after the engineer directed continuation and
 approved the minimal import foundation and reviewer confirmation. Legacy source ID:
 `EP-05` (an alias for this epic).
@@ -11,9 +27,9 @@ individual human review. Candidates are never financial truth. Only confirmed
 entries reach the Ledger Service and retain their source-image reference.
 
 - [Product definition](../../../docs/product_definition.md), §§5–9.
-- [System requirements](../../../docs/system_requirements.md), especially
+- [System requirements](../../../docs/requirements/system_requirements.md), especially
   `IMG-001`–`IMG-006`, `DATA-006`, `UX-006`, and acceptance example `T-005`.
-- [Backend architecture](../../../backend/docs/architecture/README.md), Flow D,
+- [Backend architecture](../../../docs/architecture/README.md), Flow D,
   component responsibilities, and `AD-04`, `AD-07`–`AD-09`.
 - [Original workflow reference](features/FEAT-001-photo-extraction/notebook-image-import-workflow.png).
 
@@ -53,7 +69,7 @@ Notebook import remains a later slice after the first read-only release.
 - All features and [tasks](tasks.md) meet their acceptance criteria.
 - [Traceability](traceability.md) connects requirements, tests, design classes,
   source definitions, tasks, commits, PRs, and architecture in both directions.
-- The [PR dependency graph](../../../ai_assistant/features/notebook-import/execution-plan.md)
+- The [PR dependency graph](TASK-001-plan-notebook-import/execution-plan.md)
   has no unresolved dependency or review finding. Required PRs are human
   approved and merged with explicit human authorization.
 - Recorded Android/browser E2E and service/database evidence proves `T-005`,
@@ -65,5 +81,5 @@ Notebook import remains a later slice after the first read-only release.
 Planning is submitted in PR #11. Low-level design, proposed locations/interfaces,
 class/sequence diagrams and layer briefs are being prepared in a separate PR;
 implementation and executable verification remain future gated work. The
-[planning anchor](../../../ai_assistant/features/notebook-import/definition.md)
+[planning anchor](TASK-001-plan-notebook-import/definition.md)
 records phase gates, open decisions, and source versions.

@@ -7,49 +7,17 @@ business owners track purchases, payments, and what customers owe by voice.
 
 ## Get started
 
-Sajelly runs in [Docker](https://docs.docker.com/get-docker/), so you don't
-install Python or its packages on your machine. You need Docker with
-[Docker Compose](https://docs.docker.com/compose/install/) and a Bash terminal.
-On Windows, use [Git Bash](https://gitforwindows.org/) or
-[WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
-Open your terminal in `Sajelly/`. If you use `sudo` for Docker, put `sudo`
-before each command.
+Use the [development environment](.devcontainer/README.md) to build, run,
+test and debug Sajelly without installing project dependencies on your computer.
 
-**Set up the dev container** and wait for `Sajelly is ready`.
+From `Sajelly/`, run:
 
 ```sh
 ./sajelly-cli setup
-```
-
-**Run the tests** and look for `passed` in the summary.
-
-```sh
 ./sajelly-cli test
 ```
 
-After a pull, just run `./sajelly-cli test` again. It installs your current code
-and any missing dependencies in the running container before testing.
-
-Use `back` to target the backend, for example `./sajelly-cli test back`.
-The frontend has no application or tests yet.
-
-**Check the backend in your browser.** Start the server with live reload.
-
-```sh
-./sajelly-cli run back
-```
-
-Wait for `Application startup complete`, then open
-[http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health).
-You should see `{"status":"ok"}`. Press **Ctrl+C** in the terminal to stop the server.
-
-| Command | What it does |
-| --- | --- |
-| `./sajelly-cli debug back` | Starts the backend server for [VS Code debugging](.devcontainer/README.md#-debug). |
-| `./sajelly-cli down` | Removes the dev container and its image. |
-
-🤖 **AI agents:** use these commands too, and never install Python or project
-dependencies on the host.
+Human and AI contributors use the same commands.
 
 ## Project status
 
@@ -105,7 +73,7 @@ those documents into an implementation note.
 2. Read the [system requirements](docs/requirements/system_requirements.md).
 3. Review the [backend architecture](docs/architecture/README.md) and
    its [diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4).
-4. Choose the relevant [delivery epic](planning/epics).
+4. Choose the relevant [delivery epic](planning/epics/README.md).
 5. Follow the [contribution expectations](#contribution-expectations).
 
 ### Product or requirements work
@@ -184,7 +152,7 @@ Verify changes against its own product definition, requirements, and architectur
 - Use synthetic data in shared development materials. Never commit customer
   records, recordings, credentials, or other private information.
 
-Use the [task template](planning/task_template.md) to agree on the outcome and completion conditions.
+Use the [task template](planning/templates/task.md) to agree on the outcome and completion conditions.
 
 ## Quality gates
 

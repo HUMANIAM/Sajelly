@@ -27,6 +27,6 @@ Contributors, human or AI agent, develop the Sajelly backend in Docker, as the [
 - [ ] Expected outcome delivered and verified.
 - [x] Self-review completed.
 - [ ] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.

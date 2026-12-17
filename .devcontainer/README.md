@@ -1,99 +1,62 @@
-# 🐳 Docker-based development
+# 🐳 Development environment
 
-Keep your host machine clean while you contribute to Sajelly.
+We want you to focus on building Sajelly, not configuring your computer.
 
-## 🔬 How it works
+Docker provides an isolated development environment for you and your AI agent.
+It contains the tools and dependencies needed to build, run, test and debug
+Sajelly.
 
-Your project files stay on your machine. Docker gives you and your AI agent a
-development container with the tools to build, run, test and debug Sajelly.
-Nothing is installed on your host except Docker.
+Your project files stay on your computer. You can edit them using your preferred
+tools, while Docker provides the environment in which the software runs.
 
-You both work on the same files. Save a change in your editor and the container
-sees it immediately. Files the container writes, such as test reports, appear in
-your checkout and belong to you.
+## Get started
 
-## 🛠️ Set up your environment
-
-You need Docker with Docker Compose, and a Bash terminal: any terminal on Linux
-or macOS, and Git Bash or WSL on Windows. Open it in the `Sajelly/` folder.
+You need [Docker](https://docs.docker.com/get-docker/) and a Bash terminal
+(Git Bash or WSL on Windows). Open it in `Sajelly/` and run:
 
 ```sh
 ./sajelly-cli setup
 ```
 
-This builds the image, starts the container with your checkout mounted, and
-installs the backend in it. Wait for `Sajelly is ready`. If Docker needs `sudo`,
-run `sudo ./sajelly-cli setup`: the files the container writes still belong
-to you.
+Wait for `Sajelly is ready`. If Docker requires `sudo`, use it before each
+command. If you have an older Compose-based environment, run its
+`./sajelly-cli down` from the old checkout before switching.
 
-## ⌨️ Everyday commands
+## Everyday commands
 
-You can add `back` to `setup`, `test`, `run` or `debug` to select the backend.
-`front` reports that the frontend is still in design. The original `setup dev`
-command also works.
+| What you want | How | What happens |
+| --- | --- | --- |
+| Prepare your environment | `./sajelly-cli setup` | Creates the environment and installs the backend. |
+| Verify your work | `./sajelly-cli test` | Installs current dependencies and runs the tests. |
+| Run Sajelly | `./sajelly-cli run` | Starts the backend and reloads it when source files change. |
+| Investigate a problem | `./sajelly-cli debug` | Starts the backend for debugger attachment, without live reload. |
+| Clean up | `./sajelly-cli down` | Removes the container and its image, keeping your project files. |
 
-| Command | Does |
-| --- | --- |
-| `./sajelly-cli test` | Runs the tests. After a pull, it first installs your current code and any new dependencies. |
-| `./sajelly-cli run` | Starts the backend server and reloads it when you edit the source. |
-| `./sajelly-cli debug` | Starts the backend server for a debugger. |
-| `./sajelly-cli down` | Removes the container and its image when you're done. Your checkout stays as it is. |
+Add `back` to select the backend. The frontend is not yet runnable.
+One container serves one checkout at a time; run setup from another checkout
+to switch. Git stays on the host.
 
-The dev container serves one checkout at a time. Run `./sajelly-cli setup`
-from another checkout to switch. The other commands check which checkout the
-container serves before using or removing it.
-
-A server started without a terminal, for example by an AI agent, keeps running
-after its command stops. `./sajelly-cli down` stops it. `down` keeps Docker's
-build cache, which speeds up the next setup; `docker builder prune` frees that
-space too, for all your projects.
-
-## ✅ Check it from your browser
-
-Run `./sajelly-cli run` and wait for `Application startup complete`. Open the
-[health endpoint](http://127.0.0.1:8000/api/health) in your browser. You should
-see `{"status":"ok"}`: that reply comes from Sajelly inside Docker. Press
-**Ctrl+C** to stop the server.
+After starting the server, open [the health endpoint](http://127.0.0.1:8000/api/health).
+Expect `{"status":"ok"}`. Press Ctrl+C to stop the server in a terminal.
+A server started without a terminal can keep running; down removes it.
 
 ## 🐛 Debug
 
-1. Run `./sajelly-cli debug`.
-2. In VS Code, open the `Sajelly/` folder, choose **Run and Debug**, and start
-   **Attach to Sajelly in Docker** ([launch.json](../.vscode/launch.json)). It
-   needs the Python Debugger extension.
-3. Set a breakpoint, for example in `backend/src/app.py`, and send a request.
+Run `./sajelly-cli debug`. In VS Code, open the host `Sajelly/` folder,
+install the Python Debugger extension and choose
+[Attach to Sajelly in Docker](../.vscode/launch.json).
 
-The debug server doesn't reload on edits. Press **Ctrl+C** and start it again.
+To work inside the container instead, install the VS Code Dev Containers
+extension, choose **Dev Containers: Attach to Running Container**, select
+`sajelly-dev`, and open `/workspaces/Sajelly`. The CLI owns setup and cleanup;
+VS Code only attaches.
 
-## 🌱 Git stays on your host
+## How it works
 
-The container mounts only `Sajelly/`, while the repository's `.git` folder is
-one level up. Commit, pull and push in a terminal on your host.
+The [Dockerfile](Dockerfile) defines the Python environment.
+The [CLI](sajelly-cli) builds and runs it, shares the project files and
+publishes the API (8000) and debugger (5678) only on the host loopback address.
+On Linux it matches your user and group IDs so generated files belong to you.
 
-## 🧰 In a Dev Containers window
-
-You can also open `Sajelly/` in VS Code and run **Dev Containers: Reopen in
-Container**. VS Code then works inside the same container. In its terminal, run
-the commands from `/workspaces/Sajelly/backend`:
-
-```sh
-python -m pip install -r requirements-dev.txt          # after a pull
-python -I -m pytest                                    # the tests
-python -m uvicorn src.app:app --host 0.0.0.0 --reload  # the server
-```
-
-Use Git from a host terminal, as above.
-
-## ⚙️ Setup details
-
-- [Dockerfile](Dockerfile) defines the Python version and the tools in the image.
-- [compose.yaml](compose.yaml) defines how the container shares your project
-  files and which ports you can reach from your machine: 8000 for the server and
-  5678 for the debugger, on `127.0.0.1` only.
-- On Linux, `setup` builds the image with your user and group IDs. To choose
-  others, set `HOST_UID` and `HOST_GID` before running it.
-
-## 🙋 Report an issue
-
-If a step fails, include the command you ran and the error you saw when you
-[open a GitHub issue](https://github.com/HUMANIAM/WebAcademy/issues/new).
+If a command fails, include the command and error in a
+[GitHub issue](https://github.com/HUMANIAM/WebAcademy/issues/new).
