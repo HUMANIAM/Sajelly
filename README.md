@@ -1,15 +1,23 @@
 <h1 align="center">Sajelly</h1>
 
-<p align="center"><strong>Technical entry point for contributors</strong></p>
-
 Welcome to Sajelly ❤️
 
-This README helps engineers understand the repository, find the authoritative
-documents for their work, and begin contributing without duplicating knowledge.
+Sajelly (سجلى) means “record for me” in Arabic. We’re building it to help small
+business owners track purchases, payments, and what customers owe by voice.
 
-Sajelly (Arabic: **سجلى**, meaning “record for me”) is a people-first product.
-Its purpose, users, experience, capabilities, and product boundaries are owned
-by the [product definition](docs/product_definition.md).
+## Get started
+
+Use the [development environment](.devcontainer/README.md) to build, run,
+test and debug Sajelly without installing project dependencies on your computer.
+
+From `Sajelly/`, run:
+
+```sh
+./sajelly-cli setup
+./sajelly-cli test
+```
+
+Human and AI contributors use the same commands.
 
 ## Project status
 
@@ -20,53 +28,6 @@ The repository also contains the product definition, system requirements,
 architecture drafts, delivery epics, engineering workflow, and an early UI
 reference. The backend currently reports process liveness only; customer,
 financial, authentication, and AI features are not implemented.
-
-## Run the backend
-
-The backend is a Python 3.11 application built on FastAPI and served by
-Uvicorn. The [architecture](docs/architecture/README.md#external-dependencies)
-lists its dependencies and what each one is for.
-
-### 1. Install
-
-From `Sajelly/backend`:
-
-```bash
-python3.11 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip setuptools wheel
-.venv/bin/python -m pip install -r requirements-dev.txt
-```
-
-The [development installation](backend/requirements-dev.txt) uses setuptools'
-strict editable mode: existing source files are linked into the installed
-package. Reinstall after adding, removing or renaming files, changing packaging
-configuration, or replacing a linked file. CI uses a regular installation.
-
-### 2. Run the tests
-
-```bash
-.venv/bin/python -I -m pytest
-```
-
-`-I` runs Python isolated: the backend folder stays off the import path, so the
-tests exercise the installed package rather than importing the checkout directly.
-
-### 3. Start the server
-
-```bash
-.venv/bin/python -I -m uvicorn src.app:app --host 127.0.0.1 --port 8000
-```
-
-### 4. Check that it is up
-
-In a second terminal:
-
-```bash
-curl http://127.0.0.1:8000/api/health
-```
-
-The server answers `{"status":"ok"}`. That confirms the process is running,
-not that a database or product feature is ready.
 
 ## Documentation map
 
@@ -81,8 +42,7 @@ context is needed; do not copy that context into another document.
 | [Backend architecture](docs/architecture/README.md) | System boundaries, components, responsibilities, interactions, and technical trade-offs. | Architects, designers, implementers, testers, and deployment engineers. |
 | [Architecture diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4) | Visual system context, containers, and backend components. | Technical contributors who need a structural overview. |
 | [Backend low-level design](backend/docs/design/README.md) | How the backend is built inside the architecture: structure, contracts and their diagrams. | Designers, implementers, and testers. |
-| [Feature workspaces](ai_assistant/features) | Epic boundaries, working artifacts, and feature-specific exploration. | Epic owners and contributing specialists. |
-| [Engineering guides](ai_assistant/guides/README.md) | How human and agent engineers collaborate and where their artifacts belong. | All human and agent contributors. |
+| [Planning](planning/) | Delivery epics and tasks. | Epic owners and contributors. |
 | [Backend conventions](backend/docs/design/README.md#implementation-conventions) | Project rules for persistence models and HTTP routes. | Implementers and reviewers. |
 | [Backend source](backend/src/) and [tests](backend/test/) | The implementation and its verification. | Implementers and testers. |
 | [Zorba entry point](ZORBA.md) | Where the AI assistant workspace connects to Sajelly. | Contributors using or improving the engineering workflow. |
@@ -113,9 +73,8 @@ those documents into an implementation note.
 2. Read the [system requirements](docs/requirements/system_requirements.md).
 3. Review the [backend architecture](docs/architecture/README.md) and
    its [diagrams](docs/architecture/README.md#3-the-system-in-four-views-c4).
-4. Choose the relevant [delivery epic](product-backlog/epics).
-5. Read the [engineering workspace guide](ai_assistant/guides/README.md) before
-   creating feature artifacts or invoking a Zorba specialist.
+4. Choose the relevant [delivery epic](planning/epics/README.md).
+5. Follow the [contribution expectations](#contribution-expectations).
 
 ### Product or requirements work
 
@@ -150,7 +109,7 @@ their owning deployment artifacts.
 | EP-02: Speech Processing (not yet documented) | Speech-to-text and text-to-speech integration. |
 | EP-03: Conversation & Agent (not yet documented) | Intent, conversation context, and ledger-tool coordination. |
 | EP-04: Customers, Ledger & Safety (not yet documented) | Customer records, financial history, validation, and confirmation safeguards. |
-| [EP-05: Notebook Image Import](product-backlog/epics/EPIC-001-notebook-import/README.md) | Image extraction and review-before-save workflow. |
+| [EP-05: Notebook Image Import](planning/epics/EPIC-001-notebook-import/README.md) | Image extraction and review-before-save workflow. |
 | EP-06: Deployment, Access & Diagnostics (not yet documented) | Hosting, access, persistence, observability, and operational safety. |
 
 The first runnable slice and its acceptance criteria are defined in the
@@ -163,11 +122,10 @@ product or system requirements.
 ~~~text
 Sajelly/
 ├── README.md                 # Technical contributor entry point
-├── ai_assistant/
-│   ├── guides/               # Reusable engineering guidance
-│   ├── roles/                # Engineering responsibilities and contracts
-│   └── features/             # Activity working artifacts
-├── product-backlog/epics/     # Documented delivery epics
+├── sajelly-cli                # Set up, test, run and debug Sajelly in Docker
+├── .devcontainer/            # The dev container behind sajelly-cli, and its guide
+├── ZORBA.md                  # Registration of engineering guidance and project workspaces
+├── planning/                   # Delivery epics and tasks
 ├── backend/                  # Backend application, integration tests, and design contracts
 ├── frontend/
 │   └── docs/                 # Early UI reference
@@ -177,8 +135,7 @@ Sajelly/
 ~~~
 
 Sajelly is a self-contained application inside the Web Academy repository.
-Its engineering guidance, source code, and dependencies belong within Sajelly.
-Use the [WebAcademy guidance](../AGENTS.md) as a reference. Sajelly’s own guidance is authoritative for this project.
+Sajelly owns its source, configuration, documentation and contribution records.
 Verify changes against its own product definition, requirements, and architecture.
 
 ## Contribution expectations
@@ -195,6 +152,10 @@ Verify changes against its own product definition, requirements, and architectur
 - Use synthetic data in shared development materials. Never commit customer
   records, recordings, credentials, or other private information.
 
-See the [engineering guides](ai_assistant/guides/README.md) for collaboration
-and review guidance, and the [Zorba role](ai_assistant/roles/zorba.md)
-for clarifying the goal and planning the work.
+Use the [task template](planning/templates/task.md) to agree on the outcome and completion conditions.
+
+## Quality gates
+
+The [backend CI workflow](../.github/workflows/sajelly-backend-ci.yml) defines the required jobs, triggers and reports. See [tool settings](backend/pyproject.toml) for thresholds and [backend design](backend/docs/design/README.md#5-verification) for tests.
+
+Run `./sajelly-cli test` from `Sajelly/` using [Docker](.devcontainer/README.md). The other gates run in CI. Before approval, check that every required job passed on the latest revision. Fix failures and rerun the checks. Report skipped tests and missing or cancelled checks as unverified.
