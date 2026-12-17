@@ -1,0 +1,60 @@
+---
+config:
+  theme: base
+  fontSize: 20
+  fontFamily: "Arial, sans-serif"
+  htmlLabels: false
+  markdownAutoWrap: false
+  themeCSS: ".edgeTerminals { font-size: 20px !important; }"
+  themeVariables:
+    background: "#ffffff"
+    primaryColor: "#f1f5f9"
+    primaryTextColor: "#111827"
+    primaryBorderColor: "#475569"
+    lineColor: "#475569"
+    textColor: "#111827"
+    fontFamily: "Arial, sans-serif"
+    fontSize: "20px"
+  class:
+    useMaxWidth: false
+    nodeSpacing: 24
+    rankSpacing: 36
+---
+classDiagram
+  direction TB
+
+  %% Photo submission and extraction: IMG-001/002/005/006, DATA-006; architecture §4, Flow D, AD-04/09
+  %% Selected members; full signatures and fields are in the linked design-only Python definitions.
+
+  class ImportService {
+    <<reference>>
+  }
+
+  class ImageAdapter {
+    <<interface>>
+    +extract(...) ExtractionResult
+  }
+
+  class ExtractionResult {
+    <<snapshot>>
+    Tuple~CandidateProposal~ proposals
+    Tuple~str~ uncertainty
+    Tuple~str~ warnings
+  }
+
+  class CandidateProposal {
+    <<snapshot>>
+    str? observed_customer_text
+    EntryType? entry_type
+    Decimal? amount
+    Tuple~str~ uncertainty
+  }
+
+  ExtractionResult "1" *-- "0..*" CandidateProposal
+  ImportService --> ImageAdapter
+  ImageAdapter --> ExtractionResult : untrusted result
+
+  link ImportService "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-extraction/Sajelly/backend/src/notebook_import_design/extraction.py#L318" "Typed design contract; behavior unimplemented"
+  link ImageAdapter "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-extraction/Sajelly/backend/src/notebook_import_design/extraction.py#L260" "Typed design contract; behavior unimplemented"
+  link ExtractionResult "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-extraction/Sajelly/backend/src/notebook_import_design/extraction.py#L105" "Typed design contract; behavior unimplemented"
+  link CandidateProposal "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-extraction/Sajelly/backend/src/notebook_import_design/extraction.py#L89" "Typed design contract; behavior unimplemented"
