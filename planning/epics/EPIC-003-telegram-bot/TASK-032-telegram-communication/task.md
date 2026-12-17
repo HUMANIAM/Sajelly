@@ -10,7 +10,7 @@
 | 🎯 Epic | [EPIC-003](../README.md) |
 | 📚 Inputs | [Intent](intent.md) · [Product definition](../../../../ai_assistant/tools/telegram_bot/README.md) · [Telegram Bot API](https://core.telegram.org/bots/api) · [Experiment guide and results](../TASK-034-telegram-feasibility/experiments/README.md) |
 | 🔗 Depends on | [TASK-034: Telegram feasibility experiment](../TASK-034-telegram-feasibility/task.md) |
-| 📦 PR | [#183](https://github.com/HUMANIAM/WebAcademy/pull/183) |
+| 📦 PR | [#183](https://github.com/HUMANIAM/Sajelly/commit/b29813f9df2b0d4596a773dcfd6fcd9bd6fe4aa0) |
 
 ## 🎯 Outcome
 
@@ -31,7 +31,7 @@ Sajelly and Zorba are clients, not part of the Telegram integration scope. At th
 ## ✅ Definition of Done
 
 - [ ] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Product definition agreed; the library is independent of its clients.

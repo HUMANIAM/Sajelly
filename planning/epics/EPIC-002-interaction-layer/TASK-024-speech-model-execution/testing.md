@@ -25,7 +25,7 @@ Review the requirements, follow each test ID to its case, and use the acceptance
 
 **Review path:** [Understand speech](../../../../docs/requirements/speech_model.md#speech-model-001--understand-speech) · [Generate speech](../../../../docs/requirements/speech_model.md#speech-model-002--generate-speech) · [Component contracts](verification-report.md#component-and-integration-checks)
 
-**Depends On:** [#162: Speech Model design](https://github.com/HUMANIAM/WebAcademy/pull/162) (merged), [#178: Shared test data and Zorba improvements](https://github.com/HUMANIAM/WebAcademy/pull/178) (merge first).
+**Depends On:** [#162: Speech Model design](https://github.com/HUMANIAM/Sajelly/commit/c18f0399b3410cdff5386658fcdbf5c8ceb227af) (merged), [#178: Shared test data and Zorba improvements](https://github.com/HUMANIAM/Sajelly/commit/7cc1cf27c16df8af50548f19c898d248c5e72b07) (merge first).
 
 ## 🔍 Self-review
 
@@ -40,12 +40,12 @@ Review the requirements, follow each test ID to its case, and use the acceptance
 
 ## 🚦 Quality gates
 
-[Quality gate contract](../../../../README.md#quality-gates) · [Live checks](https://github.com/HUMANIAM/WebAcademy/pull/174/checks)
+[Quality gate contract](../../../../README.md#quality-gates) · Live checks
 
-Last observed evidence: [5 failed jobs](https://github.com/HUMANIAM/WebAcademy/actions/runs/49015692696) on `82c5224`. Contributor reports a billing issue; job logs unavailable, cause not independently verified. Rerun after resolution. The published review shows current results.
+Last observed evidence: 5 failed jobs on `1288836`. Contributor reports a billing issue; job logs unavailable, cause not independently verified. Rerun after resolution. The published review shows current results.
 
 ## 🔗 Review
 
-[PR #174](https://github.com/HUMANIAM/WebAcademy/pull/174) · [Review cycle 1](https://github.com/HUMANIAM/WebAcademy/pull/174#issuecomment-7655966093)
+[PR #174](https://github.com/HUMANIAM/Sajelly/commit/38d9a2637785e18e5f6ffe57382b0f232a8bc0d2) · Review cycle 1
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Tester)

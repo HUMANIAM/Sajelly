@@ -7,7 +7,7 @@
 | 🚦 Status | 🟡 In progress |
 | 🎯 Epic | None (standalone engineering tool) |
 | 🔗 Depends on | None |
-| 📦 PR | [#149](https://github.com/HUMANIAM/WebAcademy/pull/149) |
+| 📦 PR | [#149](https://github.com/HUMANIAM/Sajelly/commit/bd69e8421ff441211795d18231c80e7985fe614a) |
 
 ## 🎯 Outcome
 

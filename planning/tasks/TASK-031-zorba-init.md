@@ -7,7 +7,7 @@
 | 🚦 Status | 🔎 In review |
 | 🎯 Epic | None (standalone engineering task) |
 | 🔗 Depends on | None |
-| 📦 PR | [#180](https://github.com/HUMANIAM/WebAcademy/pull/180) |
+| 📦 PR | [#180](https://github.com/HUMANIAM/Sajelly/commit/45a75c3fdfab7cdf03dbc0656b84cd848ee3360f) |
 
 ## 🎯 Outcome
 
@@ -29,8 +29,8 @@ The generated `ZORBA.md` connects engineering and project knowledge and maps eac
 - [ ] Expected outcome delivered and verified.
 - [x] Self-review completed.
 - [ ] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [ ] Review findings resolved.
 - [x] Contribution accepted by the contributor (changes reviewed).
 
-Contributor approved the delivered changes on 2026-12-12 at [`c6852c5`](https://github.com/HUMANIAM/WebAcademy/commit/c6852c51c8332b43f31222e0337c1801dbae830a). The contributor subsequently requested renaming the planning directory. Verification and integration remain open.
+Contributor approved the delivered changes on 2026-12-12 at [`6d4e9f7`](https://github.com/HUMANIAM/Sajelly/commit/6d4e9f770af4728666fc7266a094de00cdbf259d). The contributor subsequently requested renaming the planning directory. Verification and integration remain open.

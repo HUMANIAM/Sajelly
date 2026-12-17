@@ -14,4 +14,4 @@ Privacy is captured at product level only. Its requirements and realization belo
 
 ## 🔗 PR
 
-[#135](https://github.com/HUMANIAM/WebAcademy/pull/135)
+[#135](https://github.com/HUMANIAM/Sajelly/commit/1e1e526be1abdebd0162ccab2a9711b65d35dfa9)

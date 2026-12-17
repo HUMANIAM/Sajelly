@@ -9,7 +9,7 @@
 | 🚦 Status | ⚪ `planned` |
 | 🎯 Epic | [EPIC-002 — Interaction Layer](../README.md) |
 | 🔗 Depends on | [TASK-023](../TASK-023-speech-model-design/task.md) |
-| 📦 PR | [#174 — Test design](https://github.com/HUMANIAM/WebAcademy/pull/174) |
+| 📦 PR | [#174 — Test design](https://github.com/HUMANIAM/Sajelly/commit/38d9a2637785e18e5f6ffe57382b0f232a8bc0d2) |
 
 ## 🎯 Outcome
 
@@ -25,8 +25,8 @@ Other backend capabilities, frontend, financial persistence and privacy agreemen
 
 ## ✅ Definition of Done
 
-- [ ] Requirement-linked RED tests prepared, reusing relevant work from [#115](https://github.com/HUMANIAM/WebAcademy/pull/115); expected failures only, unrelated tests pass.
-- [ ] Relevant earlier stub work from [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) accounted for without merging implementation during planning.
+- [ ] Requirement-linked RED tests prepared, reusing relevant work from #115; expected failures only, unrelated tests pass.
+- [ ] Relevant earlier stub work from [#135](https://github.com/HUMANIAM/Sajelly/commit/1e1e526be1abdebd0162ccab2a9711b65d35dfa9) accounted for without merging implementation during planning.
 - [ ] Minimal GREEN implementation satisfies unchanged RED expectations.
 - [ ] Behavior-changing review fixes are test first.
 - [ ] Real OpenAI model behavior verified with representative recordings without identifiable customer data.

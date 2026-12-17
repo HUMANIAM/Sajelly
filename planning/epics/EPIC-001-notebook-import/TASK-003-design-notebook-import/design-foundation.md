@@ -19,7 +19,7 @@ in a separate database container with persistent storage, preserving the existin
 architecture. A private mounted image volume retains original photos across
 backend restart; it is never mounted as public static content. The Android web
 client talks only to the backend. The backend's Image Adapter alone calls the
-configured external image provider. No backend-to-WEBAcademy runtime dependency,
+configured external image provider. No other runtime dependency,
 microservice, queue framework, or voice flow is introduced.
 
 The minimal foundation supplies provisioned users/roles, sessions, customer
@@ -140,6 +140,6 @@ never commit implicitly.
 
 The intake/extraction and entry-confirmation contracts are reviewed separately.
 Until those slices are present, consult the preserved
-[full-design snapshot](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd/Sajelly/ai_assistant/features/notebook-import/design.md) for their context, not a
+[full-design snapshot](https://github.com/HUMANIAM/Sajelly/blob/3458539/ai_assistant/features/notebook-import/design.md) for their context, not a
 claim that their runtime or declaration files already exist. The full design
 contains no executed Android, database, concurrency or application evidence.

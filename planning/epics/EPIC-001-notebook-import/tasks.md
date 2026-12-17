@@ -1,10 +1,10 @@
 # EPIC-001 — Notebook Import tasks
 
 Status: Phase 2 design proposal. `TASK-001` is submitted in
-[PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11); the engineer directed
+[PR #11](https://github.com/HUMANIAM/Sajelly/commit/5ac39a781718971a62048c656e3a4e76cdeefd81); the engineer directed
 continuation and approved the minimal foundation and reviewer confirmation.
 `TASK-002` remains partial on sample-dependent readiness;
-`TASK-003` is submitted in [design PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12).
+`TASK-003` is submitted in [design PR #12](https://github.com/HUMANIAM/Sajelly/commit/83597cb7e0a47cb8718de3aa46b86a68afd923dd).
 No runtime task is implemented.
 `EPIC-001` preserves the legacy epic
 alias `EP-05`; feature IDs identify the decomposition, not new requirements.

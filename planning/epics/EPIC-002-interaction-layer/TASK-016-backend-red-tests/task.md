@@ -33,8 +33,8 @@ Other backend capabilities and frontend behavior are outside this task.
 
 ## Delivery
 
-- [PR #131](https://github.com/HUMANIAM/WebAcademy/pull/131) and [RED refinement #147](https://github.com/HUMANIAM/WebAcademy/pull/147).
-- [RED CI at 993e599](https://github.com/HUMANIAM/WebAcademy/actions/runs/48577167758): 35 passed, five expected failures. Subsequent targeted RED runs: [TC-MEDIA-016](https://github.com/HUMANIAM/WebAcademy/actions/runs/48586446246) and [TC-MEDIA-017](https://github.com/HUMANIAM/WebAcademy/actions/runs/48588963544).
+- [PR #131](https://github.com/HUMANIAM/Sajelly/commit/580fc28992cc908bb8ac6ba444f95a36bdc0bcb5) and [RED refinement #147](https://github.com/HUMANIAM/Sajelly/commit/a6e9dd0ac1db116e94c3ce1e54c7b8c9b32777a4).
+- RED CI at a6e9dd0: 35 passed, five expected failures. Subsequent targeted RED runs: TC-MEDIA-016 and TC-MEDIA-017.
 - [Verification report](verification-report.md).
 
-Task completion accepted by the Contributor; [#131 merged](https://github.com/HUMANIAM/WebAcademy/commit/4907222741cbffaa8f51e0d47efebbfc364cef53). Current decoder traceability: [AUDIO-001](../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording); VOICE-005 remains the recording acceptance policy.
+Task completion accepted by the Contributor; [#131 merged](https://github.com/HUMANIAM/Sajelly/commit/580fc28992cc908bb8ac6ba444f95a36bdc0bcb5). Current decoder traceability: [AUDIO-001](../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording); VOICE-005 remains the recording acceptance policy.
