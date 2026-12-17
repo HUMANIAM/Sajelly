@@ -12,8 +12,8 @@ folder.
 - [`test_service_media.py`](../../../../backend/test/speech_entry/integration/test_service_media.py): the service and the real decoder together.
 
 Earlier sections name the files their revisions used:
-- `test_media.py`, until the media and policy split, at [`c80c860`](https://github.com/HUMANIAM/WebAcademy/blob/c80c860/Sajelly/backend/test/speech_entry/unit/test_media.py);
-- then `test_recording_policy.py` and `test_media.py`, at [`f415a44`](https://github.com/HUMANIAM/WebAcademy/tree/f415a44a1be87a1b119e6e54ebbf9877a60b514f/Sajelly/backend/test/speech_entry/unit).
+- `test_media.py`, until the media and policy split, at [`c80c860`](https://github.com/HUMANIAM/Sajelly/blob/72cfb18/backend/test/speech_entry/unit/test_media.py);
+- then `test_recording_policy.py` and `test_media.py`, at [`f415a44`](https://github.com/HUMANIAM/Sajelly/tree/6f002387e43ec87c65bf2531b898a5b892e99744/backend/test/speech_entry/unit).
 
 | Acceptance criterion | Test case | Level | What it verifies | RED (`20ae098`) | GREEN (`68ed8c9`) |
 | --- | --- | --- | --- | --- | --- |
@@ -45,8 +45,8 @@ At RED every one of these tests failed on `NotImplementedError` from `validate_r
 | Static analysis | Passed |
 | Security checks | Passed |
 
-- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/47402901979)
-- [Download test and coverage reports](https://github.com/HUMANIAM/WebAcademy/actions/runs/47402901979/artifacts/15877618618)
+- View CI workflow run
+- Download test and coverage reports
 
 ## GREEN evidence
 
@@ -60,8 +60,8 @@ At RED every one of these tests failed on `NotImplementedError` from `validate_r
 | Static analysis | Passed |
 | Security checks | Passed |
 
-- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/47403132727)
-- [Download test and coverage reports](https://github.com/HUMANIAM/WebAcademy/actions/runs/47403132727/artifacts/15877507244)
+- View CI workflow run
+- Download test and coverage reports
 
 ## Verification after review
 
@@ -83,7 +83,7 @@ Review of #131 changed the contract and added regression tests. The RED and GREE
 | Static analysis | Passed |
 | Security checks | Passed |
 
-- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/47414878568)
+- View CI workflow run
 
 ## Test layout after review
 
@@ -103,7 +103,7 @@ new installed-package execution.
 | Static analysis | Passed |
 | Security checks | Passed |
 
-- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/47494973229)
+- View CI workflow run
 
 ## Media and policy split
 
@@ -187,7 +187,7 @@ the mechanism:
 - **The audio decoder** enforces a limit its caller supplies: `decode_to(recording, target, max_seconds)` raises `DecodedDurationExceeded`.
 
 The RED was designed and reviewed in its own PR,
-[#147](https://github.com/HUMANIAM/WebAcademy/pull/147), and merged into this
+[#147](https://github.com/HUMANIAM/Sajelly/commit/a6e9dd0ac1db116e94c3ce1e54c7b8c9b32777a4), and merged into this
 branch. It renamed `media.py` to `audio_decoder.py` and renumbered the tests; its
 [testing handover](review-147/testing.md)
 records the new IDs. The sections above keep the IDs their runs used.
@@ -217,7 +217,7 @@ At RED, each ❌ failed only because the behavior was missing: `DecodedDurationE
 | Static analysis | Passed |
 | Security checks | Passed |
 
-- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/48577167758)
+- View CI workflow run
 
 ### GREEN evidence
 
@@ -234,15 +234,15 @@ At RED, each ❌ failed only because the behavior was missing: `DecodedDurationE
 | Static analysis | Passed |
 | Security checks | Passed |
 
-- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/48583066102)
+- View CI workflow run
 
 ### Verification after GREEN review
 
 | Change | Commit | What it verifies |
 | --- | --- | --- |
 | The PyAV frame decoder is internal | `fae73d8` | `_decode_frames` keeps PyAV's types out of the public contract. TC-MEDIA-015 patches the private name, with its expectations unchanged |
-| Audio that decodes to no samples is undecodable | `56853f2` (RED), `2a02228` (GREEN) | TC-MEDIA-016: an empty frame source raises `UndecodableRecording`, not a WAV header alone. At RED it failed with "DID NOT RAISE UndecodableRecording", and the other 40 tests passed ([CI run 48586446246](https://github.com/HUMANIAM/WebAcademy/actions/runs/48586446246)). At GREEN, 41 of 41 passed ([CI run 48586694159](https://github.com/HUMANIAM/WebAcademy/actions/runs/48586694159)) |
-| A limit of a whole number of samples keeps its last sample | `82dc880` (RED), `132d116` (GREEN) | TC-MEDIA-017: 27 samples at 24 kHz within a limit of 27 / 24000 seconds are all kept. Floating point multiplies that limit back to 26.999999999999996 samples, so the decoder now adds a millionth of a sample before flooring. At RED only TC-MEDIA-017 failed, raising `DecodedDurationExceeded`; the other 41 tests passed ([CI run 48588963544](https://github.com/HUMANIAM/WebAcademy/actions/runs/48588963544)) |
+| Audio that decodes to no samples is undecodable | `56853f2` (RED), `2a02228` (GREEN) | TC-MEDIA-016: an empty frame source raises `UndecodableRecording`, not a WAV header alone. At RED it failed with "DID NOT RAISE UndecodableRecording", and the other 40 tests passed (CI run 48586446246). At GREEN, 41 of 41 passed (CI run 48586694159) |
+| A limit of a whole number of samples keeps its last sample | `82dc880` (RED), `132d116` (GREEN) | TC-MEDIA-017: 27 samples at 24 kHz within a limit of 27 / 24000 seconds are all kept. Floating point multiplies that limit back to 26.999999999999996 samples, so the decoder now adds a millionth of a sample before flooring. At RED only TC-MEDIA-017 failed, raising `DecodedDurationExceeded`; the other 41 tests passed (CI run 48588963544) |
 
 **Commit:** `132d116`
 
@@ -254,7 +254,7 @@ At RED, each ❌ failed only because the behavior was missing: `DecodedDurationE
 | Static analysis | Passed |
 | Security checks | Passed |
 
-- [View CI workflow run](https://github.com/HUMANIAM/WebAcademy/actions/runs/48589198688)
+- View CI workflow run
 
 **Not verified:**
 - **FFmpeg's own memory use:** the tests prove the decoder stops consuming frames at the limit, but they don't measure native memory.

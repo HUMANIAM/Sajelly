@@ -10,7 +10,7 @@
 | 🎯 Epic | [EPIC-003](../README.md) |
 | 📚 Inputs | [Intent](intent.md) · [Experiment guide](experiments/README.md) |
 | 🔗 Depends on | None |
-| 📦 PR | [#185](https://github.com/HUMANIAM/WebAcademy/pull/185) (plan) · [#190](https://github.com/HUMANIAM/WebAcademy/pull/190) (probe) |
+| 📦 PR | [#185](https://github.com/HUMANIAM/Sajelly/commit/f848709787451a1952e0870899d030261c96f90a) (plan) · [#190](https://github.com/HUMANIAM/Sajelly/commit/678cae5fe53503d89a6a6e5ab1c57370e8dd2568) (probe) |
 
 ## 🎯 Outcome
 
@@ -28,7 +28,7 @@ Follow the [experiment guide](experiments/README.md). No agents, model calls, le
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [ ] A local probe exchanges real text and voice messages with an authorized private Telegram chat.

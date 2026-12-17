@@ -4,7 +4,7 @@
 
 The [epic](../README.md)
 links the product, requirements, architecture and workflow reference. They exist
-in parent [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10), commit
+in parent [PR #10](https://github.com/HUMANIAM/Sajelly/commit/46c745f25f27760d8ca3f81ac2973e680df12332), commit
 `8c232cea9fdb5978073740f03664ba0ec2771624`. This planning PR is stacked on that
 import, without modifying those baselines or claiming they implement anything.
 

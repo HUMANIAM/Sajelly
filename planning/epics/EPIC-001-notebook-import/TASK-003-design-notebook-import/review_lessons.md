@@ -13,8 +13,8 @@ did not adequately verify the image as the engineer would read it. A valid
 diagram file did not establish a usable low-level design artifact.
 
 **Resolution.** Commit
-[`7f84663`](https://github.com/HUMANIAM/WebAcademy/commit/7f84663aa4426e633b6f7f979e367288af46fd35)
-in [design PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12) introduced a
+[`7f84663`](https://github.com/HUMANIAM/Sajelly/commit/668b485021afa9f74787c1f2de07c12fcb607e84)
+in [design PR #12](https://github.com/HUMANIAM/Sajelly/commit/83597cb7e0a47cb8718de3aa46b86a68afd923dd) introduced a
 selective overview, five responsibility views, an [index](diagrams/README.md),
 opaque white image backgrounds and readable native text. All 24 full class
 definitions and 32 exact relationships were preserved. Boundary references point
@@ -22,7 +22,7 @@ to their owning views; long notes moved to captions.
 
 **Evidence.** The [validation follow-up](design-validation.md#class-diagram-readability-follow-up--2026-11-15)
 records Mermaid 11.17.2 rendering and inspection of 12 light/dark previews at an
-850-pixel document width. An [independent agent review](https://github.com/HUMANIAM/WebAcademy/pull/12#pullrequestreview-5912265697)
+850-pixel document width. An independent agent review
 checked the images, preservation and links with no blocking finding. These are
 presentation checks, not verification of implemented application behavior.
 
@@ -33,7 +33,7 @@ reviewers inspect the exported artifact at normal reading width before handoff.
 
 ## LLD-002 — review one design decision at a time
 
-The engineer's [review](https://github.com/HUMANIAM/WebAcademy/pull/12#pullrequestreview-5912285794)
+The engineer's review
 identified a second problem: PR #12 accumulated 42 files covering scope decisions,
 contracts, diagrams, verification planning and shared workflow guidance. Generic
 file comments described Mermaid mechanics instead of explaining the component's

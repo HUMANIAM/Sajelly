@@ -1,7 +1,7 @@
 # Notebook Import execution and PR dependency plan
 
 Status: Phase 2 design proposal. P1 is submitted; P2 begins with readiness in
-[PR #12](https://github.com/HUMANIAM/WebAcademy/pull/12) following
+[PR #12](https://github.com/HUMANIAM/Sajelly/commit/83597cb7e0a47cb8718de3aa46b86a68afd923dd) following
 the engineer's instruction to implement and the [approved scope decisions](../TASK-002-resolve-import-readiness/decisions.md).
 See [task definitions](../tasks.md)
 for acceptance criteria and DoD, and the [epic](../README.md)
@@ -13,20 +13,20 @@ The graph exists to help the engineer choose the next focused change to review,
 understand its prerequisites, and see what decision is requested. Review from the
 foundation upward; each PR's Files changed tab compares only with its direct parent.
 
-The published PRs are registered in [GitHub stack #13](https://github.com/HUMANIAM/WebAcademy/stack/13).
+The published PRs are registered in GitHub stack #13.
 GitHub's native stack map provides navigation and current PR status. The review
 order is **#10 → #11 → #12 → #14 → #15 → #16 → #17 → #18**; stack #13 is a stack identifier, not another PR.
 
 | Order | PR | Review decision | Direct dependency |
 | --- | --- | --- | --- |
-| 1 | [#10 — Sajelly baseline](https://github.com/HUMANIAM/WebAcademy/pull/10) | Is the supplied product/requirements/architecture baseline represented accurately? | none; base `main` |
-| 2 | [#11 — Feature plan](https://github.com/HUMANIAM/WebAcademy/pull/11) | Are feature boundaries, acceptance criteria and the proposed delivery slices reviewable? | `Depends On: #10` |
-| 3 | [#12 — Readiness decisions](https://github.com/HUMANIAM/WebAcademy/pull/12) | Are minimal foundation scope and reviewer confirmation correctly reflected in the tasks and requirements? | `Depends On: #11` |
-| 4 | [#14 — Identity and access](https://github.com/HUMANIAM/WebAcademy/pull/14) | Are identity/session authority contracts complete? | `Depends On: #12` |
-| 5 | [#15 — Photo extraction](https://github.com/HUMANIAM/WebAcademy/pull/15) | Are original evidence and untrusted proposals separated? | `Depends On: #14` |
-| 6 | [#16 — Review and confirmation](https://github.com/HUMANIAM/WebAcademy/pull/16) | Does exact reviewer authorization reach one ledger transaction? | `Depends On: #15` |
-| 7 | [#17 — Verification handoff](https://github.com/HUMANIAM/WebAcademy/pull/17) | Are requirements allocated to truthful future proof? | `Depends On: #16` |
-| 8 | [#18 — Shared lessons](https://github.com/HUMANIAM/WebAcademy/pull/18) | Will the next project discover these review conventions? | `Depends On: #17` |
+| 1 | [#10 — Sajelly baseline](https://github.com/HUMANIAM/Sajelly/commit/46c745f25f27760d8ca3f81ac2973e680df12332) | Is the supplied product/requirements/architecture baseline represented accurately? | none; base `main` |
+| 2 | [#11 — Feature plan](https://github.com/HUMANIAM/Sajelly/commit/5ac39a781718971a62048c656e3a4e76cdeefd81) | Are feature boundaries, acceptance criteria and the proposed delivery slices reviewable? | `Depends On: #10` |
+| 3 | [#12 — Readiness decisions](https://github.com/HUMANIAM/Sajelly/commit/83597cb7e0a47cb8718de3aa46b86a68afd923dd) | Are minimal foundation scope and reviewer confirmation correctly reflected in the tasks and requirements? | `Depends On: #11` |
+| 4 | [#14 — Identity and access](https://github.com/HUMANIAM/Sajelly/commit/fba8d42d613bbe724ff5294b1b93d1b23907960d) | Are identity/session authority contracts complete? | `Depends On: #12` |
+| 5 | [#15 — Photo extraction](https://github.com/HUMANIAM/Sajelly/commit/b5c6bfd90424b1ee6b1422350ebbc4e28ef494cd) | Are original evidence and untrusted proposals separated? | `Depends On: #14` |
+| 6 | [#16 — Review and confirmation](https://github.com/HUMANIAM/Sajelly/commit/d9a71410a6ea55f0ae60e79d18a0a3d519fd84fb) | Does exact reviewer authorization reach one ledger transaction? | `Depends On: #15` |
+| 7 | [#17 — Verification handoff](https://github.com/HUMANIAM/Sajelly/commit/81482da3aef32fbb50294c31f35eeb0a0bc07888) | Are requirements allocated to truthful future proof? | `Depends On: #16` |
+| 8 | [#18 — Shared lessons](https://github.com/HUMANIAM/Sajelly/commit/68ca35a8ca27d906d151b3d51d1cfc142dfafd6a) | Will the next project discover these review conventions? | `Depends On: #17` |
 
 Each PR description starts with its position, predecessor/successor links and
 this compact review order. Keep the native stack, actual branch bases, and the
@@ -44,11 +44,11 @@ No force push, merge or contributor approval is implied by this split.
 | Slice | Outcome | Direct parent | Reviewer focus |
 | --- | --- | --- | --- |
 | D0 / PR #12 | Scope and confirmation readiness | PR #11 | Approved answers, task/requirement consequences, no new behavior |
-| [#14](https://github.com/HUMANIAM/WebAcademy/pull/14) /  identity and access | Typed identity/session contracts and access design | D0 | Current actor, explicit roles, private-resource authority |
-| [#15](https://github.com/HUMANIAM/WebAcademy/pull/15) /  photo extraction | Typed source/candidate/adapter contracts and intake sequences | D1 | Original evidence, unknown values, leased publication and retry |
-| [#16](https://github.com/HUMANIAM/WebAcademy/pull/16) /  review and ledger confirmation | Typed edit/confirm/ledger contracts and financial sequences | D2 | Exact version, candidate-before-customer lock order, atomic result and replay |
-| [#17](https://github.com/HUMANIAM/WebAcademy/pull/17) /  verification handoff | Requirement-test allocation, integrated overview and review evidence | D3 | Coverage and remaining real-runtime acceptance obligations |
-| [#18](https://github.com/HUMANIAM/WebAcademy/pull/18) /  engineering memory | Shared design guidance and concrete review lessons | D4 | Discoverable reuse across repository projects |
+| [#14](https://github.com/HUMANIAM/Sajelly/commit/fba8d42d613bbe724ff5294b1b93d1b23907960d) /  identity and access | Typed identity/session contracts and access design | D0 | Current actor, explicit roles, private-resource authority |
+| [#15](https://github.com/HUMANIAM/Sajelly/commit/b5c6bfd90424b1ee6b1422350ebbc4e28ef494cd) /  photo extraction | Typed source/candidate/adapter contracts and intake sequences | D1 | Original evidence, unknown values, leased publication and retry |
+| [#16](https://github.com/HUMANIAM/Sajelly/commit/d9a71410a6ea55f0ae60e79d18a0a3d519fd84fb) /  review and ledger confirmation | Typed edit/confirm/ledger contracts and financial sequences | D2 | Exact version, candidate-before-customer lock order, atomic result and replay |
+| [#17](https://github.com/HUMANIAM/Sajelly/commit/81482da3aef32fbb50294c31f35eeb0a0bc07888) /  verification handoff | Requirement-test allocation, integrated overview and review evidence | D3 | Coverage and remaining real-runtime acceptance obligations |
+| [#18](https://github.com/HUMANIAM/Sajelly/commit/68ca35a8ca27d906d151b3d51d1cfc142dfafd6a) /  engineering memory | Shared design guidance and concrete review lessons | D4 | Discoverable reuse across repository projects |
 
 D1–D5 are published as PRs #14–#18, each based on its direct parent.
 Published PR bodies and GitHub's native stack carry the same review order. F1 implementation begins only after the component design and
@@ -90,8 +90,8 @@ The first read-only release is not redefined or automatically enabled by import 
 
 | Slot / tasks | Slice and vertical outcome | Stack parent / additional dependencies | Reviewer focus | Gate and current status |
 | --- | --- | --- | --- | --- |
-| B0 | Sajelly baseline: preserve supplied planning and scaffold | none | Imported sources and known scaffold gaps | [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10), draft; unmerged at plan creation |
-| P1 / TASK-001 | Feature planning: reviewable feature/task definitions and traceability | B0 | Requirement coverage, scope, missing prerequisites, thin PR boundaries | [PR #11](https://github.com/HUMANIAM/WebAcademy/pull/11); engineer directed continuation in chat; PR remains unmerged |
+| B0 | Sajelly baseline: preserve supplied planning and scaffold | none | Imported sources and known scaffold gaps | [PR #10](https://github.com/HUMANIAM/Sajelly/commit/46c745f25f27760d8ca3f81ac2973e680df12332), draft; unmerged at plan creation |
+| P1 / TASK-001 | Feature planning: reviewable feature/task definitions and traceability | B0 | Requirement coverage, scope, missing prerequisites, thin PR boundaries | [PR #11](https://github.com/HUMANIAM/Sajelly/commit/5ac39a781718971a62048c656e3a4e76cdeefd81); engineer directed continuation in chat; PR remains unmerged |
 | P2 / TASK-002, TASK-003 | Import LLD: approved confirmation/scope, proposed classes/interfaces and sequences | P1 / recorded contributor decisions | Exact-state authorization, transaction/concurrency and sample-dependent boundaries | PR #12 readiness, followed by D1–D4 design/verification slices; contributor design review precedes runtime code |
 | F1 / TASK-010 | Independent app starts against a separate database; provisioned roles can sign in | P2 / DEP-001 acceptance | No default credentials/bypass, sessions/CSRF, role revocation, private data, runnable setup | Approved scope; code not started |
 | F2 / TASK-011 | Customer identities, exact ledger/history and locking primitives are available for import integration | F1 / approved ledger design | Exact money, explicit identity, history/validation and SQLite locks | Approved scope; full candidate-bound DEP-003 acceptance remains P6 |

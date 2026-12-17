@@ -23,6 +23,6 @@ Sajelly design contracts already exist.
   Changed/rejected/stale state cannot authorize saving; exact replay verifies the
   stored snapshot. Customer resolution and current balance constrain each write.
 - **Non-goals:** route parsing, raw SQL, notebook/provider guessing, spoken-flow implementation.
-- **DoD/self-verification:** [matrix](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd5822fd8b955c222f41b3ff58cc4c8b89a/Sajelly/ai_assistant/features/notebook-import/design-verification.md) negative-state,
+- **DoD/self-verification:** [matrix](https://github.com/HUMANIAM/Sajelly/blob/3458539035156620b3780bc5072c229fc243c920/ai_assistant/features/notebook-import/design-verification.md) negative-state,
   concurrency, payment-limit, compensation and lost-response tests pass; inspect
   decision inputs against mutation inputs; record class/test links and service review.

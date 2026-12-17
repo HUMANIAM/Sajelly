@@ -8,7 +8,7 @@
   dependencies, traceability obligations, and small PR slices from the existing epic.
 - **Requirements:** `IMG-001`–`IMG-006`, `DATA-006`, `UX-006`, and applicable
   safeguards in [traceability](../traceability.md).
-- **Dependencies:** Baseline [PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10).
+- **Dependencies:** Baseline [PR #10](https://github.com/HUMANIAM/Sajelly/commit/46c745f25f27760d8ca3f81ac2973e680df12332).
 - **Acceptance criteria:** Each feature/task has an ID, description, acceptance
   criteria, DoD, and dependencies; the graph distinguishes real PRs from planned
   slots and external blockers; no design/code/test implementation is introduced.

@@ -18,7 +18,7 @@ Sajelly design contracts already exist.
   replay lookup and durable source/decision/history queries. No hidden commits or
   invented mandatory business defaults; permission/financial decisions stay in service.
 - **Non-goals:** HTTP responses, provider/client state, customer choice and payment rules.
-- **DoD/self-verification:** [matrix](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd5822fd8b955c222f41b3ff58cc4c8b89a/Sajelly/ai_assistant/features/notebook-import/design-verification.md) SQLite tests
+- **DoD/self-verification:** [matrix](https://github.com/HUMANIAM/Sajelly/blob/3458539035156620b3780bc5072c229fc243c920/ai_assistant/features/notebook-import/design-verification.md) SQLite tests
   use separate connections for concurrent same-candidate and same-customer writes;
   prove rollback, lock ordering, unique replay and restart behavior. Record
   requirement/test links and layer review before service handoff.

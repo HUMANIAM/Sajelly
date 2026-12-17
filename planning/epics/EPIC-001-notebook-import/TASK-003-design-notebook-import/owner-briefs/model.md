@@ -2,7 +2,7 @@
 
 Status: future implementation brief. Runtime modules are proposed; the linked
 Sajelly design contracts already exist.
-Read the design contract and [verification matrix](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd5822fd8b955c222f41b3ff58cc4c8b89a/Sajelly/ai_assistant/features/notebook-import/design-verification.md).
+Read the design contract and [verification matrix](https://github.com/HUMANIAM/Sajelly/blob/3458539035156620b3780bc5072c229fc243c920/ai_assistant/features/notebook-import/design-verification.md).
 
 - **Scope/files:** `Sajelly/backend/src/sajelly/` persistence modules for
   auth (`User`, `UserRoleGrant`, `AuthSession`), import (`ImportPhoto`,
