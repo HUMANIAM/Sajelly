@@ -14,8 +14,12 @@ Enable applications to communicate through Telegram using simple, stable interfa
 
 ## 🛡️ Responsibility
 
-Handle Telegram communication mechanics and report communication failures.
+Handle Telegram communication and recovery without blocking unrelated client work. Report the outcome to the client.
 
-The library is synchronous and client-agnostic. Clients own their content, state, decisions and behavior.
+The library is client-independent. Clients own their content, state, decisions and behavior.
 
-[System requirements](docs/requirements.md) · [Telegram Bot API](https://core.telegram.org/bots/api)
+## 📚 References
+
+- [System requirements](docs/requirements.md)
+- [Telegram Bots](https://core.telegram.org/bots)
+- [Telegram Bot API](https://core.telegram.org/bots/api)

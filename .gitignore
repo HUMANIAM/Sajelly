@@ -1,3 +1,13 @@
+/.worktree/
+
+# Share the Docker debugger configuration; keep other editor settings local
+!/.vscode/
+/.vscode/*
+!/.vscode/launch.json
+
+# Left behind only if ./sajelly-cli is interrupted while checking its container
+/.sajelly-cli-*
+
 # Local AI assistant scratch files
 /ai_assistant/tmp/
 

@@ -1,21 +1,24 @@
 # 🤝 Handover
 
-Write one handover in the activity folder. The published review, including a GitHub PR, presents that document. Follow the [writing guide](../guides/writing_guide.md). Link knowledge rather than repeat it.
+Use the project’s registered workspace and handover format. The example below is an optional default. Publish the saved handover as the PR description. Follow the [writing guide](writing_guide.md) and link to existing knowledge.
 
 ## 🤝 Contribution
 
 👤 **Author:** [Name](AUTHOR_LINK)  
-🧭 **Zorba:** [Role](ROLE_LINK)  
+<img src="../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Role](ROLE_LINK)  
 ⚙️ **Assistant:** [Assistant](ASSISTANT_LINK)
+
+The author is the human owner. Link Zorba to the actual engineering role exercised and identify the assistant separately. Resolve the icon path for the saved handover; in the published PR use the revision-pinned blob URL with `?raw=true`.
 
 ## 🎯 Why
 
 Explain the goal in one sentence.
 
-**Intent:** [Approved intent](INTENT_LINK)  
-**Task:** [Task and Definition of Done](TASK_LINK)
+**Intent:** [Approved intent](INTENT_LINK)
 
 ## 📦 What
+
+**Task:** [Task and Definition of Done](TASK_LINK)
 
 Walk the reviewer through the contribution. Link the changed artifacts in reading order, grouped by capability.
 
@@ -23,25 +26,27 @@ Walk the reviewer through the contribution. Link the changed artifacts in readin
 
 | Capability | Change |
 |---|---|
-| Capability name | **🤖 AI assistant** or **📁 Project**<br>What changed.<br>🟡 [Relative file path](ARTIFACT_LINK) |
+| Capability name | <img src="../assets/zorba.svg" width="20" height="20" alt="🧭"> **AI assistant** or **📁 Project**<br>What changed.<br>🟡 [Relative file path](ARTIFACT_LINK) |
 
 **Depends on:** [Prerequisite](DEPENDENCY_LINK) or none.
 
 ## ❓ Open questions
 
-Follow the [engineering questions guide](../guides/engineering_questions.md). Link existing decisions; ask only what remains unresolved. Include evidence and a recommendation. Omit this section when nothing is open.
+Follow the [engineering questions guide](../guides/engineering_questions.md). Ask for confirmation of unresolved decisions, including assumptions acted on in [auto mode](../README.md#execution-modes). Say what you assumed, what you did and ask whether that is what the owner wants. Include relevant evidence and omit this section when nothing is open.
 
 | Question | Ask whom? | Answer |
 |---|---|---|
-| Question with context | Responsible role | |
+| I assumed … and did … . Is this what you want? | Author or responsible role | |
 
-## 🔍 Self-review
+## ✅ Definition of Done
 
-Check the [task's Definition of Done](../../planning/task_template.md) and report the current assessment using the [review format](../roles/reviewer.md#review-format). Include only findings in this contribution's scope. Recommend approval only when the outcome and applicable evidence support it. Record unresolved decisions under Open questions and link to current gate results. Self-review is not independent approval.
+Present the task's complete checklist in the same order, wording and checked state. Resolve links for the published revision. Keep the task authoritative.
+
+Publish [self-review](../roles/reviewer.md#review-format) findings separately in one PR comment; update its current assessment and preserve review history. Do not duplicate findings or open questions in the handover.
 
 ## 🚦 Quality gates
 
-Follow the [quality gate contract](../guides/quality_gates.md). Link evidence to the tested revision. Report failures and unverified checks.
+Follow the project's registered quality checks and [Merer’s verification guidance](../roles/devops.md#-verification-and-delivery). Link evidence to the tested revision. Report failures and unverified checks.
 
 The persisted handover records available evidence. The published review shows current CI results without another source commit. Link each expected job, or its run if unavailable. Keep all four groups; skipped and cancelled checks are not passes.
 
@@ -75,6 +80,6 @@ The persisted handover records available evidence. The published review shows cu
 
 ## 🔗 Review
 
-Link the published review in the activity handover when known. In the published view, link to the persisted **🧭 Zorba handover** before sign-off.
+Link the published PR, self-review and review tracker when known. In the published view, link to the persisted **🧭 Zorba handover** before sign-off.
 
 Sign-off: [Assistant](ASSISTANT_LINK) (Zorba, role)

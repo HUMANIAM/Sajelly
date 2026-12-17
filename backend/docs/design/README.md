@@ -18,7 +18,7 @@ The backend connects voice interaction, audio decoding, speech interpretation an
 
 <a id="5-verification"></a>
 
-[Backend tests](../../test/) · [Quality gates](../../../ai_assistant/guides/quality_gates.md)
+[Backend tests](../../test/) · [Quality gates](../../../README.md#quality-gates)
 
 ## Implementation conventions
 
