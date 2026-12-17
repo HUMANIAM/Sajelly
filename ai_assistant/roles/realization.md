@@ -89,7 +89,7 @@ Follow the [realization workflow](../workflow/README.md#-realization).
 
 ## 🔍 Verify and improve
 
-Run affected tests and [quality gates](../guides/quality_gates.md). Verify the installed artifact where packaging matters. If local execution is unavailable, use CI and say so.
+Run affected tests and the project's registered quality checks. Verify the installed artifact where packaging matters. If local execution is unavailable, use CI and say so.
 
 Update the verification report with actual test results and execution evidence throughout realization.
 

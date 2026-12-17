@@ -1,7 +1,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
-<img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Goal and plan](../../../roles/zorba.md)  
+<img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Goal and plan](https://github.com/HUMANIAM/WebAcademy/blob/b05eebd16faa8ccef119792659198eb7689cec40/Sajelly/ai_assistant/roles/zorba.md)  
 ⚙️ **Assistant:** [ChatGPT](https://chatgpt.com/)
 
 ## 🎯 Why
@@ -37,7 +37,7 @@ Start with the new handover, then the simplified engineering activity contract. 
 
 ## 🚦 Quality gates
 
-[Quality gate contract](../../../guides/quality_gates.md). CI is the runner of record. Current revision evidence belongs in the published view.
+[Quality gate contract](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md). CI is the runner of record. Current revision evidence belongs in the published view.
 
 ## 🔗 Review
 

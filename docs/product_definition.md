@@ -63,7 +63,7 @@ Describe one customer’s purchases and payments, then check the details before 
 
 **How we know it works.** A business owner or trusted helper can complete an entry, correct a mistake, and confirm an accurate record without technical assistance. An owner who can’t read or write can do this by speaking and listening.
 
-**Delivery scope.** The first release covers a subset of these capabilities. [Voice Entry and Review: first-slice decisions](../ai_assistant/activities/feature/interaction-layer/product.md)
+**Delivery scope.** The first release covers a subset of these capabilities. See the [voice interaction epic](../planning/epics/EPIC-002-interaction-layer/README.md#first-slice-product-scope) for the backend scope.
 
 ### 🔐 Account access
 
