@@ -33,4 +33,4 @@ The generated `ZORBA.md` connects engineering and project knowledge and maps eac
 - [ ] Review findings resolved.
 - [x] Contribution accepted by the contributor (changes reviewed).
 
-Contributor approved the delivered changes on 2026-12-12 at [`c6852c5`](https://github.com/HUMANIAM/Sajelly/commit/6d4e9f770af4728666fc7266a094de00cdbf259d). The contributor subsequently requested renaming the planning directory. Verification and integration remain open.
+Contributor approved the delivered changes on 2026-12-12 at [`6d4e9f7`](https://github.com/HUMANIAM/Sajelly/commit/6d4e9f770af4728666fc7266a094de00cdbf259d). The contributor subsequently requested renaming the planning directory. Verification and integration remain open.

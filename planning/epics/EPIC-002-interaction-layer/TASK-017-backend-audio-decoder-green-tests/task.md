@@ -34,7 +34,7 @@ Other backend capabilities and frontend behavior are outside this task.
 ## Delivery
 
 - [PR #131](https://github.com/HUMANIAM/Sajelly/commit/580fc28992cc908bb8ac6ba444f95a36bdc0bcb5).
-- CI at fe4ce27: 42 tests passed, 98.28% coverage; all five jobs passed.
+- CI at 1b45768: 42 tests passed, 98.28% coverage; all five jobs passed.
 - Final GREEN review.
 - [Verification report](../TASK-016-backend-red-tests/verification-report.md).
 
