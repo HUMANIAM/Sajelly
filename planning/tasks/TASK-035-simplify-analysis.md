@@ -6,9 +6,9 @@
 | 📅 Created | 2026-12-13 |
 | 🚦 Status | 🔎 In review |
 | 🎯 Epic | None |
-| 📚 Inputs | [Intent](../../ai_assistant/activities/doc/simplify-analysis/intent.md) · [Previous Analyst role](https://github.com/HUMANIAM/WebAcademy/blob/60db544248ad68545378bcea4cb3647cb5702ed8/Sajelly/ai_assistant/roles/analysis.md) · [Previous requirements guide](https://github.com/HUMANIAM/WebAcademy/blob/60db544248ad68545378bcea4cb3647cb5702ed8/Sajelly/ai_assistant/guides/requirements.md) |
+| 📚 Inputs | [Intent](../../ai_assistant/activities/doc/simplify-analysis/intent.md) · [Previous Analyst role](https://github.com/HUMANIAM/Sajelly/blob/f848709787451a1952e0870899d030261c96f90a/ai_assistant/roles/analysis.md) · [Previous requirements guide](https://github.com/HUMANIAM/Sajelly/blob/f848709787451a1952e0870899d030261c96f90a/ai_assistant/guides/requirements.md) |
 | 🔗 Depends on | None |
-| 📦 PR | [#186](https://github.com/HUMANIAM/WebAcademy/pull/186) |
+| 📦 PR | [#186](https://github.com/HUMANIAM/Sajelly/commit/b60f61efe5b51f5db9389fbadab06e783754e91f) |
 
 ## 🎯 Outcome
 
@@ -17,7 +17,7 @@ Replace the Analyst role and requirements guide with one concise contract. Prese
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Analyst contract consolidated with product and domain language, Given / When / Then and acceptance analysis.

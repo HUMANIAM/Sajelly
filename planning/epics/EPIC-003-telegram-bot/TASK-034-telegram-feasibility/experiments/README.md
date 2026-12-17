@@ -2,7 +2,7 @@
 
 ## 🎯 Question
 
-Can native Telegram chat support both clients' interactive workflows with direct Bot API calls and no custom frontend? Verify on a real device before finalizing the [library planning](https://github.com/HUMANIAM/WebAcademy/pull/183).
+Can native Telegram chat support both clients' interactive workflows with direct Bot API calls and no custom frontend? Verify on a real device before finalizing the [library planning](https://github.com/HUMANIAM/Sajelly/commit/b29813f9df2b0d4596a773dcfd6fcd9bd6fe4aa0).
 
 ## 🧪 Setup
 

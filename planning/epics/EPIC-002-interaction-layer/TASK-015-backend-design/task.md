@@ -80,7 +80,7 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
   - every acceptance criterion checked against the text
   - relative links resolve
   - PlantUML sources reviewed by the Contributor, who renders the images
-  - the PR body matches the [PR guide](https://github.com/HUMANIAM/WebAcademy/blob/af36021cea9d55f74cab288d1ba93d96d1c10f9f/Sajelly/ai_assistant/guides/pr_description_guide.md)
+  - the PR body matches the [PR guide](https://github.com/HUMANIAM/Sajelly/blob/89f51e89e5d61f18731cf546e97aca37ba52953e/ai_assistant/guides/pr_description_guide.md)
 
 ## Definition of Done
 
@@ -99,6 +99,6 @@ The backend path starts with a low-level design ([realization workflow, PR 1](..
   | Backend design | `backend/docs/design/` with its PlantUML sources, the ADRs, and the activity's `design.md` handover | none | HTTP contract fidelity, cancellation, summary production, test locations |
   | Code contracts | The `speech_entry` modules with documented public APIs and no behavior; `app.py` and `pyproject.toml` wired to them | Backend design | Docstring contracts against the design, CI and coverage |
 
-- **PRs:** Backend design: [#105](https://github.com/HUMANIAM/WebAcademy/pull/105). Code contracts: [#111](https://github.com/HUMANIAM/WebAcademy/pull/111), stacked on #105.
-- **Verification evidence:** `sajelly-backend-ci` passed on both PRs; the code contracts ran 5 tests at 96.50% coverage ([run](https://github.com/HUMANIAM/WebAcademy/actions/runs/46460054803)).
+- **PRs:** Backend design: [#105](https://github.com/HUMANIAM/Sajelly/commit/a2b974ac9675121743c4cbeba088d1137aac6dcb). Code contracts: [#111](https://github.com/HUMANIAM/Sajelly/commit/6da2609f47e96d75279921451a8599f3d2e4508b), stacked on #105.
+- **Verification evidence:** `sajelly-backend-ci` passed on both PRs; the code contracts ran 5 tests at 96.50% coverage (run).
 - **Notes / decisions:** Five review cycles on #105 settled the contract, the ADRs and where the design lives ([handover](design.md#contributors-decisions)). The design was split into a design PR without code and a code-contracts PR, now the Designer's rule (#113). Done on 2026-11-30.

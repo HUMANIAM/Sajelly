@@ -31,4 +31,4 @@ Follow the [epic scope](../README.md#first-slice-product-scope).
 
 ## 🔗 Review
 
-[#135](https://github.com/HUMANIAM/WebAcademy/pull/135) · [Claude's findings](https://github.com/HUMANIAM/WebAcademy/pull/135#issuecomment-7605310744). [Rereview](https://github.com/HUMANIAM/WebAcademy/pull/135#issuecomment-7612631193) closed the original findings. Ibrahim approved the scope and privacy deferral on 2026-12-11. [Final rereview approved](https://github.com/HUMANIAM/WebAcademy/pull/135#issuecomment-7613008336); contributor accepted for merge.
+[#135](https://github.com/HUMANIAM/Sajelly/commit/1e1e526be1abdebd0162ccab2a9711b65d35dfa9) · Claude's findings. Rereview closed the original findings. Ibrahim approved the scope and privacy deferral on 2026-12-11. Final rereview approved; contributor accepted for merge.

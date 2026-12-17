@@ -24,7 +24,7 @@ Enable Telegram communication with Sajelly and apply the lessons from its requir
 | 📋 Analyst charter | **🤖 AI assistant**<br>Runtime stories, explicit actors, responsibilities and clarity review.<br>🟡 [analysis.md](../../../../ai_assistant/roles/analysis.md) |
 | 🎙️ Speech Model | **📁 Project**<br>Understand speech and speak supplied text; clarify actors and responsibility boundaries.<br>🟡 [speech_model.md](../../../../docs/requirements/speech_model.md) |
 
-**Depends on:** [TASK-034: Telegram feasibility experiment](../TASK-034-telegram-feasibility/task.md). [PR #185](https://github.com/HUMANIAM/WebAcademy/pull/185) merged the plan; execution remains in progress.
+**Depends on:** [TASK-034: Telegram feasibility experiment](../TASK-034-telegram-feasibility/task.md). [PR #185](https://github.com/HUMANIAM/Sajelly/commit/f848709787451a1952e0870899d030261c96f90a) merged the plan; execution remains in progress.
 
 ## ❓ Open questions
 
@@ -47,7 +47,7 @@ Enable Telegram communication with Sajelly and apply the lessons from its requir
 ## ✅ Definition of Done
 
 - [ ] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Product definition agreed; the library is independent of its clients.
@@ -92,6 +92,6 @@ See current PR.
 
 ## 🔗 Review
 
-[PR #183](https://github.com/HUMANIAM/WebAcademy/pull/183). [Self-review](https://github.com/HUMANIAM/WebAcademy/pull/183#issuecomment-7667505376) · [Review tracker](https://github.com/HUMANIAM/WebAcademy/pull/183#issuecomment-7666944283).
+[PR #183](https://github.com/HUMANIAM/Sajelly/commit/b29813f9df2b0d4596a773dcfd6fcd9bd6fe4aa0). Self-review · Review tracker.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Ahmes)

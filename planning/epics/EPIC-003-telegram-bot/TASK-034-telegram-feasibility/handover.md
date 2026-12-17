@@ -48,7 +48,7 @@ Auto mode: these are provisional decisions. Is this what you want?
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [ ] A local probe exchanges real text and voice messages with an authorized private Telegram chat.
@@ -95,6 +95,6 @@ None claimed.
 
 ## 🔗 Review
 
-[PR #190](https://github.com/HUMANIAM/WebAcademy/pull/190).
+[PR #190](https://github.com/HUMANIAM/Sajelly/commit/678cae5fe53503d89a6a6e5ab1c57370e8dd2568).
 
 Sign-off: [Claude](https://claude.ai/) (Zorba, Imhotep)
