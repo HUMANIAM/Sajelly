@@ -1,9 +1,4 @@
-# Sajelly engineering guides
-
-These guides describe how the contributor and agents work together on Sajelly.
-They cover clarifying work, delivering focused changes, verifying results, and
-preparing changes for engineering review. The same approach supports features,
-bug fixes, refactoring, quality setup, infrastructure, and documentation.
+# Engineering guides
 
 ## How we work
 
@@ -41,41 +36,31 @@ each finished slice as a draft PR before continuing with the next slice in the
 agreed package. Target an unmerged parent's branch and state the dependency so
 each review remains focused. Publishing a slice does not approve the next package.
 
-Keep execution planning in the delivered epic under
-[`planning/epics/`](../../planning/epics/), when that planning is
-requested. All contributors must use PlantUML sources for class and sequence
+When execution planning is requested, keep it with the project’s epic. All contributors must use PlantUML sources for class and sequence
 diagrams. Only the architect may author custom SVG for more advanced
 architectural diagrams; generated SVG exports from PlantUML remain allowed.
 Choose views for understanding and readability rather than a fixed diagram count.
 Documentation reviews need content and link checks, not a separate verification
 report unless requested. Record review decisions in the PR and update authoritative artifacts when decisions change engineering knowledge.
 
-Keep reusable guidance here, with one authoritative guide per subject. Use the
-[Handover](../contribution/handover.md) for role handovers and Git/PRs for change and review history. Dedicated verification reports follow their own contract. [Zorba in Sajelly](../../ZORBA.md) connects this workspace to the project.
-
-![Feature-based development with the V-model: connect requirements and design to unit, component, integration, and system verification](wow.png)
+Keep reusable guidance in its owning guide, with one authoritative guide per subject. Use the
+[Handover](../contribution/handover.md) for role handovers and Git/PRs for change and review history. Dedicated verification reports follow their own contract.
 
 ## Find the guide for your work
 
 | Work | Guide |
 | --- | --- |
 | Start from what the owner wants | [Intent](../roles/intent_clarification.md) |
-| Explain a change clearly | [Writing guide](writing_guide.md) |
+| Explore a solution and its trade-offs | [Experiment](experiment.md) |
+| Explain a change clearly | [Writing guide](../contribution/writing_guide.md) |
 | Communicate a role's contribution | [Handover](../contribution/handover.md) |
-| Set up development, testing, build and delivery infrastructure | [DevOps guide](devops.md) |
-| Run checks and review GitHub gate results | [Sajelly quality gates](quality_gates.md) |
+| Establish development, verification, release and operations infrastructure | [Merer](../roles/devops.md) |
 | Track changes and record commits | [Git](../contribution/git.md) |
 | Publish and communicate on GitHub | [GitHub](../contribution/github.md) |
-| Specify and assess system requirements | [Requirements Engineering](requirements.md) |
 | Assess a changeset, including self-review | [Zorba Reviewer](../roles/reviewer.md) |
 | Work together on a change, from review to merge | [Contribution](../contribution/README.md) |
 | Structure and review low-level design | [Designer](../roles/design.md) |
 | Route unclear or conflicting decisions | [Engineering questions](engineering_questions.md) |
-
-Use the written commit guide's activity names and `Task:` footer. The image's
-commit and PR examples illustrate traceability; they do not introduce a second
-naming convention. Follow [Sajelly's engineering workflow](../workflow/README.md)
-and its [contribution guides](../contribution/README.md).
 
 ## Plan verification alongside the work
 

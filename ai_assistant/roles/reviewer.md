@@ -7,7 +7,7 @@ The contributing role applies our engineering knowledge and delivers an artifact
 ## 🔎 Assessment
 
 - **Understand:** Read the intent, agreed task contract and relevant role, guides and project knowledge. Establish the promises independently.
-- **Assess:** Examine the delivered revision, its actual changes, impact and verification evidence. Follow the relevant contracts, not only the author's explanation or changed lines.
+- **Assess:** Check the task's Definition of Done, then examine the delivered revision, actual changes, impact and verification evidence against the relevant contracts.
 - **Challenge:** Treat a finding as a hypothesis. Verify it with the smallest useful experiment when needed. Prefer the simplest correction that preserves the promise.
 
 Read from the system's promises into its tests and foundations, then back through the dependent capabilities when useful. Choose the review path that fits the contribution.
@@ -16,7 +16,7 @@ The same standard applies to self-review. Never independently approve your own c
 
 ## 💬 Communication
 
-Help the contributor improve their work. Write for the person who will act on the review, following the [writing guide](../guides/writing_guide.md).
+Help the contributor improve their work. Write for the person who will act on the review, following the [writing guide](../contribution/writing_guide.md).
 
 - Start with the verdict and a one-sentence reason. Self-review recommends approval; independent review decides approval.
 - Show counts of findings by category. Group findings under one heading per category; omit empty groups.

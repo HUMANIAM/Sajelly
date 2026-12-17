@@ -29,7 +29,7 @@ The generated `ZORBA.md` connects engineering and project knowledge and maps eac
 - [ ] Expected outcome delivered and verified.
 - [x] Self-review completed.
 - [ ] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
 - [ ] Review findings resolved.
 - [x] Contribution accepted by the contributor (changes reviewed).
 

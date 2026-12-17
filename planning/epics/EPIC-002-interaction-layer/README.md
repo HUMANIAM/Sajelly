@@ -1,17 +1,19 @@
 # 🎯 EPIC-002 — Interaction Layer (backend of the first voice-entry slice)
 
+[Epics](../README.md) · [Intent](intent.md)
+
 | | |
 |---|---|
 | 👤 Contributor | Ibrahim |
 | 📅 Created | Not recorded |
 | 🚦 Status | 🟡 In progress |
-| 🚧 Now | Speech Model: requirements approved in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135), architecture in [#160](https://github.com/HUMANIAM/WebAcademy/pull/160), then a separate low-level design PR ([TASK-023](tasks/TASK-023-speech-model-design.md)) · Simplifying the review guides ([TASK-030](tasks/TASK-030-simplify-review-guides.md)) |
+| 🚧 Now | Speech Model: requirements approved in [#135](https://github.com/HUMANIAM/WebAcademy/pull/135), architecture in [#160](https://github.com/HUMANIAM/WebAcademy/pull/160), then a separate low-level design PR ([TASK-023](TASK-023-speech-model-design/task.md)) · Simplifying the review guides ([TASK-030](TASK-030-simplify-review-guides/task.md)) |
 
 ## 🌍 Product outcome
 
 Sajelly's backend takes one customer's spoken entry. It checks the recording, understands it with the Speech Model, keeps the draft through spoken corrections and speaks the summary on request. Nothing is saved.
 
-[Product scope](../../../ai_assistant/activities/feature/interaction-layer/product.md) · [Analysis](../../../ai_assistant/activities/feature/interaction-layer/analysis.md) · [Requirements](../../../docs/requirements/system_requirements.md) · [Architecture](../../../docs/architecture/README.md) · [Backend design](../../../backend/docs/design/README.md)
+[Product scope](TASK-014-approve-realization-inputs/product.md) · [Analysis](TASK-014-approve-realization-inputs/analysis.md) · [Requirements](../../../docs/requirements/system_requirements.md) · [Architecture](../../../docs/architecture/README.md) · [Backend design](../../../backend/docs/design/README.md)
 
 ## 🎯 Scope
 
@@ -28,7 +30,7 @@ Sajelly's backend takes one customer's spoken entry. It checks the recording, un
 
 **How we deliver**
 
-- 🔀 This epic builds the backend on its own path, following the [realization workflow](../../../ai_assistant/workflow/README.md#-realization).
+- 🔀 This epic builds the backend on its own path, following the [registered workflow](../../../ZORBA.md#contribution).
 - 🎙️ The Speech Model is checked along the path service → audio decoder → Speech Model → service response.
 - 🚫 No broader clarification or recovery workflow in this milestone.
 
@@ -63,19 +65,19 @@ flowchart BT
 
 | Order | Task | Outcome | PR | Status |
 |---|---|---|---|---|
-| 1 | [TASK-014](tasks/TASK-014-approve-realization-inputs.md) | Realization inputs approved: intent, Confirm rule, architecture | [#101](https://github.com/HUMANIAM/WebAcademy/pull/101), [#102](https://github.com/HUMANIAM/WebAcademy/pull/102), [#103](https://github.com/HUMANIAM/WebAcademy/pull/103) | ✅ Done |
-| 2 | [TASK-015](tasks/TASK-015-backend-design.md) | Backend design and HTTP contract | [#105](https://github.com/HUMANIAM/WebAcademy/pull/105), [#111](https://github.com/HUMANIAM/WebAcademy/pull/111) | ✅ Done |
-| 3 | [TASK-016](tasks/TASK-016-backend-red-tests.md) | Audio decoder RED tests | [#131](https://github.com/HUMANIAM/WebAcademy/pull/131), [#147](https://github.com/HUMANIAM/WebAcademy/pull/147) | ✅ Done |
-| 4 | [TASK-017](tasks/TASK-017-backend-audio-decoder-green-tests.md) | Audio decoder GREEN and verification | [#131](https://github.com/HUMANIAM/WebAcademy/pull/131) | ✅ Done |
-| 5 | [TASK-022](tasks/TASK-022-speech-model-planning.md) | Speech Model intent and product | [#153](https://github.com/HUMANIAM/WebAcademy/pull/153), [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) | ✅ Done |
-| 6 | [TASK-025](tasks/TASK-025-speech-model-requirements.md) | Speech Model requirements and analysis | [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) | ✅ Done |
-| 7 | [TASK-023](tasks/TASK-023-speech-model-design.md) | Speech Model architecture, then separate low-level design PR | [#160](https://github.com/HUMANIAM/WebAcademy/pull/160); LLD pending | 🟡 In progress |
-| 8 | [TASK-024](tasks/TASK-024-speech-model-execution.md) | Speech Model RED, GREEN and verification | Not yet created | ⚪ Planned |
+| 1 | [TASK-014](TASK-014-approve-realization-inputs/task.md) | Realization inputs approved: intent, Confirm rule, architecture | [#101](https://github.com/HUMANIAM/WebAcademy/pull/101), [#102](https://github.com/HUMANIAM/WebAcademy/pull/102), [#103](https://github.com/HUMANIAM/WebAcademy/pull/103) | ✅ Done |
+| 2 | [TASK-015](TASK-015-backend-design/task.md) | Backend design and HTTP contract | [#105](https://github.com/HUMANIAM/WebAcademy/pull/105), [#111](https://github.com/HUMANIAM/WebAcademy/pull/111) | ✅ Done |
+| 3 | [TASK-016](TASK-016-backend-red-tests/task.md) | Audio decoder RED tests | [#131](https://github.com/HUMANIAM/WebAcademy/pull/131), [#147](https://github.com/HUMANIAM/WebAcademy/pull/147) | ✅ Done |
+| 4 | [TASK-017](TASK-017-backend-audio-decoder-green-tests/task.md) | Audio decoder GREEN and verification | [#131](https://github.com/HUMANIAM/WebAcademy/pull/131) | ✅ Done |
+| 5 | [TASK-022](TASK-022-speech-model-planning/task.md) | Speech Model intent and product | [#153](https://github.com/HUMANIAM/WebAcademy/pull/153), [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) | ✅ Done |
+| 6 | [TASK-025](TASK-025-speech-model-requirements/task.md) | Speech Model requirements and analysis | [#135](https://github.com/HUMANIAM/WebAcademy/pull/135) | ✅ Done |
+| 7 | [TASK-023](TASK-023-speech-model-design/task.md) | Speech Model architecture, then separate low-level design PR | [#160](https://github.com/HUMANIAM/WebAcademy/pull/160); LLD pending | 🟡 In progress |
+| 8 | [TASK-024](TASK-024-speech-model-execution/task.md) | Speech Model RED, GREEN and verification | Not yet created | ⚪ Planned |
 | 8 | TASK-026 | Voice interaction session and its in-memory draft store | Not yet created | ⚪ Planned |
 | 9 | TASK-027 | Service: start, correct, speak and cancel, with the decoder, Speech Model and store | Not yet created | ⚪ Planned |
 | 10 | TASK-028 | HTTP API: routes, schema and configuration | Not yet created | ⚪ Planned |
-| 11 | [TASK-029](tasks/TASK-029-clean-up-old-prs.md) | Old PRs closed and their branches deleted | No PR needed | ⚪ Planned |
-| Any | [TASK-030](tasks/TASK-030-simplify-review-guides.md) | Each guide on how we work together does one job, each rule said once | [#161](https://github.com/HUMANIAM/WebAcademy/pull/161) | 🟡 In progress |
+| 11 | [TASK-029](TASK-029-clean-up-old-prs/task.md) | Old PRs closed and their branches deleted | No PR needed | ⚪ Planned |
+| Any | [TASK-030](TASK-030-simplify-review-guides/task.md) | Each guide on how we work together does one job, each rule said once | [#161](https://github.com/HUMANIAM/WebAcademy/pull/161) | 🟡 In progress |
 
 A task gets its own file when it starts. The task file holds the details.
 

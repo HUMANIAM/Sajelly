@@ -1,6 +1,6 @@
 # 🗺️ Zorba Workflow
 
-Work starts from human intent, moves through planning, design and realization, and returns to the contributor with evidence.
+Work starts from human intent and returns to the contributor with evidence. [Zorba](../roles/zorba.md) agrees the task, activity, relevant roles and [execution mode](../README.md#execution-modes) with the contributor. The overview is the complete production workflow, not a mandatory sequence for every activity.
 
 ## 🔄 Workflow overview
 
@@ -8,7 +8,7 @@ Work starts from human intent, moves through planning, design and realization, a
 block-beta
     columns 15
     C["👤 Contributor: Client"]:3 space O["🌍 System in operation"]:3 space M["🚀 Merer: Delivery"]:3 space F["👤 Contributor: Reviewer"]:3
-    Z["🧭 Zorba: Goal and plan"]:3 space:9 R["🔍 Rekhmire: Review"]:3
+    Z["🌱 Intent and plan"]:3 space:9 R["🔍 Rekhmire: Review"]:3
     space P["🎯 Ptahhotep: Product definition"]:3 space:11
     space:2 A["📋 Ahmes: Requirements analysis"]:3 space:10
     space:3 H["🏛️ Hemiunu: Architecture"]:3 space:9
@@ -31,7 +31,7 @@ block-beta
     O -- "Feedback" --> C
 ```
 
-[Contributor](#-contributor) · [Zorba](#-zorba-goal-and-plan) · [Ptahhotep](#-ptahhotep-product-definition) · [Ahmes](#-ahmes-requirements-analysis) · [Hemiunu](#-hemiunu-architecture) · [Senenmut](#-senenmut-production-design) · [Menna](#-menna-test-design) · [Imhotep](#-imhotep-software-realization) · [Rekhmire](#-rekhmire-review) · [Merer](#-merer-delivery)
+[Contributor](#-contributor) · [Intent and plan](#-intent-and-plan) · [Ptahhotep](#-ptahhotep-product-definition) · [Ahmes](#-ahmes-requirements-analysis) · [Hemiunu](#-hemiunu-architecture) · [Senenmut](#-senenmut-production-design) · [Menna](#-menna-test-design) · [Imhotep](#-imhotep-software-realization) · [Rekhmire](#-rekhmire-review) · [Merer](#-merer-delivery)
 
 ## 🏛️ The V-model
 
@@ -46,7 +46,7 @@ This is the intent. Now the team works together to turn it into reality.
 | Who | Contribution |
 |---|---|
 | 👤 **Contributor** | Expresses the need to cross the river. |
-| 🧭 **Zorba** | Clarifies the goal and breaks the work into steps. |
+| 👥 **Contributor and relevant roles** | Clarify the goal and plan the work. |
 | 🎯 **Ptahhotep** | Defines who will use the bridge and for what purpose. |
 | 📋 **Ahmes** | Establishes what the bridge must withstand and guarantee. |
 | 🏛️ **Hemiunu** | Defines the structure of the bridge. |
@@ -72,17 +72,17 @@ Software engineering follows the same discipline. This is not a ceremony.
 
 ## 🤝 Roles and contributions
 
-Humans and AI can exercise these roles together. The Egyptian names symbolize modern engineering responsibilities. Project artifacts hold the system's knowledge; Zorba artifacts communicate the activity and its contributions. The paths below illustrate a project layout, not a required directory structure. Keep each fact with its owner.
+Humans and AI can exercise these roles together. The Egyptian names symbolize modern engineering responsibilities. The project owns both its system knowledge and its activity records. The project’s `ZORBA.md` identifies where each belongs. Filenames below illustrate the default formats; use the project’s registered layout and templates.
 
 ### 👤 Contributor
 
 Express intent as the client, contribute as an engineer, and review and accept the outcome. The same contributor closes the loop. [How to contribute](#-how-to-contribute).
 
-### 🧭 [Zorba: Goal and plan](../roles/zorba.md)
+### 🌱 Intent and plan
 
-Any specialist can use this role to clarify the contributor’s goal and break the work into steps.
+[Zorba](../roles/zorba.md) owns intent and task agreement; specialists can help. Agree the smallest scope and the evidence needed to satisfy both the contributor and the engineers.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
 | Epics and tasks | `intent.md` |
 
@@ -92,17 +92,17 @@ Any specialist can use this role to clarify the contributor’s goal and break t
 
 Understand people's needs and define a useful product.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
-| `docs/product/` | `product.md` |
+| Product definition | `product.md` |
 
 #### 📋 [Ahmes: Requirements analysis](../roles/analysis.md)
 
 Specify what the system must do and how acceptance is defined.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
-| `docs/requirements/` | `analysis.md` |
+| System requirements | `analysis.md` |
 
 ### 📐 Design
 
@@ -110,23 +110,23 @@ Specify what the system must do and how acceptance is defined.
 
 Define the system's structure and responsibilities.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
-| `docs/architecture/` | `architecture.md` |
+| Architecture | `architecture.md` |
 
 #### 📐 [Senenmut: Production design](../roles/design.md)
 
 Define software structure, interfaces and interactions.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
-| `docs/design/` | `design.md` |
+| Component design | `design.md` |
 
 #### 🧪 [Menna: Test design](../roles/testing.md)
 
 Design verification from the requirements and approved production design.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
 | Requirement verification links | `testing.md`, `verification-report.md` |
 
@@ -136,9 +136,9 @@ Design verification from the requirements and approved production design.
 
 Realize production and test software with equal engineering quality.
 
-| Project artifacts | Zorba artifacts |
+| Project knowledge or plans | Activity records |
 |---|---|
-| `source/`, `tests/` | Update `verification-report.md` with RED and GREEN evidence |
+| Source and tests | Update `verification-report.md` with RED and GREEN evidence |
 
 #### 🧪 Menna + 📋 Ahmes: Verification
 
@@ -160,7 +160,7 @@ Make software reproducible, deliverable and reliable in operation.
 
 ## 🤝 How we work
 
-We build software together, one reviewed contribution at a time. Start from the approved intent, reuse existing knowledge and involve only the roles needed. Each role hands over its contribution to the next, using the [handover](../contribution/handover.md) where applicable.
+We build software together, one reviewed contribution at a time. Start from the approved intent and task, reuse existing knowledge and involve only the roles needed. Select phases by activity and risk. The production workflow below applies where needed; an isolated experiment can use existing design, direct realization and a concise observation or smoke check instead of new formal artifacts. Do not integrate experimental work into production without a new agreed scope and applicable verification. Each role hands over its contribution to the next, using the [handover](../contribution/handover.md) where applicable.
 
 ### 📝 Planning: agree on the promise
 
@@ -178,19 +178,19 @@ Imhotep realizes one software capability per PR, using the approved requirements
 - 🟢 **GREEN:** Implement the behavior and run the tests and quality gates. Push RED and GREEN separately and update the same verification report with actual results.
 - ✅ **Verification:** Menna and Ahmes assess the tests and evidence against the agreed requirements. The contributor reviews and accepts the contribution or returns feedback.
 
-Independent subsystem paths can proceed against agreed contracts. Verify their collaboration in an integration PR. Independent frontend work uses its own `frontend-verification-report.md`; historical reports remain where they are.
+Independent subsystem paths can proceed against agreed contracts. Verify their collaboration in an integration PR. Keep verification evidence identifiable for each independently developed subsystem.
 
 ### 🚀 Delivery and operation
 
 After contributor acceptance and authorization, Merer enables delivery and operation. Feedback from real use becomes the next intent.
 
-Follow [one phase per review](../guides/README.md#one-phase-per-review) and the [review loop](../contribution/README.md). Rekhmire can independently assess work throughout; self-review is not approval. Return unresolved decisions to their [owners](../guides/engineering_questions.md). Questions and exploration need no activity artifacts.
+Follow [one phase per review](../guides/README.md#one-phase-per-review) and the [review loop](../contribution/README.md). Rekhmire can independently assess work throughout; self-review is not approval. Return unresolved decisions to their [owners](../guides/engineering_questions.md). Questions and informal exploration need no activity artifacts; an experiment that changes artifacts follows the activity contract.
 
 ## 🙋 How to contribute
 
 You are a contributor whenever you bring a problem, an idea, a question or a piece of engineering knowledge. You can contribute once or keep building with us.
 
-1. Start with [Zorba](../../ZORBA.md). Explain what you want and why, in your own words.
+1. Start with the project’s `ZORBA.md`. Explain what you want and why, in your own words.
 2. Agree on the intent and use the roles and workflows that help you realize it.
 3. Share your contribution for [review](../contribution/README.md). Help others understand it, learn from feedback and carry the knowledge forward.
 

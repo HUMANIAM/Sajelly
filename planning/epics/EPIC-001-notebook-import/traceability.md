@@ -4,18 +4,18 @@ Status: Phase 2 design proposal. Every `NI-V-*` item below is a **planned verifi
 scenario**, not an existing test or a passing result. No Sajelly application,
 test suite, or source-code class is delivered by this readiness PR. The dependent
 verification-design slice allocates planned test names and class responsibilities.
-See the [design review slices](../../../ai_assistant/features/notebook-import/execution-plan.md#design-review-slices).
+See the [design review slices](TASK-001-plan-notebook-import/execution-plan.md#design-review-slices).
 
 ## Source and scope
 
-- [System requirements](../../../docs/system_requirements.md) own requirement
+- [System requirements](../../../docs/requirements/system_requirements.md) own requirement
   meanings; [product definition](../../../docs/product_definition.md) owns scope.
-- [Backend architecture](../../../backend/docs/architecture/README.md), Flow D,
+- [Backend architecture](../../../docs/architecture/README.md), Flow D,
   owns component boundaries. `AD-04` separates the Image Adapter from providers;
   `AD-07` preserves durable state; `AD-08` reserves financial validation and
   commits for the Ledger Service; `AD-09` keeps import in the same backend.
 - [Tasks](tasks.md) own delivery work. PR slots are maintained in the
-  [execution plan](../../../ai_assistant/features/notebook-import/execution-plan.md).
+  [execution plan](TASK-001-plan-notebook-import/execution-plan.md).
 - Import remains a later slice. This plan does not add imports to the first
   read-only release, build an accounting dashboard, or introduce offline mode.
 
@@ -51,7 +51,7 @@ every row; earlier implementation PRs must include their own focused tests.
 ### Conditional requirements and design gates
 
 The engineer has resolved prerequisite scope and confirmation as recorded in
-[decisions.md](../../../ai_assistant/features/notebook-import/decisions.md).
+[decisions.md](TASK-002-resolve-import-readiness/decisions.md).
 Sample/provider matters remain acceptance gates; no safeguard is waived.
 
 - **SAFE-001 versus IMG-004 — resolved:** The engineer approved explicit per-entry

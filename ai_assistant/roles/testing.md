@@ -25,7 +25,7 @@ Tests are executable requirements. Testing is the first client of the applicatio
 
 ## 📐 Test design
 
-Analyze domain objects, their properties, constraints and relationships against the [acceptance conditions](../guides/requirements.md#acceptance-conditions-equivalence-partitioning-and-boundary-values).
+Analyze domain objects, their properties, constraints and relationships against the [acceptance conditions](analysis.md#-acceptance-criteria).
 
 - **Equivalence partitioning:** divide the input domain into valid and invalid partitions. Select representative values.
 - **Boundary value analysis:** test immediately below, at and above meaningful limits where applicable.
@@ -38,7 +38,7 @@ Give each case a stable, unique ID: `TC-REQ-001-001`, using the actual requireme
 
 ## ✅ Verification report
 
-Maintain `verification-report.md` in the activity folder from test design through realization. Group cases by linked requirement. Link test IDs to their executable tests when available.
+Maintain the verification report in the project’s registered workspace from test design through realization, using its chosen template. The format below is a default. Group cases by linked requirement. Link test IDs to their executable tests when available.
 
 **Requirement:** *Linked requirement ID*
 
@@ -66,7 +66,7 @@ The Realization Engineer records actual results throughout realization. The Test
 
 ## 📖 Learn by example
 
-Explore relevant tests and verification reports using the [project context](../../README.md#documentation-map). Read what helps the problem at hand, not everything.
+Consult the project’s tests and activity reports for relevant examples.
 
 Carry lasting lessons from testing and reviews back into this role.
 

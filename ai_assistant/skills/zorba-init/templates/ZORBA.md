@@ -36,7 +36,7 @@ flowchart TD
     class project projectColor
 ```
 
-Claude Code and Codex reach Zorba through their entry files when configured. ChatGPT uses the conversation. Initialization generates only the registration.
+The project’s agent entry files point here. This registration connects only the project and Zorba.
 
 ## 📚 Knowledge entry points
 
@@ -47,8 +47,16 @@ Claude Code and Codex reach Zorba through their entry files when configured. Cha
 
 ## 📁 Project registration
 
+{{planning_and_activity_locations}}
+
+{{project_template_locations_or_missing}}
+
 | Engineering role | Project artifacts |
 |---|---|
 {{role_mapping}}
 
 Follow the registered engineering knowledge and the relevant project artifacts for each activity.
+
+## Contribution
+
+{{contribution_links}}
