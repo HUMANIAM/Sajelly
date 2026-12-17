@@ -24,7 +24,7 @@ Make development and operations infrastructure easier to understand, verify and 
 | Contributor experience | 📁 **Project**<br>Intent-first commands and optional VS Code attachment.<br>🟡 [Development guide](../../../../.devcontainer/README.md)<br>🟡 [Project README](../../../../README.md) |
 | Role guidance | <img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba**<br>Consolidate infrastructure and verification guidance in [Merer’s role](../../../roles/devops.md); delete `guides/devops.md` and `guides/quality_gates.md`. Historical references point to their last substantive version in Git.<br>📁 **Project**<br>Keep the project’s [quality checks](../../../../README.md#quality-gates) with its configuration and [registration](../../../../ZORBA.md). |
 
-**Depends on:** [#192](https://github.com/HUMANIAM/WebAcademy/pull/192) and the merged planning migration are included in the new base. No other branch changed.
+**Depends on:** [#192](https://github.com/HUMANIAM/Sajelly/commit/d1de5b25f2805d0954a1c9bbfe573b4db0ab9f76) and the merged planning migration are included in the new base. No other branch changed.
 
 ## ✅ Definition of Done
 
@@ -57,7 +57,7 @@ None observed.
 <details>
 <summary>⚪ Pending (6)</summary>
 
-All six [CI jobs](../../../../../.github/workflows/sajelly-backend-ci.yml).
+All six [CI jobs](../../../../.github/workflows/sajelly-backend-ci.yml).
 
 </details>
 <details>

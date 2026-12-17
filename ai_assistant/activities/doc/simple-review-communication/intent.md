@@ -20,7 +20,7 @@ Ibrahim could not read a long, dense review of the speech model requirements. He
 
 Design engineering artifacts as communication interfaces between humans and AI. Make them clear, navigable, faithful, and pleasant to read.
 
-Use a consistent Zorba identity across human and AI contributions. Keep the presentation simple and readable in Markdown, with meaningful icons and clear attribution. The agreed PR template is tracked separately in [#156](https://github.com/HUMANIAM/WebAcademy/pull/156).
+Use a consistent Zorba identity across human and AI contributions. Keep the presentation simple and readable in Markdown, with meaningful icons and clear attribution. The agreed PR template is tracked separately in [#156](https://github.com/HUMANIAM/Sajelly/commit/6f67a0fa01e7e61881cb88cc6c3cfd84ca494973).
 
 **Completion:** Review the original communication changes; record the principle in the shared engineering guidance; provide one reusable Zorba icon and a concise review contract. Check the actual changes and links. Independent review of the new contribution is required.
 

@@ -16,7 +16,7 @@ A future maintainer should be able to understand not only the software but also 
 - Make intent the first artifact for every engineering contribution.
 - Ensure every role maintains authoritative knowledge in its owning project or engineering-process artifact and preserves useful context for review and future maintenance.
 - Make these responsibilities clear across Zorba's roles, workflows and review process.
-- Apply the principle to the existing interaction-layer architecture activity ([PR #78](https://github.com/HUMANIAM/WebAcademy/pull/78)).
+- Apply the principle to the existing interaction-layer architecture activity ([PR #78](https://github.com/HUMANIAM/Sajelly/commit/bbe8f5bb12b8f3d56beea0d596aecc1127f296fb)).
 
 **Out:**
 - Ordinary questions and exploratory conversations that do not request an engineering contribution.

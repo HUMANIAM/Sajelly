@@ -15,7 +15,7 @@ Design evidence for the agreed Telegram communication behavior.
 
 🟢 [Verification report](verification-report.md): 26 planned scenarios, covering all 16 requirement IDs and technical/live checks.
 
-**Depends on:** [#149](https://github.com/HUMANIAM/WebAcademy/pull/149).
+**Depends on:** [#149](https://github.com/HUMANIAM/Sajelly/commit/bd69e8421ff441211795d18231c80e7985fe614a).
 
 ## 🔍 Self-review
 

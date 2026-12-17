@@ -1,7 +1,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
-<img src="../../../assets/zorba.svg" width="28" height="28" alt="🧭"> **Zorba:** [Zorba](https://github.com/HUMANIAM/WebAcademy/blob/b05eebd16faa8ccef119792659198eb7689cec40/Sajelly/ai_assistant/roles/zorba.md)  
+<img src="../../../assets/zorba.svg" width="28" height="28" alt="🧭"> **Zorba:** [Zorba](https://github.com/HUMANIAM/Sajelly/blob/3a87fd6213a0a62f8a0d97157de09f35ff43c27b/ai_assistant/roles/zorba.md)  
 ⚙️ **Assistant:** [ChatGPT](https://chatgpt.com/)
 
 ## 🎯 Why
@@ -32,7 +32,7 @@ Make contributions easier to review against their task contract.
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [ ] Intent and task agreed.
 - [x] Task template has Inputs and the agreed Definition of Done order.
@@ -45,7 +45,7 @@ Make contributions easier to review against their task contract.
 
 ## 🚦 Quality gates
 
-[CI run 713](https://github.com/HUMANIAM/WebAcademy/actions/runs/49077376446) failed on `1aff7849b223dc1e6cea9bda58246f40a5c8f998`. Current revision CI is reported in the PR.
+CI run 713 failed on `5ad902fa42212624d9ae05111180a88cb8268581`. Current revision CI is reported in the PR.
 
 <details>
 <summary>🔴 Failed (0 observed)</summary>
@@ -77,6 +77,6 @@ None claimed.
 
 ## 🔗 Review
 
-[PR #184](https://github.com/HUMANIAM/WebAcademy/pull/184) · [Self-review](https://github.com/HUMANIAM/WebAcademy/pull/184#issuecomment-7667529498).
+[PR #184](https://github.com/HUMANIAM/Sajelly/commit/eeb662fde32383d90af2fa5a2b96ae84f8049966) · Self-review.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, contributor)

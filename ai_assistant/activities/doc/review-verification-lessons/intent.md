@@ -12,7 +12,7 @@ that all Zorba contributors can use, rather than remain in a conversation.
 
 ## Scope
 
-**In:** Reusable engineering guidance derived from [PR #131](https://github.com/HUMANIAM/WebAcademy/pull/131) and [PR #142](https://github.com/HUMANIAM/WebAcademy/pull/142), in a separate documentation PR. The contributor also requested a DevOps role and guide, carrying the merged #142's development/test environment lessons forward; deployment work is deferred. The contributor also asked for a team review way of working, [How we review together](https://github.com/HUMANIAM/WebAcademy/blob/af36021cea9d55f74cab288d1ba93d96d1c10f9f/Sajelly/ai_assistant/guides/review_wow.md), with Claude's lessons from the same reviews.
+**In:** Reusable engineering guidance derived from [PR #131](https://github.com/HUMANIAM/Sajelly/commit/580fc28992cc908bb8ac6ba444f95a36bdc0bcb5) and [PR #142](https://github.com/HUMANIAM/Sajelly/commit/14eb850d06b1015e6e64018819ca16a80c9f99c2), in a separate documentation PR. The contributor also requested a DevOps role and guide, carrying the merged #142's development/test environment lessons forward; deployment work is deferred. The contributor also asked for a team review way of working, [How we review together](https://github.com/HUMANIAM/Sajelly/blob/89f51e89e5d61f18731cf546e97aca37ba52953e/ai_assistant/guides/review_wow.md), with Claude's lessons from the same reviews.
 
 **Out:** Changes to the implementation PRs, runtime behavior, requirements,
 packaging configuration or CI execution.

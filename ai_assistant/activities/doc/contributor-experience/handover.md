@@ -39,16 +39,16 @@ No new workflow, client adapter or product implementation. No additional depende
 |---|---|
 | MyMenu | Agree on a small experiment. |
 | Gift Cards | Give direct actions to experience or publish an outcome. |
-| [Abdo and Ibrahim](https://github.com/HUMANIAM/WebAcademy/pull/217#issuecomment-7772638295) | Guide product discovery; retain a product definition; explain findings directly. |
+| Abdo and Ibrahim | Guide product discovery; retain a product definition; explain findings directly. |
 
 Abdo accepted the Medicine Reminder prototype. The revised guidance has been inspected, not replayed. Cross-client qualification and independent review remain open; no production readiness claimed.
 
 ## 🚦 Quality gates
 
-Previous revision `8d33f40`: [CI failed](https://github.com/HUMANIAM/WebAcademy/actions/runs/49814117966) in all six reported jobs. Cause not established. This documentation revision needs fresh checks.
+Previous revision `193a2ee`: CI failed in all six reported jobs. Cause not established. This documentation revision needs fresh checks.
 
 ## 🔗 Review
 
-[PR #217](https://github.com/HUMANIAM/WebAcademy/pull/217) · [Prior self-review](https://github.com/HUMANIAM/WebAcademy/pull/217#issuecomment-7773229132)
+[PR #217](https://github.com/HUMANIAM/Sajelly/commit/6d4541f2382cfcebf8bf40d5574a03007a8a6940) · Prior self-review
 
 Sign-off: ChatGPT (Zorba, contributor guidance)

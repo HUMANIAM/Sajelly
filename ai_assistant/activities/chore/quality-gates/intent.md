@@ -23,7 +23,7 @@ merging; automatic merge blocking is deferred by Ibrahim's decision.
 Include package setup, the health endpoint, unit and integration testing, local quality
 configuration, mechanical cleanup needed for the initial baseline, CI, and
 contributor instructions. No database, authentication, frontend, deployment,
-financial behavior, or unrelated WEBAcademy changes. Preserve the separate
+financial behavior, or unrelated changes. Preserve the separate
 uncommitted user-profile work.
 
 ## Completion conditions
@@ -46,7 +46,7 @@ approach.
 
 - [Engineering activity contract](../../roles/engineering_activity.md)
 - [Backend architecture](../../../backend/docs/architecture/README.md)
-- [Quality-gate instructions](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md)
+- [Quality-gate instructions](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md)
 
 ## Changeset intentions
 

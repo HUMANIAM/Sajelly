@@ -29,7 +29,7 @@ Use Zorba with another project while keeping Sajelly's own guidance independent.
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/97baaa6ea6aed3f9f0b4423a7bb842f61bf1ddda/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/27cab5f0ab284b5d3c820e5973817b6563ce18b7/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Reusable Zorba guidance resolves without the Sajelly project tree.
@@ -49,6 +49,6 @@ This was a static link and content check. Existing activity records and historic
 
 ## 🔗 Review
 
-[PR #192](https://github.com/HUMANIAM/WebAcademy/pull/192) · [Self-review and prior assessment](https://github.com/HUMANIAM/WebAcademy/pull/192#issuecomment-7678881349). Ibrahim [approved the bridge correction](review.md) on 2026-12-14 at [`dde0b6e`](https://github.com/HUMANIAM/WebAcademy/commit/dde0b6e8168da342f60bf25c05d65aa195fc5906). CI remains unverified.
+[PR #192](https://github.com/HUMANIAM/Sajelly/commit/d1de5b25f2805d0954a1c9bbfe573b4db0ab9f76) · Self-review and prior assessment. Ibrahim [approved the bridge correction](review.md) on 2026-12-14 at [`f3bf0ac`](https://github.com/HUMANIAM/Sajelly/commit/f3bf0ac6a20196f508a46ef5cc2ca757cc8a47da). CI remains unverified.
 
 Sign-off: [Codex](https://openai.com/codex/) (Zorba, Engineering activity)

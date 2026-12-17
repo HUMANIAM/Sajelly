@@ -1,15 +1,15 @@
 # Review
 
-[Task](task.md) · [Handover](handover.md) · [PR #192](https://github.com/HUMANIAM/WebAcademy/pull/192)
+[Task](task.md) · [Handover](handover.md) · [PR #192](https://github.com/HUMANIAM/Sajelly/commit/d1de5b25f2805d0954a1c9bbfe573b4db0ab9f76)
 
 ## Review cycles
 
 | Revision | Self-review | Ibrahim’s feedback | Owner response | Decision |
 |---|---|---|---|---|
-| [`320ba8d`](https://github.com/HUMANIAM/WebAcademy/commit/320ba8d1f91b075340ddf6cf23f2caec9bc31402) | [Boundary checks](https://github.com/HUMANIAM/WebAcademy/pull/192#issuecomment-7678881349) | The bridge still pointed to WebAcademy’s agent instructions. | [Removed both parent links](https://github.com/HUMANIAM/WebAcademy/commit/dde0b6e8168da342f60bf25c05d65aa195fc5906) and updated the initialization template and instructions. | Resolved |
-| [`dde0b6e`](https://github.com/HUMANIAM/WebAcademy/commit/dde0b6e8168da342f60bf25c05d65aa195fc5906) | All 34 bridge links resolved with the parent repository absent. | Ibrahim confirmed LGTM in conversation. | Recorded acceptance and the remaining verification gap. | Ibrahim approved on 2026-12-14 |
+| [`8b2b163`](https://github.com/HUMANIAM/Sajelly/commit/8b2b1638cd9ebedcab40e0e39b67403ec67dacc0) | Boundary checks | The bridge still pointed to the parent repository’s agent instructions. | [Removed both parent links](https://github.com/HUMANIAM/Sajelly/commit/f3bf0ac6a20196f508a46ef5cc2ca757cc8a47da) and updated the initialization template and instructions. | Resolved |
+| [`f3bf0ac`](https://github.com/HUMANIAM/Sajelly/commit/f3bf0ac6a20196f508a46ef5cc2ca757cc8a47da) | All 34 bridge links resolved with the parent repository absent. | Ibrahim confirmed LGTM in conversation. | Recorded acceptance and the remaining verification gap. | Ibrahim approved on 2026-12-14 |
 
-[CI on the approved revision](https://github.com/HUMANIAM/WebAcademy/actions/runs/49264839316) failed before any job ran. The quality gate remains unverified.
+CI on the approved revision failed before any job ran. The quality gate remains unverified.
 
 ## Lesson
 

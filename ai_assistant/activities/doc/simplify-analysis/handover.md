@@ -17,7 +17,7 @@ Make requirements engineering understandable through one concise Analyst contrac
 
 | Capability | Change |
 |---|---|
-| 📋 Analysis | **🤖 AI assistant**<br>Consolidated contract, product and domain language, requirement format and acceptance criteria.<br>🟡 [roles/analysis.md](../../../roles/analysis.md)<br>🔴 [Previous requirements guide](https://github.com/HUMANIAM/WebAcademy/blob/60db544248ad68545378bcea4cb3647cb5702ed8/Sajelly/ai_assistant/guides/requirements.md) |
+| 📋 Analysis | **🤖 AI assistant**<br>Consolidated contract, product and domain language, requirement format and acceptance criteria.<br>🟡 [roles/analysis.md](../../../roles/analysis.md)<br>🔴 [Previous requirements guide](https://github.com/HUMANIAM/Sajelly/blob/f848709787451a1952e0870899d030261c96f90a/ai_assistant/guides/requirements.md) |
 | 🔗 References | **🤖 AI assistant**<br>Removed the guide index entry and redundant reviewer reference; linked test design to the Analyst contract.<br>🟡 [guides/README.md](../../../guides/README.md)<br>🟡 [guides/engineering_questions.md](../../../guides/engineering_questions.md)<br>🟡 [roles/testing.md](../../../roles/testing.md) |
 
 **Depends on:** none.
@@ -25,7 +25,7 @@ Make requirements engineering understandable through one concise Analyst contrac
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Analyst contract consolidated with product and domain language, Given / When / Then and acceptance analysis.
@@ -69,6 +69,6 @@ None claimed.
 
 ## 🔗 Review
 
-[PR #186](https://github.com/HUMANIAM/WebAcademy/pull/186). Contributor approved the consolidated contract and contribution on 2026-12-13 at revision `d37e12678399b4a3b687cb20f386815ac4936a0c`. Approval recorded; applicable quality gates remain open.
+[PR #186](https://github.com/HUMANIAM/Sajelly/commit/b60f61efe5b51f5db9389fbadab06e783754e91f). Contributor approved the consolidated contract and contribution on 2026-12-13 at revision `6574ca82e9c7ffc2588eddc1efc7c553fd999d2f`. Approval recorded; applicable quality gates remain open.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Ahmes)

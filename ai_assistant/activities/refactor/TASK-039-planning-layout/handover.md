@@ -46,6 +46,6 @@ Checked the three-file diff, local links and matching task and handover checklis
 
 ## 🔗 Review
 
-[PR #199](https://github.com/HUMANIAM/WebAcademy/pull/199) · Awaiting Ibrahim’s review of the intent and plan.
+[PR #199](https://github.com/HUMANIAM/Sajelly/commit/f87c5d49cbda2654a8dbf3b248a006a03a8d0022) · Awaiting Ibrahim’s review of the intent and plan.
 
 Sign-off: [Codex](https://openai.com/codex/) (Zorba, Engineering activity)

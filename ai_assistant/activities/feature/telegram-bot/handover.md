@@ -39,6 +39,6 @@ Current checks appear in the PR.
 
 ## 🔗 Review
 
-[PR #149](https://github.com/HUMANIAM/WebAcademy/pull/149). The contributor authorized autonomous progression and publication on 2026-12-12. Existing planning/design PR retained as requested previously; subsequent dependent work is provisional, not approved or merged. No permanent workflow rule changed.
+[PR #149](https://github.com/HUMANIAM/Sajelly/commit/bd69e8421ff441211795d18231c80e7985fe614a). The contributor authorized autonomous progression and publication on 2026-12-12. Existing planning/design PR retained as requested previously; subsequent dependent work is provisional, not approved or merged. No permanent workflow rule changed.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, contributor)

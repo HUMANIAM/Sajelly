@@ -28,7 +28,7 @@ Give human and AI contributors one concise shared constitution and keep engineer
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Constitution and shared principles appear first in the README.
@@ -53,7 +53,7 @@ Documentation inspection only. Current CI evidence is published in the PR.
 <details>
 <summary>⚪ Pending (unverified)</summary>
 
-- [PR checks](https://github.com/HUMANIAM/WebAcademy/pull/193/checks)
+- PR checks
 
 </details>
 
@@ -69,8 +69,8 @@ Documentation inspection only. Current CI evidence is published in the PR.
 
 ## 🔗 Review
 
-[PR #193](https://github.com/HUMANIAM/WebAcademy/pull/193) · [Self-review](https://github.com/HUMANIAM/WebAcademy/pull/193#issuecomment-7690878175)
+[PR #193](https://github.com/HUMANIAM/Sajelly/commit/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847) · Self-review
 
-Ibrahim confirmed both questions (intent and TASK-037) and accepted the contribution on 2026-12-14 at revision [`adc9fe4`](https://github.com/HUMANIAM/WebAcademy/commit/adc9fe4d09e5eb38ac88a4a06d4efe179d2c8120). Applicable quality gates remain open.
+Ibrahim confirmed both questions (intent and TASK-037) and accepted the contribution on 2026-12-14 at revision [`ce60bb3`](https://github.com/HUMANIAM/Sajelly/commit/ce60bb34a3c0cdd0ff51c1f8c7cc04313d35ef33). Applicable quality gates remain open.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, engineering activity)

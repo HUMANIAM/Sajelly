@@ -7,7 +7,7 @@
 | 🚦 Status | 🔎 In review |
 | 🎯 Epic | [EPIC-002: Interaction layer](../../../../product-backlog/epics/EPIC-002-interaction-layer/README.md) |
 | 🔗 Depends on | None |
-| 📦 PR | [#150](https://github.com/HUMANIAM/WebAcademy/pull/150) |
+| 📦 PR | [#150](https://github.com/HUMANIAM/Sajelly/commit/8cb3e6c4d31e1844188c3b26a5e7c3bb21e14a49) |
 
 ## 🎯 Outcome
 
@@ -27,6 +27,6 @@ Contributors, human or AI agent, develop the Sajelly backend in Docker, as the [
 - [ ] Expected outcome delivered and verified.
 - [x] Self-review completed.
 - [ ] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.

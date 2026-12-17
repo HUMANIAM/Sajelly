@@ -8,7 +8,7 @@ Evidence for the [task](task.md)'s Definition of Done, newest first. The [handov
 | --- | --- | --- |
 | `./sajelly-cli setup dev` passes its arguments through the root script when Git checks symlinks out as text | Windows 11, Git Bash, `core.symlinks=false`, no Docker | ✅ `--help` exits 0; `test front` and `setup dev` reach their commands |
 | The checkout guard, against a fake `docker` that mounts a chosen folder | Windows 11, Git Bash | ✅ This checkout: tests run. Another checkout: `test` and `debug` stop with exit 1. Stopped container: setup hint, exit 1. No marker file left |
-| Setup, tests, file ownership, the guard with a second clone, `run` with live reload, a breakpoint hit through the `launch.json` mapping, and `down` | Linux with Docker, in the [experiment run](https://github.com/HUMANIAM/WebAcademy/actions/runs/48980875136) | ⏳ Not run: GitHub Actions refused to start jobs because of the account's billing |
+| Setup, tests, file ownership, the guard with a second clone, `run` with live reload, a breakpoint hit through the `launch.json` mapping, and `down` | Linux with Docker, in the experiment run | ⏳ Not run: GitHub Actions refused to start jobs because of the account's billing |
 | The same flow on every PR | The `Sajelly dev container` CI job | ⏳ Waiting for GitHub Actions |
 
 **Gaps.** The cycle 1 changes have not yet run with Docker. Docker Desktop on
