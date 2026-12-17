@@ -156,6 +156,6 @@ Use the [task template](planning/templates/task.md) to agree on the outcome and 
 
 ## Quality gates
 
-The [backend CI workflow](../.github/workflows/sajelly-backend-ci.yml) defines the required jobs, triggers and reports. See [tool settings](backend/pyproject.toml) for thresholds and [backend design](backend/docs/design/README.md#5-verification) for tests.
+The [backend CI workflow](.github/workflows/sajelly-backend-ci.yml) defines the required jobs, triggers and reports. See [tool settings](backend/pyproject.toml) for thresholds and [backend design](backend/docs/design/README.md#5-verification) for tests.
 
 Run `./sajelly-cli test` from `Sajelly/` using [Docker](.devcontainer/README.md). The other gates run in CI. Before approval, check that every required job passed on the latest revision. Fix failures and rerun the checks. Report skipped tests and missing or cancelled checks as unverified.
