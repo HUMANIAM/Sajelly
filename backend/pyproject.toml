@@ -1,0 +1,115 @@
+# How Sajelly is built, installed, and checked.
+# Runtime dependencies start the backend; optional groups support tests and checks.
+
+# Build an installable wheel or source distribution in an isolated environment.
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+# Backend identity and the dependencies needed to run the health foundation.
+[project]
+name = "sajelly"
+version = "0.1.0"
+description = "Sajelly backend application."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.165.1,<1",  # Typed HTTP application and routing; ships its agent skill.
+    # TODO: remove once FastAPI supports opentelemetry-api 1.46; its telemetry calls
+    # get_logger() with arguments 1.46 no longer accepts.
+    "opentelemetry-api<1.46",
+    "uvicorn>=0.54,<1",  # ASGI server used to start the installed backend.
+    "python-multipart>=0.0.20,<1",  # Reads recordings sent as form uploads.
+    "av>=18.1,<19",  # Decodes WebM recordings; the tests also generate theirs with it.
+]
+
+# Install only the extras needed, for example: pip install ".[test]".
+[project.optional-dependencies]
+test = [
+    "httpx2>=2.16.2,<3",  # HTTP client used by FastAPI/Starlette's TestClient.
+    "pytest>=9,<10",  # Discovers and runs the tests at every level.
+    "pytest-cov>=7.1,<8",  # Collects application coverage during pytest runs.
+]
+quality = [  # Optional tools for local checks and the separate CI slice.
+    "bandit>=1.8,<2",  # Scans Python code; Python 3.11 already reads TOML.
+    "mypy>=2.4,<3",  # Checks type annotations before the application runs.
+    "pip-audit>=2.10,<3",  # Checks dependencies for known vulnerabilities.
+    "ruff>=0.16,<0.17",  # Lints and formats Python source and tests.
+]
+
+# Package the application in src/ and its feature packages.
+[tool.setuptools.packages.find]
+include = ["src", "src.*"]
+
+# Install with python -m pip install -r requirements-dev.txt for development.
+# CI uses a regular install of ".[test]" to test the built package.
+# From backend/, use python -I -m pytest to exercise the installed application.
+# Only test/ is added to the import path, for test-owned helpers.
+[tool.pytest.ini_options]
+testpaths = ["test"]  # Discover tests outside the production package.
+pythonpath = ["test"]  # Import test helpers without adding the checkout root.
+markers = [
+    "requirement(id): associate a test with a system requirement ID, such as IMG-007",
+    "id(value): assign a unique test case ID, such as TC-HEALTH-001",
+]
+addopts = [
+    "-ra",  # Summarize non-passing test outcomes.
+    "--import-mode=importlib",  # Import test files without adding their folders to sys.path.
+    "--strict-config",  # Treat invalid pytest configuration as an error.
+    "--strict-markers",  # Catch misspelled or undeclared test markers.
+    "--cov",  # Measure coverage of the installed package selected below.
+    "--cov-report=term-missing",  # Show uncovered application lines.
+]
+
+# Measure the imported production package, including both sides of branches.
+[tool.coverage.run]
+branch = true
+source_pkgs = ["src"]  # Resolve src as an imported package, not a checkout directory.
+
+[tool.coverage.report]
+fail_under = 90  # A test run fails if application coverage falls below 90%.
+# A documented contract whose behavior is not written yet is not untested code.
+exclude_also = ["raise NotImplementedError"]
+show_missing = true
+skip_covered = true
+
+[tool.coverage.html]
+skip_covered = false
+
+# Apply the same lint and formatting rules to production code and tests.
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+src = ["src", "test"]
+
+[tool.ruff.lint]
+select = [
+    "B",  # Likely bugs and risky patterns.
+    "E4",  # Import placement.
+    "E7",  # Statement correctness.
+    "E9",  # Syntax and runtime errors.
+    "F",  # Undefined names and unused imports.
+    "I",  # Import ordering.
+    "RUF",  # Ruff-specific checks.
+    "SIM",  # Simpler equivalent code.
+    "UP",  # Python 3.11-compatible syntax.
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+# Scan shipped code, excluding tests; run: bandit -c pyproject.toml -r src.
+# No [toml] extra is needed on the project's Python >=3.11 runtime.
+[tool.bandit]
+exclude_dirs = ["test"]
+
+# Strict type checking covers the application, design declarations, and tests.
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "test"]
+mypy_path = "src"
+strict = true
+pretty = true
+show_error_codes = true
+warn_unused_configs = true

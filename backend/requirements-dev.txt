@@ -1,0 +1,3 @@
+# Strict editable installation for local development.
+-e .[test] --config-settings editable_mode=strict
+debugpy  # Used by ./sajelly-cli debug.
