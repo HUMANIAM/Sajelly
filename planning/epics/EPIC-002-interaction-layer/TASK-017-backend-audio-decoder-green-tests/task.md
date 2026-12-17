@@ -33,9 +33,9 @@ Other backend capabilities and frontend behavior are outside this task.
 
 ## Delivery
 
-- [PR #131](https://github.com/HUMANIAM/WebAcademy/pull/131).
-- [CI at fe4ce27](https://github.com/HUMANIAM/WebAcademy/actions/runs/48589944641): 42 tests passed, 98.28% coverage; all five jobs passed.
-- [Final GREEN review](https://github.com/HUMANIAM/WebAcademy/pull/131#pullrequestreview-6283747988).
+- [PR #131](https://github.com/HUMANIAM/Sajelly/commit/580fc28992cc908bb8ac6ba444f95a36bdc0bcb5).
+- CI at 1b45768: 42 tests passed, 98.28% coverage; all five jobs passed.
+- Final GREEN review.
 - [Verification report](../TASK-016-backend-red-tests/verification-report.md).
 
-Task completion accepted by the Contributor; [#131 merged](https://github.com/HUMANIAM/WebAcademy/commit/4907222741cbffaa8f51e0d47efebbfc364cef53). Current decoder traceability: [AUDIO-001](../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording); VOICE-005 remains the recording acceptance policy. Native decoder memory is not measured. Mid-stream format-change error handling remains a follow-up before HTTP exposure.
+Task completion accepted by the Contributor; [#131 merged](https://github.com/HUMANIAM/Sajelly/commit/580fc28992cc908bb8ac6ba444f95a36bdc0bcb5). Current decoder traceability: [AUDIO-001](../../../../docs/requirements/audio_decoder.md#audio-001--decode-a-recording); VOICE-005 remains the recording acceptance policy. Native decoder memory is not measured. Mid-stream format-change error handling remains a follow-up before HTTP exposure.

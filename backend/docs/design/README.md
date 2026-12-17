@@ -24,7 +24,7 @@ The backend connects voice interaction, audio decoding, speech interpretation an
 
 ### Persistence models
 
-- **SQLModel first.** Declare tables and their fields with SQLModel, as the WebAcademy backend does in its `model.py` files.
+- **SQLModel first.** Declare tables and their fields with SQLModel.
 - **SQLAlchemy only for what SQLModel lacks.** SQLModel is a layer over SQLAlchemy. Use SQLAlchemy directly only for a capability SQLModel does not offer, such as a check constraint, and only in the model that needs it.
 
 ### FastAPI routes
@@ -34,4 +34,4 @@ The backend connects voice interaction, audio decoding, speech interpretation an
 
 ## 📚 Previous design
 
-[Earlier combined backend design](https://github.com/HUMANIAM/WebAcademy/blob/bfdd7338c29a8ba74119ebf906296bdff38882b7/Sajelly/backend/docs/design/README.md) preserves the previous HTTP, storage and interaction proposals and diagrams. Use it as historical reference, not as the current contract. The owning requirements and component designs take precedence.
+[Earlier combined backend design](https://github.com/HUMANIAM/Sajelly/blob/94361f45d1bb22c4cc35ffda9ab7f00aeae2f514/backend/docs/design/README.md) preserves the previous HTTP, storage and interaction proposals and diagrams. Use it as historical reference, not as the current contract. The owning requirements and component designs take precedence.

@@ -135,5 +135,5 @@ under `features/auth/` plus `ui/Login.tsx`.
 
 [Submission/extraction sequences](diagrams/sequences-intake.md) cover success and
 recovery. Correction and financial saving are subsequent review contracts; their
-[original complete context](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd/Sajelly/ai_assistant/features/notebook-import/design.md#transactions-locks-extraction-and-recovery)
+[original complete context](https://github.com/HUMANIAM/Sajelly/blob/3458539/ai_assistant/features/notebook-import/design.md#transactions-locks-extraction-and-recovery)
 remains available without linking to absent later-slice local files.

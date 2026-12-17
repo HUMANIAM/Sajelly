@@ -4,9 +4,9 @@ Current work: `TASK-002-resolve-import-readiness` and
 `TASK-003-design-notebook-import`. Date: 2026-11-06.
 Status: Phase 2 readiness decisions; detailed design is split into dependent review slices.
 Branch: `TASK-003-design-notebook-import`.
-Readiness PR: [#12](https://github.com/HUMANIAM/WebAcademy/pull/12).
-Planning PR: [#11](https://github.com/HUMANIAM/WebAcademy/pull/11).
-Parent: [Sajelly import PR #10](https://github.com/HUMANIAM/WebAcademy/pull/10).
+Readiness PR: [#12](https://github.com/HUMANIAM/Sajelly/commit/83597cb7e0a47cb8718de3aa46b86a68afd923dd).
+Planning PR: [#11](https://github.com/HUMANIAM/Sajelly/commit/5ac39a781718971a62048c656e3a4e76cdeefd81).
+Parent: [Sajelly import PR #10](https://github.com/HUMANIAM/Sajelly/commit/46c745f25f27760d8ca3f81ac2973e680df12332).
 
 ## Clarified problem
 
@@ -20,7 +20,7 @@ between design and implementation, and approval before merge, still apply.
 
 The [epic](../README.md)
 indexes the exact supplied sources. Source baseline: parent commit
-`8c232cea9fdb5978073740f03664ba0ec2771624`. Legacy `EP-05` is mapped to the
+`46c745f25f27760d8ca3f81ac2973e680df12332`. Legacy `EP-05` is mapped to the
 existing directory ID `EPIC-001`; its original feature file described epic-wide
 scope and is now narrowed into the first of three feature records.
 

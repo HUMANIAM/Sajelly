@@ -59,4 +59,4 @@ publishes the API (8000) and debugger (5678) only on the host loopback address.
 On Linux it matches your user and group IDs so generated files belong to you.
 
 If a command fails, include the command and error in a
-[GitHub issue](https://github.com/HUMANIAM/WebAcademy/issues/new).
+[GitHub issue](https://github.com/HUMANIAM/Sajelly/issues/new).

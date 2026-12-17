@@ -13,7 +13,7 @@ Keep the Speech Model provider-neutral and stateless from Sajelly's perspective.
 
 ## 🤝 Handover to Designer
 
-Recover the relevant contracts from [closed PR #127](https://github.com/HUMANIAM/WebAcademy/pull/127) at [4e2decc](https://github.com/HUMANIAM/WebAcademy/tree/4e2decc0b232cddda6fb54c79adacb86ca5a085c/Sajelly/backend/src/speech_entry), including the implemented scripted stub and provider interface/adapter skeleton. Align them with the current requirements rather than reintroducing the entire PR.
+Recover the relevant contracts from closed PR #127 at [c0a49e0](https://github.com/HUMANIAM/Sajelly/tree/c0a49e01b376a011dc6fa985acc402e6defcccbc/backend/src/speech_entry), including the implemented scripted stub and provider interface/adapter skeleton. Align them with the current requirements rather than reintroducing the entire PR.
 
 Use Speech Model terminology for interfaces, adapters, settings and failures. Define the concrete request/response, structured note and stated-amount representation, voice configuration, usable output and error contracts in low-level design. Keep the existing decoder boundary. The stub's scripted responses and request recording can be reused; its placeholder audio is not evidence of playable speech.
 
@@ -30,4 +30,4 @@ Test design, executable changes, provider evaluation, privacy and access control
 
 ## 🔗 PR
 
-Architecture refinement is in [PR #160](https://github.com/HUMANIAM/WebAcademy/pull/160). The contributor accepted the architecture subject to the final diagram-label corrections. Low-level design follows in a separate PR under TASK-023 after #160 merges. Independent agent review was not performed.
+Architecture refinement is in [PR #160](https://github.com/HUMANIAM/Sajelly/commit/d7232899811558bf29e415ccf48f40bc2ad8b562). The contributor accepted the architecture subject to the final diagram-label corrections. Low-level design follows in a separate PR under TASK-023 after #160 merges. Independent agent review was not performed.

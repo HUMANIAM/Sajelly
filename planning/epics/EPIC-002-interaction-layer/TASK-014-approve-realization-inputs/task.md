@@ -81,7 +81,7 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 - **Other evidence:**
   - each acceptance criterion checked against the merged text, with links
   - relative links resolve
-  - every PR body matches the [PR guide](https://github.com/HUMANIAM/WebAcademy/blob/af36021cea9d55f74cab288d1ba93d96d1c10f9f/Sajelly/ai_assistant/guides/pr_description_guide.md)
+  - every PR body matches the [PR guide](https://github.com/HUMANIAM/Sajelly/blob/89f51e89e5d61f18731cf546e97aca37ba52953e/ai_assistant/guides/pr_description_guide.md)
 
 ## Definition of Done
 
@@ -95,8 +95,8 @@ In addition, the review-only Confirm has no acceptance condition yet ([analysis]
 ## Delivery
 
 - **PRs:**
-  - Intent reconciliation: [#101](https://github.com/HUMANIAM/WebAcademy/pull/101). The Contributor approved the intent on 2026-11-28.
-  - Confirm acceptance condition and the `issues` answer: [#102](https://github.com/HUMANIAM/WebAcademy/pull/102). Both are in [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback); `drafts.md` is unchanged.
-  - Architecture review: [#103](https://github.com/HUMANIAM/WebAcademy/pull/103). The review found no architectural change and routes three design items to TASK-015. The Contributor signed off the architecture on 2026-11-30 ([PR conversation](https://github.com/HUMANIAM/WebAcademy/pull/103)).
-- **Verification evidence:** documentation only. Each PR records its link checks and a passing `sajelly-backend-ci` run: [#102](https://github.com/HUMANIAM/WebAcademy/actions/runs/46403652957), [#103](https://github.com/HUMANIAM/WebAcademy/actions/runs/46405276597).
-- **Notes / decisions:** Your review of #102 moved the slice exclusion out of VOICE-007 and into the analysis, and added review-cycle logging and the Role line to the [PR guide](https://github.com/HUMANIAM/WebAcademy/blob/af36021cea9d55f74cab288d1ba93d96d1c10f9f/Sajelly/ai_assistant/guides/pr_description_guide.md). Done on 2026-11-30.
+  - Intent reconciliation: [#101](https://github.com/HUMANIAM/Sajelly/commit/a50c84753f3663e693b5cddbc92ed46469eb32a6). The Contributor approved the intent on 2026-11-28.
+  - Confirm acceptance condition and the `issues` answer: [#102](https://github.com/HUMANIAM/Sajelly/commit/4cc93bfe1e31732d096991fe0549404c940e2ac1). Both are in [VOICE-007](../../../../docs/requirements/voice_interaction.md#voice-007--spoken-review-and-feedback); `drafts.md` is unchanged.
+  - Architecture review: [#103](https://github.com/HUMANIAM/Sajelly/commit/47b14532d38a465519570825dd6b7efee322684d). The review found no architectural change and routes three design items to TASK-015. The Contributor signed off the architecture on 2026-11-30 ([PR conversation](https://github.com/HUMANIAM/Sajelly/commit/47b14532d38a465519570825dd6b7efee322684d)).
+- **Verification evidence:** documentation only. Each PR records its link checks and a passing `sajelly-backend-ci` run: #102, #103.
+- **Notes / decisions:** Your review of #102 moved the slice exclusion out of VOICE-007 and into the analysis, and added review-cycle logging and the Role line to the [PR guide](https://github.com/HUMANIAM/Sajelly/blob/89f51e89e5d61f18731cf546e97aca37ba52953e/ai_assistant/guides/pr_description_guide.md). Done on 2026-11-30.

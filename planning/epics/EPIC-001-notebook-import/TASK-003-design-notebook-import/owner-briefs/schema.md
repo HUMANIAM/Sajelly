@@ -5,7 +5,7 @@ Sajelly design contracts already exist.
 
 - **Scope/files:** auth, import and ledger DTO modules under
   `Sajelly/backend/src/sajelly/`; consume the reviewed design contract and
-  [verification matrix](https://github.com/HUMANIAM/WebAcademy/blob/3f2e5dd5822fd8b955c222f41b3ff58cc4c8b89a/Sajelly/ai_assistant/features/notebook-import/design-verification.md).
+  [verification matrix](https://github.com/HUMANIAM/Sajelly/blob/3458539035156620b3780bc5072c229fc243c920/ai_assistant/features/notebook-import/design-verification.md).
   Proposed files: `auth/schema.py`, `notebook_import/schema.py`, `ledger/schema.py`.
 - **Inspect first:** Sajelly's [foundation DTOs](../notebook_import_design/foundation.py),
   [extraction DTOs](../notebook_import_design/extraction.py),
