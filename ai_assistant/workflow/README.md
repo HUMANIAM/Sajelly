@@ -1,6 +1,6 @@
 # 🗺️ Zorba Workflow
 
-Work starts from human intent, moves through planning, design and realization, and returns to the contributor with evidence. The author chooses the [execution mode](../README.md#execution-modes).
+Work starts from human intent and returns to the contributor with evidence. [Zorba](../roles/zorba.md) agrees the task, activity, relevant roles and [execution mode](../README.md#execution-modes) with the contributor. The overview is the complete production workflow, not a mandatory sequence for every activity.
 
 ## 🔄 Workflow overview
 
@@ -80,7 +80,7 @@ Express intent as the client, contribute as an engineer, and review and accept t
 
 ### 🌱 Intent and plan
 
-Any specialist can [clarify intent](../roles/intent_clarification.md) with the author. Break the work into steps, show what comes first and how to verify the result.
+[Zorba](../roles/zorba.md) owns intent and task agreement; specialists can help. Agree the smallest scope and the evidence needed to satisfy both the contributor and the engineers.
 
 | Project knowledge or plans | Activity records |
 |---|---|
@@ -160,7 +160,7 @@ Make software reproducible, deliverable and reliable in operation.
 
 ## 🤝 How we work
 
-We build software together, one reviewed contribution at a time. Start from the approved intent, reuse existing knowledge and involve only the roles needed. Each role hands over its contribution to the next, using the [handover](../contribution/handover.md) where applicable.
+We build software together, one reviewed contribution at a time. Start from the approved intent and task, reuse existing knowledge and involve only the roles needed. Select phases by activity and risk. The production workflow below applies where needed; an isolated experiment can use existing design, direct realization and a concise observation or smoke check instead of new formal artifacts. Do not integrate experimental work into production without a new agreed scope and applicable verification. Each role hands over its contribution to the next, using the [handover](../contribution/handover.md) where applicable.
 
 ### 📝 Planning: agree on the promise
 
@@ -184,7 +184,7 @@ Independent subsystem paths can proceed against agreed contracts. Verify their c
 
 After contributor acceptance and authorization, Merer enables delivery and operation. Feedback from real use becomes the next intent.
 
-Follow [one phase per review](../guides/README.md#one-phase-per-review) and the [review loop](../contribution/README.md). Rekhmire can independently assess work throughout; self-review is not approval. Return unresolved decisions to their [owners](../guides/engineering_questions.md). Questions and exploration need no activity artifacts.
+Follow [one phase per review](../guides/README.md#one-phase-per-review) and the [review loop](../contribution/README.md). Rekhmire can independently assess work throughout; self-review is not approval. Return unresolved decisions to their [owners](../guides/engineering_questions.md). Questions and informal exploration need no activity artifacts; an experiment that changes artifacts follows the activity contract.
 
 ## 🙋 How to contribute
 

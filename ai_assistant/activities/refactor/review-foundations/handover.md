@@ -15,9 +15,9 @@ Integrate reusable improvements separately from Speech Model test design.
 
 | Capability | Change |
 |---|---|
-| 📁 Shared test data | **📁 Project**<br>Move eight existing files without changing contents. Update existing references.<br>🟡 [backend/test/data](../../../../backend/test/data/)<br>🟡 [Speech Model requirements](../../../../docs/requirements/speech_model.md), [voice interaction requirements](../../../../docs/requirements/voice_interaction.md)<br>🟡 [Experiment guide](../../feature/interaction-layer/experiments/README.md), [evaluator](../../feature/interaction-layer/experiments/evaluate.py) |
+| 📁 Shared test data | **📁 Project**<br>Move eight existing files without changing contents. Update existing references.<br>🟡 [backend/test/data](../../../../backend/test/data/)<br>🟡 [Speech Model requirements](../../../../docs/requirements/speech_model.md), [voice interaction requirements](../../../../docs/requirements/voice_interaction.md)<br>🟡 [Experiment guide](../../../../planning/epics/EPIC-002-interaction-layer/TASK-014-approve-realization-inputs/experiments/README.md), [evaluator](../../../../planning/epics/EPIC-002-interaction-layer/TASK-014-approve-realization-inputs/experiments/evaluate.py) |
 | 🔎 Review communication | **🤖 AI assistant**<br>Verdict first; concise, actionable findings.<br>🟡 [Reviewer](../../../roles/reviewer.md) |
-| 📋 Completion checks | **🤖 AI assistant**<br>Clear task outcomes, common Definition of Done, scope-specific self-review.<br>🟡 [Task template](../../../../planning/task_template.md), [Handover](../../../contribution/handover.md) |
+| 📋 Completion checks | **🤖 AI assistant**<br>Clear task outcomes, common Definition of Done, scope-specific self-review.<br>🟡 [Task template](../../../../planning/templates/task.md), [Handover](../../../contribution/handover.md) |
 
 **Depends On:** none.
 
@@ -31,7 +31,7 @@ Integrate reusable improvements separately from Speech Model test design.
 
 ## 🚦 Quality gates
 
-[Quality gate contract](../../../guides/quality_gates.md). Last observed parent contribution: five failed gates; contributor reports billing issue, cause not independently verified. Current gates appear in the published PR.
+[Quality gate contract](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md). Last observed parent contribution: five failed gates; contributor reports billing issue, cause not independently verified. Current gates appear in the published PR.
 
 ## 🔗 Review
 

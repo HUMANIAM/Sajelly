@@ -47,9 +47,9 @@ The project’s agent entry files point here. This registration connects only th
 
 ## 📁 Project registration
 
-Keep plans in [Planning](planning/) and project records under [Activities](ai_assistant/activities/) in `<category>/<name>/`. For reviews, use the descriptive part of the contribution branch as the name.
+Keep epic work in [Planning](planning/README.md#folder-layout) under `epics/EPIC-xxx-name/TASK-xxx-name/`. The activity name belongs in task metadata. [Earlier records](ai_assistant/activities/) remain at their existing paths until moved. For reviews, use the descriptive part of the contribution branch as the name.
 
-Use Sajelly’s [epic](planning/epic_template.md) and [task](planning/task_template.md) templates.
+Use Sajelly’s [templates](planning/templates/README.md) for intent, epics, tasks, verification reports, role messages, handovers and reviews.
 
 In a shared activity, prefix frontend artifacts with `frontend-` (for example, `frontend-verification-report.md`). Unprefixed artifacts are shared or belong to the backend.
 
@@ -61,7 +61,7 @@ In a shared activity, prefix frontend artifacts with `frontend-` (for example, `
 | [📐 Designer](ai_assistant/roles/design.md) | [Backend design](backend/docs/design/), [Frontend documentation](frontend/docs/) |
 | [🧪 Tester](ai_assistant/roles/testing.md) | [Requirements](docs/requirements/), [Tests](backend/test/) |
 | [⚙️ Realization Engineer](ai_assistant/roles/realization.md) | [Source](backend/src/), [Tests](backend/test/), [Configuration](backend/pyproject.toml) |
-| [🚀 DevOps Engineer](ai_assistant/roles/devops.md) | [Backend configuration](backend/pyproject.toml), [Quality gates](README.md#quality-gates) |
+| [🚀 DevOps Engineer](ai_assistant/roles/devops.md) | [Development environment](.devcontainer/README.md), [Quality gates](README.md#quality-gates), [Backend configuration](backend/pyproject.toml), [CI](../.github/workflows/sajelly-backend-ci.yml) |
 
 Follow the registered engineering knowledge and the relevant project artifacts for each activity.
 

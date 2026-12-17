@@ -19,7 +19,7 @@ Review and merge in order. Each dependent draft targets its predecessor.
 ## ✅ Definition of Done
 
 - [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/97baaa6ea6aed3f9f0b4423a7bb842f61bf1ddda/Sajelly/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.
 - [x] Reusable Zorba guidance resolves without the Sajelly project tree.

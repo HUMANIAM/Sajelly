@@ -16,7 +16,7 @@ Register any project with Zorba so each specialist can find its artifacts.
 | Capability | Change |
 |---|---|
 | 🧭 Initialization | **🤖 AI assistant**<br>🟢 [Skill](../../../skills/zorba-init/SKILL.md) and [template](../../../skills/zorba-init/templates/ZORBA.md)<br>🟡 [Command index](../../../README.md#commands) |
-| 📋 Planning | **📁 Project**<br>🟡 [Planning directory](../../../../planning/) renamed; existing epics, tasks and templates preserved; references updated.<br>🟢 [TASK-031](../../../../planning/tasks/TASK-031-zorba-init.md) follows the [task template](../../../../planning/task_template.md). |
+| 📋 Planning | **📁 Project**<br>🟡 [Planning directory](../../../../planning/) renamed; existing epics, tasks and templates preserved; references updated.<br>🟢 [TASK-031](../../../../planning/tasks/TASK-031-zorba-init.md) follows the [task template](../../../../planning/templates/task.md). |
 | 🔍 Review | **🤖 AI assistant**<br>🟡 [Shared review format](../../../roles/reviewer.md#review-format), [handover](../../../contribution/handover.md#-self-review) and [tracker](../../../contribution/README.md#-review-tracker) put the recommendation and finding counts first. |
 | 📁 Registration | **📁 Project**<br>🟡 [Sajelly/ZORBA.md](../../../../ZORBA.md) maps roles to actual project paths and restores the colored assistant-to-knowledge diagram. Existing agent entry files remain unchanged. |
 
@@ -41,7 +41,7 @@ Register any project with Zorba so each specialist can find its artifacts.
 
 ## 🚦 Quality gates
 
-[Quality gate contract](../../../guides/quality_gates.md). Current CI evidence is reported in the published PR.
+[Quality gate contract](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md). Current CI evidence is reported in the published PR.
 
 ## 🔗 Review
 

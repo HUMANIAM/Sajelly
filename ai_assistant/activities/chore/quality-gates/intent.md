@@ -46,7 +46,7 @@ approach.
 
 - [Engineering activity contract](../../roles/engineering_activity.md)
 - [Backend architecture](../../../backend/docs/architecture/README.md)
-- [Quality-gate instructions](../../guides/quality_gates.md)
+- [Quality-gate instructions](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md)
 
 ## Changeset intentions
 
