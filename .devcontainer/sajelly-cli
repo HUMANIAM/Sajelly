@@ -1,0 +1,227 @@
+#!/usr/bin/env bash
+# Run Sajelly development commands from the host. Start reading at main below.
+set -euo pipefail
+
+readonly container=sajelly-dev
+readonly image=sajelly-dev:local
+script_path=$(realpath "${BASH_SOURCE[0]}")
+project_dir=$(dirname "$(dirname "$script_path")")
+
+# Show the commands available from the Sajelly project root.
+usage() {
+    cat <<'HELP'
+Usage: ./sajelly-cli COMMAND [TARGET]
+
+  setup [back|front]   Build the dev container and prepare the project
+  test  [back|front]   Run all available tests or just the selected suite
+  run   [back|front]   Start the development server with live reload
+  debug [back|front]   Start the server for debugger attachment on port 5678
+  down                 Remove the shared dev container and its image
+
+Only the backend is available today. "setup dev" also works.
+HELP
+}
+
+# Reject invalid arguments before contacting Docker.
+invalid_command() {
+    usage >&2
+    exit 2
+}
+
+# The frontend currently contains design files only.
+require_backend_target() {
+    case ${1-back} in
+        back) return ;;
+        front)
+            echo 'Sajelly has no frontend application or tests yet.' >&2
+            exit 1
+            ;;
+        *) invalid_command ;;
+    esac
+}
+
+# Docker lifecycle
+
+# Use one named environment; never remove a container that we do not own.
+find_container() {
+    docker container ls -a --filter "name=^/${container}$" --format '{{.Names}}'
+}
+
+container_checkout() {
+    docker container inspect --format '{{with index .Config.Labels "org.sajelly.checkout"}}{{.}}{{end}}' "$container"
+}
+
+require_managed_container() {
+    if [[ -z $1 ]]; then
+        echo 'A container named sajelly-dev already exists but is not managed by sajelly-cli.' >&2
+        exit 1
+    fi
+}
+
+# Match Linux file ownership to the contributor, including under sudo.
+configure_host_ids() {
+    local contributor_uid=${SUDO_UID:-$UID}
+    if [[ $(uname -s) == Linux && $contributor_uid != 0 ]]; then
+        export HOST_UID="${HOST_UID:-$contributor_uid}"
+        export HOST_GID="${HOST_GID:-${SUDO_GID:-$(id -g)}}"
+    fi
+}
+
+# Build before replacing the environment so a failed build leaves it intact.
+prepare_container() {
+    local existing owner current_image desired_image mount_dir
+    existing=$(find_container)
+    if [[ -n $existing ]]; then
+        owner=$(container_checkout)
+        require_managed_container "$owner"
+    fi
+
+    configure_host_ids
+    docker build -t "$image" \
+        --build-arg "HOST_UID=${HOST_UID:-1000}" \
+        --build-arg "HOST_GID=${HOST_GID:-1000}" \
+        -f "$project_dir/.devcontainer/Dockerfile" "$project_dir"
+
+    if [[ -n $existing ]]; then
+        current_image=$(docker container inspect --format '{{.Image}}' "$container")
+        desired_image=$(docker image inspect --format '{{.Id}}' "$image")
+        if [[ $owner == "$project_dir" && $current_image == "$desired_image" ]]; then
+            if [[ $(docker container inspect --format '{{.State.Running}}' "$container") != true ]]; then
+                docker start "$container"
+            fi
+            return
+        fi
+        docker rm -f "$container"
+    fi
+
+    # Git Bash needs a Windows host path and must not rewrite container paths.
+    mount_dir=$project_dir
+    if command -v cygpath >/dev/null 2>&1; then
+        mount_dir=$(cygpath -am "$project_dir")
+    fi
+
+    # Share the checkout and expose the API and debugger only to the host.
+    MSYS_NO_PATHCONV=1 docker run -d --init --name "$container" \
+        --label "org.sajelly.checkout=$project_dir" \
+        --mount "type=bind,source=$mount_dir,target=/workspaces/Sajelly" \
+        -p 127.0.0.1:8000:8000 \
+        -p 127.0.0.1:5678:5678 \
+        "$image"
+}
+
+# Reject commands from another checkout, including when its container is stopped.
+require_this_checkout() {
+    local action=$1 existing owner
+    existing=$(find_container)
+    if [[ -z $existing ]]; then
+        if [[ $action == down ]]; then
+            echo 'No dev container to remove.'
+            exit 0
+        fi
+        echo 'Start the dev container with ./sajelly-cli setup.' >&2
+        exit 1
+    fi
+    owner=$(container_checkout)
+    require_managed_container "$owner"
+    if [[ $owner != "$project_dir" ]]; then
+        echo 'The dev container belongs to another checkout. Run the command there or use ./sajelly-cli setup here to switch.' >&2
+        exit 1
+    fi
+    if [[ $action != down && $(docker container inspect --format '{{.State.Running}}' "$container") != true ]]; then
+        echo 'Start the dev container with ./sajelly-cli setup.' >&2
+        exit 1
+    fi
+}
+
+# Keep the server interactive for Ctrl+C when running in a terminal.
+exec_server() {
+    if [[ -t 0 && -t 1 ]]; then
+        docker exec -it "$container" "$@"
+    else
+        docker exec "$container" "$@"
+    fi
+}
+
+# Install the mounted Python package, refreshing module links after a pull.
+install_backend() {
+    docker exec "$container" python -m pip install \
+        --quiet --disable-pip-version-check -r requirements-dev.txt
+}
+
+# Tests and servers need the current checkout and its latest dependencies.
+prepare_backend() {
+    require_backend_target "$@"
+    require_this_checkout running
+    install_backend
+}
+
+# Commands
+
+# Build the shared container, then compile and import the installed backend.
+setup_command() {
+    # Keep the original setup dev command working for contributors and CI.
+    if [[ ${1-} != dev ]]; then
+        require_backend_target "$@"
+    fi
+
+    prepare_container
+    install_backend
+    docker exec "$container" python -m compileall -q src
+    docker exec "$container" python -I -c 'from src.app import app'
+    echo 'Sajelly is ready. Run ./sajelly-cli test.'
+}
+
+# With no target, run every available suite and report what was skipped.
+test_command() {
+    prepare_backend "$@"
+    if (( $# == 0 )); then
+        echo 'Skipping frontend tests (no suite yet).'
+    fi
+    docker exec "$container" python -I -m pytest
+}
+
+# Start the backend HTTP server and reload it when the source changes.
+run_command() {
+    prepare_backend "$@"
+    echo 'Open http://127.0.0.1:8000/api/health. Press Ctrl+C to stop.'
+    exec_server python -m uvicorn src.app:app --host 0.0.0.0 --reload
+}
+
+# Keep one server process so the debugger stays attached across requests.
+debug_command() {
+    prepare_backend "$@"
+    echo 'Attach your debugger to 127.0.0.1:5678. Press Ctrl+C to stop.'
+    exec_server python -m debugpy --listen 0.0.0.0:5678 \
+        -m uvicorn src.app:app --host 0.0.0.0
+}
+
+# Remove this checkout's container and local image.
+down_command() {
+    (( $# == 0 )) || invalid_command
+    require_this_checkout down
+    docker rm -f "$container"
+    docker image rm "$image"
+    echo 'Removed the dev container and its image. Your checkout is unchanged.'
+}
+
+# Dispatch the command and pass its optional target to the handler.
+main() {
+    (( $# == 1 || $# == 2 )) || invalid_command
+    local command=$1
+    shift
+
+    case $command in
+        setup) setup_command "$@" ;;
+        test)  test_command "$@" ;;
+        run)   run_command "$@" ;;
+        debug) debug_command "$@" ;;
+        down)  down_command "$@" ;;
+        -h|--help)
+            (( $# == 0 )) || invalid_command
+            usage
+            ;;
+        *) invalid_command ;;
+    esac
+}
+
+main "$@"

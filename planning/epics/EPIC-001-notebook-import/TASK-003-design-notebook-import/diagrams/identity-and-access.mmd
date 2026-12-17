@@ -1,0 +1,93 @@
+---
+config:
+  theme: base
+  fontSize: 20
+  fontFamily: "Arial, sans-serif"
+  htmlLabels: false
+  markdownAutoWrap: false
+  themeCSS: ".edgeTerminals { font-size: 20px !important; }"
+  themeVariables:
+    background: "#ffffff"
+    primaryColor: "#f1f5f9"
+    primaryTextColor: "#111827"
+    primaryBorderColor: "#475569"
+    lineColor: "#475569"
+    textColor: "#111827"
+    fontFamily: "Arial, sans-serif"
+    fontSize: "20px"
+  class:
+    useMaxWidth: false
+    nodeSpacing: 24
+    rankSpacing: 36
+---
+classDiagram
+  direction TB
+
+  %% Identity and access: SYS-002, SYS-003; architecture §2/§4
+  %% Selected members; full signatures and fields are in the linked design-only Python definitions.
+
+  class User {
+    <<snapshot>>
+    UUID id
+    str username
+    str password_hash
+    bool enabled
+  }
+
+  class UserRoleGrant {
+    <<snapshot>>
+    UUID user_id
+    Responsibility responsibility
+  }
+
+  class AuthSession {
+    <<snapshot>>
+    UUID user_id
+    str secret_hash
+    datetime expires_at
+  }
+
+  class Actor {
+    <<snapshot>>
+    UUID user_id
+    FrozenSet~Responsibility~ responsibilities
+  }
+
+  class AuthRepository {
+    <<interface>>
+    +find_user(...) User?
+    +find_session(...) AuthSession?
+    +insert_session(...) AuthSession
+    +revoke_session(...) None
+  }
+
+  class AuthService {
+    <<interface>>
+    +login(...) AuthenticatedSession
+    +current_actor(...) Actor
+    +logout(...) None
+  }
+
+  class Settings {
+    <<snapshot>>
+    str database_url
+    Path private_image_root
+    str trusted_origin
+    str? provider_configuration
+  }
+
+  User "1" --> "0..*" UserRoleGrant : responsibilities
+  User "1" --> "0..*" AuthSession : sessions
+  AuthService --> AuthRepository : identity and sessions
+  AuthService --> Actor : authenticates
+  AuthRepository --> User
+  AuthRepository --> AuthSession
+  AuthService --> Settings
+
+  link User "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-foundation/Sajelly/backend/src/notebook_import_design/foundation.py#L46" "Typed design contract; behavior unimplemented"
+  link UserRoleGrant "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-foundation/Sajelly/backend/src/notebook_import_design/foundation.py#L56" "Typed design contract; behavior unimplemented"
+  link AuthSession "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-foundation/Sajelly/backend/src/notebook_import_design/foundation.py#L64" "Typed design contract; behavior unimplemented"
+  link Actor "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-foundation/Sajelly/backend/src/notebook_import_design/foundation.py#L77" "Typed design contract; behavior unimplemented"
+  link AuthRepository "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-foundation/Sajelly/backend/src/notebook_import_design/foundation.py#L129" "Typed design contract; behavior unimplemented"
+  link AuthService "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-foundation/Sajelly/backend/src/notebook_import_design/foundation.py#L145" "Typed design contract; behavior unimplemented"
+  link Settings "https://github.com/HUMANIAM/WebAcademy/blob/TASK-003-design-notebook-import-foundation/Sajelly/backend/src/notebook_import_design/foundation.py#L22" "Typed design contract; behavior unimplemented"

@@ -1,0 +1,92 @@
+@startuml speech-entry-sequence
+' Start, correct and speak a sale draft by voice. Design: ../README.md.
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+title Sale draft by voice — start, correct, speak
+
+participant Client
+participant "route" as Route
+participant "VoiceInteractionService" as Service
+participant "audio decoder" as Media
+participant "VoiceInteractionStore" as Store
+participant "AudioModel" as Model
+
+== Start: POST /draft  |  Correct: POST /draft/correction ==
+Client -> Route : audio, language, currency [+ voice_interaction_id to correct]
+alt malformed request
+  Route --> Client : 400
+end
+Route -> Service : start(recording)\nor correct(id, recording)
+Service -> Service : validate_recording: encoded size first
+break empty or oversized recording
+  Service --> Route : EmptyRecording / RecordingTooLarge
+  Route --> Client : 422 / 413
+end
+Service -> Media : decode_to(recording.webm, MODEL_AUDIO_FORMAT, MAX_RECORDING_SECONDS)
+note right of Media : Consume normalized frames incrementally.\nReject before accumulating a frame beyond the duration limit.
+break duration exceeded
+  Media --> Service : DecodedDurationExceeded
+  Service --> Route : RecordingTooLong(limit_minutes=MAX_RECORDING_SECONDS / 60)
+  Route --> Client : 422 recording_too_long\ncontext: limit_minutes
+end
+break audio cannot be decoded
+  Media --> Service : UndecodableRecording
+  Service --> Route : UnsupportedRecording
+  Route --> Client : 415
+end
+Media --> Service : DecodedRecording (container, audio)
+break unsupported container
+  Service --> Route : UnsupportedRecording
+  Route --> Client : 415
+end
+Service -> Service : return AudioInput
+opt correct
+  Service -> Store : get_draft(id)
+  alt not in the store
+    Service --> Client : 404
+  end
+  Service -> Store : begin_correction(id, ...)
+  note right of Store : ongoing, at the next revision
+  alt a correction is already ongoing
+    Service --> Client : 409
+  end
+end
+Service -> Model : propose(audio, locale)\nor correct(audio, draft, locale)
+alt unusable reply or provider failure
+  opt correct
+    Service -> Store : fail_correction(id, revision)
+    note right of Store : failed; the draft stays,\nready for the next correction
+  end
+  Service --> Client : 502 (start: nothing kept)
+end
+Service -> Store : open(turn) or complete_correction(id, revision, answer)
+note right of Store : the correction becomes the draft;\nthe draft it replaces becomes corrected
+alt correction cancelled meanwhile
+  Service --> Client : 499 (answer kept, draft unchanged)
+end
+Service --> Client : 200 draft + reply\n(no sale understood: draft null; the reply says what is missing)
+
+== Cancel: POST /draft/correction/cancel {voice_interaction_id} ==
+Client -> Route : voice_interaction_id
+Route -> Service : cancel_correction(id)
+Service -> Store : cancel_correction(id)
+alt an ongoing correction
+  note right of Store : it becomes cancelled; the draft stays
+  Service --> Client : 204
+else none ongoing
+  Service --> Client : 409
+end
+
+== Speak: POST /api/sales/speak {report} ==
+Client -> Route : report
+Route -> Service : speak(report)
+Service -> Model : speak(report)
+alt provider failure
+  Service --> Client : 502
+else
+  Service --> Client : 200 audio/mpeg
+end
+@enduml

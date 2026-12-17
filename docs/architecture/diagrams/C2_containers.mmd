@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph S["Sajelly"]
+        F["📱 Client"]
+        B["⚙️ Backend"]
+        D["🗄️ SQLite"]
+        R["📁 Recording files"]
+    end
+    U["👤 User"]
+    O["☁️ OpenAI"]
+    U --> F
+    F -->|HTTP| B
+    B --> D
+    B --> R
+    B -->|Speech API| O
+    classDef system fill:#e9f2ff,stroke:#3673b9,color:#193c65,stroke-width:2px
+    class F,B system
