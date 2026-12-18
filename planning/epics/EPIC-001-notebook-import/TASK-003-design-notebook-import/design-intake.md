@@ -6,9 +6,9 @@ extraction quality is not established by a typed interface or diagram.
 
 Requirements: `UX-006`, `IMG-001`, `IMG-002`, `IMG-005`, `IMG-006`, `DATA-001`,
 `DATA-006`, `SYS-001`, `SYS-003`.
-Architecture: [Flow D](../../../../ai_assistant/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice),
-[Photo Import Handler and Image Adapter](../../../../ai_assistant/backend/docs/architecture/README.md#4-components-and-responsibilities),
-[AD-04 and AD-09](../../../../ai_assistant/backend/docs/architecture/README.md#7-agreed-architecture-decisions).
+Architecture: [Flow D](https://github.com/HUMANIAM/Sajelly/blob/4ee56187441641e5c874cf0c4c40bdabb74bd0f1/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice),
+[Photo Import Handler and Image Adapter](https://github.com/HUMANIAM/Sajelly/blob/4ee56187441641e5c874cf0c4c40bdabb74bd0f1/backend/docs/architecture/README.md#4-components-and-responsibilities),
+[AD-04 and AD-09](https://github.com/HUMANIAM/Sajelly/blob/4ee56187441641e5c874cf0c4c40bdabb74bd0f1/backend/docs/architecture/README.md#7-agreed-architecture-decisions).
 Typed declarations: [extraction.py](notebook_import_design/extraction.py).
 Shared access/transport: [foundation](design-foundation.md).
 

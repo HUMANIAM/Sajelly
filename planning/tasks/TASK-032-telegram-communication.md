@@ -32,6 +32,6 @@ Sajelly and Zorba are clients, not part of this planning scope. Architecture, de
 - [ ] Expected outcome delivered and verified.
 - [ ] Self-review completed.
 - [ ] [Contribution guide](https://github.com/HUMANIAM/Zorba/blob/main/contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../ai_assistant/guides/quality_gates.md) passed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/6c6a8b0786ea9ff56eaa104cc9a857c0e4b1e4e7/ai_assistant/guides/quality_gates.md) passed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.
