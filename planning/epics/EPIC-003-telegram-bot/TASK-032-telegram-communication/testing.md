@@ -1,21 +1,21 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)
-🧭 **Zorba:** [Menna, Tester](../../../roles/testing.md)
+🧭 **Zorba:** [Menna, Tester](https://github.com/HUMANIAM/Zorba/blob/main/roles/testing.md)
 ⚙️ **Assistant:** [ChatGPT](https://chatgpt.com/)
 
 ## 🎯 Why
 
 Design evidence for the agreed Telegram communication behavior.
 
-**Intent:** [Approved intent](intent.md)
-**Task:** [TASK-032](../../../../planning/tasks/TASK-032-telegram-communication.md)
+**Intent:** [Approved intent](https://github.com/HUMANIAM/Zorba/blob/main/activities/feature/telegram-bot/intent.md)
+**Task:** [TASK-032](task.md)
 
 ## 📦 What
 
 🟢 [Verification report](verification-report.md): 26 planned scenarios, covering all 16 requirement IDs and technical/live checks.
 
-**Depends on:** [#149](https://github.com/HUMANIAM/WebAcademy/pull/149).
+**Depends on:** [#149](https://github.com/HUMANIAM/Sajelly/commit/bd69e8421ff441211795d18231c80e7985fe614a).
 
 ## 🔍 Self-review
 

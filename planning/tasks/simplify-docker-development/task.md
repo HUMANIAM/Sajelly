@@ -12,8 +12,8 @@ Ibrahim approved the agreed changes on 2026-12-14, subject to removal of both re
 
 ## ✅ Definition of Done
 
-- [x] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](../../../../README.md#quality-gates) passed.
+- [x] [Contribution guide](https://github.com/HUMANIAM/Zorba/blob/main/contribution/README.md) followed.
+- [ ] Applicable [quality gates](../../../README.md#quality-gates) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed in persisted form.
 - [x] Compose and project-specific Dev Containers configuration removed.

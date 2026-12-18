@@ -3,7 +3,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)<br>
-<img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Engineering activity](../../../roles/engineering_activity.md)<br>
+<img src="https://github.com/HUMANIAM/Zorba/blob/main/assets/zorba.svg?raw=true" width="20" height="20" alt="🧭"> **Zorba:** [Engineering activity](https://github.com/HUMANIAM/Zorba/blob/main/roles/engineering_activity.md)<br>
 ⚙️ **Assistant:** [Codex](https://openai.com/codex/)
 
 ## 🎯 Why
@@ -28,8 +28,8 @@ Agree on the structure in a small review before migrating Sajelly’s records.
 
 ## ✅ Definition of Done
 
-- [x] [Contribution guide](../../../../README.md#contribution-expectations) followed.
-- [ ] Applicable [quality gates](../../../../README.md#quality-gates) passed.
+- [x] [Contribution guide](../../../README.md#contribution-expectations) followed.
+- [ ] Applicable [quality gates](../../../README.md#quality-gates) passed.
 - [x] Handover clear and reviewable.
 - [ ] Intent and task agreed.
 - [x] This PR adds only the intent, task and handover.
@@ -46,6 +46,6 @@ Checked the three-file diff, local links and matching task and handover checklis
 
 ## 🔗 Review
 
-[PR #199](https://github.com/HUMANIAM/WebAcademy/pull/199) · Awaiting Ibrahim’s review of the intent and plan.
+[PR #199](https://github.com/HUMANIAM/Sajelly/commit/f87c5d49cbda2654a8dbf3b248a006a03a8d0022) · Awaiting Ibrahim’s review of the intent and plan.
 
 Sign-off: [Codex](https://openai.com/codex/) (Zorba, Engineering activity)

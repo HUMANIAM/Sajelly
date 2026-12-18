@@ -1,6 +1,6 @@
 # ✅ Telegram communication verification
 
-[Requirements](../../../tools/telegram_bot/docs/requirements.md) · [Design](../../../tools/telegram_bot/docs/design.md) · [TASK-032](../../../../planning/tasks/TASK-032-telegram-communication.md)
+[Requirements](https://github.com/HUMANIAM/Zorba/blob/main/tools/telegram_bot/docs/requirements.md) · [Design](https://github.com/HUMANIAM/Zorba/blob/main/tools/telegram_bot/docs/design.md) · [TASK-032](task.md)
 
 Test design uses authorized synthetic messages, temporary history and controlled transport/agent substitutes. No production credentials. Test the public library and daemon behavior together where useful; use a real subprocess with a controlled CLI fixture to verify cancellation and event handling. Live acceptance is separate.
 
