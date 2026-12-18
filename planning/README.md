@@ -6,13 +6,14 @@ See the [folder layout](#folder-layout) below to find a template, or jump to [ep
 
 ## Folder layout
 
-Each epic has a folder. During migration, [earlier task files](tasks/) and [activity records](https://github.com/HUMANIAM/Zorba/tree/main/activities) remain available.
+Each epic has a folder. Work without an epic has its own folder under [tasks/](tasks/).
 
 | Folder | Purpose |
 |---|---|
 | [templates/](templates/README.md) | How we describe, communicate and review our work. Start with the [epic template](templates/epic.md) or [task template](templates/task.md). |
 | [epics/](epics/README.md) | Each epic’s README defines its scope and links to its tasks. |
 | `epics/<epic>/<task>/` | Each task links back to its epic and keeps its intent, evidence, handover and review together. |
+| `tasks/<task>/` | Work without an epic keeps its task, intent, evidence and handover together in the same way. |
 
 ## Epics
 

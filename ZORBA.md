@@ -51,7 +51,7 @@ git clone https://github.com/HUMANIAM/Zorba.git
 
 ## 📁 Project registration
 
-Keep epic work in [Planning](planning/README.md#folder-layout) under `epics/EPIC-xxx-name/TASK-xxx-name/`. The activity name belongs in task metadata. [Earlier records](https://github.com/HUMANIAM/Zorba/tree/main/activities) remain at their existing paths until moved. For reviews, use the descriptive part of the contribution branch as the name.
+Keep epic work in [Planning](planning/README.md#folder-layout) under `epics/EPIC-xxx-name/TASK-xxx-name/`. The activity name belongs in task metadata. Keep work without an epic under `tasks/TASK-xxx-name/`. For reviews, use the descriptive part of the contribution branch as the name.
 
 Use Sajelly’s [templates](planning/templates/README.md) for intent, epics, tasks, verification reports, role messages, handovers and reviews.
 
