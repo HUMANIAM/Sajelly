@@ -4,7 +4,7 @@ Requirements: IMG-003/004, DATA-001-006, CUS-004/006, FIN-001-004, SAFE-002-008.
 Requirements: Sajelly/docs/system_requirements.md#8-confirmation-and-financial-safety--safe
 Architecture: Sajelly/backend/docs/architecture/README.md#4-components-and-responsibilities
 Architecture: Sajelly/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice
-LLD: Sajelly/ai_assistant/features/notebook-import/design-confirmation.md#atomic-commit-and-replay
+LLD: ../design-confirmation.md#atomic-commit-and-replay
 """
 
 from __future__ import annotations
