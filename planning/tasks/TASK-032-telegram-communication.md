@@ -11,7 +11,7 @@
 
 ## 🎯 Outcome
 
-Agree on the product definition and verifiable system requirements for the client-independent Telegram Bot library described in the [intent](../../ai_assistant/activities/feature/telegram-bot/intent.md).
+Agree on the product definition and verifiable system requirements for the client-independent Telegram Bot library described in the [intent](https://github.com/HUMANIAM/Zorba/blob/main/activities/feature/telegram-bot/intent.md).
 
 Sajelly and Zorba are clients, not part of this planning scope. Architecture, design, test design, realization and delivery are deferred.
 
@@ -20,8 +20,8 @@ Sajelly and Zorba are clients, not part of this planning scope. Architecture, de
 | Role | Outcome |
 |---|---|
 | ✅ Zorba | Revised intent and task agreed. |
-| ✅ Ptahhotep | [Product definition](../../ai_assistant/tools/telegram_bot/README.md) approved. |
-| ⏭️ Ahmes | Revisit the [requirements](../../ai_assistant/tools/telegram_bot/docs/requirements.md) against the agreed product definition; specify observable behavior and acceptance conditions. |
+| ✅ Ptahhotep | [Product definition](https://github.com/HUMANIAM/Zorba/blob/main/tools/telegram_bot/README.md) approved. |
+| ⏭️ Ahmes | Revisit the [requirements](https://github.com/HUMANIAM/Zorba/blob/main/tools/telegram_bot/docs/requirements.md) against the agreed product definition; specify observable behavior and acceptance conditions. |
 | Rekhmire | Independently assess the planning contribution before contributor acceptance. |
 
 ## ✅ Definition of Done
@@ -31,7 +31,7 @@ Sajelly and Zorba are clients, not part of this planning scope. Architecture, de
 - [x] Intent and task agreed.
 - [ ] Expected outcome delivered and verified.
 - [ ] Self-review completed.
-- [ ] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
+- [ ] [Contribution guide](https://github.com/HUMANIAM/Zorba/blob/main/contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../ai_assistant/guides/quality_gates.md) passed.
 - [ ] Review findings resolved.
 - [ ] Contribution accepted.

@@ -2,7 +2,7 @@
 
 **Status:** Reviewed on 2026-11-28 against the approved inputs: no architectural change is needed, and three design items go to the Designer. Signed off by the Contributor on 2026-11-30.  
 **Inputs:** [Feature intent](../intent.md) · [Approved product scope](product.md) · [Analysis](analysis.md).  
-**Review correction:** [Approved engineering communication intent](../../../../ai_assistant/activities/doc/engineering-knowledge-and-communication/intent.md) (PR #91).
+**Review correction:** [Approved engineering communication intent](https://github.com/HUMANIAM/Zorba/blob/main/activities/doc/engineering-knowledge-and-communication/intent.md) (PR #91).
 
 ## Contribution
 

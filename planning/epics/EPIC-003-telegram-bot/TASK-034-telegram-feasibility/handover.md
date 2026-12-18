@@ -1,7 +1,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
-<img src="../../../../ai_assistant/assets/zorba.svg" width="28" height="28" alt="🧭"> **Zorba:** [Imhotep](../../../../ai_assistant/roles/realization.md), following the [experiment guide](../../../../ai_assistant/guides/experiment.md)  
+<img src="https://github.com/HUMANIAM/Zorba/blob/main/assets/zorba.svg?raw=true" width="28" height="28" alt="🧭"> **Zorba:** [Imhotep](https://github.com/HUMANIAM/Zorba/blob/main/roles/realization.md), following the [experiment guide](https://github.com/HUMANIAM/Zorba/blob/main/guides/experiment.md)  
 ⚙️ **Assistant:** [Claude](https://claude.ai/)
 
 ## 🎯 Why
@@ -47,7 +47,7 @@ Auto mode: these are provisional decisions. Is this what you want?
 
 ## ✅ Definition of Done
 
-- [x] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
+- [x] [Contribution guide](https://github.com/HUMANIAM/Zorba/blob/main/contribution/README.md) followed.
 - [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.

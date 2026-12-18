@@ -109,7 +109,7 @@ shows an independently reviewable outcome; update this graph before implementati
 
 ## V-model verification mapping
 
-Apply the [contribution workflow](../../../../ai_assistant/guides/README.md) to each
+Apply the [contribution workflow](https://github.com/HUMANIAM/Zorba/blob/main/guides/README.md) to each
 slice. These are planned evidence levels, not existing tests or passing results.
 Phase 2 assigns exact test and class/source locations after planning approval.
 

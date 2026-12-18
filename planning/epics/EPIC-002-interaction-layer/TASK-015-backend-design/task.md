@@ -18,7 +18,7 @@
 
 **Why is this task needed?**
 
-The backend path starts with a low-level design ([realization workflow, PR 1](../../../../ai_assistant/workflow/README.md#-design)). The Tester writes RED tests against it, and the frontend design references its HTTP contract. The [architecture review](../TASK-014-approve-realization-inputs/architecture.md#open-items) routed three design items here, and the epic has two open questions for the Designer.
+The backend path starts with a low-level design ([realization workflow, PR 1](https://github.com/HUMANIAM/Zorba/blob/main/workflow/README.md#-design)). The Tester writes RED tests against it, and the frontend design references its HTTP contract. The [architecture review](../TASK-014-approve-realization-inputs/architecture.md#open-items) routed three design items here, and the epic has two open questions for the Designer.
 
 ## Scope
 

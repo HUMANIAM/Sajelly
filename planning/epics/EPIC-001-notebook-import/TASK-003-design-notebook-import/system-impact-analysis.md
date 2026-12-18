@@ -39,7 +39,7 @@ must satisfy these local responsibilities:
 - **Transactions:** keep commit/rollback ownership explicit, preserve lock order, and expose persistence failures accurately through Sajelly's boundaries.
 - **Verification:** use [Sajelly's scenario matrix](design-verification.md) and traceability to identify the requirements each future test proves. Missing test fixtures are work to deliver, not evidence that testing exists.
 - **Client layering:** keep UI, hooks, service, repository, and transport responsibilities separate as specified in the [frontend brief](owner-briefs/frontend.md).
-- **Engineering handoff:** follow Sajelly's [activity contract](../../../../ai_assistant/roles/engineering_activity.md) and [Designer role](../../../../ai_assistant/roles/design.md). Record decisions, dependencies, owner briefs, and actual verification in the feature workspace.
+- **Engineering handoff:** follow Sajelly's [activity contract](https://github.com/HUMANIAM/Zorba/blob/main/roles/engineering_activity.md) and [Designer role](https://github.com/HUMANIAM/Zorba/blob/main/roles/design.md). Record decisions, dependencies, owner briefs, and actual verification in the feature workspace.
 
 ## Risk review
 

@@ -18,7 +18,7 @@
 
 **Why is this task needed?**
 
-Realization starts only from approved inputs ([realization workflow](../../../../ai_assistant/workflow/README.md#-how-we-work)). Two of those inputs are not yet approved:
+Realization starts only from approved inputs ([realization workflow](https://github.com/HUMANIAM/Zorba/blob/main/workflow/README.md#-how-we-work)). Two of those inputs are not yet approved:
 
 - The [intent](../intent.md) still awaits review and predates the approved [product scope](product.md).
 - The [architecture](architecture.md) is still proposed.

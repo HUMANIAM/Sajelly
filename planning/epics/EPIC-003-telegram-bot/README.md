@@ -12,7 +12,7 @@
 
 Provide an independent Telegram Bot library that enables Sajelly and Zorba to communicate with their users. The library handles communication and recovery without blocking unrelated client work.
 
-[Intent](TASK-032-telegram-communication/intent.md) · [Product](../../../ai_assistant/tools/telegram_bot/README.md) · [Requirements](../../../ai_assistant/tools/telegram_bot/docs/requirements.md)
+[Intent](TASK-032-telegram-communication/intent.md) · [Product](https://github.com/HUMANIAM/Zorba/blob/main/tools/telegram_bot/README.md) · [Requirements](https://github.com/HUMANIAM/Zorba/blob/main/tools/telegram_bot/docs/requirements.md)
 
 ## 🎯 Scope
 
