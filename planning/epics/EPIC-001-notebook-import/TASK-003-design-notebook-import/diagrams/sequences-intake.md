@@ -2,8 +2,8 @@
 
 Purpose: retain private source evidence and publish only untrusted proposals.
 Requirements: `UX-006`, `IMG-001`, `IMG-002`, `IMG-005`, `IMG-006`, `SYS-003`.
-Architecture: [Flow D](../../../../../ai_assistant/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice)
-and [component responsibilities](../../../../../ai_assistant/backend/docs/architecture/README.md#4-components-and-responsibilities).
+Architecture: [Flow D](https://github.com/HUMANIAM/Sajelly/blob/4ee56187441641e5c874cf0c4c40bdabb74bd0f1/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice)
+and [component responsibilities](https://github.com/HUMANIAM/Sajelly/blob/4ee56187441641e5c874cf0c4c40bdabb74bd0f1/backend/docs/architecture/README.md#4-components-and-responsibilities).
 Typed interface: [extraction.py](../notebook_import_design/extraction.py).
 Domain rules: [photo intake and extraction](../design-intake.md).
 Participants describe the contract only; no runtime execution is claimed.

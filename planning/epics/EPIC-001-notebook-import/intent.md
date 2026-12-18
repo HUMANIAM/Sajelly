@@ -18,7 +18,7 @@ with Ibrahim reviewing and approving each step.
 | Type | `feature` |
 | Goal | Deliver upload, extraction, contributor review, submission, persistence, and retrieval through the backend. |
 | Reason | Make handwritten records retrievable while preserving contributor control, and provide a clear contribution example. |
-| Product references | [Product definition](../../../docs/product_definition.md); [IMG-001–IMG-009](../../../docs/system_requirements.md#21-notebook-import-img) and [IMG-011](../../../docs/system_requirements.md#img-011--use-the-first-slice-without-sign-in) apply to the first slice. [IMG-010](../../../docs/system_requirements.md#img-010--protect-notebook-records) is deferred. |
+| Product references | [Product definition](../../../docs/product_definition.md); [IMG-001–IMG-009](https://github.com/HUMANIAM/Sajelly/blob/12504e43630fb3bbef5de6d3fc439342d2dde254/docs/system_requirements.md#21-notebook-import-img) and [IMG-011](https://github.com/HUMANIAM/Sajelly/blob/12504e43630fb3bbef5de6d3fc439342d2dde254/docs/system_requirements.md#img-011--use-the-first-slice-without-sign-in) apply to the first slice. [IMG-010](https://github.com/HUMANIAM/Sajelly/blob/12504e43630fb3bbef5de6d3fc439342d2dde254/docs/system_requirements.md#img-010--protect-notebook-records) is deferred. |
 | Constraints | Sajelly is self-contained; Web Academy is an engineering reference, not a dependency. Preserve the existing backend and provider-adapter boundaries. |
 | Next specialist | Ibrahim, the technical engineer, owning backend analysis and design. |
 | Requested work | Assess the existing backend against this intent and current requirements, identify decisions and prerequisites, reconcile outdated architecture scope, and propose a focused delivery sequence for review before implementation. |
@@ -98,9 +98,9 @@ The next specialist must resolve these at the appropriate analysis/design step:
 - [Product definition](../../../docs/product_definition.md) owns user intent
   and records the first slice's shared access without sign-in.
 - The system requirements
-  [IMG-001–IMG-009](../../../docs/system_requirements.md#21-notebook-import-img)
-  and [IMG-011](../../../docs/system_requirements.md#img-011--use-the-first-slice-without-sign-in)
-  define first-slice behavior; [IMG-010](../../../docs/system_requirements.md#img-010--protect-notebook-records)
+  [IMG-001–IMG-009](https://github.com/HUMANIAM/Sajelly/blob/12504e43630fb3bbef5de6d3fc439342d2dde254/docs/system_requirements.md#21-notebook-import-img)
+  and [IMG-011](https://github.com/HUMANIAM/Sajelly/blob/12504e43630fb3bbef5de6d3fc439342d2dde254/docs/system_requirements.md#img-011--use-the-first-slice-without-sign-in)
+  define first-slice behavior; [IMG-010](https://github.com/HUMANIAM/Sajelly/blob/12504e43630fb3bbef5de6d3fc439342d2dde254/docs/system_requirements.md#img-010--protect-notebook-records)
   retains its authorization meaning for later slices. This handover does not replace them.
 - [Backend architecture](../../../docs/architecture/README.md),
   especially `AD-01`, `AD-04`, and `AD-09`, supplies structural context. Its older
