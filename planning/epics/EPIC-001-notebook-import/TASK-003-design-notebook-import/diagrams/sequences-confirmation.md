@@ -3,8 +3,8 @@
 Purpose: distinguish candidate correction/rejection from exact authorization and
 atomic financial commit. This depicts import review, not a PR-review procedure.
 Requirements: `IMG-003`, `IMG-004`, `IMG-005`, `IMG-006`, `DATA-006`, `SAFE-002`–`SAFE-008`.
-Architecture: [Flow D](../../../../../ai_assistant/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice)
-and [financial safety](../../../../../ai_assistant/backend/docs/architecture/README.md#9-safety-and-inspection).
+Architecture: [Flow D](https://github.com/HUMANIAM/Sajelly/blob/4ee56187441641e5c874cf0c4c40bdabb74bd0f1/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice)
+and [financial safety](https://github.com/HUMANIAM/Sajelly/blob/4ee56187441641e5c874cf0c4c40bdabb74bd0f1/backend/docs/architecture/README.md#9-safety-and-inspection).
 Typed interface: [confirmation.py](../notebook_import_design/confirmation.py).
 Domain rules: [individual review and confirmed import](../design-confirmation.md).
 Participants describe the contract only; no runtime execution is claimed.

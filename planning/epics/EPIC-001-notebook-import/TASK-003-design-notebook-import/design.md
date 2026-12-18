@@ -8,8 +8,8 @@ Contributor design review precedes runtime implementation.
 
 The [readiness decisions](../TASK-002-resolve-import-readiness/decisions.md) preserve minimal import foundation scope
 and per-entry reviewer confirmation. Read the [requirements](../../../../docs/requirements/system_requirements.md),
-[architecture responsibilities](../../../../ai_assistant/backend/docs/architecture/README.md#4-components-and-responsibilities)
-and [notebook import Flow D](../../../../ai_assistant/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice)
+[architecture responsibilities](https://github.com/HUMANIAM/Sajelly/blob/4ee56187441641e5c874cf0c4c40bdabb74bd0f1/backend/docs/architecture/README.md#4-components-and-responsibilities)
+and [notebook import Flow D](https://github.com/HUMANIAM/Sajelly/blob/4ee56187441641e5c874cf0c4c40bdabb74bd0f1/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice)
 before judging the contracts. The [execution plan](../TASK-001-plan-notebook-import/execution-plan.md#design-review-slices)
 separates the requested contributor review decisions.
 

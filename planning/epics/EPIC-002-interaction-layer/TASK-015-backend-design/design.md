@@ -50,7 +50,7 @@ Agreed in the review of #105 on 2026-11-30. The design starts from the `/turns` 
 
 ## Assumptions to confirm
 
-- The wording of the failure messages in [the HTTP contract](../../../../backend/docs/design/README.md#4-http-contract) is product copy awaiting the Contributor's approval.
+- The wording of the failure messages in [the HTTP contract](https://github.com/HUMANIAM/Sajelly/blob/6ea558599e046d0e9891b8d3ecf2c1ef4f63c60e/backend/docs/design/README.md#4-http-contract) is product copy awaiting the Contributor's approval.
 - DRAFT-003 now rests on the model keeping unrelated details and on the user's review. Only the real-provider tests can show it.
 - SALE-002's limits and SALE-003's inconsistency report are not realized in this slice ([analysis](../TASK-014-approve-realization-inputs/analysis.md#changes-and-exclusions)).
 - The provider facts come from #70's feasibility note and the [experiment](../TASK-014-approve-realization-inputs/experiments/README.md) (merged in #69).
