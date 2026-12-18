@@ -4,7 +4,7 @@ Requirements: IMG-001/002/003/005/006, DATA-001/006, UX-006, SYS-003.
 Requirements: Sajelly/docs/system_requirements.md#9-importing-notebook-photographs--img
 Architecture: Sajelly/backend/docs/architecture/README.md#flow-d--import-a-notebook-photo-later-slice
 Architecture: Sajelly/backend/docs/architecture/README.md#4-components-and-responsibilities
-LLD: Sajelly/ai_assistant/features/notebook-import/design-intake.md#original-evidence-and-untrusted-interchange
+LLD: ../design-intake.md#original-evidence-and-untrusted-interchange
 """
 
 from __future__ import annotations

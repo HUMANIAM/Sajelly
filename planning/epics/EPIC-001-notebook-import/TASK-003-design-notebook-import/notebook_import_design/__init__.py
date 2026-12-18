@@ -10,5 +10,5 @@ runtime modules and is not added to the existing package's installation metadata
 
 Requirements: Sajelly/docs/system_requirements.md#9-importing-notebook-photographs--img
 Architecture: Sajelly/backend/docs/architecture/README.md#4-components-and-responsibilities
-LLD: Sajelly/ai_assistant/features/notebook-import/design.md
+LLD: ../design.md
 """
