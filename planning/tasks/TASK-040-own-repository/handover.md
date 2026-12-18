@@ -16,7 +16,7 @@ Sajelly lives in its own repository with its whole history, and uses Zorba from 
 
 **Task:** [TASK-040 and Definition of Done](task.md)
 
-Each step was one PR. This last one, #10, brings Sajelly’s remaining records into planning and adds this record.
+Each step was one PR. #10 brought Sajelly’s remaining records into planning and added this record. The last step removes Sajelly from the previous repository, in a PR there.
 
 🟢 Introduced · 🟡 Updated · 🔴 Removed
 
@@ -28,6 +28,7 @@ Each step was one PR. This last one, #10, brings Sajelly’s remaining records i
 | Zorba | **📁 Project**<br>[#8](https://github.com/HUMANIAM/Sajelly/pull/8) removed `ai_assistant/`, identical to the Zorba repository, and points 76 links there.<br>🟡 [ZORBA.md](../../../ZORBA.md) |
 | Links | **📁 Project**<br>[#9](https://github.com/HUMANIAM/Sajelly/pull/9) repaired 28 links that led nowhere by pinning each to the version it cited. |
 | Records | **📁 Project**<br>[#10](https://github.com/HUMANIAM/Sajelly/pull/10) moved 22 files of Sajelly’s own records byte for byte from the former activity folder: Telegram records join TASK-032, and work without an epic gets a folder in `tasks/`. Zorba’s task files and a stale TASK-032 copy left. The layout text and four design comments follow.<br>🟢 [planning/tasks/](../) · 🟡 [planning/README.md](../../README.md#folder-layout)<br>🟢 [Intent](intent.md), [task](task.md) and this handover. |
+| Previous repository | **📁 Project**<br>A PR in the previous repository removes `Sajelly/`, its CI and the workflow rules that only applied to Sajelly. Nothing is lost: that copy is byte-identical to this repository’s `main` at the move (tree `3c6d74f3`). |
 
 **Depends on:** none.
 
@@ -54,6 +55,7 @@ Each step was one PR. This last one, #10, brings Sajelly’s remaining records i
 - [x] No relative link points to a missing file or section, and every GitHub link resolves.
 - [x] Sajelly’s own records live in planning.
 - [x] `main` accepts changes only through PRs with passing checks.
+- [ ] The previous repository no longer holds Sajelly.
 
 - [x] Expected outcome delivered and verified.
 - [x] Self-review completed.
