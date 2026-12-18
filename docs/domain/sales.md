@@ -19,6 +19,12 @@ Sajelly serves small businesses that record customer purchases, payments and out
 
 A customer buys an oven for 15,000 EGP and makes an initial payment of 3,000 EGP. The sale's remaining balance is 12,000 EGP. The customer and the sale are distinct concepts: identifying the customer does not identify a particular purchase.
 
+## Capabilities
+
+![Sales capabilities: an individual sale (create, read, update, delete, speak), past sales (search, filter, list) and business insights (aggregate, compare, rank, trends)](sales.png)
+
+The [product definition](../product_definition.md) and [requirements](../requirements/sales.md) decide which of these Sajelly delivers.
+
 ## Related project knowledge
 
 - [Product definition](../product_definition.md) — the capabilities and experience Sajelly provides.
