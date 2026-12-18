@@ -12,7 +12,7 @@
 | **Epic** | `EPIC-002` — [Interaction Layer](../README.md) |
 | **Feature** | `None` (the slice is not decomposed into features) |
 | **Dependencies** | `TASK-014` |
-| **Owner** | Contributor, as Designer with an agent session in that role ([epic roles](../README.md#roles)); Zorba coordinates and gives the second review |
+| **Owner** | Contributor, as Designer with an agent session in that role ([epic roles](https://github.com/HUMANIAM/Sajelly/blob/3614edb7b712bed4fed67537eb7c06e0f8c161f3/product-backlog/epics/EPIC-002-interaction-layer/README.md#roles)); Zorba coordinates and gives the second review |
 
 ## Purpose
 

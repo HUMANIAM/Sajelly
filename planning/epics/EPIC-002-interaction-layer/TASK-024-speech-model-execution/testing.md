@@ -1,7 +1,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
-<img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Menna · Tester](https://github.com/HUMANIAM/Zorba/blob/main/roles/testing.md)  
+<img src="https://github.com/HUMANIAM/Zorba/blob/main/assets/zorba.svg?raw=true" width="20" height="20" alt="🧭"> **Zorba:** [Menna · Tester](https://github.com/HUMANIAM/Zorba/blob/main/roles/testing.md)  
 ⚙️ **Assistant:** [Codex](https://developers.openai.com/codex/) (test design), [ChatGPT](https://chatgpt.com/) (fixture refinement and review navigation)
 
 ## 🎯 Why
