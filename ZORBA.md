@@ -12,7 +12,7 @@ flowchart TD
     claude["🟠 Claude Code<br/>CLAUDE.md"]
     codex["🔵 Codex<br/>AGENTS.md"]
     zorba["🧭 Zorba<br/>ZORBA.md"]
-    engineering["🧠 Engineering knowledge<br/>ai_assistant/README.md"]
+    engineering["🧠 Engineering knowledge<br/>HUMANIAM/Zorba"]
     project["📁 Project knowledge<br/>README.md"]
 
     chat --> zorba
@@ -36,13 +36,17 @@ flowchart TD
     class project projectColor
 ```
 
-The project’s agent entry files point here. This registration connects only the project and Zorba.
+The project’s agent entry files point here. This registration connects only the project and Zorba. Zorba lives in its own repository, [HUMANIAM/Zorba](https://github.com/HUMANIAM/Zorba). Clone it next to this repository before engineering work:
+
+```sh
+git clone https://github.com/HUMANIAM/Zorba.git
+```
 
 ## 📚 Knowledge entry points
 
 | Knowledge | Entry point |
 |---|---|
-| 🧭 Engineering | [AI assistant](https://github.com/HUMANIAM/Zorba/blob/main/README.md) |
+| 🧭 Engineering | [Zorba](https://github.com/HUMANIAM/Zorba/blob/main/README.md) |
 | 📁 Project | [Sajelly (سجلي)](README.md) |
 
 ## 📁 Project registration
