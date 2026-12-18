@@ -6,9 +6,9 @@
 | 📅 Created | 2026-12-14 |
 | 🚦 Status | 🔎 In review |
 | 🎯 Epic | None |
-| 📚 Inputs | [Intent](intent.md) · [Current layout](../../../../ZORBA.md#-project-registration) |
+| 📚 Inputs | [Intent](intent.md) · [Current layout](../../../ZORBA.md#-project-registration) |
 | 🔗 Depends on | None |
-| 📦 PR | [#199](https://github.com/HUMANIAM/WebAcademy/pull/199) · [Handover](handover.md) |
+| 📦 PR | [#199](https://github.com/HUMANIAM/Sajelly/commit/f87c5d49cbda2654a8dbf3b248a006a03a8d0022) · [Handover](handover.md) |
 
 ## 🎯 Outcome
 
@@ -29,12 +29,12 @@ Each task lives at `planning/epics/EPIC-xxx-name/TASK-xxx-name/`. Keep the activ
 
 Separate moves from link repairs in distinct commits. Compare file hashes before fixing links, then verify the targets. Account for every original file. Keep unmatched records in place until we agree where they belong.
 
-After all replacement PRs merge, check both old branches for unique work. Close [#196](https://github.com/HUMANIAM/WebAcademy/pull/196) before [#195](https://github.com/HUMANIAM/WebAcademy/pull/195), then delete their branches.
+After all replacement PRs merge, check both old branches for unique work. Close #196 before #195, then delete their branches.
 
 ## ✅ Definition of Done
 
-- [x] [Contribution guide](../../../../README.md#contribution-expectations) followed.
-- [ ] Applicable [quality gates](../../../../README.md#quality-gates) passed.
+- [x] [Contribution guide](../../../README.md#contribution-expectations) followed.
+- [ ] Applicable [quality gates](../../../README.md#quality-gates) passed.
 - [x] Handover clear and reviewable.
 - [ ] Intent and task agreed.
 - [x] This PR adds only the intent, task and handover.

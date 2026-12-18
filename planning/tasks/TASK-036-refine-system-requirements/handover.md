@@ -1,7 +1,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
-<img src="../../../assets/zorba.svg" width="28" height="28" alt="🧭"> **Zorba:** [Ahmes](https://github.com/HUMANIAM/WebAcademy/blob/1e3323d573b3618a5789cede9db1324c1290e556/Sajelly/ai_assistant/roles/analysis.md)  
+<img src="https://github.com/HUMANIAM/Zorba/blob/main/assets/zorba.svg?raw=true" width="28" height="28" alt="🧭"> **Zorba:** [Ahmes](https://github.com/HUMANIAM/Sajelly/blob/c49ce61945858b8ce73e7a407f852243fcd42320/ai_assistant/roles/analysis.md)  
 ⚙️ **Assistant:** [ChatGPT](https://chatgpt.com/)
 
 ## 🎯 Why
@@ -9,7 +9,7 @@
 Make Sajelly's existing requirements readable and useful as a runtime contract for humans and agents.
 
 **Intent:** [Proposed intent](intent.md)  
-**Task:** [TASK-036](../../../../planning/tasks/TASK-036-refine-system-requirements.md)
+**Task:** [TASK-036](task.md)
 
 ## 📦 What
 
@@ -17,13 +17,13 @@ Make Sajelly's existing requirements readable and useful as a runtime contract f
 
 | Capability | Change |
 |---|---|
-| 🎙️ Voice interaction | **📁 Project**<br>Describe the user's actions and Sajelly's responses. Retain recording limits, cancellation, recovery and review behavior.<br>🟡 [voice_interaction.md](../../../../docs/requirements/voice_interaction.md) |
-| 👤 Customers | **📁 Project**<br>Use concrete customer identity and record association language, rather than a software identifier.<br>🟡 [customers.md](../../../../docs/requirements/customers.md) |
-| 💰 Sales | **📁 Project**<br>Make financial rules, validation and clarification readable; retain limits.<br>🟡 [sales.md](../../../../docs/requirements/sales.md) |
-| 🔊 Audio decoder | **📁 Project**<br>Separate caller inputs, returned audio and failure conditions in short paragraphs. Preserve the existing resource bound and evidence.<br>🟡 [audio_decoder.md](../../../../docs/requirements/audio_decoder.md) |
-| 🔐 Access | **📁 Project**<br>Make deferred scope visible; no new access behavior.<br>🟡 [access.md](../../../../docs/requirements/access.md) |
+| 🎙️ Voice interaction | **📁 Project**<br>Describe the user's actions and Sajelly's responses. Retain recording limits, cancellation, recovery and review behavior.<br>🟡 [voice_interaction.md](../../../docs/requirements/voice_interaction.md) |
+| 👤 Customers | **📁 Project**<br>Use concrete customer identity and record association language, rather than a software identifier.<br>🟡 [customers.md](../../../docs/requirements/customers.md) |
+| 💰 Sales | **📁 Project**<br>Make financial rules, validation and clarification readable; retain limits.<br>🟡 [sales.md](../../../docs/requirements/sales.md) |
+| 🔊 Audio decoder | **📁 Project**<br>Separate caller inputs, returned audio and failure conditions in short paragraphs. Preserve the existing resource bound and evidence.<br>🟡 [audio_decoder.md](../../../docs/requirements/audio_decoder.md) |
+| 🔐 Access | **📁 Project**<br>Make deferred scope visible; no new access behavior.<br>🟡 [access.md](../../../docs/requirements/access.md) |
 
-**Depends on:** [PR #183](https://github.com/HUMANIAM/WebAcademy/pull/183) for the revised Analyst charter. This PR starts from main so its diff is independent.
+**Depends on:** [PR #183](https://github.com/HUMANIAM/Sajelly/commit/b29813f9df2b0d4596a773dcfd6fcd9bd6fe4aa0) for the revised Analyst charter. This PR starts from main so its diff is independent.
 
 ## ❓ Open questions
 
@@ -35,8 +35,8 @@ Make Sajelly's existing requirements readable and useful as a runtime contract f
 
 ## ✅ Definition of Done
 
-- [ ] [Contribution guide](../../../contribution/README.md) followed.
-- [ ] Applicable [quality gates](https://github.com/HUMANIAM/WebAcademy/blob/3fc75cca7c44f29cbf262dacb42143679f9af859/Sajelly/ai_assistant/guides/quality_gates.md) passed.
+- [ ] [Contribution guide](https://github.com/HUMANIAM/Zorba/blob/main/contribution/README.md) followed.
+- [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [ ] Intent and task agreed.
 - [ ] Existing behavior and requirement IDs preserved; all changes reviewed against the original requirements.
@@ -80,6 +80,6 @@ None claimed.
 
 ## 🔗 Review
 
-[PR #187](https://github.com/HUMANIAM/WebAcademy/pull/187). Early draft review; written intent and task await contributor agreement. No runtime tests claimed.
+[PR #187](https://github.com/HUMANIAM/Sajelly/commit/0f7b1ca4b2f6179681bc6a90fbb0d3f02b34637f). Early draft review; written intent and task await contributor agreement. No runtime tests claimed.
 
 Sign-off: [ChatGPT](https://chatgpt.com/) (Zorba, Ahmes)

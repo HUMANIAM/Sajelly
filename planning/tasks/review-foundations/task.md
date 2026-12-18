@@ -2,7 +2,7 @@
 
 ## 🎯 Outcome
 
-Move existing shared verification data into `backend/test/data/` and deliver the reusable Zorba review and task-template improvements independently of [Speech Model test design](https://github.com/HUMANIAM/WebAcademy/pull/174).
+Move existing shared verification data into `backend/test/data/` and deliver the reusable Zorba review and task-template improvements independently of [Speech Model test design](https://github.com/HUMANIAM/Sajelly/commit/38d9a2637785e18e5f6ffe57382b0f232a8bc0d2).
 
 ## ✅ Definition of Done
 
