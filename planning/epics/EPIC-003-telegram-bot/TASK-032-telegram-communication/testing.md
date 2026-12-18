@@ -8,7 +8,7 @@
 
 Design evidence for the agreed Telegram communication behavior.
 
-**Intent:** [Approved intent](https://github.com/HUMANIAM/Zorba/blob/main/activities/feature/telegram-bot/intent.md)
+**Intent:** [Approved intent](intent.md)
 **Task:** [TASK-032](task.md)
 
 ## 📦 What
