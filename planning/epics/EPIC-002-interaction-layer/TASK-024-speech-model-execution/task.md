@@ -35,7 +35,7 @@ Other backend capabilities, frontend, financial persistence and privacy agreemen
 - [ ] Intent and task agreed.
 - [ ] Expected outcome delivered and verified.
 - [ ] Self-review completed.
-- [ ] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
+- [ ] [Contribution guide](https://github.com/HUMANIAM/Zorba/blob/main/contribution/README.md) followed.
 - [ ] Applicable [quality gates](../../../../README.md#quality-gates) passed, including coverage.
 - [ ] Blocking review findings resolved.
 - [ ] Contribution accepted and delivery PR merged.

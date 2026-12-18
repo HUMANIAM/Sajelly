@@ -27,7 +27,7 @@ Follow the [experiment guide](experiments/README.md). No agents, model calls, le
 
 ## ✅ Definition of Done
 
-- [x] [Contribution guide](../../../../ai_assistant/contribution/README.md) followed.
+- [x] [Contribution guide](https://github.com/HUMANIAM/Zorba/blob/main/contribution/README.md) followed.
 - [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [x] Handover clear and reviewable.
 - [x] Intent and task agreed.

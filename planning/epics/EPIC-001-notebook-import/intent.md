@@ -106,9 +106,9 @@ The next specialist must resolve these at the appropriate analysis/design step:
   especially `AD-01`, `AD-04`, and `AD-09`, supplies structural context. Its older
   release order, access assumptions, and financial-import flow require reconciliation
   with current product intent and requirements before implementation.
-- [Intent Clarification role](../../../ai_assistant/roles/intent_clarification.md),
-  [Engineering Activity contract](../../../ai_assistant/roles/engineering_activity.md), and
-  [Sajelly engineering guides](../../../ai_assistant/guides/README.md) govern this handover.
+- [Intent Clarification role](https://github.com/HUMANIAM/Zorba/blob/main/roles/intent_clarification.md),
+  [Engineering Activity contract](https://github.com/HUMANIAM/Zorba/blob/main/roles/engineering_activity.md), and
+  [Sajelly engineering guides](https://github.com/HUMANIAM/Zorba/blob/main/guides/README.md) govern this handover.
 - [Legacy planning entry point](TASK-001-plan-notebook-import/definition.md) preserves earlier work as reference.
 
 ## Changeset intentions

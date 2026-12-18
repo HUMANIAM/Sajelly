@@ -1,7 +1,7 @@
 ## 🤝 Contribution
 
 👤 **Author:** [Ibrahim](https://github.com/HUMANIAM)  
-<img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Menna · Tester](../../../../ai_assistant/roles/testing.md)  
+<img src="../../../assets/zorba.svg" width="20" height="20" alt="🧭"> **Zorba:** [Menna · Tester](https://github.com/HUMANIAM/Zorba/blob/main/roles/testing.md)  
 ⚙️ **Assistant:** [Codex](https://developers.openai.com/codex/) (test design), [ChatGPT](https://chatgpt.com/) (fixture refinement and review navigation)
 
 ## 🎯 Why
@@ -33,7 +33,7 @@ Review the requirements, follow each test ID to its case, and use the acceptance
 - ✅ [Test design](verification-report.md) covers all 16 acceptance conditions, with 18 behavior cases and 6 component and integration cases. Financial clarification [deferred as agreed](../TASK-025-speech-model-requirements/analysis.md).
 - ✅ All four [acceptance fixtures](../../../../backend/test/data/voice_entry/speech_model.json) follow the agreed contract and pass [JSON Schema](../../../../backend/test/data/voice_entry/speech_model.schema.json) validation.
 - ✅ Original recordings reused from the shared test data in #178.
-- ✅ [Contribution guide](../../../../ai_assistant/contribution/README.md) followed: handover, assignee, labels, milestone and review tracker.
+- ✅ [Contribution guide](https://github.com/HUMANIAM/Zorba/blob/main/contribution/README.md) followed: handover, assignee, labels, milestone and review tracker.
 - ❌ Quality gates failed. Billing issue reported; resolve and rerun.
 
 **Next:** Contributor review and successful CI before merge.
