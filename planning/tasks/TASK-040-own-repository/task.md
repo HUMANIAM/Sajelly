@@ -8,7 +8,7 @@
 | 🎯 Epic | None |
 | 📚 Inputs | [Intent](intent.md) · [Planning layout](../TASK-039-planning-layout/task.md) · [Zorba](https://github.com/HUMANIAM/Zorba) |
 | 🔗 Depends on | None |
-| 📦 PR | [#2](https://github.com/HUMANIAM/Sajelly/pull/2) · [#3](https://github.com/HUMANIAM/Sajelly/pull/3) · [#4](https://github.com/HUMANIAM/Sajelly/pull/4) · [#5](https://github.com/HUMANIAM/Sajelly/pull/5) · [#6](https://github.com/HUMANIAM/Sajelly/pull/6) · [#8](https://github.com/HUMANIAM/Sajelly/pull/8) · [#9](https://github.com/HUMANIAM/Sajelly/pull/9) · [#10](https://github.com/HUMANIAM/Sajelly/pull/10) · [Handover](handover.md) |
+| 📦 PR | [#2](https://github.com/HUMANIAM/Sajelly/pull/2) · [#3](https://github.com/HUMANIAM/Sajelly/pull/3) · [#4](https://github.com/HUMANIAM/Sajelly/pull/4) · [#5](https://github.com/HUMANIAM/Sajelly/pull/5) · [#6](https://github.com/HUMANIAM/Sajelly/pull/6) · [#8](https://github.com/HUMANIAM/Sajelly/pull/8) · [#9](https://github.com/HUMANIAM/Sajelly/pull/9) · [#10](https://github.com/HUMANIAM/Sajelly/pull/10) · removal PR in the previous repository · [Handover](handover.md) |
 
 ## 🎯 Outcome
 
@@ -27,6 +27,7 @@ One small PR at a time; Ibrahim merges each before the next.
 | 5. Use Zorba from its own repository. | #8 |
 | 6. Repair links that lead nowhere. | #9 |
 | 7. Bring Sajelly’s remaining records into planning. | #10 |
+| 8. Remove Sajelly from the previous repository. | A PR in that repository |
 
 ## ✅ Definition of Done
 
@@ -44,6 +45,7 @@ One small PR at a time; Ibrahim merges each before the next.
 - [x] No relative link points to a missing file or section, and every GitHub link resolves.
 - [x] Sajelly’s own records live in planning.
 - [x] `main` accepts changes only through PRs with passing checks.
+- [ ] The previous repository no longer holds Sajelly.
 
 - [x] Expected outcome delivered and verified.
 - [x] Self-review completed.
