@@ -8,12 +8,6 @@
 # Left behind only if ./sajelly-cli is interrupted while checking its container
 /.sajelly-cli-*
 
-# Local AI assistant scratch files
-/ai_assistant/tmp/
-
-# Local contributor configuration
-/ai_assistant/user_config.md
-
 # Python environments, bytecode, packaging, and tool caches
 .venv/
 venv/
