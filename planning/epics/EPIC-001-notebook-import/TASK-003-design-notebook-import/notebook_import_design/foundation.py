@@ -3,7 +3,7 @@
 Requirements: SYS-002, SYS-003 in Sajelly/docs/system_requirements.md#10-access-and-operation--sys
 Architecture: Sajelly/backend/docs/architecture/README.md#2-system-boundary
 Architecture: Sajelly/backend/docs/architecture/README.md#4-components-and-responsibilities
-LLD: Sajelly/ai_assistant/features/notebook-import/design-foundation.md#identity-and-access
+LLD: ../design-foundation.md#identity-and-access
 """
 
 from __future__ import annotations
