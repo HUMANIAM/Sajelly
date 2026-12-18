@@ -6,7 +6,7 @@ See the [folder layout](#folder-layout) below to find a template, or jump to [ep
 
 ## Folder layout
 
-Each epic has a folder. During migration, [earlier task files](tasks/) and [activity records](../ai_assistant/activities/) remain available.
+Each epic has a folder. During migration, [earlier task files](tasks/) and [activity records](https://github.com/HUMANIAM/Zorba/tree/main/activities) remain available.
 
 | Folder | Purpose |
 |---|---|

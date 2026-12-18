@@ -15,7 +15,7 @@ A contributor can initialize Zorba in any project using `zorba init`, with the c
 
 The generated `ZORBA.md` connects engineering and project knowledge and maps each applicable role to its physical project artifacts. Specialists know where to work without duplicating engineering instructions or imposing a directory structure.
 
-[Intent](../../ai_assistant/activities/feature/zorba-init/intent.md) · [Initialization skill](../../ai_assistant/skills/zorba-init/SKILL.md) · [Registration template](../../ai_assistant/skills/zorba-init/templates/ZORBA.md) · [Sajelly registration](../../ZORBA.md)
+[Intent](https://github.com/HUMANIAM/Zorba/blob/main/activities/feature/zorba-init/intent.md) · [Initialization skill](https://github.com/HUMANIAM/Zorba/blob/main/skills/zorba-init/SKILL.md) · [Registration template](https://github.com/HUMANIAM/Zorba/blob/main/skills/zorba-init/templates/ZORBA.md) · [Sajelly registration](../../ZORBA.md)
 
 ## ✅ Definition of Done
 
@@ -28,7 +28,7 @@ The generated `ZORBA.md` connects engineering and project knowledge and maps eac
 - [x] Intent and task agreed.
 - [ ] Expected outcome delivered and verified.
 - [x] Self-review completed.
-- [ ] [Contribution guide](../../ai_assistant/contribution/README.md) followed.
+- [ ] [Contribution guide](https://github.com/HUMANIAM/Zorba/blob/main/contribution/README.md) followed.
 - [ ] Applicable [quality gates](https://github.com/HUMANIAM/Sajelly/blob/e2ffd126cc12f7a1bd9030a2b4b1c020807b6847/ai_assistant/guides/quality_gates.md) passed.
 - [ ] Review findings resolved.
 - [x] Contribution accepted by the contributor (changes reviewed).

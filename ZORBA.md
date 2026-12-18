@@ -42,12 +42,12 @@ The project’s agent entry files point here. This registration connects only th
 
 | Knowledge | Entry point |
 |---|---|
-| 🧭 Engineering | [AI assistant](ai_assistant/README.md) |
+| 🧭 Engineering | [AI assistant](https://github.com/HUMANIAM/Zorba/blob/main/README.md) |
 | 📁 Project | [Sajelly (سجلي)](README.md) |
 
 ## 📁 Project registration
 
-Keep epic work in [Planning](planning/README.md#folder-layout) under `epics/EPIC-xxx-name/TASK-xxx-name/`. The activity name belongs in task metadata. [Earlier records](ai_assistant/activities/) remain at their existing paths until moved. For reviews, use the descriptive part of the contribution branch as the name.
+Keep epic work in [Planning](planning/README.md#folder-layout) under `epics/EPIC-xxx-name/TASK-xxx-name/`. The activity name belongs in task metadata. [Earlier records](https://github.com/HUMANIAM/Zorba/tree/main/activities) remain at their existing paths until moved. For reviews, use the descriptive part of the contribution branch as the name.
 
 Use Sajelly’s [templates](planning/templates/README.md) for intent, epics, tasks, verification reports, role messages, handovers and reviews.
 
@@ -55,18 +55,18 @@ In a shared activity, prefix frontend artifacts with `frontend-` (for example, `
 
 | Engineering role | Project artifacts |
 |---|---|
-| [🎯 Product Engineer](ai_assistant/roles/product.md) | [Product definition](docs/product_definition.md) |
-| [📋 System Analyst](ai_assistant/roles/analysis.md) | [Requirements](docs/requirements/) |
-| [🏛️ Architect](ai_assistant/roles/architecture.md) | [Architecture](docs/architecture/) |
-| [📐 Designer](ai_assistant/roles/design.md) | [Backend design](backend/docs/design/), [Frontend documentation](frontend/docs/) |
-| [🧪 Tester](ai_assistant/roles/testing.md) | [Requirements](docs/requirements/), [Tests](backend/test/) |
-| [⚙️ Realization Engineer](ai_assistant/roles/realization.md) | [Source](backend/src/), [Tests](backend/test/), [Configuration](backend/pyproject.toml) |
-| [🚀 DevOps Engineer](ai_assistant/roles/devops.md) | [Development environment](.devcontainer/README.md), [Quality gates](README.md#quality-gates), [Backend configuration](backend/pyproject.toml), [CI](.github/workflows/sajelly-backend-ci.yml) |
+| [🎯 Product Engineer](https://github.com/HUMANIAM/Zorba/blob/main/roles/product.md) | [Product definition](docs/product_definition.md) |
+| [📋 System Analyst](https://github.com/HUMANIAM/Zorba/blob/main/roles/analysis.md) | [Requirements](docs/requirements/) |
+| [🏛️ Architect](https://github.com/HUMANIAM/Zorba/blob/main/roles/architecture.md) | [Architecture](docs/architecture/) |
+| [📐 Designer](https://github.com/HUMANIAM/Zorba/blob/main/roles/design.md) | [Backend design](backend/docs/design/), [Frontend documentation](frontend/docs/) |
+| [🧪 Tester](https://github.com/HUMANIAM/Zorba/blob/main/roles/testing.md) | [Requirements](docs/requirements/), [Tests](backend/test/) |
+| [⚙️ Realization Engineer](https://github.com/HUMANIAM/Zorba/blob/main/roles/realization.md) | [Source](backend/src/), [Tests](backend/test/), [Configuration](backend/pyproject.toml) |
+| [🚀 DevOps Engineer](https://github.com/HUMANIAM/Zorba/blob/main/roles/devops.md) | [Development environment](.devcontainer/README.md), [Quality gates](README.md#quality-gates), [Backend configuration](backend/pyproject.toml), [CI](.github/workflows/sajelly-backend-ci.yml) |
 
 Follow the registered engineering knowledge and the relevant project artifacts for each activity.
 
 ## Contribution
 
-Follow the [project expectations](README.md#contribution-expectations) and [project quality gates](README.md#quality-gates). Zorba supplies the [contribution guide](ai_assistant/contribution/README.md), [activity contract](ai_assistant/roles/engineering_activity.md) and [realization workflow](ai_assistant/workflow/README.md#-realization).
+Follow the [project expectations](README.md#contribution-expectations) and [project quality gates](README.md#quality-gates). Zorba supplies the [contribution guide](https://github.com/HUMANIAM/Zorba/blob/main/contribution/README.md), [activity contract](https://github.com/HUMANIAM/Zorba/blob/main/roles/engineering_activity.md) and [realization workflow](https://github.com/HUMANIAM/Zorba/blob/main/workflow/README.md#-realization).
 
-Sajelly uses Zorba’s [intent](ai_assistant/roles/intent_clarification.md), [verification report](ai_assistant/roles/testing.md#-verification-report), [handover](ai_assistant/contribution/handover.md) and [review](ai_assistant/roles/reviewer.md#review-format) formats.
+Sajelly uses Zorba’s [intent](https://github.com/HUMANIAM/Zorba/blob/main/roles/intent_clarification.md), [verification report](https://github.com/HUMANIAM/Zorba/blob/main/roles/testing.md#-verification-report), [handover](https://github.com/HUMANIAM/Zorba/blob/main/contribution/handover.md) and [review](https://github.com/HUMANIAM/Zorba/blob/main/roles/reviewer.md#review-format) formats.
